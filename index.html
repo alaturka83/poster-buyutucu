@@ -70,6 +70,15 @@ body.vfull{overflow:hidden}
 .bfrow .check{flex:none;white-space:nowrap}
 #bgFillBox .check{padding:4px 0}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kapakrow{margin:0 0 12px}
+.adv{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.adv>summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:650;font-size:13.5px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg)}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::marker{content:"";font-size:0}
+.adv>summary::after{content:"⌄";font-size:17px;line-height:1;color:var(--mut);transition:transform .2s}
+.adv[open]>summary::after{transform:rotate(180deg)}
+.adv>.advin{padding:12px 14px 4px}
+.adv>.advin .field:last-of-type{margin-bottom:12px}
 .tog{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.2;cursor:pointer;background:#fff;min-height:42px}
 .tog.wide{grid-column:1/-1}
 .tog input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--acc)}
@@ -820,7 +829,9 @@ details.adv summary{padding:8px 0;font-size:13.5px}
         <button data-v="300">En yüksek<small>büyük dosya</small></button>
       </div>
     </div>
-    <p class="note" id="qNote" style="margin:-6px 0 12px"></p>
+    <p class="note" id="qNote" style="margin:-6px 0 10px"></p>
+    <label class="tog wide kapakrow" title="Poster bilgileri, sayfa yerleşimi ve birleştirme adımları (1 sayfa fazla basılır)"><input type="checkbox" data-key="guidePage"><span>Başa kapak sayfası <small>(+1 sayfa, isteğe bağlı)</small></span></label>
+    <details class="adv" id="advPrint"><summary>Sayfa işaretleri, sayfa seçimi ve diğer çıktılar</summary><div class="advin">
     <div class="field">
       <span class="lbl">Sayfalara eklenecekler <small>· önizlemede görünür</small></span>
       <div class="tgrid">
@@ -828,7 +839,6 @@ details.adv summary{padding:8px 0;font-size:13.5px}
         <label class="tog" title="Köşelerde, nereden keseceğinizi gösteren kısa çizgiler"><input type="checkbox" data-key="cropMarks"><span>Kesim işaretleri</span></label>
         <label class="tog" title="Komşu sayfanın kenarını hizalayacağınız kesikli çizgi"><input type="checkbox" data-key="ovGuide"><span>Yapıştırma çizgisi</span></label>
         <label class="tog" title="Yapıştırıcı sürülecek yer taralı basılır; üstüne komşu sayfa gelir"><input type="checkbox" data-key="glueStrip"><span>Yapıştırıcı şeridi</span></label>
-        <label class="tog wide" title="Poster bilgileri, sayfa yerleşimi ve birleştirme adımları (1 sayfa fazla basılır)"><input type="checkbox" data-key="guidePage"><span>Başa kapak sayfası <small>(+1 sayfa)</small></span></label>
       </div>
     </div>
     <div class="field inl">
@@ -844,6 +854,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
       <button class="btn2" id="calibBtn" title="Tek sayfa basar: 10 cm'lik çizgiyi ölçün, tutuyorsa yazıcınız gerçek boyutta basıyor"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Ölçü kontrol sayfası</button>
       <button class="btn2" id="zipBtn" title="Her sayfa ayrı bir JPG olarak, tek ZIP dosyasında"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Resim olarak (ZIP)</button>
     </div>
+    </div></details>
     <div class="minirow"><a href="#" class="howtoLink">Nasıl birleştirilir?</a><span>·</span><button class="linkbtn" id="resetAll">Tüm ayarları sıfırla</button></div>
   </section>
 </aside>
@@ -1372,6 +1383,7 @@ const STORE = "posterBuyutucu.v1";
 let st = Object.assign({}, DEF);
 try { Object.assign(st, JSON.parse(localStorage.getItem(STORE)) || {}); } catch(e) {}
 if (!["koridor","sinif","ev"].includes(st.wallScene)) st.wallScene = "koridor";
+if (!localStorage.getItem("posterBuyutucu.kapakv1")) { st.guidePage = true; try { localStorage.setItem("posterBuyutucu.kapakv1", "1"); } catch(e) {} }
 if (!PAPERS[st.paper] && st.paper !== "custom") st.paper = "A4";
 st.pagesAll = "all"; st.batchAll = false;
 const paperDims = () => st.paper === "custom" ? [clamp(+st.cw || 500, 80, 2000), clamp(+st.ch || 700, 80, 2000)] : PAPERS[st.paper];
@@ -2461,6 +2473,7 @@ function setBase(b){
   $("pdfRow").classList.toggle("hidden", !(b.kind === "pdf" && b.pages > 1));
   if (b.kind === "pdf") $("pdfPage").innerHTML = Array.from({length: b.pages}, (_, i) => `<option value="${i+1}">${i+1}. sayfa</option>`).join("");
   document.querySelector('.tabs [data-tab="1"]').classList.add("fin");
+if ($("advPrint")) $("advPrint").open = innerWidth >= 900;
   $("done").classList.add("hidden");
   schedule();
   const what = b.kind === "pdf" ? "PDF açıldı." : "Resim yüklendi.";
