@@ -518,10 +518,10 @@ details.adv summary{padding:8px 0;font-size:13.5px}
   .gsteps li b{font-size:13px}
   .gsteps li span{font-size:11.5px;line-height:1.3}
   .gdefs{font-size:13px;gap:4px 10px}
-  .gfaq{grid-template-columns:1fr;gap:6px}
-  .gfaq div{padding:8px 11px}
-  .gfaq b{font-size:13px}
-  .gfaq p{font-size:12.5px}
+  .gfaq{grid-template-columns:1fr 1fr;gap:5px 7px}
+  .gfaq div{padding:6px 8px}
+  .gfaq b{font-size:11.5px;margin-bottom:1px;line-height:1.2}
+  .gfaq p{font-size:10.5px;line-height:1.3}
   .gtext .tipbox,.gtext .warnbox{font-size:12.5px;padding:7px 10px;margin-top:8px}
   .gjump{width:100%;margin-top:10px}
   .gfoot{flex-wrap:wrap;row-gap:6px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -688,8 +688,8 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     <div class="result hidden" id="result">Önce bir dosya seçin.</div>
     <div class="saver smart hidden" id="smart"><div><b>Daha uygun boyut var</b><span id="smartTxt"></span></div><button class="btn" id="smartBtn">Uygula</button></div>
     <div class="saver hidden" id="saver"><div><b>Daha az kağıtla olur</b><span id="saverTxt"></span></div><button class="btn2" id="saverBtn">Uygula</button></div>
+    <details class="adv" id="fillAdv"><summary>Resim tam oturmazsa (yerleşim)</summary><div class="advin">
     <div class="field" id="fillField">
-      <span class="lbl">Resim tam oturmazsa</span>
       <div class="chips" data-key="fill">
         <button data-v="auto" title="Önerilen: fark küçükse esnetir, büyükse boş bırakır">Otomatik</button>
         <button data-v="stretch" title="Boşluk kalmaz, resim biraz esner">Esnet</button>
@@ -705,6 +705,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
         <div class="colors" id="bgFillColors"><label>Dolgu rengi <input type="color" data-key="bgFillColor"></label><button class="btn2" id="edgeColor">Resmin kenar rengini al</button></div>
       </div>
     </div>
+    </div></details>
     <details class="adv">
       <summary>Gelişmiş ayarlar</summary>
       <div class="advgrid">
@@ -2474,6 +2475,7 @@ function setBase(b){
   if (b.kind === "pdf") $("pdfPage").innerHTML = Array.from({length: b.pages}, (_, i) => `<option value="${i+1}">${i+1}. sayfa</option>`).join("");
   document.querySelector('.tabs [data-tab="1"]').classList.add("fin");
 if ($("advPrint")) $("advPrint").open = innerWidth >= 900;
+if ($("fillAdv")) $("fillAdv").open = innerWidth >= 900;
   $("done").classList.add("hidden");
   schedule();
   const what = b.kind === "pdf" ? "PDF açıldı." : "Resim yüklendi.";
