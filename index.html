@@ -2131,9 +2131,29 @@ function draw(){
     ctx.save(); ctx.strokeStyle = "#1d2433"; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]);
     ctx.strokeRect(.75, .75, L.FW*k - 1.5, L.FH*k - 1.5); ctx.restore();
   }
-  ctx.fillStyle = "rgba(42,111,151,.22)";
-  for (let c = 1; c < L.cols; c++) ctx.fillRect(c*L.sx*k, 0, L.ov*k, L.totH*k);
-  for (let r = 1; r < L.rows; r++) ctx.fillRect(0, r*L.sy*k, L.totW*k, L.ov*k);
+  // örtüşme (yapıştırma) bölgeleri — Yazdır ayarlarına göre önizleme
+  const ovk = L.ov*k, bands = [];
+  for (let c = 1; c < L.cols; c++) bands.push([c*L.sx*k, 0, ovk, L.totH*k, true]);
+  for (let r = 1; r < L.rows; r++) bands.push([0, r*L.sy*k, L.totW*k, ovk, false]);
+  if (L.ov > 0) for (const [bx, by, bw, bh, vert] of bands) {
+    if (st.glueStrip && L.ov >= 2) {
+      ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+      ctx.fillStyle = "rgba(42,111,151,.12)"; ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = "rgba(42,111,151,.5)"; ctx.lineWidth = Math.max(1, 0.6*k); ctx.beginPath();
+      const sp = Math.max(5, 3*k), ext = Math.max(bw, bh);
+      for (let q = -ext; q < bw + bh; q += sp) { ctx.moveTo(bx + q, by + bh); ctx.lineTo(bx + q + ext, by + bh - ext); }
+      ctx.stroke(); ctx.restore();
+    } else {
+      ctx.fillStyle = "rgba(42,111,151,.18)"; ctx.fillRect(bx, by, bw, bh);
+    }
+    if (st.ovGuide) {
+      ctx.save(); ctx.strokeStyle = "rgba(42,111,151,.9)"; ctx.lineWidth = Math.max(1, 0.4*k); ctx.setLineDash([Math.max(3, 2.5*k), Math.max(2, 1.8*k)]); ctx.beginPath();
+      if (vert) { ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw, by + bh); }
+      else { ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.moveTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); }
+      ctx.stroke(); ctx.restore();
+    }
+  }
+  // sayfa sınırları
   ctx.strokeStyle = "#e4572e"; ctx.lineWidth = 1.3; ctx.setLineDash([6, 4]);
   rects = [];
   for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
@@ -2141,6 +2161,20 @@ function draw(){
     rects.push([c*L.sx*k, r*L.sy*k, L.aw*k, L.ah*k]);
   }
   ctx.setLineDash([]);
+  // kesim işaretleri — her sayfa gözesinin köşelerinde
+  if (st.cropMarks) {
+    ctx.strokeStyle = "#555"; ctx.lineWidth = Math.max(1, 0.25*k);
+    const len = Math.max(6, 4*k), g2 = Math.max(2, 1.2*k);
+    ctx.beginPath();
+    for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+      const x0 = c*L.sx*k, y0 = r*L.sy*k, x1 = x0 + L.aw*k, y1 = y0 + L.ah*k;
+      for (const [x, y, dx, dy] of [[x0, y0, -1, -1], [x1, y0, 1, -1], [x0, y1, -1, 1], [x1, y1, 1, 1]]) {
+        ctx.moveTo(x + dx*g2, y); ctx.lineTo(x + dx*(g2 + len), y);
+        ctx.moveTo(x, y + dy*g2); ctx.lineTo(x, y + dy*(g2 + len));
+      }
+    }
+    ctx.stroke();
+  }
   if (st.pagesAll === "sel") {
     for (let i = 0; i < L.n; i++) {
       const [rx, ry, rw, rh] = rects[i];
