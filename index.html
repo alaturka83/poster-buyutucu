@@ -52,9 +52,9 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .viewer.full .sum{display:none}
 .viewer.full .vseg{order:0;flex:1;margin:0}
 .viewer.full .vclose{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700}
-.viewer.full .stage{background:#eef1f4}
-.viewer.full #preview{border:1px solid var(--line);border-radius:14px;background:#fff}
-.viewer.full .wallbar{box-shadow:0 4px 16px rgba(15,29,63,.12);border-color:#d8dde6}
+.stage.wallview{background:#eef1f4}
+.stage.wallview #preview{border:1px solid var(--line);border-radius:14px;background:#fff}
+.stage.wallview .wallbar{box-shadow:0 6px 18px rgba(15,29,63,.14);border-color:#d8dde6}
 body.vfull{overflow:hidden}
 .vtop .sum{flex:1;min-width:0}
 .vseg{flex:none;display:flex;background:var(--bg);border-radius:10px;padding:3px;margin-top:6px}
@@ -2109,6 +2109,7 @@ function draw(){
   $("preview").style.cursor = view === "poster" ? (st.pagesAll === "sel" ? "pointer" : "zoom-in") : "default";
   $("wallbar").classList.toggle("hidden", view !== "wall");
   $("wallinfo").classList.toggle("hidden", view !== "wall");
+  $("stage").classList.toggle("wallview", view === "wall");
   if (pv) { drawPageView(L); return; }
   $("measureBtn").classList.toggle("hidden", view !== "poster");
   if (view !== "poster" && measureOn) $("measureBtn").click();
@@ -3199,8 +3200,8 @@ function drawWall(L){
   const narrow = stage.clientWidth - pad < 560;
   if (narrow) { info.innerHTML = wallMeasures(G).map(([c, s]) => `<span class="wi"><i style="background:${c}"></i>${s}</span>`).join(""); info.classList.remove("hidden"); }
   else info.classList.add("hidden");
-  const topGap = innerWidth < 900 ? 30 : 10;
-  const barH = bar.offsetHeight + topGap, infoH = narrow ? info.offsetHeight + 12 : 0;
+  const topGap = innerWidth < 900 ? 42 : 24;
+  const barH = bar.offsetHeight + topGap, infoH = narrow ? info.offsetHeight + 14 : 0;
   const maxW = stage.clientWidth - pad, maxH = stage.clientHeight - pad - barH - infoH;
   if (maxW < 30 || maxH < 30) return;
   const k = Math.min(maxW / G.sceneW, maxH / G.sceneH);
