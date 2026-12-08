@@ -45,6 +45,14 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .empty b{display:block;font-size:17px;margin:6px 0 4px}
 .empty span{display:block;font-size:13px;color:var(--mut);margin-bottom:14px}
 .vtop{flex:none;display:flex;align-items:center;gap:8px;padding-right:10px}
+.vclose{display:none}
+.viewer.full{position:fixed;inset:0;z-index:300;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;background:var(--card)}
+.viewer.full .stage{flex:1;padding:10px}
+.viewer.full .vtop{flex-direction:row;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+.viewer.full .sum{display:none}
+.viewer.full .vseg{order:0;flex:1;margin:0}
+.viewer.full .vclose{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700}
+body.vfull{overflow:hidden}
 .vtop .sum{flex:1;min-width:0}
 .vseg{flex:none;display:flex;background:var(--bg);border-radius:10px;padding:3px;margin-top:6px}
 .vseg button{border:0;background:none;padding:6px 11px;border-radius:8px;font-size:12.5px;color:var(--mut);min-height:32px}
@@ -279,6 +287,10 @@ body.dragging .dropover{display:flex}
 .wallbar .chips.wseg{flex-wrap:nowrap;gap:3px;background:var(--bg);border-radius:9px;padding:2px}
 .wallbar .chips.wseg button{flex:none;min-height:30px;padding:3px 10px;font-size:12.5px;border:0;border-radius:7px;background:none;min-width:0}
 .wallbar .chips.wseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wallinfo{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;flex-wrap:wrap;gap:5px 14px;justify-content:center;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.wallinfo.hidden{display:none}
+.wallinfo .wi{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#1d2433;white-space:nowrap}
+.wallinfo .wi i{width:12px;height:12px;border-radius:3px;flex:0 0 12px}
 @media (min-width:900px){
   .wallbar{gap:10px 16px;padding:10px 14px;font-size:14px}
   .wallbar .chips.wseg{gap:4px;padding:4px;border-radius:12px}
@@ -288,6 +300,7 @@ body.dragging .dropover{display:flex}
   .wallbar .wbtn2{font-size:14px;padding:8px 14px}
   .wallbar .wbtn{font-size:14px;padding:9px 16px}
   .wallbar .wrow{flex-basis:auto}
+  .wallbar .lbl-short{display:none}
 }
 .wchk{display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer}
 .wchk input{width:17px;height:17px;accent-color:var(--acc);margin:0}
@@ -308,6 +321,7 @@ body.dragging .dropover{display:flex}
 .measuresvg line{stroke:#e4572e;stroke-width:2.5;stroke-dasharray:6 4}
 .measuresvg circle{fill:#fff;stroke:#e4572e;stroke-width:2.5}
 #preview.measuring{cursor:crosshair}
+.lbl-short{display:inline}
 .wbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ink);color:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .zoomreset{position:absolute;right:10px;bottom:10px;z-index:4;border:0;border-radius:20px;background:var(--ink);color:#fff;font-size:12.5px;padding:7px 13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .sep{border:0;border-top:1px solid var(--line);margin:14px 0}
@@ -458,9 +472,14 @@ details.adv summary{padding:8px 0;font-size:13.5px}
   .bottombar .btn{min-height:44px;font-size:15px;padding:0 16px}
   .bbs b{font-size:13.5px}
   .psheet{left:0;right:0;bottom:0;width:100%;max-height:78vh;max-height:78dvh;border-radius:18px 18px 0 0}
-  .wallbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:6px;right:6px;top:6px;padding:5px 6px;gap:8px;scrollbar-width:none}
-  .wallbar::-webkit-scrollbar{display:none}
-  .wallbar > *{flex:none}
+  .wallbar{flex-wrap:wrap;justify-content:center;left:6px;right:6px;top:6px;padding:6px 7px;gap:5px 7px}
+  .wallbar .wrow{flex-basis:auto;width:auto;gap:6px}
+  .wallbar .wrng{flex:0 1 auto}
+  .wallbar .wrng input{width:78px}
+  .wallbar .wrng output{min-width:46px}
+  .wallbar .wbtn,.wallbar .wbtn2{min-height:34px;padding:6px 12px}
+  .wallbar .wchk{font-size:12.5px}
+  .wallbar .lbl-full{display:none}
   .wrng input{width:80px}
   .helpbtn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
   .helpbtn span{display:none}
@@ -548,6 +567,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
   <div class="vtop">
     <div class="sum" id="sum"></div>
     <div class="vseg hidden" id="vseg"><button data-view="poster" class="on">Poster</button><button data-view="page">Tek sayfa</button><button data-view="wall">Duvarda</button></div>
+    <button class="vclose" id="vclose" type="button" aria-label="Kapat">✕ Kapat</button>
   </div>
   <div class="stage" id="stage">
     <div class="empty" id="empty">
@@ -575,8 +595,9 @@ details.adv summary{padding:8px 0;font-size:13.5px}
         <button class="wbtn2" id="weAdd" type="button">+ Panoya başka poster ekle</button>
         <span id="weList"></span>
       </div>
-      <button class="wbtn" id="wallPng" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Görüntüyü indir</button>
+      <button class="wbtn" id="wallPng" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl-full">Görüntüyü indir</span><span class="lbl-short">İndir</span></button>
     </div>
+    <div class="wallinfo hidden" id="wallinfo"></div>
     <div class="busy hidden" id="busy">Dosya açılıyor…</div>
   </div>
   <div class="tip hidden" id="tip">Bir sayfaya dokunun: yazdırılınca nasıl görüneceğini gösterir. İki parmakla yakınlaştırabilirsiniz.</div>
@@ -1947,8 +1968,16 @@ function drawGuide(ctx, L, k){
 
 /* =================== ÖNİZLEME =================== */
 let curL = null, rects = [], view = "poster", pIdx = 0;
-function setView(v){ view = v; resetZoom(); document.querySelectorAll("#vseg button").forEach(b => b.classList.toggle("on", b.dataset.view === v)); schedule(); }
+function setView(v){
+  view = v; resetZoom();
+  document.querySelectorAll("#vseg button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  const full = innerWidth < 900 && (v === "wall" || v === "page");
+  document.querySelector(".viewer").classList.toggle("full", full);
+  document.body.classList.toggle("vfull", full);
+  schedule();
+}
 document.querySelectorAll("#vseg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+$("vclose").addEventListener("click", () => setView("poster"));
 $("pp").addEventListener("click", () => { pIdx--; schedule(); });
 $("pn").addEventListener("click", () => { pIdx++; schedule(); });
 
@@ -2041,12 +2070,13 @@ function draw(){
   $("vseg").classList.remove("hidden");
   $("tip").classList.toggle("hidden", view !== "poster"); $("pnav").classList.toggle("hidden", !pv);
   $("preview").style.cursor = view === "poster" ? (st.pagesAll === "sel" ? "pointer" : "zoom-in") : "default";
-  if (pv) { drawPageView(L); return; }
   $("wallbar").classList.toggle("hidden", view !== "wall");
+  $("wallinfo").classList.toggle("hidden", view !== "wall");
+  if (pv) { drawPageView(L); return; }
   $("measureBtn").classList.toggle("hidden", view !== "poster");
   if (view !== "poster" && measureOn) $("measureBtn").click();
   if (view !== "poster") $("measureSvg").classList.add("hidden");
-  $("preview").style.marginTop = "";
+  $("preview").style.marginTop = ""; $("preview").style.marginBottom = "";
   if (view === "wall") { drawWall(L); return; }
   const stage = $("stage"), pad = innerWidth >= 900 ? 40 : 20;
   const maxW = stage.clientWidth - pad, maxH = stage.clientHeight - pad;
@@ -2801,6 +2831,16 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("pwrap").classLi
 tplRender();
 
 /* =================== DUVARDA GÖRÜNÜM =================== */
+function eyeHeight(figH, adult){ const hr = adult ? 0.075 : 0.105; return (1 - hr - hr*0.08) * figH; }
+function wallMeasures(G){
+  const adult = st.wallFig === "yetiskin", B = G.board;
+  const items = [["#c4401a", `Poster ${cm(G.PW)} × ${cm(G.PH)} cm`]];
+  if (B) items.push(["#6b4a2b", `Pano ${cm(B.w)} × ${cm(B.h)} cm`]);
+  items.push(["#3d4656", `Yerden ${cm(G.bottom)} cm`]);
+  items.push(["#2a6f97", `Göz hizası ~${Math.round(eyeHeight(G.figH, adult)/10)} cm`]);
+  if (readMeas) { const [a] = readDist(readMeas); items.push(["#2a6f97", `Yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m'den okunur`]); }
+  return items;
+}
 function wallGeom(L){
   const PW = L.FW, PH = L.FH, sc = st.wallScene, figH = st.wallFig === "yetiskin" ? 1720 : 1300;
   const eyeC = st.wallFig === "yetiskin" ? 1500 : 1200;
@@ -2814,11 +2854,12 @@ function wallGeom(L){
     if (bset === "auto") board = { w: PW + 250, h: PH + 250, auto: true };
     else { const [bw, bh] = bset.split("x").map(v => +v * 10); board = { w: bw, h: bh, auto: false }; }
   }
-  const sideL = board ? Math.max(0, (board.w - PW)/2) + 260 : 120;
-  const xPost = xLeft + leftW + 550 + sideL + (sc === "ev" ? Math.max(0, (sofaW - PW)/2) : 0);
+  const nrw = innerWidth < 900;
+  const sideL = board ? Math.max(0, (board.w - PW)/2) + (nrw ? 170 : 260) : (nrw ? 80 : 120);
+  const xPost = xLeft + leftW + (nrw ? 320 : 550) + sideL + (sc === "ev" ? Math.max(0, (sofaW - PW)/2) : 0);
   const pc = xPost + PW/2;
-  const rightEdge = Math.max(xPost + PW + (board ? Math.max(0, (board.w - PW)/2) : 0) + 200, sc === "ev" ? pc + sofaW/2 : 0) + 450;
-  const xFig = rightEdge, sceneW = xFig + figH*0.42 + 300;
+  const rightEdge = Math.max(xPost + PW + (board ? Math.max(0, (board.w - PW)/2) : 0) + (nrw ? 120 : 200), sc === "ev" ? pc + sofaW/2 : 0) + (nrw ? 250 : 450);
+  const xFig = rightEdge, sceneW = xFig + figH*(nrw ? 0.32 : 0.42) + (nrw ? 140 : 300);
   const bTop = board ? bottom + PH/2 + board.h/2 : bottom + PH;
   const top = Math.max(2750, bTop + 420, bottom + PH + 380), floorH = 230;
   return { PW, PH, sc, figH, bottom, leftW, xLeft, xPost, pc, sofaW, xFig, sceneW, top, floorH, sceneH: top + floorH, board };
@@ -2912,7 +2953,8 @@ function drawPerson(ctx, X, Y, cx, H, k, adult){
   return ey*u;
 }
 function drawScene(ctx, L, G, k, W, H){
-  const F = Math.max(8, Math.min(W, H*1.6) / 95), LW = Math.max(1.5, F / 8);
+  const narrow = W < 560;
+  const F = Math.max(narrow ? 12 : 8, Math.min(W, H*1.6) / (narrow ? 60 : 95)), LW = Math.max(1.5, F / 8);
   const Y = mm => (G.top - mm) * k, X = mm => mm * k, sc = G.sc;
   const walls = { koridor: ["#f4f6f8", "#e6ebef"], sinif: ["#f7f2e7", "#ece3d0"], ev: ["#f3ebe0", "#e7dccc"] }[sc];
   let g = ctx.createLinearGradient(0, 0, 0, Y(0)); g.addColorStop(0, walls[0]); g.addColorStop(1, walls[1]);
@@ -3017,9 +3059,9 @@ function drawScene(ctx, L, G, k, W, H){
   { const eye = eyeMm;
     ctx.save(); ctx.strokeStyle = "rgba(42,111,151,.55)"; ctx.setLineDash([3, 5]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(X(G.xPost - 200), Y(eye)); ctx.lineTo(X(fx) - G.figH*0.125*k, Y(eye)); ctx.stroke(); ctx.restore();
-    ctx.font = `600 ${F*0.85}px system-ui, Arial, sans-serif`; ctx.fillStyle = "#2a6f97"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
-    ctx.fillText(`göz hizası ~${Math.round(eye/10)} cm`, X(fx) - G.figH*0.135*k, Y(eye) - 3); }
-  lab(st.wallFig === "yetiskin" ? "Yetişkin · ~172 cm" : "Öğrenci · ~130 cm", X(fx), Y(G.figH) - 5);
+    if (!narrow) { ctx.font = `600 ${F*0.85}px system-ui, Arial, sans-serif`; ctx.fillStyle = "#2a6f97"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+      ctx.fillText(`göz hizası ~${Math.round(eye/10)} cm`, X(fx) - G.figH*0.135*k, Y(eye) - 3); } }
+  if (!narrow) lab(st.wallFig === "yetiskin" ? "Yetişkin · ~172 cm" : "Öğrenci · ~130 cm", X(fx), Y(G.figH) - 5);
   // ölçüler: poster (turuncu, üst/sağ) · pano (kahve, alt/sol)
   const gap = Math.max(7, 45*k), tick = F*0.4;
   const dimH = (x1, x2, y, label, col, below) => {
@@ -3039,50 +3081,64 @@ function drawScene(ctx, L, G, k, W, H){
     ctx.fillStyle = col; ctx.fillText(label, 0, 0); ctx.restore();
   };
   const PC = "#c4401a", BC = "#6b4a2b";
-  dimH(X(PX), X(PX + PW), Y(PB + PH) - gap*0.55, `Poster ${cm(PW)} cm`, PC, false);
-  dimV(X(PX + PW) + gap*0.55, Y(PB), Y(PB + PH), `Poster ${cm(PH)} cm`, PC, false);
-  if (B) {
-    dimH(X(BX), X(BX + B.w), Y(BB) + gap, `Pano ${cm(B.w)} cm`, BC, true);
-    dimV(X(BX) - gap, Y(BB), Y(BB + B.h), `Pano ${cm(B.h)} cm`, BC, true);
-    if (!B.auto && (PW > B.w + 1 || PH > B.h + 1)) {
-      ctx.font = `700 ${F}px system-ui, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-      const msg = "⚠ Poster panoya sığmıyor", tw = ctx.measureText(msg).width + F;
-      ctx.fillStyle = "#b42318"; ctx.fillRect(X(PX + PW/2) - tw/2, Y(Math.max(PB + PH, BB + B.h)) - gap*1.4 - F*1.4, tw, F*1.4);
-      ctx.fillStyle = "#fff"; ctx.fillText(msg, X(PX + PW/2), Y(Math.max(PB + PH, BB + B.h)) - gap*1.4 - F*0.15);
+  const fits = !(B && !B.auto && (PW > B.w + 1 || PH > B.h + 1));
+  if (!narrow) {
+    // geniş ekran: posterin çevresinde ayrıntılı ölçü okları
+    dimH(X(PX), X(PX + PW), Y(PB + PH) - gap*0.55, `Poster ${cm(PW)} cm`, PC, false);
+    dimV(X(PX + PW) + gap*0.55, Y(PB), Y(PB + PH), `Poster ${cm(PH)} cm`, PC, false);
+    if (B) {
+      dimH(X(BX), X(BX + B.w), Y(BB) + gap, `Pano ${cm(B.w)} cm`, BC, true);
+      dimV(X(BX) - gap, Y(BB), Y(BB + B.h), `Pano ${cm(B.h)} cm`, BC, true);
     }
+    // yerden yükseklik (poster alt kenarı)
+    ctx.strokeStyle = "rgba(29,36,51,.5)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    const xh = (B ? X(BX) - gap*2.4 : X(PX) - gap);
+    ctx.beginPath(); ctx.moveTo(xh, Y(0)); ctx.lineTo(xh, Y(PB)); ctx.moveTo(xh, Y(PB)); ctx.lineTo(X(PX), Y(PB)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.save(); ctx.translate(xh - 4, Y(PB/2)); ctx.rotate(-Math.PI/2); ctx.fillStyle = "#3d4656"; ctx.font = `600 ${F*0.9}px system-ui, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText(`yerden ${cm(PB)} cm`, 0, 0); ctx.restore();
   }
-  // yerden yükseklik (poster alt kenarı)
-  ctx.strokeStyle = "rgba(29,36,51,.5)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
-  const xh = (B ? X(BX) - gap*2.4 : X(PX) - gap);
-  ctx.beginPath(); ctx.moveTo(xh, Y(0)); ctx.lineTo(xh, Y(PB)); ctx.moveTo(xh, Y(PB)); ctx.lineTo(X(PX), Y(PB)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.save(); ctx.translate(xh - 4, Y(PB/2)); ctx.rotate(-Math.PI/2); ctx.fillStyle = "#3d4656"; ctx.font = `600 ${F*0.9}px system-ui, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-  ctx.fillText(`yerden ${cm(PB)} cm`, 0, 0); ctx.restore();
-  // açıklama (lejant)
-  ctx.font = `600 ${F*0.95}px system-ui, Arial, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  const items = [[PC, `Poster ${cm(PW)} × ${cm(PH)} cm`]]; if (B) items.push([BC, `Pano ${cm(B.w)} × ${cm(B.h)} cm`]);
-  if (readMeas) { const [a, b2] = readDist(readMeas); items.push(["#2a6f97", `Ölçülen yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m'den rahat okunur`]); }
-  let lx = W - F*0.8, ly = F*1.4;
-  const widths = items.map(([, s]) => ctx.measureText(s).width + F*1.6);
-  const totalW = widths.reduce((a, b) => a + b, 0) + F*0.6;
-  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(lx - totalW, ly - F*0.9, totalW, F*1.8);
-  let cx2 = lx - totalW + F*0.5;
-  items.forEach(([col, s], i) => { ctx.fillStyle = col; ctx.fillRect(cx2, ly - F*0.35, F*0.7, F*0.7); ctx.fillStyle = "#1d2433"; ctx.fillText(s, cx2 + F*1.0, ly); cx2 += widths[i]; });
+  // mobilde posterin çevresine ölçü çizilmez; tüm ölçüler kanvasın altındaki bilgi şeridinde
+  if (!fits) {
+    ctx.font = `700 ${F}px system-ui, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    const msg = "⚠ Poster panoya sığmıyor", tw = ctx.measureText(msg).width + F;
+    const my = narrow ? Y(PB + PH) - gap*1.2 : Y(Math.max(PB + PH, B ? BB + B.h : 0)) - gap*1.4;
+    ctx.fillStyle = "#b42318"; ctx.fillRect(X(PX + PW/2) - tw/2, my - F*1.4, tw, F*1.4);
+    ctx.fillStyle = "#fff"; ctx.fillText(msg, X(PX + PW/2), my - F*0.15);
+  }
+  // açıklama (lejant): geniş ekran sağ üstte tek satır, mobilde altta sarılan bilgi şeridi
+  const items = [[PC, `Poster ${cm(PW)} × ${cm(PH)} cm`]];
+  if (B) items.push([BC, `Pano ${cm(B.w)} × ${cm(B.h)} cm`]);
+  if (narrow) { items.push(["#3d4656", `Yerden ${cm(PB)} cm`]); items.push(["#2a6f97", `Göz hizası ~${Math.round(eyeMm/10)} cm`]); }
+  if (readMeas) { const [a] = readDist(readMeas); items.push(["#2a6f97", narrow ? `Yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m` : `Ölçülen yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m'den rahat okunur`]); }
+  const rrFill = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
+  if (!narrow) {
+    ctx.font = `600 ${F*0.95}px system-ui, Arial, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    const ly = F*1.4, widths = items.map(([, s]) => ctx.measureText(s).width + F*1.6);
+    const totalW = widths.reduce((a, b) => a + b, 0) + F*0.6;
+    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(W - F*0.8 - totalW, ly - F*0.9, totalW, F*1.8);
+    let cx2 = W - F*0.8 - totalW + F*0.5;
+    items.forEach(([col, s], i) => { ctx.fillStyle = col; ctx.fillRect(cx2, ly - F*0.35, F*0.7, F*0.7); ctx.fillStyle = "#1d2433"; ctx.fillText(s, cx2 + F*1.0, ly); cx2 += widths[i]; });
+  }
+  // dar ekranda ölçüler kanvasın altındaki HTML şeritte gösterilir (kanvasa çizilmez)
   // ışık
   const lg = ctx.createRadialGradient(W*0.55, -H*0.2, 10, W*0.55, -H*0.2, Math.max(W, H)*1.1);
   lg.addColorStop(0, "rgba(255,255,255,.18)"); lg.addColorStop(1, "rgba(0,0,0,.06)");
   ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
 }
 function drawWall(L){
-  const stage = $("stage"), pad = innerWidth >= 900 ? 40 : 20, bar = $("wallbar");
+  const stage = $("stage"), pad = innerWidth >= 900 ? 40 : 20, bar = $("wallbar"), info = $("wallinfo");
   syncWallBar();
-  const barH = bar.offsetHeight + 10;
-  const maxW = stage.clientWidth - pad, maxH = stage.clientHeight - pad - barH;
-  if (maxW < 30 || maxH < 30) return;
   const G = wallGeom(L);
+  const narrow = stage.clientWidth - pad < 560;
+  if (narrow) { info.innerHTML = wallMeasures(G).map(([c, s]) => `<span class="wi"><i style="background:${c}"></i>${s}</span>`).join(""); info.classList.remove("hidden"); }
+  else info.classList.add("hidden");
+  const barH = bar.offsetHeight + 10, infoH = narrow ? info.offsetHeight + 10 : 0;
+  const maxW = stage.clientWidth - pad, maxH = stage.clientHeight - pad - barH - infoH;
+  if (maxW < 30 || maxH < 30) return;
   const k = Math.min(maxW / G.sceneW, maxH / G.sceneH);
   const cv = $("preview"), cssW = G.sceneW*k, cssH = G.sceneH*k;
   const dpr = Math.min(Math.min(2, devicePixelRatio || 1) * zoom.z, Math.sqrt(14e6 / (cssW*cssH)));
-  cv.style.width = Math.round(cssW) + "px"; cv.style.height = Math.round(cssH) + "px"; cv.style.marginTop = barH + "px";
+  cv.style.width = Math.round(cssW) + "px"; cv.style.height = Math.round(cssH) + "px"; cv.style.marginTop = barH + "px"; cv.style.marginBottom = infoH + "px";
   cv.width = Math.round(cssW*dpr); cv.height = Math.round(cssH*dpr);
   const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   wallHits = [];
@@ -3118,7 +3174,7 @@ function drawExtras(ctx, k, cx, cy, fix){
 }
 function syncWallBar(){
   $("weList").innerHTML = wallExtras.map((e, i) => `<span class="wchip">${i + 1}. poster · ${e.wcm} cm <button data-we="${i},-5" title="Küçült">−</button><button data-we="${i},5" title="Büyüt">+</button><button data-wd="${i}" title="Kaldır">×</button></span>`).join("");
-  $("weAdd").textContent = wallExtras.length ? "+ Poster ekle" : "+ Panoya başka poster ekle";
+  $("weAdd").textContent = (innerWidth < 900) ? "+ Poster ekle" : (wallExtras.length ? "+ Poster ekle" : "+ Panoya başka poster ekle");
 }
 $("weAdd").addEventListener("click", () => $("wallExtraFile").click());
 $("wallExtraFile").addEventListener("change", async e => {
@@ -3560,7 +3616,14 @@ try { const v = +localStorage.getItem(PW_KEY); if (v) setPW(v); } catch(e) {}
 document.querySelectorAll(".howtoLink").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openGuide(7); }));
 
 lastSnap = JSON.stringify(st);
-addEventListener("resize", schedule);
+addEventListener("resize", () => {
+  if (innerWidth >= 900 && document.querySelector(".viewer").classList.contains("full")) {
+    document.querySelector(".viewer").classList.remove("full"); document.body.classList.remove("vfull");
+  } else if (innerWidth < 900 && (view === "wall" || view === "page") && !document.querySelector(".viewer").classList.contains("full")) {
+    document.querySelector(".viewer").classList.add("full"); document.body.classList.add("vfull");
+  }
+  schedule();
+});
 draw();
 })();
 </script>
