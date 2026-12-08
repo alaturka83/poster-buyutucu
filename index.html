@@ -490,6 +490,27 @@ details.adv summary{padding:8px 0;font-size:13.5px}
   .wallbar .wchk{font-size:12.5px}
   .wallbar .lbl-full{display:none}
   .wrng input{width:80px}
+  /* Boyut sekmesi: üst alan daha küçük */
+  .step[data-step="2"]{padding:12px 14px 16px}
+  .step[data-step="2"] h2{margin:0 0 10px}
+  .step[data-step="2"] .field{margin-bottom:7px}
+  .step[data-step="2"] .field.inl{grid-template-columns:50px 1fr;gap:7px}
+  .step[data-step="2"] .field.inl .lbl{font-size:12px}
+  .step[data-step="2"] .chips button{min-height:33px;font-size:13px;padding:4px 5px;border-radius:9px}
+  .step[data-step="2"] .chips button small{display:none}
+  .step[data-step="2"] .steppers{gap:6px}
+  .step[data-step="2"] .stepper{padding:3px 4px}
+  .step[data-step="2"] .stepper>span{font-size:11px;width:30px}
+  .step[data-step="2"] .stepper button{width:32px;height:32px;font-size:19px}
+  .step[data-step="2"] .stepper b{font-size:18px;min-width:22px}
+  /* Açılır bölümleri belirgin yap (hem Boyut hem Yazdır) */
+  .adv{border-color:var(--acc);background:var(--acc-l)}
+  .adv>summary{background:var(--acc-l);color:var(--acc-d);padding:10px 12px;font-size:13px}
+  .adv>summary::before{content:"＋";font-weight:800;margin-right:2px}
+  .adv[open]>summary::before{content:"－"}
+  .adv>summary::after{color:var(--acc-d)}
+  .adv[open]{background:#fff}
+  .adv[open]>summary{background:#fff;border-bottom:1px solid var(--line)}
   .helpbtn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
   .helpbtn span{display:none}
   .helpbtn b{width:24px;height:24px;font-size:14px}
