@@ -575,7 +575,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
 <section class="viewer">
   <div class="vtop">
     <div class="sum" id="sum"></div>
-    <div class="vseg hidden" id="vseg"><button data-view="poster" class="on">Poster</button><button data-view="page">Tek sayfa</button><button data-view="wall">Duvarda</button></div>
+    <div class="vseg hidden" id="vseg"><button data-view="poster" class="on">Poster</button><button data-view="wall">Duvarda</button></div>
     <button class="vclose" id="vclose" type="button" aria-label="Kapat">✕ Kapat</button>
   </div>
   <div class="stage" id="stage">
@@ -1984,7 +1984,7 @@ let curL = null, rects = [], view = "poster", pIdx = 0;
 function setView(v){
   view = v; resetZoom();
   document.querySelectorAll("#vseg button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-  const full = innerWidth < 900 && (v === "wall" || v === "page");
+  const full = innerWidth < 900 && v === "wall";
   document.querySelector(".viewer").classList.toggle("full", full);
   document.body.classList.toggle("vfull", full);
   schedule();
@@ -2389,12 +2389,6 @@ document.querySelector('input[data-key="bgFill"]').addEventListener("change", e 
 });
 document.querySelectorAll("input[data-key]").forEach(el => el.addEventListener("input", () => {
   st[el.dataset.key] = el.type === "checkbox" ? el.checked : el.type === "range" ? +el.value : el.value; changed();
-}));
-["labels", "cropMarks", "ovGuide", "guidePage", "glueStrip"].forEach(key => document.querySelector(`input[data-key="${key}"]`).addEventListener("change", e => {
-  if (!base) return;
-  if (key === "guidePage") pIdx = e.target.checked ? -1 : 0;
-  else if (pIdx < 0) pIdx = 0;
-  setView("page");
 }));
 document.querySelectorAll("[data-sd]").forEach(b => b.addEventListener("click", () => {
   if (!curL) { toast("Önce bir dosya seçin."); return; }
@@ -3634,7 +3628,7 @@ lastSnap = JSON.stringify(st);
 addEventListener("resize", () => {
   if (innerWidth >= 900 && document.querySelector(".viewer").classList.contains("full")) {
     document.querySelector(".viewer").classList.remove("full"); document.body.classList.remove("vfull");
-  } else if (innerWidth < 900 && (view === "wall" || view === "page") && !document.querySelector(".viewer").classList.contains("full")) {
+  } else if (innerWidth < 900 && view === "wall" && !document.querySelector(".viewer").classList.contains("full")) {
     document.querySelector(".viewer").classList.add("full"); document.body.classList.add("vfull");
   }
   schedule();
