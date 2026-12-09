@@ -154,6 +154,11 @@ body.vfull{overflow:hidden}
 .chips button small{display:block;font-size:11px;color:var(--mut);font-weight:400}
 .chips button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);font-weight:650}
 .chips button.on small{color:var(--acc-d)}
+.morepaper{flex:1 1 100%;min-width:0;position:relative;display:flex}
+.morepaper select{min-width:0}
+.chips.paperchips.paperchips{flex-wrap:wrap}
+.morepaper select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:8px 26px 8px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;font:inherit;font-size:14.5px;line-height:1.15;color:inherit;cursor:pointer;text-align:center}
+.morepaper.on select{border-color:var(--acc);background-color:var(--acc-l);color:var(--acc-d);font-weight:650}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
 .btn:active{background:var(--acc-d)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -685,6 +690,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
       <span class="lbl">Kağıt</span>
       <div class="chips paperchips" data-key="paper">
         <button data-v="A4">A4</button><button data-v="A3">A3</button><button data-v="A5">A5</button><button data-v="A2">A2</button><button data-v="A1">A1</button><button data-v="Letter">Letter</button><button data-v="custom">Özel</button>
+        <label class="morepaper" id="morePaperWrap"><select id="morePaper" aria-label="Diğer kağıt boyutları"></select></label>
       </div>
     </div>
     <div class="field inl hidden" id="customRow">
@@ -1392,7 +1398,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 "use strict";
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const PAPERS = { A4:[210,297], A3:[297,420], A5:[148,210], A2:[420,594], A1:[594,841], Letter:[215.9,279.4] };
+const PAPERS = { A4:[210,297], A3:[297,420], A5:[148,210], A2:[420,594], A1:[594,841], Letter:[215.9,279.4],
+  A0:[841,1189], A6:[105,148],
+  B0:[1000,1414], B1:[707,1000], B2:[500,707], B3:[353,500], B4:[250,353], B5:[176,250], B6:[125,176],
+  C2:[458,648], C3:[324,458], C4:[229,324], C5:[162,229], C6:[114,162],
+  Legal:[215.9,355.6], Tabloid:[279.4,431.8] };
+const MORE_PAPERS = [["A serisi", ["A0", "A6"]], ["B serisi", ["B0", "B1", "B2", "B3", "B4", "B5", "B6"]], ["C serisi", ["C2", "C3", "C4", "C5", "C6"]], ["Diğer", ["Legal", "Tabloid"]]];
+/* özel girilen ölçü standart bir kağıda denk geliyorsa adını bul (yön fark etmez) */
+const stdMatch = (w, h) => { for (const [n, [a, b]] of Object.entries(PAPERS)) if ((Math.abs(a - w) <= 1 && Math.abs(b - h) <= 1) || (Math.abs(a - h) <= 1 && Math.abs(b - w) <= 1)) return n; return null; };
 const MAXPX = 16e6;   // telefonlarda tuval sınırı (~16,7 MP) altında kal
 const COARSE = matchMedia("(pointer: coarse)").matches;
 const MAXOUT = COARSE ? 16e6 : 40e6;   // çıktı sayfası için piksel sınırı
@@ -1418,7 +1431,10 @@ if (!localStorage.getItem("posterBuyutucu.kapakv1")) { st.guidePage = true; try 
 if (!PAPERS[st.paper] && st.paper !== "custom") st.paper = "A4";
 st.pagesAll = "all"; st.batchAll = false;
 const paperDims = () => st.paper === "custom" ? [clamp(+st.cw || 500, 80, 2000), clamp(+st.ch || 700, 80, 2000)] : PAPERS[st.paper];
-const paperName = () => st.paper === "custom" ? `Özel (${paperDims()[0]}×${paperDims()[1]} mm)` : st.paper;
+const paperName = () => { if (st.paper !== "custom") return st.paper; const [w, h] = paperDims(), m = stdMatch(w, h); return `${m || "Özel"} (${w}×${h} mm)`; };
+const paperShort = () => { if (st.paper !== "custom") return st.paper; const [w, h] = paperDims(); return stdMatch(w, h) || "Özel"; };
+/* dosya adı için kağıt etiketi: A4 · B1 · ozel-707x1000mm */
+const paperTag = () => { if (st.paper !== "custom") return st.paper; const [w, h] = paperDims(), m = stdMatch(w, h); return m || `ozel-${r1(w)}x${r1(h)}mm`; };
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e) {} };
 
 const fmt = (v, d=1) => v.toFixed(d).replace(".", ",");
@@ -2251,7 +2267,7 @@ function summary(L){
     res += `<br><small>Kağıtların dışta kalan kısmı${extraW > 5 ? ` sağda ${cm(extraW)} cm` : ""}${extraW > 5 && extraH > 5 ? " ve" : ""}${extraH > 5 ? ` altta ${cm(extraH)} cm` : ""} boş kalır; keserek atarsınız.</small>`;
   if (L.capped) res += `<br><small style="color:var(--warn)">En fazla ${MAXN} × ${MAXN} sayfa yapılabildiği için ölçü küçültüldü.</small>`;
   $("result").innerHTML = res;
-  $("bbs").innerHTML = `<b>${L.n} × ${st.paper === "custom" ? "Özel" : st.paper} · ${cm(L.dispW)} × ${cm(L.dispH)} cm</b><span class="pset">${PSET_ICON}${tplActive ? esc(tplActive) : "Hazır ayarlar"} ▾</span>`;
+  $("bbs").innerHTML = `<b>${L.n} × ${paperShort()} · ${cm(L.dispW)} × ${cm(L.dispH)} cm</b><span class="pset">${PSET_ICON}${tplActive ? esc(tplActive) : "Hazır ayarlar"} ▾</span>`;
 
   $("saver").classList.toggle("hidden", !sv);
   if (sv) $("saverTxt").textContent = `Kağıdı ${sv.o === "l" ? "yatay" : "dikey"} kullanırsanız aynı boyut ${L.n} yerine ${sv.n2} sayfa tutar.`;
@@ -2353,6 +2369,8 @@ function syncUI(){
   });
   $("autoOrient").innerHTML = base && st.orient === "auto" ? `Otomatik<small>${srcAspect() >= 1 ? "yatay" : "dikey"}</small>` : "Otomatik";
   $("customRow").classList.toggle("hidden", st.paper !== "custom");
+  { const sel = $("morePaper"), isMore = MORE_PAPERS.some(([, l]) => l.includes(st.paper));
+    sel.value = isMore ? st.paper : ""; $("morePaperWrap").classList.toggle("on", isMore); if (window.__paperShortLbl) __paperShortLbl(); }
   if (document.activeElement !== $("cw")) $("cw").value = st.cw;
   if (document.activeElement !== $("ch")) $("ch").value = st.ch;
   $("byPages").classList.toggle("hidden", st.sizeMode === "cm");
@@ -2411,6 +2429,15 @@ function undo(){
 }
 function changed(){ trackHistory(); if (tplActive && !applyingTpl) tplActive = null; save(); $("done").classList.add("hidden"); schedule(); }
 
+{ const sel = $("morePaper"), mm = v => r1(v / 10).replace(".", ",");
+  sel.innerHTML = `<option value="">B · C · Diğer</option>` + MORE_PAPERS.map(([g, l]) =>
+    `<optgroup label="${g}">${l.map(n => `<option value="${n}">${n} · ${mm(PAPERS[n][0])} × ${mm(PAPERS[n][1])} cm</option>`).join("")}</optgroup>`).join("");
+  // seçiliyken kutuda yalnızca kısa ad görünsün
+  const shortLbl = () => { for (const o of sel.options) o.textContent = o.value && o.value === sel.value && document.activeElement !== sel ? o.value : (o.value ? `${o.value} · ${mm(PAPERS[o.value][0])} × ${mm(PAPERS[o.value][1])} cm` : "B · C · Diğer"); };
+  sel.addEventListener("focus", shortLbl); sel.addEventListener("blur", shortLbl);
+  sel.addEventListener("change", () => { if (sel.value) { st.paper = sel.value; changed(); } sel.blur(); shortLbl(); });
+  window.__paperShortLbl = shortLbl;
+}
 document.querySelectorAll(".chips[data-key], .styles[data-key]").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
   const key = g.dataset.key, v = g.hasAttribute("data-num") ? +b.dataset.v : b.dataset.v;
@@ -2671,7 +2698,10 @@ async function makeOutput(kind){
     const blob = pdf ? pdf.output("blob") : makeZip(files);
     const L = firstL;
     const part = batch ? `_${P}poster` : (st.pagesAll === "sel" && list0.length < L.n ? `_sayfa${list0.map(i => i + 1).join("-").slice(0, 30)}` : "");
-    const name = `poster_${slug(base.name)}_${batch ? "" : L.cols + "x" + L.rows + "_"}${st.paper === "custom" ? "ozel" : st.paper}${part}.${pdf ? "pdf" : "zip"}`;
+    // kaynak adındaki eski kağıt adlarını (A3, B1…) at, gerçek poster ölçüsünü ve kağıdı yaz
+    const srcName = slug(base.name).replace(/(^|[_-])(?:[ABC][0-9]|letter|legal|tabloid)(?=$|[_-])/gi, "").replace(/[_-]{2,}/g, "_").replace(/^[_-]+|[_-]+$/g, "") || "poster";
+    const sizeTag = batch ? "" : `${r1(L.dispW / 10)}x${r1(L.dispH / 10)}cm_${L.cols}x${L.rows}sayfa_`;
+    const name = `poster_${srcName}_${sizeTag}${paperTag()}${part}.${pdf ? "pdf" : "zip"}`;
     if (lastUrl) URL.revokeObjectURL(lastUrl);
     lastUrl = URL.createObjectURL(blob);
     lastFile = new File([blob], name, { type: pdf ? "application/pdf" : "application/zip" });
@@ -2889,7 +2919,7 @@ $("plist").addEventListener("click", e => {
 });
 $("pSaveOpen").addEventListener("click", () => {
   $("pSaveOpen").classList.add("hidden"); $("pSaveRow").classList.remove("hidden");
-  const inp = $("pName"); inp.value = `${st.paper === "custom" ? "Özel" : st.paper} ${curL ? curL.cols + "×" + curL.rows : ""}`.trim(); inp.focus(); inp.select();
+  const inp = $("pName"); inp.value = `${paperShort()} ${curL ? curL.cols + "×" + curL.rows : ""}`.trim(); inp.focus(); inp.select();
 });
 function doSave(){
   const name = $("pName").value.trim().slice(0, 40); if (!name) { $("pName").focus(); return; }
@@ -3658,7 +3688,7 @@ async function makeCalib(){
   const pdf = new window.jspdf.jsPDF({ orientation: pw > ph ? "l" : "p", unit: "mm", format: [pw, ph] });
   pdf.addImage(cv.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, pw, ph, undefined, "FAST");
   const blob = pdf.output("blob"), url = URL.createObjectURL(blob), a = document.createElement("a");
-  a.href = url; a.download = `olcu_kontrol_${st.paper === "custom" ? "ozel" : st.paper}.pdf`;
+  a.href = url; a.download = `olcu_kontrol_${paperTag()}.pdf`;
   if (COARSE) window.open(url, "_blank"); else a.click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   toast("Ölçü kontrol sayfası hazır. Yazdırıp 10 cm'lik çizgiyi ölçün.", 5000);
