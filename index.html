@@ -330,9 +330,14 @@ body.dragging .dropover{display:flex}
 .measureinfo{position:absolute;left:10px;bottom:50px;z-index:4;max-width:min(360px,calc(100% - 20px));background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .measureinfo b{color:#ffd28a}
 .measuresvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.measuresvg line{stroke:#e4572e;stroke-width:2.5;stroke-dasharray:6 4}
+.measuresvg line{stroke:#e4572e;stroke-width:2;stroke-linecap:round}
+.measuresvg #mBox{fill:rgba(228,87,46,.10);stroke:#e4572e;stroke-width:1.2;stroke-dasharray:4 3}
 .measuresvg circle{fill:#fff;stroke:#e4572e;stroke-width:2.5}
-#preview.measuring{cursor:crosshair}
+#preview.measuring{cursor:crosshair!important}
+.mloupe{position:absolute;z-index:6;width:160px;height:160px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #e4572e,0 8px 24px rgba(0,0,0,.35);pointer-events:none;background:#fff}
+.measureinfo .mtip{display:block;margin-top:4px;opacity:.75;font-size:11.5px}
+.measureinfo{pointer-events:none}
+@media (max-width:700px){.measureinfo{top:8px;bottom:auto;left:8px;max-width:calc(100% - 16px);font-size:12px;padding:7px 10px;opacity:.94}.measureinfo .mtip{display:none}}
 .lbl-short{display:inline}
 .wbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ink);color:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .zoomreset{position:absolute;right:10px;bottom:10px;z-index:4;border:0;border-radius:20px;background:var(--ink);color:#fff;font-size:12.5px;padding:7px 13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -614,7 +619,8 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     <button class="zoomreset hidden" id="zoomReset">Sığdır</button>
     <button class="measurebtn hidden" id="measureBtn" type="button" title="Posterdeki bir harfin boyunu ölçüp kaç metreden okunacağını gösterir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20 20 4"/><path d="M7 17l2 2M10 14l2 2M13 11l2 2M16 8l2 2"/></svg>Okunabilirlik ölç</button>
     <div class="measureinfo hidden" id="measureInfo"></div>
-    <svg class="measuresvg hidden" id="measureSvg"><line id="mLine" x1="0" y1="0" x2="0" y2="0"/><circle id="mA" r="4"/><circle id="mB" r="4"/></svg>
+    <svg class="measuresvg hidden" id="measureSvg"><rect id="mBox" x="0" y="0" width="0" height="0"/><line id="mLine" x1="0" y1="0" x2="0" y2="0"/><line id="mT1" x1="0" y1="0" x2="0" y2="0"/><line id="mT2" x1="0" y1="0" x2="0" y2="0"/><circle id="mA" r="6"/><circle id="mB" r="6"/></svg>
+    <canvas class="mloupe hidden" id="mLoupe" width="160" height="160"></canvas>
     <input type="file" id="wallExtraFile" accept="image/*,application/pdf,.pdf" hidden>
     <div class="wallbar hidden" id="wallbar">
       <div class="chips wseg" data-key="wallScene"><button data-v="koridor">Koridor</button><button data-v="sinif">Sınıf</button><button data-v="ev">Ev</button></div>
@@ -2128,6 +2134,7 @@ function draw(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, L.totW*k, L.totH*k);
   try { renderAll(ctx, L, 0, 0, L.totW, L.totH, k); } catch(e) { console.error(e); }
+  queueMicrotask(redrawMeasure);
   if (L.FW < L.totW - 1 || L.FH < L.totH - 1) {
     ctx.save(); ctx.strokeStyle = "#1d2433"; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]);
     ctx.strokeRect(.75, .75, L.FW*k - 1.5, L.FH*k - 1.5); ctx.restore();
@@ -3274,12 +3281,9 @@ $("weList").addEventListener("click", e => {
 (() => {
   const cv = $("preview");
   const local = e => { const b = cv.getBoundingClientRect(), s = cv.clientWidth / b.width; return [(e.clientX - b.left)*s, (e.clientY - b.top)*s]; };
-  let drag = null, meas = null;
+  let drag = null;
   cv.addEventListener("pointerdown", e => {
-    if (view === "poster" && measureOn) {
-      e.stopImmediatePropagation(); e.preventDefault();
-      const [x, y] = local(e); meas = { a: [x, y], b: [x, y] }; cv.setPointerCapture(e.pointerId); drawMeasure(meas); return;
-    }
+    if (view === "poster" && measureOn) { measDown(e); return; }
     if (view !== "wall" || !wallMap) return;
     const [x, y] = local(e);
     for (let i = wallHits.length - 1; i >= 0; i--) {
@@ -3292,7 +3296,7 @@ $("weList").addEventListener("click", e => {
     }
   }, { capture: true });
   cv.addEventListener("pointermove", e => {
-    if (meas) { e.stopImmediatePropagation(); meas.b = local(e); drawMeasure(meas); return; }
+    if (view === "poster" && measureOn) { measMove(e); return; }
     if (!drag) return;
     e.stopImmediatePropagation();
     const [x, y] = local(e);
@@ -3301,32 +3305,243 @@ $("weList").addEventListener("click", e => {
     cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
   }, { capture: true });
   const end = e => {
-    if (meas) { e.stopImmediatePropagation(); finishMeasure(meas); meas = null; return; }
+    if (view === "poster" && measureOn) { measUp(e); return; }
     if (drag) { e.stopImmediatePropagation(); drag = null; cv.style.cursor = ""; }
   };
   cv.addEventListener("pointerup", end, { capture: true }); cv.addEventListener("pointercancel", end, { capture: true });
+  cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !mOp) hideLoupe(); });
 })();
 let measureOn = false;
-function drawMeasure(m){
-  const svg = $("measureSvg"), cv = $("preview"), sb = $("stage").getBoundingClientRect(), b = cv.getBoundingClientRect(), s = b.width / cv.clientWidth;
-  const P = p => [b.left - sb.left + p[0]*s, b.top - sb.top + p[1]*s];
-  const [ax, ay] = P(m.a), [bx, by] = P(m.b);
-  svg.classList.remove("hidden");
-  $("mLine").setAttribute("x1", ax); $("mLine").setAttribute("y1", ay); $("mLine").setAttribute("x2", bx); $("mLine").setAttribute("y2", by);
-  $("mA").setAttribute("cx", ax); $("mA").setAttribute("cy", ay); $("mB").setAttribute("cx", bx); $("mB").setAttribute("cy", by);
+/* ---- Hassas yazı ölçme: dokun = otomatik harf algılama · sürükle = elle · uçları sürükle = ince ayar ---- */
+let mState = null;            // { a:[xmm,ymm], b:[xmm,ymm], box:[x0,y0,x1,y1]|null, auto:bool }  (poster çerçevesi, mm)
+let mOp = null, mSel = "b";   // etkin işlem, klavye ile oynatılacak uç
+const mTouches = new Set();
+const mmPerPx = () => 1 / posterK;                                     // önizleme css px → mm
+function cvInfo(){
+  const cv = $("preview"), b = cv.getBoundingClientRect(), sb = $("stage").getBoundingClientRect();
+  return { cv, b, sb, s: b.width / cv.clientWidth, R: cv.width / cv.clientWidth };
 }
-function finishMeasure(m){
-  const dpx = Math.hypot(m.a[0] - m.b[0], m.a[1] - m.b[1]);
-  if (dpx < 4) { $("measureInfo").innerHTML = "Bir büyük harfin <b>üstünden altına</b> sürükleyin."; $("measureInfo").classList.remove("hidden"); return; }
-  const cmH = dpx / posterK / 10; readMeas = Math.round(cmH * 10) / 10;
+const evMM = e => { const { b, s } = cvInfo(); return [(e.clientX - b.left) / s / posterK, (e.clientY - b.top) / s / posterK]; };
+function mmToStage(p){ const { b, sb, s } = cvInfo(); return [b.left - sb.left + p[0]*posterK*s, b.top - sb.top + p[1]*posterK*s]; }
+const mHeight = m => Math.abs(m.b[1] - m.a[1]);                        // mm (yalnızca dikey)
+
+function drawMeasure(m){
+  const svg = $("measureSvg");
+  if (!m) { svg.classList.add("hidden"); return; }
+  svg.classList.remove("hidden");
+  const set = (id, o) => { const el = $(id); for (const k in o) el.setAttribute(k, o[k]); };
+  const [ax, ay] = mmToStage(m.a), [bx, by] = mmToStage(m.b);
+  if (m.box) {
+    const [x0, y0] = mmToStage([m.box[0], m.box[1]]), [x1, y1] = mmToStage([m.box[2], m.box[3]]);
+    set("mBox", { x: x0, y: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0) });
+  } else set("mBox", { width: 0, height: 0 });
+  set("mLine", { x1: ax, y1: ay, x2: bx, y2: by });
+  set("mT1", { x1: ax - 9, y1: ay, x2: ax + 9, y2: ay });
+  set("mT2", { x1: bx - 9, y1: by, x2: bx + 9, y2: by });
+  set("mA", { cx: ax, cy: ay }); set("mB", { cx: bx, cy: by });
+}
+const redrawMeasure = () => { if (view === "poster" && measureOn) drawMeasure(mState); };
+
+/* --- büyüteç merceği --- */
+function showLoupe(e, opts = {}){
+  const lp = $("mLoupe"), { cv, b, sb, s, R } = cvInfo();
+  const D = 160, dpr = Math.min(2, devicePixelRatio || 1);
+  if (lp.width !== D*dpr) { lp.width = lp.height = D*dpr; }
+  const x = lp.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // görünen ekran ölçeğine göre 6 kat büyütme (en az 2 önizleme pikseli = 1 mercek pikseli olmasın diye sınır)
+  const mag = 6, cx = (e.clientX - b.left) / s * R, cy = (e.clientY - b.top) / s * R;
+  const src = D / (mag * s) * R;
+  x.fillStyle = "#fff"; x.fillRect(0, 0, D, D);
+  x.imageSmoothingEnabled = false;
+  const sx = cx - src/2, sy = cy - src/2;
+  // kanvas dışını kırp (bazı tarayıcılar taşan kaynak dikdörtgeni çizmez)
+  const ix0 = Math.max(0, sx), iy0 = Math.max(0, sy), ix1 = Math.min(cv.width, sx + src), iy1 = Math.min(cv.height, sy + src);
+  if (ix1 > ix0 && iy1 > iy0) x.drawImage(cv, ix0, iy0, ix1 - ix0, iy1 - iy0, (ix0 - sx) * D/src, (iy0 - sy) * D/src, (ix1 - ix0) * D/src, (iy1 - iy0) * D/src);
+  const toL = p => [(p[0]*posterK*R - sx) * D/src, (p[1]*posterK*R - sy) * D/src];
+  const m = opts.m || mState;
+  if (m) {
+    x.strokeStyle = "rgba(228,87,46,.9)"; x.lineWidth = 1.5;
+    if (m.box) { const [a0, b0] = toL([m.box[0], m.box[1]]), [a1, b1] = toL([m.box[2], m.box[3]]); x.setLineDash([4, 3]); x.strokeRect(a0, b0, a1 - a0, b1 - b0); x.setLineDash([]); }
+    const [ax, ay] = toL(m.a), [bx, by] = toL(m.b);
+    x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by);
+    x.moveTo(ax - 10, ay); x.lineTo(ax + 10, ay); x.moveTo(bx - 10, by); x.lineTo(bx + 10, by); x.stroke();
+  }
+  // artı işareti (ortası boş: altındaki piksel görünsün)
+  x.strokeStyle = "#e4572e"; x.lineWidth = 1.2; x.beginPath();
+  const c = D/2, g = 5; x.moveTo(c, c - 40); x.lineTo(c, c - g); x.moveTo(c, c + g); x.lineTo(c, c + 40);
+  x.moveTo(c - 40, c); x.lineTo(c - g, c); x.moveTo(c + g, c); x.lineTo(c + 40, c); x.stroke();
+  if (opts.label) {
+    x.font = "700 13px Arial, sans-serif"; const tw = x.measureText(opts.label).width + 14;
+    x.fillStyle = "rgba(26,26,26,.85)"; x.fillRect(c - tw/2, D - 30, tw, 20);
+    x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(opts.label, c, D - 20);
+  }
+  // konum: parmağın / imlecin üstünde
+  const px = e.clientX - sb.left, py = e.clientY - sb.top, touch = e.pointerType !== "mouse";
+  let L = touch ? px - D/2 : px + 22, T = py - D - (touch ? 46 : 22);
+  if (T < 4) T = py + (touch ? 46 : 22);
+  L = clamp(L, 4, sb.width - D - 4); T = clamp(T, 4, sb.height - D - 4);
+  lp.style.left = L + "px"; lp.style.top = T + "px";
+  lp.classList.remove("hidden");
+}
+const hideLoupe = () => $("mLoupe").classList.add("hidden");
+
+/* --- harf algılama (bölge büyütme) --- */
+function cdist(d, i, c){ const r = d[i] - c[0], g = d[i+1] - c[1], b = d[i+2] - c[2]; return Math.sqrt(r*r + g*g + b*b); }
+function modeColor(d, W, H, onlyBorder){
+  const cnt = new Map(); let best = 0, key = 0;
+  const add = i => { const k = (d[i] >> 3) << 10 | (d[i+1] >> 3) << 5 | (d[i+2] >> 3); const v = (cnt.get(k) || 0) + 1; cnt.set(k, v); if (v > best) { best = v; key = k; } };
+  if (onlyBorder) { for (let x = 0; x < W; x++) { add(x*4); add(((H-1)*W + x)*4); } for (let y = 0; y < H; y++) { add(y*W*4); add((y*W + W-1)*4); } }
+  else { const st = Math.max(1, Math.floor(Math.sqrt(W*H / 40000))); for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) add((y*W + x)*4); }
+  return [((key >> 10) & 31) * 8 + 4, ((key >> 5) & 31) * 8 + 4, (key & 31) * 8 + 4];
+}
+function detectGlyph(img, sx, sy, rad, bg){
+  const { data: d, width: W, height: H } = img;
+  bg = bg || modeColor(d, W, H, false);
+  let seed = -1, sd = 0; const r2 = rad*rad;
+  for (let y = Math.max(0, Math.round(sy - rad)); y <= Math.min(H-1, Math.round(sy + rad)); y++)
+    for (let x = Math.max(0, Math.round(sx - rad)); x <= Math.min(W-1, Math.round(sx + rad)); x++) {
+      const dd = (x - sx)**2 + (y - sy)**2; if (dd > r2) continue;
+      const v = cdist(d, (y*W + x)*4, bg) - Math.sqrt(dd) * 0.5;      // yakın ve belirgin olan tercih edilir
+      if (v > sd) { sd = v; seed = y*W + x; }
+    }
+  if (seed < 0) return null;
+  const sc = cdist(d, seed*4, bg); if (sc < 45) return null;
+  const thr = sc * 0.5, seen = new Uint8Array(W*H), stack = new Int32Array(W*H);
+  let sp = 0, n = 0, x0 = W, y0 = H, x1 = -1, y1 = -1, edge = false;
+  stack[sp++] = seed; seen[seed] = 1;
+  while (sp) {
+    const p = stack[--sp], x = p % W, y = (p / W) | 0; n++;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    if (x === 0 || y === 0 || x === W-1 || y === H-1) edge = true;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const q = ny*W + nx; if (seen[q]) continue; seen[q] = 1;
+      if (cdist(d, q*4, bg) >= thr) stack[sp++] = q;
+    }
+  }
+  // kenar piksellerinden alt-piksel düzeltme: üst ve alt satırın kapsama oranı
+  const cover = row => { let m = 0; for (let x = x0; x <= x1; x++) { const v = cdist(d, (row*W + x)*4, bg) / sc; if (v > m) m = v; } return Math.min(1, m); };
+  const fy0 = y0 + 1 - cover(y0), fy1 = y1 + cover(y1);           // kesirli üst/alt sınır
+  return { x0, y0, x1: x1 + 1, y1: y1 + 1, fy0, fy1, n, edge, bg };
+}
+async function autoMeasure(pmm){
+  // önizlemedeki sayfa numaraları / kesim çizgileri karışmasın diye posteri temiz olarak yeniden çizip orada ölçer
+  const { s } = cvInfo(), L = layout();
+  const k = Math.max(posterK * cvInfo().R, 3);                         // ilk geçiş çözünürlüğü (px / mm)
+  const tapR = Math.max(4, 10 / (s * posterK) * k);                    // dokunma toleransı (~10 ekran pikseli)
+  const clean = async (rx0, ry0, rw, rh, kk) => {
+    const c2 = mk(rw*kk, rh*kk), x2 = c2.getContext("2d", { willReadFrequently: true });
+    x2.fillStyle = "#fff"; x2.fillRect(0, 0, c2.width, c2.height);
+    if (canVector()) await renderAllHQ(x2, L, rx0, ry0, rw, rh, kk); else renderAll(x2, L, rx0, ry0, rw, rh, kk);
+    return x2.getImageData(0, 0, c2.width, c2.height);
+  };
+  let res = null;
+  for (const half of [260, 1100]) {                                    // önce yakın çevre, harf büyükse geniş alan
+    const hm = half / k;
+    const rx0 = Math.max(0, pmm[0] - hm), ry0 = Math.max(0, pmm[1] - hm), rx1 = Math.min(L.totW, pmm[0] + hm), ry1 = Math.min(L.totH, pmm[1] + hm);
+    if (rx1 - rx0 < 0.5 || ry1 - ry0 < 0.5) return null;
+    let img; try { img = await clean(rx0, ry0, rx1 - rx0, ry1 - ry0, k); } catch(err) { console.warn(err); return null; }
+    const r = detectGlyph(img, (pmm[0] - rx0)*k, (pmm[1] - ry0)*k, tapR, null);
+    if (!r) return null;
+    res = { box: [rx0 + r.x0/k, ry0 + r.y0/k, rx0 + r.x1/k, ry0 + r.y1/k], top: ry0 + r.fy0/k, bot: ry0 + r.fy1/k, edge: r.edge, fine: false };
+    if (!r.edge) break;
+  }
+  if (!res || res.edge) return res;
+  // ikinci geçiş: harfin çevresini kaynak çözünürlüğünde yeniden çiz, orada ölç
+  try {
+    const [bx0, by0, bx1, by1] = res.box, bw = bx1 - bx0, bh = by1 - by0;
+    const pad = Math.max(bw, bh) * 0.45 + 1;
+    const rx0 = Math.max(0, bx0 - pad), ry0 = Math.max(0, by0 - pad), rx1 = Math.min(L.totW, bx1 + pad), ry1 = Math.min(L.totH, by1 + pad);
+    const rw = rx1 - rx0, rh = ry1 - ry0;
+    const kHi = clamp(1400 / Math.max(rw, rh), k, 60);                  // px / mm
+    const img = await clean(rx0, ry0, rw, rh, kHi);
+    const bgHi = modeColor(img.data, img.width, img.height, true);
+    const r = detectGlyph(img, (pmm[0] - rx0)*kHi, (pmm[1] - ry0)*kHi, Math.max(4, Math.min(bw, bh)*kHi*0.12, tapR*kHi/k), bgHi);
+    if (r && !r.edge) {
+      const hiH = (r.fy1 - r.fy0) / kHi, loH = res.bot - res.top;
+      if (Math.abs(hiH - loH) < Math.max(loH * 0.35, 2.5 / k)) {        // tutarlıysa hassas sonucu kullan
+        return { box: [rx0 + r.x0/kHi, ry0 + r.y0/kHi, rx0 + r.x1/kHi, ry0 + r.y1/kHi], top: ry0 + r.fy0/kHi, bot: ry0 + r.fy1/kHi, edge: false, fine: true };
+      }
+    }
+  } catch(err) { console.warn(err); }
+  return res;
+}
+
+function measMsg(m, extra){
+  const hmm = mHeight(m), cmH = hmm / 10;
+  if (hmm < 0.3) { $("measureInfo").innerHTML = "Bir büyük harfe <b>dokunun</b> ya da harfin <b>üstünden altına</b> sürükleyin."; return; }
+  readMeas = Math.round(cmH * 10) / 10;
   const [a, b2] = readDist(cmH);
-  $("measureInfo").innerHTML = `Yazı yüksekliği <b>≈ ${fmt(cmH)} cm</b><br>Rahat okuma: <b>~${fmtM(a)} m</b> · En fazla: ~${fmtM(b2)} m<br><span style="opacity:.75">Tahmindir; yazı tipi ve ışığa göre değişir.</span>`;
+  const how = m.auto ? (m.fine ? "Otomatik ölçüldü (tam çözünürlükte)" : "Otomatik ölçüldü") : "Elle ölçüldü";
+  $("measureInfo").innerHTML = `Yazı yüksekliği <b>≈ ${fmt(cmH)} cm</b> <span style="opacity:.8">(${fmt(hmm)} mm)</span><br>Rahat okuma: <b>~${fmtM(a)} m</b> · En fazla: ~${fmtM(b2)} m` +
+    `<span class="mtip">${how}. Uçlardaki noktaları sürükleyerek${matchMedia("(pointer:fine)").matches ? " ya da ↑ ↓ tuşlarıyla" : ""} ince ayar yapabilirsiniz.${extra ? " " + extra : ""}</span>`;
   $("measureInfo").classList.remove("hidden");
 }
+
+function measDown(e){
+  mTouches.add(e.pointerId);
+  if (mTouches.size > 1) { mOp = null; hideLoupe(); return; }       // iki parmak: yakınlaştırmaya bırak
+  e.preventDefault();
+  try { $("preview").setPointerCapture(e.pointerId); } catch(err) {}
+  const p = evMM(e), { s } = cvInfo(), tol = (e.pointerType === "mouse" ? 10 : 22) / (s * posterK);  // mm
+  if (mState) {
+    const da = Math.hypot(p[0] - mState.a[0], p[1] - mState.a[1]), db = Math.hypot(p[0] - mState.b[0], p[1] - mState.b[1]);
+    if (Math.min(da, db) <= tol) {
+      const end = da <= db ? "a" : "b"; mSel = end;
+      mOp = { type: "handle", end, dy: mState[end][1] - p[1] };
+      showLoupe(e, { label: fmt(mHeight(mState)) + " mm" }); return;
+    }
+  }
+  mOp = { type: "new", start: p, cx: e.clientX, cy: e.clientY, moved: false };
+  showLoupe(e);
+}
+function measMove(e){
+  if (!mOp) { if (e.pointerType === "mouse" && !mTouches.size) showLoupe(e); return; }
+  if (mTouches.size > 1) return;
+  const p = evMM(e);
+  if (mOp.type === "handle") {
+    mState[mOp.end] = [mState[mOp.end][0], p[1] + mOp.dy]; mState.box = null; mState.auto = false;
+    drawMeasure(mState); showLoupe(e, { label: fmt(mHeight(mState)) + " mm" }); return;
+  }
+  if (!mOp.moved && Math.hypot(e.clientX - mOp.cx, e.clientY - mOp.cy) < 5) { showLoupe(e); return; }
+  mOp.moved = true;
+  mState = { a: mOp.start, b: [mOp.start[0], p[1]], box: null, auto: false };   // dikey kilitli
+  mSel = "b"; drawMeasure(mState); showLoupe(e, { label: fmt(mHeight(mState)) + " mm" });
+}
+async function measUp(e){
+  mTouches.delete(e.pointerId);
+  const op = mOp; mOp = null;
+  if (e.pointerType !== "mouse") hideLoupe(); else showLoupe(e);
+  if (!op) return;
+  if (op.type === "handle" || op.moved) { if (mState) measMsg(mState); return; }
+  // dokunma: otomatik algıla
+  $("measureInfo").innerHTML = "Harf ölçülüyor…"; $("measureInfo").classList.remove("hidden");
+  const r = await autoMeasure(op.start);
+  if (!r) { $("measureInfo").innerHTML = "Burada harf bulunamadı. Harfin <b>tam üstüne</b> dokunun ya da harfin üstünden altına <b>sürükleyin</b>."; return; }
+  const lx = Math.max(0, r.box[0] - 14 / posterK);                    // ölçü çizgisi harfin solunda
+  mState = { a: [lx, r.top], b: [lx, r.bot], box: r.box, auto: true, fine: r.fine };
+  mSel = "b";
+  drawMeasure(mState);
+  const extra = r.edge ? "Harf başka bir şekle bitişik görünüyor; kutuyu kontrol edin." : "Küçük harf değil, büyük harf (A, B, K…) seçin.";
+  measMsg(mState, extra);
+}
+addEventListener("keydown", e => {
+  if (!(view === "poster" && measureOn && mState) || !(e.key === "ArrowUp" || e.key === "ArrowDown")) return;
+  if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  e.preventDefault();
+  const step = (e.shiftKey ? 10 : 1) / (posterK * cvInfo().R) * (e.key === "ArrowUp" ? -1 : 1);   // 1 önizleme pikseli
+  mState[mSel] = [mState[mSel][0], mState[mSel][1] + step]; mState.box = null; mState.auto = false;
+  drawMeasure(mState); measMsg(mState);
+});
 $("measureBtn").addEventListener("click", () => {
   measureOn = !measureOn; $("measureBtn").classList.toggle("on", measureOn); $("preview").classList.toggle("measuring", measureOn);
-  if (measureOn) { $("measureInfo").innerHTML = "Posterdeki en küçük yazılardan bir <b>büyük harfin</b> üstünden altına sürükleyin."; $("measureInfo").classList.remove("hidden"); }
-  else { $("measureInfo").classList.add("hidden"); $("measureSvg").classList.add("hidden"); }
+  mOp = null; mTouches.clear(); hideLoupe();
+  if (measureOn) {
+    mState = null; drawMeasure(null);
+    $("measureInfo").innerHTML = "En küçük yazılardan bir <b>büyük harfe dokunun</b> — boyu otomatik ölçülür.<span class=\"mtip\">İsterseniz harfin üstünden altına sürükleyerek elle ölçün. Büyüteç parmağınızın üstünde açılır; yakınlaştırmak için iki parmak / fare tekerleği.</span>";
+    $("measureInfo").classList.remove("hidden");
+  }
+  else { $("measureInfo").classList.add("hidden"); $("measureSvg").classList.add("hidden"); mState = null; }
 });
 /* başlık yazısının okunabilirliği */
 function textCapCm(L){
@@ -3346,6 +3561,7 @@ function applyZoom(){
   const cv = $("preview");
   cv.style.transform = zoom.z > 1.01 ? `translate(${zoom.tx}px, ${zoom.ty}px) scale(${zoom.z})` : "";
   $("zoomReset").classList.toggle("hidden", zoom.z <= 1.01);
+  redrawMeasure();
 }
 function resetZoom(){ zoom.z = 1; zoom.tx = zoom.ty = 0; applyZoom(); }
 function limitPan(){
@@ -3370,9 +3586,9 @@ const zoomSettled = () => { clearTimeout(zoomRedraw); zoomRedraw = setTimeout(sc
     const a = [...pts.values()];
     if (a.length >= 2 && g0 && g0.d) {
       const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), mx = (a[0].x + a[1].x)/2, my = (a[0].y + a[1].y)/2;
-      zoom.z = clamp(g0.z * d / g0.d, 1, 6); zoom.tx = g0.tx + (mx - g0.mx); zoom.ty = g0.ty + (my - g0.my);
+      zoom.z = clamp(g0.z * d / g0.d, 1, 8); zoom.tx = g0.tx + (mx - g0.mx); zoom.ty = g0.ty + (my - g0.my);
       zoom.moved = true; limitPan(); applyZoom();
-    } else if (a.length === 1 && g0 && zoom.z > 1.01) {
+    } else if (a.length === 1 && g0 && zoom.z > 1.01 && !(measureOn && view === "poster")) {
       const dx = a[0].x - g0.x, dy = a[0].y - g0.y;
       if (Math.abs(dx) + Math.abs(dy) > 6) zoom.moved = true;
       zoom.tx = g0.tx + dx; zoom.ty = g0.ty + dy; limitPan(); applyZoom();
@@ -3383,7 +3599,11 @@ const zoomSettled = () => { clearTimeout(zoomRedraw); zoomRedraw = setTimeout(sc
   $("stage").addEventListener("wheel", e => {
     if (!base) return;
     e.preventDefault();
-    zoom.z = clamp(zoom.z * Math.exp(-e.deltaY * 0.0015), 1, 6);
+    const z0 = zoom.z, rb = cv.getBoundingClientRect();
+    zoom.z = clamp(zoom.z * Math.exp(-e.deltaY * 0.0015), 1, 8);
+    // imlecin altındaki nokta yerinde kalsın
+    const px = (e.clientX - (rb.left + rb.width/2)) / z0, py = (e.clientY - (rb.top + rb.height/2)) / z0;
+    zoom.tx += (z0 - zoom.z) * px; zoom.ty += (z0 - zoom.z) * py;
     if (zoom.z <= 1.01) { zoom.tx = zoom.ty = 0; }
     limitPan(); applyZoom(); zoomSettled();
   }, { passive: false });
