@@ -387,12 +387,45 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 .gnameed input{border:0;border-radius:7px;padding:6px 8px;font:inherit;font-size:14px;font-weight:700;text-align:center}
 .gnameed input#gNameEdS{font-size:12px;font-weight:500}
 .gnameed small{color:#c9cfdb;font-size:10.5px;text-align:center}
-.gtplcat{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px;margin-bottom:8px}
-.gtplcat button{min-height:30px!important;font-size:12px!important}
+.gtplcat{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin:0 12px 10px}
+.gtplcat button,.gfgalcat button{min-height:34px;padding:4px 8px;font-size:12.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gpbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.gpbtns .btn2{min-height:38px;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gpbtns .gselbtn.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
+.gtplimg img{display:block;width:100%;aspect-ratio:170/149;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.bged{position:fixed;inset:0;z-index:80;background:rgba(15,20,30,.55);display:grid;place-items:center;padding:2vh 2vw}
+.bged.hidden{display:none}
+.bgcard{background:#fff;border-radius:16px;width:min(1180px,96vw);height:min(820px,94vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.bghead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);gap:12px}
+.bghead b{font-size:16px;margin-right:10px}.bghead span{color:var(--mut);font-size:14px}
+.bgnav{display:flex;align-items:center;gap:6px}.bgnav .btn2{min-height:34px;width:38px;padding:0;font-size:18px}.bgnav span{min-width:52px;text-align:center}
+.bgbody{flex:1;display:flex;min-height:0}
+.bgview{flex:1;position:relative;display:grid;place-items:center;background:#e9edf2;min-width:0;overflow:hidden}
+.bgview canvas{touch-action:none;cursor:crosshair;box-shadow:0 2px 12px rgba(0,0,0,.18);image-rendering:auto}
+.bgview canvas.checker{background:repeating-conic-gradient(#d5dae1 0 25%,#fff 0 50%) 0 0/18px 18px}
+.bgview::after{content:"";position:absolute;left:var(--bx,-999px);top:var(--by,-999px);width:var(--bs,20px);height:var(--bs,20px);margin:calc(var(--bs,20px)/-2) 0 0 calc(var(--bs,20px)/-2);border:2px solid #fff;outline:1.5px solid #e4572e;border-radius:50%;pointer-events:none}
+.bgview[data-tool=seed]::after{border-radius:2px}
+.bgcmp{position:absolute;top:10px;left:10px;background:#1d2433;color:#fff;font-size:12px;padding:4px 9px;border-radius:7px;display:none}.bgcmp.on{display:block}
+.bgside{width:330px;flex:0 0 330px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line)}
+.bgside .lab{font-weight:650;font-size:13px;margin:0 0 5px;display:flex;justify-content:space-between}
+.bgside input[type=range]{width:100%}
+.bgside .chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.bgside .chips button{min-height:34px;padding:4px 6px;font-size:12.5px}
+#bgeViewC{grid-template-columns:1fr 1fr}
+.bgnote{margin:0;font-size:13px;line-height:1.45;background:#f3f6fb;border-radius:10px;padding:9px 11px;color:#2b3446}
+.bgwarn{margin:0;font-size:12.5px;line-height:1.4;background:#fff4e5;color:#8a4b00;border:1px solid #ffd8a8;border-radius:10px;padding:8px 10px}
+.bgtip{margin:4px 0 0;font-size:11.5px;color:var(--mut)}
+.bghold{width:100%;margin-top:6px;min-height:34px;font-size:12.5px}
+.bgcols{display:flex;flex-wrap:wrap;gap:7px}
+.bgcols button,.bgcols label{width:34px;height:34px;border-radius:9px;border:2px solid var(--line);padding:0;cursor:pointer;position:relative;overflow:hidden;background:#fff}
+.bgcols button i{position:absolute;inset:0;background:repeating-conic-gradient(#d5dae1 0 25%,#fff 0 50%) 0 0/10px 10px}
+.bgcols label{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}.bgcols label input{opacity:0;width:100%;height:100%;cursor:pointer}
+.bgcols .on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-l)}
+.bgside .gbtns{margin:0}.bgapply{width:100%;min-height:46px;margin-top:auto}
+@media (max-width:760px){.bgbody{flex-direction:column}.bgside{width:auto;flex:0 0 auto;max-height:46%;border-left:0;border-top:1px solid var(--line)}}
+
 .gtpl i em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:24px;padding-top:8px}
 #gFreeSec .gbtns{flex-wrap:wrap}
-.gfgalcat{display:flex!important;flex-wrap:wrap!important;gap:4px;margin-bottom:6px}
-.gfgalcat button{flex:0 0 auto!important;min-height:28px!important;padding:2px 9px!important;font-size:11.5px!important}
+.gfgalcat{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;margin-bottom:8px}
 .gfemo button img{width:24px;height:24px;object-fit:contain;display:block;margin:auto}
 #gfProps select{font:inherit;font-size:12.5px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff}
 #gfProps input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}
@@ -402,7 +435,7 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 .gset{grid-template-columns:minmax(0,1fr)}
 .gset>*{min-width:0}
 .gside .chips button{min-width:0;flex:1 1 auto;white-space:nowrap}
-.gtpls{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.gtpls{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 .gcolh{display:none;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
 .gdrop{font-size:11.5px;color:var(--mut);text-align:center;padding:10px 6px;border:1.5px dashed var(--line);border-radius:9px}
 .gdrop.hot,.gghead.hot{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
@@ -1181,15 +1214,15 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
       <div class="gside">
        <div class="gpeople">
         <div class="gcolh">Kişiler</div>
-        <div class="gbtns">
+        <div class="gpbtns">
           <button class="btn2" id="gAdd" type="button">+ Fotoğraf ekle</button>
           <button class="btn2" id="gDir" type="button" title="Bir klasördeki bütün fotoğrafları ekler">Klasör seç</button>
-          <button class="btn2 gselbtn" id="gSel" type="button" title="Birden çok kişiyi seçip birlikte taşıyın ya da silin (Ctrl veya Shift ile tıklama da olur)">Seç</button>
-        </div>
-        <div class="gbtns gbtns3">
           <button class="btn2" id="gNames" type="button" title="Excel veya e-Okul'dan kopyaladığınız isim listesini yapıştırın">İsim listesi</button>
           <button class="btn2" id="gBlank" type="button" title="Fotoğrafı olmayan kişi için baş harfli kutu">+ Fotoğrafsız</button>
-          <button class="btn2" id="gSort" type="button" title="İsimleri alfabetik sıraya dizer">A→Z</button>
+          <button class="btn2 gselbtn" id="gSel" type="button" title="Birden çok kişiyi seçip birlikte taşıyın ya da silin (Ctrl veya Shift ile tıklama da olur)">Seç</button>
+          <button class="btn2" id="gSort" type="button" title="İsimleri alfabetik sıraya dizer">A→Z sırala</button>
+          <button class="btn2" id="gBgRm" type="button" title="Fotoğrafın fonunu siler; seçili kişiler varsa yalnız onlara uygular">Arka planı kaldır</button>
+          <button class="btn2" id="gBgBack" type="button" title="Kaldırılan arka planları geri getirir">Arka planı geri getir</button>
         </div>
         <input type="file" id="gFile" accept="image/*,.heic,.heif,.svg,.psd,.psb,.ai,.eps,application/postscript,application/pdf,.pdf" multiple hidden>
         <input type="file" id="gDirFile" webkitdirectory directory multiple hidden>
@@ -1197,7 +1230,6 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
         <input type="file" id="gLogoFile" accept="image/*,.svg,.psd,.ai,.eps,application/pdf,.pdf" hidden>
         <input type="file" id="gBgFile" accept="image/*,.heic,.heif,.svg,.psd,.ai,.eps,application/pdf,.pdf" hidden>
         <input type="file" id="gProjFile" accept=".izgara,.json,application/json" hidden>
-        <div class="gbtns"><button class="btn2" id="gBgRm" type="button" title="Düz renkli fonu (vesikalık arka planı) siler; seçili kişiler varsa yalnız onlara uygular">Arka planı kaldır</button><button class="btn2" id="gBgBack" type="button" title="Kaldırılan arka planları geri getirir">Arka planı geri getir</button></div>
         <div class="gselbar hidden" id="gSelBar"><span id="gSelN"></span><select id="gSelMove" aria-label="Bölüme taşı"></select><button type="button" class="btn2" id="gSelBg">Fonu kaldır</button><button type="button" class="btn2" id="gSelDel">Sil</button><button type="button" class="btn2" id="gSelAll">Tümü</button><button type="button" class="gselx" id="gSelX" aria-label="Seçimi kapat" title="Seçimi kapat">✕</button></div>
         <div class="glist" id="gList"></div>
        </div>
@@ -26746,6 +26778,8 @@ Object.assign(window.I18N_DICT, {"Açıklık ve karşıtlık<small>Parlaklık, k
 Object.assign(window.I18N_DICT, {"+ Çizgi": {"en": "+ Line", "es": "+ Línea", "fr": "+ Ligne", "it": "+ Linea", "de": "+ Linie", "ar": "+ خط"}, "<b>{} öğe seçili</b>": {"en": "<b>{0} items selected</b>", "es": "<b>{0} elementos seleccionados</b>", "fr": "<b>{0} éléments sélectionnés</b>", "it": "<b>{0} elementi selezionati</b>", "de": "<b>{0} Elemente ausgewählt</b>", "ar": "<b>تم تحديد {0} عناصر</b>"}, "<span>Fırça boyutu</span>": {"en": "<span>Brush size</span>", "es": "<span>Tamaño del pincel</span>", "fr": "<span>Taille du pinceau</span>", "it": "<span>Dimensione pennello</span>", "de": "<span>Pinselgröße</span>", "ar": "<span>حجم الفرشاة</span>"}, "<span>Hizalama çizgileri ve mıknatıs</span>": {"en": "<span>Guides and snapping</span>", "es": "<span>Guías y ajuste magnético</span>", "fr": "<span>Repères et magnétisme</span>", "it": "<span>Guide e calamita</span>", "de": "<span>Hilfslinien und Einrasten</span>", "ar": "<span>خطوط المحاذاة والالتقاط</span>"}, "<span>Karşıtlık</span>": {"en": "<span>Contrast</span>", "es": "<span>Contraste</span>", "fr": "<span>Contraste</span>", "it": "<span>Contrasto</span>", "de": "<span>Kontrast</span>", "ar": "<span>التباين</span>"}, "<span>Parlaklık</span>": {"en": "<span>Brightness</span>", "es": "<span>Brillo</span>", "fr": "<span>Luminosité</span>", "it": "<span>Luminosità</span>", "de": "<span>Helligkeit</span>", "ar": "<span>السطوع</span>"}, "<span>Renk doygunluğu</span>": {"en": "<span>Saturation</span>", "es": "<span>Saturación</span>", "fr": "<span>Saturation</span>", "it": "<span>Saturazione</span>", "de": "<span>Sättigung</span>", "ar": "<span>تشبع الألوان</span>"}, "<span>Seçili öğe</span>": {"en": "<span>Selected item</span>", "es": "<span>Elemento seleccionado</span>", "fr": "<span>Élément sélectionné</span>", "it": "<span>Elemento selezionato</span>", "de": "<span>Ausgewähltes Element</span>", "ar": "<span>العنصر المحدد</span>"}, "<span>Sihirli silgi hassasiyeti</span>": {"en": "<span>Magic eraser tolerance</span>", "es": "<span>Tolerancia del borrador mágico</span>", "fr": "<span>Tolérance de la gomme magique</span>", "it": "<span>Tolleranza gomma magica</span>", "de": "<span>Toleranz des Zauberradierers</span>", "ar": "<span>حساسية الممحاة السحرية</span>"}, "Alta": {"en": "Bottom", "es": "Abajo", "fr": "En bas", "it": "In basso", "de": "Unten", "ar": "للأسفل"}, "Üste": {"en": "Top", "es": "Arriba", "fr": "En haut", "it": "In alto", "de": "Oben", "ar": "للأعلى"}, "Sola": {"en": "Left", "es": "Izquierda", "fr": "À gauche", "it": "A sinistra", "de": "Links", "ar": "لليسار"}, "Sağa": {"en": "Right", "es": "Derecha", "fr": "À droite", "it": "A destra", "de": "Rechts", "ar": "لليمين"}, "Ortaya": {"en": "Centre", "es": "Centro", "fr": "Centre", "it": "Centro", "de": "Mitte", "ar": "للوسط"}, "Ortaya (dikey)": {"en": "Middle", "es": "Centro (vertical)", "fr": "Milieu", "it": "Centro (verticale)", "de": "Mitte (vertikal)", "ar": "للوسط (عموديًا)"}, "Ayna görüntüsü": {"en": "Mirror", "es": "Espejo", "fr": "Miroir", "it": "Specchia", "de": "Spiegeln", "ar": "مرآة"}, "Ayna görüntüsü (yatay çevir)": {"en": "Mirror (flip horizontally)", "es": "Espejo (voltear horizontal)", "fr": "Miroir (retourner horizontalement)", "it": "Specchia (capovolgi orizzontale)", "de": "Spiegeln (horizontal)", "ar": "مرآة (قلب أفقي)"}, "Ters çevir": {"en": "Flip", "es": "Voltear", "fr": "Retourner", "it": "Capovolgi", "de": "Kippen", "ar": "قلب"}, "Ters çevir (dikey)": {"en": "Flip vertically", "es": "Voltear vertical", "fr": "Retourner verticalement", "it": "Capovolgi verticale", "de": "Vertikal kippen", "ar": "قلب عمودي"}, "⇋ Ayna": {"en": "⇋ Mirror", "es": "⇋ Espejo", "fr": "⇋ Miroir", "it": "⇋ Specchia", "de": "⇋ Spiegeln", "ar": "⇋ مرآة"}, "⇵ Ters": {"en": "⇵ Flip", "es": "⇵ Voltear", "fr": "⇵ Retourner", "it": "⇵ Capovolgi", "de": "⇵ Kippen", "ar": "⇵ قلب"}, "Aynı boyut": {"en": "Same size", "es": "Mismo tamaño", "fr": "Même taille", "it": "Stessa dimensione", "de": "Gleiche Größe", "ar": "الحجم نفسه"}, "Bir arkaya": {"en": "Backward", "es": "Hacia atrás", "fr": "Reculer", "it": "Indietro di uno", "de": "Eine Ebene nach hinten", "ar": "للخلف خطوة"}, "Bir öne": {"en": "Forward", "es": "Hacia delante", "fr": "Avancer", "it": "Avanti di uno", "de": "Eine Ebene nach vorn", "ar": "للأمام خطوة"}, "En arkaya": {"en": "To back", "es": "Al fondo", "fr": "À l'arrière", "it": "In fondo", "de": "Ganz nach hinten", "ar": "إلى الخلف"}, "En öne": {"en": "To front", "es": "Al frente", "fr": "Au premier plan", "it": "In primo piano", "de": "Ganz nach vorn", "ar": "إلى الأمام"}, "Bir öğeye dokunarak seçin. Toplu seçim için boş alanda ya da farenin sağ tuşuyla sürükleyin. Köşelerden büyütün, kenarlardan kırpın, üstteki daireden döndürün.": {"en": "Tap an item to select it. To select several, drag on an empty area or with the right mouse button. Resize from the corners, crop from the sides, rotate with the circle on top.", "es": "Toca un elemento para seleccionarlo. Para seleccionar varios, arrastra en un área vacía o con el botón derecho. Cambia el tamaño desde las esquinas, recorta desde los lados y gira con el círculo superior.", "fr": "Touchez un élément pour le sélectionner. Pour en sélectionner plusieurs, faites glisser sur une zone vide ou avec le clic droit. Redimensionnez par les coins, recadrez par les côtés, pivotez avec le cercle du haut.", "it": "Tocca un elemento per selezionarlo. Per selezionarne più di uno, trascina su un'area vuota o con il tasto destro. Ridimensiona dagli angoli, ritaglia dai lati, ruota con il cerchio in alto.", "de": "Element antippen zum Auswählen. Für mehrere auf einer freien Fläche oder mit der rechten Maustaste ziehen. An den Ecken skalieren, an den Seiten zuschneiden, mit dem Kreis oben drehen.", "ar": "المس عنصرًا لتحديده. لتحديد عدة عناصر اسحب في مساحة فارغة أو بزر الفأرة الأيمن. غيّر الحجم من الزوايا، وقص من الجوانب، ودوّر بالدائرة العلوية."}, "Dağıt ve boyut": {"en": "Distribute and size", "es": "Distribuir y tamaño", "fr": "Répartir et taille", "it": "Distribuisci e dimensione", "de": "Verteilen und Größe", "ar": "التوزيع والحجم"}, "Dikey eşit aralık": {"en": "Even vertical spacing", "es": "Espaciado vertical igual", "fr": "Espacement vertical égal", "it": "Spaziatura verticale uguale", "de": "Gleicher vertikaler Abstand", "ar": "تباعد عمودي متساوٍ"}, "Yatay eşit aralık": {"en": "Even horizontal spacing", "es": "Espaciado horizontal igual", "fr": "Espacement horizontal égal", "it": "Spaziatura orizzontale uguale", "de": "Gleicher horizontaler Abstand", "ar": "تباعد أفقي متساوٍ"}, "Dış çizgi": {"en": "Outline", "es": "Contorno", "fr": "Contour", "it": "Contorno", "de": "Kontur", "ar": "حدّ خارجي"}, "Çizgi rengi": {"en": "Outline colour", "es": "Color del contorno", "fr": "Couleur du contour", "it": "Colore contorno", "de": "Konturfarbe", "ar": "لون الحد"}, "Filtre": {"en": "Filter", "es": "Filtro", "fr": "Filtre", "it": "Filtro", "de": "Filter", "ar": "مرشح"}, "Siyah-beyaz": {"en": "Black and white", "es": "Blanco y negro", "fr": "Noir et blanc", "it": "Bianco e nero", "de": "Schwarzweiß", "ar": "أبيض وأسود"}, "Sepya": {"en": "Sepia", "es": "Sepia", "fr": "Sépia", "it": "Seppia", "de": "Sepia", "ar": "بني داكن"}, "Canlı": {"en": "Vivid", "es": "Vivo", "fr": "Vif", "it": "Vivace", "de": "Lebhaft", "ar": "زاهٍ"}, "Soluk": {"en": "Faded", "es": "Desvaído", "fr": "Délavé", "it": "Sbiadito", "de": "Verblasst", "ar": "باهت"}, "Geri getir": {"en": "Restore", "es": "Restaurar", "fr": "Restaurer", "it": "Ripristina", "de": "Wiederherstellen", "ar": "استعادة"}, "Gölge": {"en": "Shadow", "es": "Sombra", "fr": "Ombre", "it": "Ombra", "de": "Schatten", "ar": "ظل"}, "Yansıma": {"en": "Reflection", "es": "Reflejo", "fr": "Reflet", "it": "Riflesso", "de": "Spiegelung", "ar": "انعكاس"}, "Hizala": {"en": "Align", "es": "Alinear", "fr": "Aligner", "it": "Allinea", "de": "Ausrichten", "ar": "محاذاة"}, "Sayfaya hizala": {"en": "Align to page", "es": "Alinear a la página", "fr": "Aligner sur la page", "it": "Allinea alla pagina", "de": "An Seite ausrichten", "ar": "محاذاة مع الصفحة"}, "Hizalama": {"en": "Alignment", "es": "Alineación", "fr": "Alignement", "it": "Allineamento", "de": "Ausrichtung", "ar": "المحاذاة"}, "Katman": {"en": "Layer", "es": "Capa", "fr": "Calque", "it": "Livello", "de": "Ebene", "ar": "الطبقة"}, "Kilidi aç": {"en": "Unlock", "es": "Desbloquear", "fr": "Déverrouiller", "it": "Sblocca", "de": "Entsperren", "ar": "فتح القفل"}, "Kilitle": {"en": "Lock", "es": "Bloquear", "fr": "Verrouiller", "it": "Blocca", "de": "Sperren", "ar": "قفل"}, "Kırp / içini kaydır": {"en": "Crop / move inside", "es": "Recortar / mover dentro", "fr": "Recadrer / déplacer dedans", "it": "Ritaglia / sposta dentro", "de": "Zuschneiden / innen verschieben", "ar": "قص / تحريك داخلي"}, "Serbest düzen · {} öğe · {} × {} piksel · {} öğe seçili": {"en": "Free layout · {0} items · {1} × {2} pixels · {3} selected", "es": "Diseño libre · {0} elementos · {1} × {2} píxeles · {3} seleccionados", "fr": "Mise en page libre · {0} éléments · {1} × {2} pixels · {3} sélectionnés", "it": "Layout libero · {0} elementi · {1} × {2} pixel · {3} selezionati", "de": "Freies Layout · {0} Elemente · {1} × {2} Pixel · {3} ausgewählt", "ar": "تخطيط حر · {0} عناصر · {1} × {2} بكسل · {3} محددة"}, "Sihirli silgi": {"en": "Magic eraser", "es": "Borrador mágico", "fr": "Gomme magique", "it": "Gomma magica", "de": "Zauberradierer", "ar": "ممحاة سحرية"}, "Sil ve Geri getir: fotoğrafın üzerinde fırçayla boyayın. Sihirli silgi: düz renkli arka plana bir kez tıklayın, benzer renkteki alan silinir.": {"en": "Erase and Restore: paint over the photo with the brush. Magic eraser: click once on a plain background and the similar-coloured area is erased.", "es": "Borrar y Restaurar: pinta sobre la foto con el pincel. Borrador mágico: haz clic una vez en un fondo liso y se borra el área de color similar.", "fr": "Effacer et Restaurer : peignez sur la photo au pinceau. Gomme magique : cliquez une fois sur un fond uni, la zone de couleur proche est effacée.", "it": "Cancella e Ripristina: dipingi sulla foto con il pennello. Gomma magica: fai clic una volta su uno sfondo uniforme e l'area di colore simile viene cancellata.", "de": "Löschen und Wiederherstellen: mit dem Pinsel über das Foto malen. Zauberradierer: einmal auf einen einfarbigen Hintergrund klicken, ähnliche Farben werden gelöscht.", "ar": "المسح والاستعادة: ارسم فوق الصورة بالفرشاة. الممحاة السحرية: انقر مرة على خلفية سادة فيُمسح الجزء ذو اللون المشابه."}, "Silgi": {"en": "Eraser", "es": "Borrador", "fr": "Gomme", "it": "Gomma", "de": "Radierer", "ar": "ممحاة"}, "Silgi <small>fotoğrafın istediğiniz yerini silin</small>": {"en": "Eraser <small>erase any part of the photo</small>", "es": "Borrador <small>borra cualquier parte de la foto</small>", "fr": "Gomme <small>effacez n'importe quelle partie de la photo</small>", "it": "Gomma <small>cancella qualsiasi parte della foto</small>", "de": "Radierer <small>beliebige Teile des Fotos löschen</small>", "ar": "ممحاة <small>امسح أي جزء من الصورة</small>"}, "Silgi: fotoğrafın istediğiniz yerini silin": {"en": "Eraser: erase any part of the photo", "es": "Borrador: borra cualquier parte de la foto", "fr": "Gomme : effacez n'importe quelle partie de la photo", "it": "Gomma: cancella qualsiasi parte della foto", "de": "Radierer: beliebige Teile des Fotos löschen", "ar": "ممحاة: امسح أي جزء من الصورة"}, "Silinenleri geri getir": {"en": "Restore erased areas", "es": "Restaurar lo borrado", "fr": "Restaurer les zones effacées", "it": "Ripristina le parti cancellate", "de": "Gelöschtes wiederherstellen", "ar": "استعادة الأجزاء الممسوحة"}, "Sürükle: taşı · Boş alanda ya da sağ tuşla sürükle: toplu seç · Ctrl/Shift + tık: seçime ekle · Köşe: büyüt · Kenar: kırp · Üstteki daire: döndür (Shift ile 15°) · Çift tık: fotoğrafın içini kaydır · Oklar: ince ayar · Ctrl+C / Ctrl+V: kopyala, yapıştır · Ctrl+D: çoğalt · Del: sil": {"en": "Drag: move · Drag on empty area or with right button: multi-select · Ctrl/Shift + click: add to selection · Corner: resize · Side: crop · Top circle: rotate (Shift for 15°) · Double-click: move photo inside · Arrows: nudge · Ctrl+C / Ctrl+V: copy, paste · Ctrl+D: duplicate · Del: delete", "es": "Arrastrar: mover · Arrastrar en área vacía o con botón derecho: selección múltiple · Ctrl/Mayús + clic: añadir · Esquina: tamaño · Lado: recortar · Círculo superior: girar (Mayús: 15°) · Doble clic: mover foto dentro · Flechas: ajuste fino · Ctrl+C / Ctrl+V: copiar, pegar · Ctrl+D: duplicar · Supr: eliminar", "fr": "Glisser : déplacer · Glisser sur une zone vide ou clic droit : sélection multiple · Ctrl/Maj + clic : ajouter · Coin : taille · Côté : recadrer · Cercle du haut : pivoter (Maj : 15°) · Double-clic : déplacer la photo dedans · Flèches : ajuster · Ctrl+C / Ctrl+V : copier, coller · Ctrl+D : dupliquer · Suppr : supprimer", "it": "Trascina: sposta · Trascina su area vuota o con tasto destro: selezione multipla · Ctrl/Maiusc + clic: aggiungi · Angolo: dimensione · Lato: ritaglia · Cerchio in alto: ruota (Maiusc: 15°) · Doppio clic: sposta la foto dentro · Frecce: ritocco · Ctrl+C / Ctrl+V: copia, incolla · Ctrl+D: duplica · Canc: elimina", "de": "Ziehen: verschieben · Auf freier Fläche oder mit rechter Taste ziehen: Mehrfachauswahl · Strg/Umschalt + Klick: hinzufügen · Ecke: Größe · Seite: zuschneiden · Kreis oben: drehen (Umschalt: 15°) · Doppelklick: Foto innen verschieben · Pfeile: fein verschieben · Strg+C / Strg+V: kopieren, einfügen · Strg+D: duplizieren · Entf: löschen", "ar": "اسحب: نقل · اسحب في مساحة فارغة أو بالزر الأيمن: تحديد متعدد · Ctrl/Shift + نقر: إضافة · الزاوية: الحجم · الجانب: قص · الدائرة العلوية: تدوير (Shift لـ 15°) · نقر مزدوج: تحريك الصورة داخليًا · الأسهم: ضبط دقيق · Ctrl+C / Ctrl+V: نسخ ولصق · Ctrl+D: تكرار · Del: حذف"}, "Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür. Birden çok öğe için boş alanda ya da farenin sağ tuşuyla sürükleyerek alan çizin; Ctrl veya Shift ile tıklayarak ekleyin.": {"en": "Tap an item in the preview to select it; its settings appear here. For several items, drag a box on an empty area or with the right mouse button; add more with Ctrl or Shift click.", "es": "Toca un elemento en la vista previa; sus ajustes aparecen aquí. Para varios, arrastra un recuadro en un área vacía o con el botón derecho; añade más con Ctrl o Mayús + clic.", "fr": "Touchez un élément dans l'aperçu ; ses réglages apparaissent ici. Pour plusieurs, tracez un cadre sur une zone vide ou au clic droit ; ajoutez-en avec Ctrl ou Maj + clic.", "it": "Tocca un elemento nell'anteprima; le impostazioni appaiono qui. Per più elementi, trascina un riquadro su un'area vuota o con il tasto destro; aggiungine con Ctrl o Maiusc + clic.", "de": "Tippen Sie ein Element in der Vorschau an; seine Einstellungen erscheinen hier. Für mehrere ziehen Sie einen Rahmen auf freier Fläche oder mit der rechten Maustaste; mit Strg/Umschalt-Klick ergänzen.", "ar": "المس عنصرًا في المعاينة لتظهر إعداداته هنا. لعدة عناصر ارسم مربعًا في مساحة فارغة أو بالزر الأيمن، وأضف المزيد بالنقر مع Ctrl أو Shift."}, "Seçilenler kaldırıldı. Ctrl+Z ile geri alabilirsiniz.": {"en": "Selected items removed. Press Ctrl+Z to undo.", "es": "Elementos eliminados. Pulsa Ctrl+Z para deshacer.", "fr": "Éléments supprimés. Ctrl+Z pour annuler.", "it": "Elementi rimossi. Premi Ctrl+Z per annullare.", "de": "Ausgewähltes entfernt. Mit Strg+Z rückgängig machen.", "ar": "أُزيلت العناصر المحددة. اضغط Ctrl+Z للتراجع."}, "{} öğe kopyalandı. Ctrl+V ile yapıştırın.": {"en": "{0} items copied. Paste with Ctrl+V.", "es": "{0} elementos copiados. Pega con Ctrl+V.", "fr": "{0} éléments copiés. Collez avec Ctrl+V.", "it": "{0} elementi copiati. Incolla con Ctrl+V.", "de": "{0} Elemente kopiert. Mit Strg+V einfügen.", "ar": "نُسخ {0} عناصر. الصق بـ Ctrl+V."}});
 Object.assign(window.I18N_DICT, {"+ Dünya haritası": {"en": "+ World map", "es": "+ Mapa del mundo", "fr": "+ Carte du monde", "it": "+ Mappa del mondo", "de": "+ Weltkarte", "ar": "+ خريطة العالم"}, "+ Resim ekle": {"en": "+ Add image", "es": "+ Añadir imagen", "fr": "+ Ajouter une image", "it": "+ Aggiungi immagine", "de": "+ Bild hinzufügen", "ar": "+ إضافة صورة"}, "+ Tablo": {"en": "+ Table", "es": "+ Tabla", "fr": "+ Tableau", "it": "+ Tabella", "de": "+ Tabelle", "ar": "+ جدول"}, "+ Takvim": {"en": "+ Calendar", "es": "+ Calendario", "fr": "+ Calendrier", "it": "+ Calendario", "de": "+ Kalender", "ar": "+ تقويم"}, "+ Türkiye haritası": {"en": "+ Map of Türkiye", "es": "+ Mapa de Turquía", "fr": "+ Carte de la Turquie", "it": "+ Mappa della Turchia", "de": "+ Türkei-Karte", "ar": "+ خريطة تركيا"}, "{} fotoğrafta düz fon bulunamadı.": {"en": "No plain background found in {} photos.", "es": "No se encontró fondo liso en {} fotos.", "fr": "Aucun fond uni trouvé sur {} photos.", "it": "Nessuno sfondo uniforme in {} foto.", "de": "Bei {} Fotos wurde kein einfarbiger Hintergrund gefunden.", "ar": "لم يُعثر على خلفية سادة في {} صور."}, "{} fotoğrafın arka planı geri getirildi.": {"en": "Background restored on {} photos.", "es": "Fondo restaurado en {} fotos.", "fr": "Fond rétabli sur {} photos.", "it": "Sfondo ripristinato su {} foto.", "de": "Hintergrund bei {} Fotos wiederhergestellt.", "ar": "أُعيدت الخلفية في {} صور."}, "{} fotoğrafın arka planı kaldırıldı. Beğenmezseniz Ctrl+Z ile geri alın.": {"en": "Background removed from {} photos. Press Ctrl+Z to undo if you don't like it.", "es": "Fondo eliminado en {} fotos. Pulsa Ctrl+Z para deshacer si no te gusta.", "fr": "Fond supprimé sur {} photos. Ctrl+Z pour annuler si le résultat ne vous plaît pas.", "it": "Sfondo rimosso da {} foto. Premi Ctrl+Z per annullare se non ti piace.", "de": "Hintergrund bei {} Fotos entfernt. Mit Strg+Z rückgängig machen, falls es nicht gefällt.", "ar": "أُزيلت الخلفية من {} صور. اضغط Ctrl+Z للتراجع إن لم تعجبك."}, "Arka planlar kaldırılıyor…": {"en": "Removing backgrounds…", "es": "Eliminando fondos…", "fr": "Suppression des fonds…", "it": "Rimozione degli sfondi…", "de": "Hintergründe werden entfernt…", "ar": "جارٍ إزالة الخلفيات…"}, "Arka planı geri getir": {"en": "Restore background", "es": "Restaurar fondo", "fr": "Rétablir le fond", "it": "Ripristina sfondo", "de": "Hintergrund wiederherstellen", "ar": "استعادة الخلفية"}, "Arka planı kaldır": {"en": "Remove background", "es": "Quitar fondo", "fr": "Supprimer le fond", "it": "Rimuovi sfondo", "de": "Hintergrund entfernen", "ar": "إزالة الخلفية"}, "Arka planı kaldır (düz fon)": {"en": "Remove background (plain)", "es": "Quitar fondo (liso)", "fr": "Supprimer le fond (uni)", "it": "Rimuovi sfondo (uniforme)", "de": "Hintergrund entfernen (einfarbig)", "ar": "إزالة الخلفية (سادة)"}, "Düz renkli fonu (vesikalık arka planı) siler; seçili kişiler varsa yalnız onlara uygular": {"en": "Removes a plain-colour (passport-style) background; applies only to selected people if any", "es": "Elimina un fondo de color liso (tipo foto carné); si hay personas seleccionadas, solo a ellas", "fr": "Supprime un fond uni (type photo d'identité) ; seulement pour les personnes sélectionnées s'il y en a", "it": "Rimuove uno sfondo uniforme (tipo fototessera); solo alle persone selezionate se presenti", "de": "Entfernt einen einfarbigen Hintergrund (Passfoto); bei Auswahl nur für die ausgewählten Personen", "ar": "يزيل الخلفية ذات اللون الواحد (صورة الهوية)؛ يطبَّق على المحددين فقط إن وُجدوا"}, "Kaldırılan arka planları geri getirir": {"en": "Restores removed backgrounds", "es": "Restaura los fondos eliminados", "fr": "Rétablit les fonds supprimés", "it": "Ripristina gli sfondi rimossi", "de": "Stellt entfernte Hintergründe wieder her", "ar": "يستعيد الخلفيات المزالة"}, "Düz renkli bir arka plan bulunamadı. Bu araç vesikalık gibi tek renk fonlu fotoğraflarda çalışır; karışık fonlarda Silgi'yi kullanın.": {"en": "No plain background found. This tool works on photos with a single-colour background, like passport photos; for busy backgrounds use the Eraser.", "es": "No se encontró un fondo liso. Esta herramienta funciona con fotos de fondo de un solo color, como las de carné; para fondos complejos usa el Borrador.", "fr": "Aucun fond uni trouvé. Cet outil fonctionne sur les photos à fond d'une seule couleur, comme les photos d'identité ; pour les fonds chargés, utilisez la Gomme.", "it": "Nessuno sfondo uniforme trovato. Lo strumento funziona con foto a sfondo monocolore, come le fototessere; per sfondi complessi usa la Gomma.", "de": "Kein einfarbiger Hintergrund gefunden. Das Werkzeug funktioniert bei Fotos mit einfarbigem Hintergrund wie Passfotos; bei unruhigem Hintergrund den Radierer verwenden.", "ar": "لم يُعثر على خلفية سادة. تعمل هذه الأداة مع الصور ذات الخلفية أحادية اللون مثل صور الهوية؛ للخلفيات المزدحمة استخدم الممحاة."}, "Geri getirilecek arka plan yok.": {"en": "No background to restore.", "es": "No hay fondo que restaurar.", "fr": "Aucun fond à rétablir.", "it": "Nessuno sfondo da ripristinare.", "de": "Kein Hintergrund zum Wiederherstellen.", "ar": "لا توجد خلفية لاستعادتها."}, "Önce fotoğraf ekleyin.": {"en": "Add photos first.", "es": "Añade fotos primero.", "fr": "Ajoutez d'abord des photos.", "it": "Aggiungi prima delle foto.", "de": "Fügen Sie zuerst Fotos hinzu.", "ar": "أضف صورًا أولًا."}, "Fon": {"en": "Bg", "es": "Fondo", "fr": "Fond", "it": "Sfondo", "de": "Hgr.", "ar": "خلفية"}, "Fonu kaldır": {"en": "Remove bg", "es": "Quitar fondo", "fr": "Suppr. fond", "it": "Rimuovi sfondo", "de": "Hgr. entfernen", "ar": "إزالة الخلفية"}, "Boya": {"en": "Paint", "es": "Pintar", "fr": "Peindre", "it": "Colora", "de": "Färben", "ar": "تلوين"}, "Haritada tıkladığınız ili / ülkeyi boyar": {"en": "Colours the province / country you click on the map", "es": "Colorea la provincia / el país en que haces clic", "fr": "Colorie la province / le pays cliqué sur la carte", "it": "Colora la provincia / il paese cliccato sulla mappa", "de": "Färbt die angeklickte Provinz / das angeklickte Land", "ar": "يلوّن المحافظة / البلد الذي تنقر عليه في الخريطة"}, "Haritayı boya": {"en": "Paint the map", "es": "Pintar el mapa", "fr": "Colorier la carte", "it": "Colora la mappa", "de": "Karte färben", "ar": "تلوين الخريطة"}, "Boyamayı bitir": {"en": "Stop painting", "es": "Terminar de pintar", "fr": "Arrêter de colorier", "it": "Fine colorazione", "de": "Färben beenden", "ar": "إنهاء التلوين"}, "Boyamayı temizle": {"en": "Clear painting", "es": "Borrar colores", "fr": "Effacer les couleurs", "it": "Cancella colori", "de": "Färbung löschen", "ar": "مسح التلوين"}, "Boyama açıkken haritada bir ile ya da ülkeye tıklayın; aynı renkle tekrar tıklarsanız boya kalkar.": {"en": "While painting is on, click a province or country; click again with the same colour to remove it.", "es": "Con el modo pintar activo, haz clic en una provincia o país; vuelve a hacer clic con el mismo color para quitarlo.", "fr": "Mode coloriage actif : cliquez sur une province ou un pays ; recliquez avec la même couleur pour l'effacer.", "it": "Con la colorazione attiva, clicca una provincia o un paese; clicca di nuovo con lo stesso colore per toglierlo.", "de": "Bei aktivem Färben eine Provinz oder ein Land anklicken; erneut mit derselben Farbe klicken, um sie zu entfernen.", "ar": "أثناء التلوين انقر على محافظة أو بلد؛ وانقر مرة أخرى باللون نفسه لإزالته."}, "Boya rengi": {"en": "Paint colour", "es": "Color de pintura", "fr": "Couleur", "it": "Colore", "de": "Farbe", "ar": "لون التلوين"}, "Zemin": {"en": "Fill", "es": "Relleno", "fr": "Fond", "it": "Riempimento", "de": "Füllung", "ar": "التعبئة"}, "Sınır": {"en": "Border", "es": "Borde", "fr": "Bordure", "it": "Bordo", "de": "Grenze", "ar": "الحدود"}, "İsimler": {"en": "Names", "es": "Nombres", "fr": "Noms", "it": "Nomi", "de": "Namen", "ar": "الأسماء"}, "Yok": {"en": "None", "es": "Ninguno", "fr": "Aucun", "it": "Nessuno", "de": "Keine", "ar": "بلا"}, "Yalnız boyananlar": {"en": "Painted only", "es": "Solo coloreados", "fr": "Coloriés seulement", "it": "Solo colorati", "de": "Nur gefärbte", "ar": "الملونة فقط"}, "Hepsi": {"en": "All", "es": "Todos", "fr": "Tous", "it": "Tutti", "de": "Alle", "ar": "الكل"}, "Yıl": {"en": "Year", "es": "Año", "fr": "Année", "it": "Anno", "de": "Jahr", "ar": "السنة"}, "Ay": {"en": "Month", "es": "Mes", "fr": "Mois", "it": "Mese", "de": "Monat", "ar": "الشهر"}, "Bütün yıl": {"en": "Whole year", "es": "Todo el año", "fr": "Toute l'année", "it": "Tutto l'anno", "de": "Ganzes Jahr", "ar": "السنة كاملة"}, "İşaretli günler": {"en": "Marked days", "es": "Días marcados", "fr": "Jours marqués", "it": "Giorni segnati", "de": "Markierte Tage", "ar": "الأيام المعلَّمة"}, "Örn. 5, 12, 19-21 ya da 29.10": {"en": "e.g. 5, 12, 19-21 or 29.10", "es": "p. ej. 5, 12, 19-21 o 29.10", "fr": "ex. 5, 12, 19-21 ou 29.10", "it": "es. 5, 12, 19-21 o 29.10", "de": "z. B. 5, 12, 19-21 oder 29.10", "ar": "مثال: 5، 12، 19-21 أو 29.10"}, "Yalnız bir ayın gününü işaretlemek için gün.ay yazın: 29.10": {"en": "To mark a day in one month only, write day.month: 29.10", "es": "Para marcar un día de un solo mes, escribe día.mes: 29.10", "fr": "Pour marquer un jour d'un seul mois, écrivez jour.mois : 29.10", "it": "Per segnare un giorno di un solo mese, scrivi giorno.mese: 29.10", "de": "Für einen Tag nur in einem Monat Tag.Monat schreiben: 29.10", "ar": "لتعليم يوم في شهر واحد فقط اكتب اليوم.الشهر: 29.10"}, "Başlık": {"en": "Header", "es": "Encabezado", "fr": "En-tête", "it": "Intestazione", "de": "Kopf", "ar": "العنوان"}, "Hafta sonu": {"en": "Weekend", "es": "Fin de semana", "fr": "Week-end", "it": "Fine settimana", "de": "Wochenende", "ar": "عطلة الأسبوع"}, "İşaret": {"en": "Mark", "es": "Marca", "fr": "Marque", "it": "Segno", "de": "Markierung", "ar": "العلامة"}, "Tablo verisi": {"en": "Table data", "es": "Datos de la tabla", "fr": "Données du tableau", "it": "Dati della tabella", "de": "Tabellendaten", "ar": "بيانات الجدول"}, "Excel'den kopyalayıp yapıştırın": {"en": "Copy and paste from Excel", "es": "Copia y pega desde Excel", "fr": "Copiez-collez depuis Excel", "it": "Copia e incolla da Excel", "de": "Aus Excel kopieren und einfügen", "ar": "انسخ والصق من Excel"}, "Excel ya da bir web sitesinden kopyalayıp yapıştırın. Sütunları sekme, ; ya da | ile ayırabilirsiniz.": {"en": "Copy and paste from Excel or a website. Columns can be separated by tab, ; or |.", "es": "Copia y pega desde Excel o una web. Separa las columnas con tabulador, ; o |.", "fr": "Copiez-collez depuis Excel ou un site web. Séparez les colonnes par tabulation, ; ou |.", "it": "Copia e incolla da Excel o da un sito. Separa le colonne con tabulazione, ; o |.", "de": "Aus Excel oder einer Website kopieren und einfügen. Spalten mit Tab, ; oder | trennen.", "ar": "انسخ والصق من Excel أو موقع ويب. افصل الأعمدة بمسافة جدولة أو ; أو |."}, "İlk satır başlık": {"en": "First row is header", "es": "Primera fila como encabezado", "fr": "Première ligne en en-tête", "it": "Prima riga come intestazione", "de": "Erste Zeile als Kopf", "ar": "الصف الأول عنوان"}, "Satırları renklendir": {"en": "Shade rows", "es": "Colorear filas", "fr": "Colorer les lignes", "it": "Colora le righe", "de": "Zeilen einfärben", "ar": "تلوين الصفوف"}, "Başlık rengi": {"en": "Header colour", "es": "Color del encabezado", "fr": "Couleur de l'en-tête", "it": "Colore intestazione", "de": "Kopffarbe", "ar": "لون العنوان"}, "Galeri": {"en": "Gallery", "es": "Galería", "fr": "Galerie", "it": "Galleria", "de": "Galerie", "ar": "المعرض"}, "Semboller": {"en": "Symbols", "es": "Símbolos", "fr": "Symboles", "it": "Simboli", "de": "Symbole", "ar": "الرموز"}, "Okul": {"en": "School", "es": "Escuela", "fr": "École", "it": "Scuola", "de": "Schule", "ar": "المدرسة"}, "Kutlama": {"en": "Celebration", "es": "Celebración", "fr": "Fête", "it": "Festa", "de": "Feier", "ar": "الاحتفال"}, "Doğa": {"en": "Nature", "es": "Naturaleza", "fr": "Nature", "it": "Natura", "de": "Natur", "ar": "الطبيعة"}, "Hayvanlar": {"en": "Animals", "es": "Animales", "fr": "Animaux", "it": "Animali", "de": "Tiere", "ar": "الحيوانات"}, "Yiyecek": {"en": "Food", "es": "Comida", "fr": "Nourriture", "it": "Cibo", "de": "Essen", "ar": "الطعام"}, "Spor ve oyun": {"en": "Sport and games", "es": "Deporte y juegos", "fr": "Sport et jeux", "it": "Sport e giochi", "de": "Sport und Spiel", "ar": "الرياضة والألعاب"}, "Türk bayrağı": {"en": "Turkish flag", "es": "Bandera de Turquía", "fr": "Drapeau turc", "it": "Bandiera turca", "de": "Türkische Flagge", "ar": "العلم التركي"}, "Yıldız": {"en": "Star", "es": "Estrella", "fr": "Étoile", "it": "Stella", "de": "Stern", "ar": "نجمة"}, "Kalp": {"en": "Heart", "es": "Corazón", "fr": "Cœur", "it": "Cuore", "de": "Herz", "ar": "قلب"}, "Konuşma balonu": {"en": "Speech bubble", "es": "Bocadillo", "fr": "Bulle", "it": "Fumetto", "de": "Sprechblase", "ar": "فقاعة كلام"}, "Ok": {"en": "Arrow", "es": "Flecha", "fr": "Flèche", "it": "Freccia", "de": "Pfeil", "ar": "سهم"}, "Kurdele şerit": {"en": "Ribbon banner", "es": "Cinta", "fr": "Ruban", "it": "Nastro", "de": "Schleifenband", "ar": "شريط"}, "Bulut": {"en": "Cloud", "es": "Nube", "fr": "Nuage", "it": "Nuvola", "de": "Wolke", "ar": "سحابة"}, "Güneş": {"en": "Sun", "es": "Sol", "fr": "Soleil", "it": "Sole", "de": "Sonne", "ar": "شمس"}, "Patlama yıldızı": {"en": "Starburst", "es": "Estallido", "fr": "Éclat", "it": "Esplosione", "de": "Sternexplosion", "ar": "انفجار نجمي"}, "Süslü çerçeve": {"en": "Decorative frame", "es": "Marco decorativo", "fr": "Cadre décoratif", "it": "Cornice decorativa", "de": "Zierrahmen", "ar": "إطار مزخرف"}, "Kişi fotoğraflarını göster": {"en": "Show people's photos", "es": "Mostrar fotos de personas", "fr": "Afficher les photos", "it": "Mostra le foto", "de": "Personenfotos zeigen", "ar": "إظهار صور الأشخاص"}, "Öğrenci çalışması, logo ya da herhangi bir resim": {"en": "Student work, a logo or any image", "es": "Trabajo de alumno, logo o cualquier imagen", "fr": "Travail d'élève, logo ou toute image", "it": "Lavoro di studente, logo o qualsiasi immagine", "de": "Schülerarbeit, Logo oder beliebiges Bild", "ar": "عمل طالب أو شعار أو أي صورة"}, "Enter: kaydet · Tab: sonraki kişi": {"en": "Enter: save · Tab: next person", "es": "Intro: guardar · Tab: siguiente", "fr": "Entrée : enregistrer · Tab : suivant", "it": "Invio: salva · Tab: successivo", "de": "Enter: speichern · Tab: nächste Person", "ar": "Enter: حفظ · Tab: الشخص التالي"}, "İsim": {"en": "Name", "es": "Nombre", "fr": "Nom", "it": "Nome", "de": "Name", "ar": "الاسم"}, "Görev / sınıf (isteğe bağlı)": {"en": "Role / class (optional)", "es": "Cargo / clase (opcional)", "fr": "Rôle / classe (facultatif)", "it": "Ruolo / classe (facoltativo)", "de": "Rolle / Klasse (optional)", "ar": "المهمة / الصف (اختياري)"}, "Görev / sınıf": {"en": "Role / class", "es": "Cargo / clase", "fr": "Rôle / classe", "it": "Ruolo / classe", "de": "Rolle / Klasse", "ar": "المهمة / الصف"}, "İpucu: Fotoğrafı sürükleyip başka bir fotoğrafın üstüne bırakın, yerleri değişir. İsme çift tıklayıp doğrudan yazın. Fotoğrafa çift tıklayınca içini kaydırabilir, tekerlekle yakınlaştırabilirsiniz.": {"en": "Tip: drag a photo onto another to swap them. Double-click a name to type it in place. Double-click a photo to pan inside it and zoom with the wheel.", "es": "Consejo: arrastra una foto sobre otra para intercambiarlas. Haz doble clic en un nombre para escribirlo. Doble clic en una foto para moverla por dentro y ampliar con la rueda.", "fr": "Astuce : glissez une photo sur une autre pour les échanger. Double-cliquez sur un nom pour le saisir. Double-cliquez sur une photo pour la recadrer et zoomer à la molette.", "it": "Suggerimento: trascina una foto su un'altra per scambiarle. Doppio clic su un nome per scriverlo. Doppio clic su una foto per spostarla all'interno e zoomare con la rotellina.", "de": "Tipp: Ein Foto auf ein anderes ziehen, um sie zu tauschen. Doppelklick auf einen Namen, um ihn direkt zu tippen. Doppelklick auf ein Foto, um den Ausschnitt zu verschieben und mit dem Rad zu zoomen.", "ar": "تلميح: اسحب صورة فوق أخرى لتبديلهما. انقر نقرًا مزدوجًا على الاسم لكتابته مباشرة. انقر نقرًا مزدوجًا على الصورة لتحريكها والتكبير بالعجلة."}, "Kişi panoları": {"en": "People boards", "es": "Murales de personas", "fr": "Panneaux de personnes", "it": "Pannelli persone", "de": "Personentafeln", "ar": "لوحات الأشخاص"}, "Özel günler": {"en": "Special days", "es": "Días especiales", "fr": "Jours spéciaux", "it": "Giorni speciali", "de": "Besondere Tage", "ar": "المناسبات"}, "Takvim ve tablolar": {"en": "Calendars and tables", "es": "Calendarios y tablas", "fr": "Calendriers et tableaux", "it": "Calendari e tabelle", "de": "Kalender und Tabellen", "ar": "التقاويم والجداول"}, "Haritalar": {"en": "Maps", "es": "Mapas", "fr": "Cartes", "it": "Mappe", "de": "Karten", "ar": "الخرائط"}, "Aylık takvim": {"en": "Monthly calendar", "es": "Calendario mensual", "fr": "Calendrier mensuel", "it": "Calendario mensile", "de": "Monatskalender", "ar": "تقويم شهري"}, "Yıllık takvim": {"en": "Yearly calendar", "es": "Calendario anual", "fr": "Calendrier annuel", "it": "Calendario annuale", "de": "Jahreskalender", "ar": "تقويم سنوي"}, "İmsakiye": {"en": "Ramadan timetable", "es": "Horario de Ramadán", "fr": "Calendrier du ramadan", "it": "Calendario del Ramadan", "de": "Ramadan-Kalender", "ar": "إمساكية"}, "İliniz · Ramazan": {"en": "Your city · Ramadan", "es": "Tu ciudad · Ramadán", "fr": "Votre ville · Ramadan", "it": "La tua città · Ramadan", "de": "Ihre Stadt · Ramadan", "ar": "مدينتك · رمضان"}, "Ders programı": {"en": "Timetable", "es": "Horario de clases", "fr": "Emploi du temps", "it": "Orario", "de": "Stundenplan", "ar": "الجدول الدراسي"}, "Haftalık Ders Programı": {"en": "Weekly timetable", "es": "Horario semanal", "fr": "Emploi du temps hebdomadaire", "it": "Orario settimanale", "de": "Wochenstundenplan", "ar": "الجدول الأسبوعي"}, "Nöbet listesi": {"en": "Duty roster", "es": "Lista de guardias", "fr": "Tableau de service", "it": "Turni di sorveglianza", "de": "Aufsichtsplan", "ar": "قائمة المناوبة"}, "Nöbetçi Öğretmen Listesi": {"en": "Teachers on duty", "es": "Profesores de guardia", "fr": "Enseignants de service", "it": "Insegnanti di turno", "de": "Aufsichtsplan der Lehrkräfte", "ar": "قائمة المعلمين المناوبين"}, "Türkiye haritası": {"en": "Map of Türkiye", "es": "Mapa de Turquía", "fr": "Carte de la Turquie", "it": "Mappa della Turchia", "de": "Türkei-Karte", "ar": "خريطة تركيا"}, "Dünya haritası": {"en": "World map", "es": "Mapa del mundo", "fr": "Carte du monde", "it": "Mappa del mondo", "de": "Weltkarte", "ar": "خريطة العالم"}, "Türkiye": {"en": "Türkiye", "es": "Turquía", "fr": "Turquie", "it": "Turchia", "de": "Türkei", "ar": "تركيا"}, "Dünya": {"en": "World", "es": "Mundo", "fr": "Monde", "it": "Mondo", "de": "Welt", "ar": "العالم"}, "Vakitleri Diyanet İşleri Başkanlığı'nın sitesinden kopyalayıp tabloya yapıştırın.": {"en": "Copy the times from your official prayer-times source and paste them into the table.", "es": "Copia los horarios de tu fuente oficial y pégalos en la tabla.", "fr": "Copiez les horaires depuis votre source officielle et collez-les dans le tableau.", "it": "Copia gli orari dalla fonte ufficiale e incollali nella tabella.", "de": "Zeiten aus der offiziellen Quelle kopieren und in die Tabelle einfügen.", "ar": "انسخ المواقيت من المصدر الرسمي والصقها في الجدول."}, "29 Ekim Cumhuriyet Bayramı": {"en": "29 October Republic Day", "es": "29 de octubre, Día de la República", "fr": "29 octobre, fête de la République", "it": "29 ottobre, Festa della Repubblica", "de": "29. Oktober – Tag der Republik", "ar": "29 أكتوبر عيد الجمهورية"}, "Cumhuriyet Bayramımız Kutlu Olsun": {"en": "Happy Republic Day", "es": "Feliz Día de la República", "fr": "Bonne fête de la République", "it": "Buona Festa della Repubblica", "de": "Alles Gute zum Tag der Republik", "ar": "عيد جمهورية سعيد"}, "Ne mutlu Türk'üm diyene!": {"en": "How happy is the one who says I am a Turk!", "es": "¡Feliz quien dice: soy turco!", "fr": "Heureux celui qui dit : je suis turc !", "it": "Felice chi dice: sono turco!", "de": "Glücklich, wer sagt: Ich bin Türke!", "ar": "ما أسعد من يقول: أنا تركي!"}, "10 Kasım Anma Günü": {"en": "10 November Commemoration", "es": "Conmemoración del 10 de noviembre", "fr": "Commémoration du 10 novembre", "it": "Commemorazione del 10 novembre", "de": "Gedenktag 10. November", "ar": "ذكرى 10 نوفمبر"}, "10 Kasım Atatürk'ü Anma Günü": {"en": "10 November Atatürk Commemoration Day", "es": "Día de conmemoración de Atatürk, 10 de noviembre", "fr": "Journée de commémoration d'Atatürk, 10 novembre", "it": "Giornata in memoria di Atatürk, 10 novembre", "de": "Atatürk-Gedenktag, 10. November", "ar": "يوم ذكرى أتاتورك 10 نوفمبر"}, "Saygı, sevgi ve özlemle anıyoruz": {"en": "We remember him with respect, love and longing", "es": "Lo recordamos con respeto, amor y añoranza", "fr": "Nous nous souvenons avec respect, amour et nostalgie", "it": "Lo ricordiamo con rispetto, amore e nostalgia", "de": "Wir gedenken seiner mit Respekt, Liebe und Sehnsucht", "ar": "نستذكره باحترام ومحبة وشوق"}, "24 Kasım Öğretmenler Günü": {"en": "24 November Teachers' Day", "es": "24 de noviembre, Día del Maestro", "fr": "24 novembre, fête des enseignants", "it": "24 novembre, Festa degli insegnanti", "de": "24. November – Tag der Lehrkräfte", "ar": "24 نوفمبر يوم المعلم"}, "Öğretmenler Günü Kutlu Olsun": {"en": "Happy Teachers' Day", "es": "Feliz Día del Maestro", "fr": "Bonne fête des enseignants", "it": "Buona Festa degli insegnanti", "de": "Alles Gute zum Tag der Lehrkräfte", "ar": "يوم معلم سعيد"}, "24 Kasım": {"en": "24 November", "es": "24 de noviembre", "fr": "24 novembre", "it": "24 novembre", "de": "24. November", "ar": "24 نوفمبر"}, "29 Ekim": {"en": "29 October", "es": "29 de octubre", "fr": "29 octobre", "it": "29 ottobre", "de": "29. Oktober", "ar": "29 أكتوبر"}, "Yerli Malı Haftası": {"en": "Local Products Week", "es": "Semana del producto local", "fr": "Semaine des produits locaux", "it": "Settimana dei prodotti locali", "de": "Woche der heimischen Produkte", "ar": "أسبوع المنتجات المحلية"}, "12-18 Aralık": {"en": "12–18 December", "es": "12-18 de diciembre", "fr": "12-18 décembre", "it": "12-18 dicembre", "de": "12.–18. Dezember", "ar": "12-18 ديسمبر"}, "Yerli malı yurdun malı, herkes onu kullanmalı": {"en": "Local goods are our country's goods, everyone should use them", "es": "Lo local es de nuestro país, todos deberían usarlo", "fr": "Les produits locaux sont ceux du pays, utilisons-les", "it": "I prodotti locali sono del paese, usiamoli tutti", "de": "Heimische Waren sind Waren des Landes – alle sollten sie nutzen", "ar": "منتجات الوطن للوطن، فليستخدمها الجميع"}, "23 Nisan": {"en": "23 April", "es": "23 de abril", "fr": "23 avril", "it": "23 aprile", "de": "23. April", "ar": "23 أبريل"}, "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı": {"en": "23 April National Sovereignty and Children's Day", "es": "23 de abril, Día de la Soberanía Nacional y de los Niños", "fr": "23 avril, fête de la souveraineté nationale et des enfants", "it": "23 aprile, Festa della sovranità nazionale e dei bambini", "de": "23. April – Tag der nationalen Souveränität und der Kinder", "ar": "23 أبريل عيد السيادة الوطنية والطفل"}, "Bayramımız kutlu olsun": {"en": "Happy holiday", "es": "Feliz fiesta", "fr": "Bonne fête", "it": "Buona festa", "de": "Schönes Fest", "ar": "عيد سعيد"}, "19 Mayıs": {"en": "19 May", "es": "19 de mayo", "fr": "19 mai", "it": "19 maggio", "de": "19. Mai", "ar": "19 مايو"}, "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı": {"en": "19 May Commemoration of Atatürk, Youth and Sports Day", "es": "19 de mayo, Día de Atatürk, la Juventud y el Deporte", "fr": "19 mai, commémoration d'Atatürk, fête de la jeunesse et du sport", "it": "19 maggio, Commemorazione di Atatürk, Festa della gioventù e dello sport", "de": "19. Mai – Atatürk-Gedenken, Tag der Jugend und des Sports", "ar": "19 مايو ذكرى أتاتورك وعيد الشباب والرياضة"}, "18 Mart Çanakkale Zaferi": {"en": "18 March Çanakkale Victory", "es": "18 de marzo, Victoria de Çanakkale", "fr": "18 mars, victoire de Çanakkale", "it": "18 marzo, Vittoria di Çanakkale", "de": "18. März – Sieg von Çanakkale", "ar": "18 مارس نصر جناق قلعة"}, "18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü": {"en": "18 March Çanakkale Victory and Martyrs' Day", "es": "18 de marzo, Victoria de Çanakkale y Día de los Mártires", "fr": "18 mars, victoire de Çanakkale et journée des martyrs", "it": "18 marzo, Vittoria di Çanakkale e Giornata dei martiri", "de": "18. März – Sieg von Çanakkale und Gedenktag der Gefallenen", "ar": "18 مارس نصر جناق قلعة ويوم الشهداء"}, "Şehitlerimizi rahmetle anıyoruz": {"en": "We remember our martyrs with mercy", "es": "Recordamos a nuestros mártires", "fr": "Nous honorons la mémoire de nos martyrs", "it": "Ricordiamo i nostri martiri", "de": "Wir gedenken unserer Gefallenen", "ar": "نترحم على شهدائنا"}, "Anneler Günü": {"en": "Mother's Day", "es": "Día de la Madre", "fr": "Fête des mères", "it": "Festa della mamma", "de": "Muttertag", "ar": "عيد الأم"}, "Anneler Günü Kutlu Olsun": {"en": "Happy Mother's Day", "es": "Feliz Día de la Madre", "fr": "Bonne fête des mères", "it": "Buona Festa della mamma", "de": "Alles Gute zum Muttertag", "ar": "عيد أم سعيد"}, "Canım annem": {"en": "My dear mum", "es": "Mi querida mamá", "fr": "Ma chère maman", "it": "Mamma mia cara", "de": "Meine liebe Mama", "ar": "أمي الغالية"}, "Babalar Günü": {"en": "Father's Day", "es": "Día del Padre", "fr": "Fête des pères", "it": "Festa del papà", "de": "Vatertag", "ar": "عيد الأب"}, "Babalar Günü Kutlu Olsun": {"en": "Happy Father's Day", "es": "Feliz Día del Padre", "fr": "Bonne fête des pères", "it": "Buona Festa del papà", "de": "Alles Gute zum Vatertag", "ar": "عيد أب سعيد"}, "Canım babam": {"en": "My dear dad", "es": "Mi querido papá", "fr": "Mon cher papa", "it": "Papà mio caro", "de": "Mein lieber Papa", "ar": "أبي الغالي"}, "Bayram tebriği": {"en": "Holiday greeting", "es": "Felicitación", "fr": "Vœux de fête", "it": "Auguri di festa", "de": "Festgruß", "ar": "تهنئة بالعيد"}, "Bayramınız Kutlu Olsun": {"en": "Happy holidays", "es": "Felices fiestas", "fr": "Bonnes fêtes", "it": "Buone feste", "de": "Frohes Fest", "ar": "عيدكم مبارك"}, "Yeni yıl": {"en": "New year", "es": "Año nuevo", "fr": "Nouvel an", "it": "Capodanno", "de": "Neujahr", "ar": "رأس السنة"}, "Mutlu Yıllar": {"en": "Happy New Year", "es": "Feliz Año Nuevo", "fr": "Bonne année", "it": "Felice anno nuovo", "de": "Frohes neues Jahr", "ar": "سنة سعيدة"}, "Dünya Çevre Günü": {"en": "World Environment Day", "es": "Día Mundial del Medio Ambiente", "fr": "Journée mondiale de l'environnement", "it": "Giornata mondiale dell'ambiente", "de": "Weltumwelttag", "ar": "اليوم العالمي للبيئة"}, "5 Haziran": {"en": "5 June", "es": "5 de junio", "fr": "5 juin", "it": "5 giugno", "de": "5. Juni", "ar": "5 يونيو"}, "Kütüphaneler Haftası": {"en": "Libraries Week", "es": "Semana de las bibliotecas", "fr": "Semaine des bibliothèques", "it": "Settimana delle biblioteche", "de": "Bibliothekswoche", "ar": "أسبوع المكتبات"}, "Okumak geleceğimizdir": {"en": "Reading is our future", "es": "Leer es nuestro futuro", "fr": "Lire, c'est notre avenir", "it": "Leggere è il nostro futuro", "de": "Lesen ist unsere Zukunft", "ar": "القراءة مستقبلنا"}, "Gün": {"en": "Day", "es": "Día", "fr": "Jour", "it": "Giorno", "de": "Tag", "ar": "اليوم"}, "Tarih": {"en": "Date", "es": "Fecha", "fr": "Date", "it": "Data", "de": "Datum", "ar": "التاريخ"}, "İmsak": {"en": "Imsak", "es": "Imsak", "fr": "Imsak", "it": "Imsak", "de": "Imsak", "ar": "الإمساك"}, "Öğle": {"en": "Dhuhr", "es": "Dhuhr", "fr": "Dhuhr", "it": "Dhuhr", "de": "Dhuhr", "ar": "الظهر"}, "İkindi": {"en": "Asr", "es": "Asr", "fr": "Asr", "it": "Asr", "de": "Asr", "ar": "العصر"}, "Akşam": {"en": "Maghrib", "es": "Maghrib", "fr": "Maghrib", "it": "Maghrib", "de": "Maghrib", "ar": "المغرب"}, "Yatsı": {"en": "Isha", "es": "Isha", "fr": "Isha", "it": "Isha", "de": "Isha", "ar": "العشاء"}, "Saat": {"en": "Time", "es": "Hora", "fr": "Heure", "it": "Ora", "de": "Zeit", "ar": "الساعة"}, "{}. ders": {"en": "Lesson {}", "es": "Clase {}", "fr": "Cours {}", "it": "Lezione {}", "de": "{}. Stunde", "ar": "الحصة {}"}, "Pazartesi": {"en": "Monday", "es": "Lunes", "fr": "Lundi", "it": "Lunedì", "de": "Montag", "ar": "الاثنين"}, "Salı": {"en": "Tuesday", "es": "Martes", "fr": "Mardi", "it": "Martedì", "de": "Dienstag", "ar": "الثلاثاء"}, "Çarşamba": {"en": "Wednesday", "es": "Miércoles", "fr": "Mercredi", "it": "Mercoledì", "de": "Mittwoch", "ar": "الأربعاء"}, "Perşembe": {"en": "Thursday", "es": "Jueves", "fr": "Jeudi", "it": "Giovedì", "de": "Donnerstag", "ar": "الخميس"}, "Cuma": {"en": "Friday", "es": "Viernes", "fr": "Vendredi", "it": "Venerdì", "de": "Freitag", "ar": "الجمعة"}, "Nöbet yeri": {"en": "Duty area", "es": "Zona", "fr": "Poste", "it": "Postazione", "de": "Bereich", "ar": "مكان المناوبة"}, "Öğretmen": {"en": "Teacher", "es": "Profesor", "fr": "Enseignant", "it": "Insegnante", "de": "Lehrkraft", "ar": "المعلم"}, "Başlık {}": {"en": "Heading {}", "es": "Encabezado {}", "fr": "Titre {}", "it": "Titolo {}", "de": "Überschrift {}", "ar": "عنوان {}"}});
 Object.assign(window.I18N_DICT, {"<small>Enter: kaydet · Tab: sonraki kişi</small>": {"en": "<small>Enter: save · Tab: next person</small>", "es": "<small>Intro: guardar · Tab: siguiente</small>", "fr": "<small>Entrée : enregistrer · Tab : suivant</small>", "it": "<small>Invio: salva · Tab: successivo</small>", "de": "<small>Enter: speichern · Tab: nächste Person</small>", "ar": "<small>Enter: حفظ · Tab: الشخص التالي</small>"}, "<span>Kişi fotoğraflarını göster</span>": {"en": "<span>Show people's photos</span>", "es": "<span>Mostrar fotos de personas</span>", "fr": "<span>Afficher les photos</span>", "it": "<span>Mostra le foto</span>", "de": "<span>Personenfotos zeigen</span>", "ar": "<span>إظهار صور الأشخاص</span>"}});
+Object.assign(window.I18N_DICT, {"Araç": {"en": "Tool", "es": "Herramienta", "fr": "Outil", "it": "Strumento", "de": "Werkzeug", "ar": "الأداة"}, "Beyaz": {"en": "White", "es": "Blanco", "fr": "Blanc", "it": "Bianco", "de": "Weiß", "ar": "أبيض"}, "Hassasiyet": {"en": "Sensitivity", "es": "Sensibilidad", "fr": "Sensibilité", "it": "Sensibilità", "de": "Empfindlichkeit", "ar": "الحساسية"}, "Kırmızı": {"en": "Red", "es": "Rojo", "fr": "Rouge", "it": "Rosso", "de": "Rot", "ar": "أحمر"}, "Mavi": {"en": "Blue", "es": "Azul", "fr": "Bleu", "it": "Blu", "de": "Blau", "ar": "أزرق"}, "Resim": {"en": "Image", "es": "Imagen", "fr": "Image", "it": "Immagine", "de": "Bild", "ar": "صورة"}, "Sonuç": {"en": "Result", "es": "Resultado", "fr": "Résultat", "it": "Risultato", "de": "Ergebnis", "ar": "النتيجة"}, "Şeffaf": {"en": "Transparent", "es": "Transparente", "fr": "Transparent", "it": "Trasparente", "de": "Transparent", "ar": "شفاف"}, "Açık gri": {"en": "Light grey", "es": "Gris claro", "fr": "Gris clair", "it": "Grigio chiaro", "de": "Hellgrau", "ar": "رمادي فاتح"}, "Açık mavi": {"en": "Light blue", "es": "Azul claro", "fr": "Bleu clair", "it": "Azzurro", "de": "Hellblau", "ar": "أزرق فاتح"}, "Başka renk": {"en": "Other colour", "es": "Otro color", "fr": "Autre couleur", "it": "Altro colore", "de": "Andere Farbe", "ar": "لون آخر"}, "<span>Yüzü koru</span>": {"en": "<span>Protect the face</span>", "es": "<span>Proteger la cara</span>", "fr": "<span>Protéger le visage</span>", "it": "<span>Proteggi il volto</span>", "de": "<span>Gesicht schützen</span>", "ar": "<span>حماية الوجه</span>"}, "Arka plan kendiliğinden bulundu. <b>Silinen yerler</b> kaybolur; fotoğrafın arkasında seçtiğiniz renk ya da şeffafsa panonun / kartın rengi görünür.": {"en": "The background was found automatically. <b>Removed areas</b> disappear; behind the photo you see the colour you choose, or the board / card colour if transparent.", "es": "El fondo se detectó automáticamente. <b>Las zonas borradas</b> desaparecen; detrás de la foto se verá el color elegido o, si es transparente, el del mural / la tarjeta.", "fr": "Le fond a été détecté automatiquement. <b>Les zones effacées</b> disparaissent ; derrière la photo apparaît la couleur choisie ou, si transparent, celle du panneau / de la carte.", "it": "Lo sfondo è stato trovato automaticamente. <b>Le zone rimosse</b> spariscono; dietro la foto si vede il colore scelto o, se trasparente, quello del pannello / della scheda.", "de": "Der Hintergrund wurde automatisch erkannt. <b>Entfernte Bereiche</b> verschwinden; hinter dem Foto erscheint die gewählte Farbe oder, wenn transparent, die Farbe der Tafel / Karte.", "ar": "اكتُشفت الخلفية تلقائيًا. <b>المناطق المحذوفة</b> تختفي؛ ويظهر خلف الصورة اللون الذي تختاره أو لون اللوحة / البطاقة إن كانت شفافة."}, "Az: yalnız fona çok yakın renkler silinir · Çok: daha geniş silinir": {"en": "Low: only colours very close to the background are removed · High: removes more", "es": "Baja: solo se borran colores muy parecidos al fondo · Alta: borra más", "fr": "Faible : seules les couleurs très proches du fond · Forte : efface davantage", "it": "Bassa: solo colori molto simili allo sfondo · Alta: rimuove di più", "de": "Niedrig: nur hintergrundnahe Farben · Hoch: entfernt mehr", "ar": "منخفضة: تُحذف الألوان القريبة جدًا من الخلفية فقط · عالية: حذف أوسع"}, "A→Z sırala": {"en": "Sort A→Z", "es": "Ordenar A→Z", "fr": "Trier A→Z", "it": "Ordina A→Z", "de": "A→Z sortieren", "ar": "ترتيب أ←ي"}, "Basılı tutun: orijinali gösterir": {"en": "Hold: shows the original", "es": "Mantén pulsado: muestra el original", "fr": "Maintenir : affiche l'original", "it": "Tieni premuto: mostra l'originale", "de": "Gedrückt halten: Original zeigen", "ar": "اضغط مطولًا: يعرض الأصل"}, "Boyadığınız yer silinir": {"en": "Painted areas are removed", "es": "Se borra lo que pintes", "fr": "Les zones peintes sont effacées", "it": "Le zone dipinte vengono rimosse", "de": "Bemalte Stellen werden entfernt", "ar": "تُحذف المناطق التي تلوّنها"}, "Bu ayarlarla listedeki herkese otomatik uygular": {"en": "Applies these settings automatically to everyone in the list", "es": "Aplica estos ajustes a todos los de la lista", "fr": "Applique ces réglages à toute la liste", "it": "Applica queste impostazioni a tutti nell'elenco", "de": "Wendet diese Einstellungen auf alle in der Liste an", "ar": "يطبّق هذه الإعدادات تلقائيًا على كل من في القائمة"}, "Fona tıkla": {"en": "Click background", "es": "Clic en el fondo", "fr": "Cliquer le fond", "it": "Clic sullo sfondo", "de": "Hintergrund klicken", "ar": "انقر الخلفية"}, "Fotoğrafın büyük kısmı siliniyor; arka plan karışık olabilir. Hassasiyeti azaltın ya da yanlış silinen yerleri Geri getir fırçasıyla boyayın.": {"en": "Most of the photo is being removed; the background may be busy. Lower the sensitivity or paint wrongly removed areas with the Restore brush.", "es": "Se está borrando casi toda la foto; el fondo puede ser complejo. Baja la sensibilidad o pinta lo borrado por error con el pincel Recuperar.", "fr": "La majeure partie de la photo est effacée ; le fond est peut-être chargé. Baissez la sensibilité ou repeignez les zones avec le pinceau Rétablir.", "it": "Si sta rimuovendo gran parte della foto; lo sfondo può essere complesso. Riduci la sensibilità o ridipingi con il pennello Ripristina.", "de": "Der Großteil des Fotos wird entfernt; der Hintergrund ist evtl. unruhig. Empfindlichkeit senken oder falsch entfernte Stellen mit dem Wiederherstellen-Pinsel bemalen.", "ar": "يُحذف معظم الصورة؛ قد تكون الخلفية مزدحمة. خفّض الحساسية أو لوّن المناطق المحذوفة خطأً بفرشاة الاستعادة."}, "Arka plan bulunamadı. Fondaki bir yere Fona tıkla ile tıklayın ya da hassasiyeti artırın.": {"en": "No background found. Use Click background on a background spot or raise the sensitivity.", "es": "No se encontró fondo. Usa Clic en el fondo sobre una zona del fondo o sube la sensibilidad.", "fr": "Aucun fond trouvé. Utilisez Cliquer le fond sur une zone du fond ou augmentez la sensibilité.", "it": "Nessuno sfondo trovato. Usa Clic sullo sfondo su un punto dello sfondo o aumenta la sensibilità.", "de": "Kein Hintergrund gefunden. Mit „Hintergrund klicken“ auf den Hintergrund tippen oder Empfindlichkeit erhöhen.", "ar": "لم يُعثر على خلفية. استخدم «انقر الخلفية» على جزء منها أو ارفع الحساسية."}, "Fotoğrafın fonunu siler; seçili kişiler varsa yalnız onlara uygular": {"en": "Removes the photo background; only for selected people if any", "es": "Quita el fondo de la foto; solo a los seleccionados si los hay", "fr": "Supprime le fond ; seulement pour les personnes sélectionnées s'il y en a", "it": "Rimuove lo sfondo; solo alle persone selezionate se presenti", "de": "Entfernt den Fotohintergrund; bei Auswahl nur für die Ausgewählten", "ar": "يزيل خلفية الصورة؛ للمحددين فقط إن وُجدوا"}, "Fırça boyu": {"en": "Brush size", "es": "Tamaño del pincel", "fr": "Taille du pinceau", "it": "Dimensione pennello", "de": "Pinselgröße", "ar": "حجم الفرشاة"}, "Geri getir fırçası": {"en": "Restore brush", "es": "Pincel recuperar", "fr": "Pinceau rétablir", "it": "Pennello ripristina", "de": "Wiederherstellen-Pinsel", "ar": "فرشاة الاستعادة"}, "Sil fırçası": {"en": "Erase brush", "es": "Pincel borrar", "fr": "Pinceau effacer", "it": "Pennello cancella", "de": "Radierpinsel", "ar": "فرشاة الحذف"}, "Herkese uygula": {"en": "Apply to everyone", "es": "Aplicar a todos", "fr": "Appliquer à tous", "it": "Applica a tutti", "de": "Auf alle anwenden", "ar": "تطبيق على الجميع"}, "Kalan fon parçasına tıklayın, o renk ve çevresi silinir": {"en": "Click a remaining piece of background to remove that colour and its area", "es": "Haz clic en un resto de fondo para borrar ese color y su zona", "fr": "Cliquez sur un reste de fond pour effacer cette couleur et sa zone", "it": "Clicca un pezzo di sfondo rimasto per rimuoverlo", "de": "Auf ein verbleibendes Hintergrundstück klicken, um es zu entfernen", "ar": "انقر على بقايا الخلفية لحذف ذلك اللون ومحيطه"}, "Kenar yumuşaklığı": {"en": "Edge softness", "es": "Suavidad del borde", "fr": "Douceur des bords", "it": "Morbidezza bordi", "de": "Kantenweichheit", "ar": "نعومة الحواف"}, "Orijinal fotoğrafa dön": {"en": "Back to original photo", "es": "Volver a la foto original", "fr": "Revenir à la photo d'origine", "it": "Torna alla foto originale", "de": "Zum Originalfoto", "ar": "العودة إلى الصورة الأصلية"}, "Orijinal fotoğraf geri getirildi.": {"en": "Original photo restored.", "es": "Foto original restaurada.", "fr": "Photo d'origine rétablie.", "it": "Foto originale ripristinata.", "de": "Originalfoto wiederhergestellt.", "ar": "أُعيدت الصورة الأصلية."}, "Orijinal": {"en": "Original", "es": "Original", "fr": "Original", "it": "Originale", "de": "Original", "ar": "الأصل"}, "Silinecek yerler": {"en": "Areas to remove", "es": "Zonas a borrar", "fr": "Zones à effacer", "it": "Zone da rimuovere", "de": "Zu entfernende Stellen", "ar": "المناطق التي ستُحذف"}, "Silinen yerlere bu renk konur.": {"en": "This colour fills the removed areas.", "es": "Este color rellena las zonas borradas.", "fr": "Cette couleur remplit les zones effacées.", "it": "Questo colore riempie le zone rimosse.", "de": "Diese Farbe füllt die entfernten Stellen.", "ar": "يملأ هذا اللون المناطق المحذوفة."}, "Şeffaf: fotoğrafın arkasında panonun / kartın rengi görünür.": {"en": "Transparent: the board / card colour shows behind the photo.", "es": "Transparente: detrás de la foto se ve el color del mural / la tarjeta.", "fr": "Transparent : la couleur du panneau / de la carte apparaît derrière la photo.", "it": "Trasparente: dietro la foto si vede il colore del pannello / della scheda.", "de": "Transparent: Hinter dem Foto erscheint die Farbe der Tafel / Karte.", "ar": "شفاف: يظهر لون اللوحة / البطاقة خلف الصورة."}, "Sonraki kişi": {"en": "Next person", "es": "Siguiente", "fr": "Suivant", "it": "Successivo", "de": "Nächste Person", "ar": "الشخص التالي"}, "Önceki kişi": {"en": "Previous person", "es": "Anterior", "fr": "Précédent", "it": "Precedente", "de": "Vorherige Person", "ar": "الشخص السابق"}, "Uygula ve sonrakine geç": {"en": "Apply and go to next", "es": "Aplicar y pasar al siguiente", "fr": "Appliquer et passer au suivant", "it": "Applica e passa al successivo", "de": "Anwenden und weiter", "ar": "تطبيق والانتقال للتالي"}, "Uygula": {"en": "Apply", "es": "Aplicar", "fr": "Appliquer", "it": "Applica", "de": "Anwenden", "ar": "تطبيق"}, "Yanlış silinen yeri boyayın, geri gelir": {"en": "Paint wrongly removed areas to bring them back", "es": "Pinta lo borrado por error para recuperarlo", "fr": "Peignez les zones effacées par erreur pour les rétablir", "it": "Dipingi le zone rimosse per errore per recuperarle", "de": "Falsch entfernte Stellen bemalen, um sie zurückzuholen", "ar": "لوّن ما حُذف خطأً لاستعادته"}, "Yeni arka plan": {"en": "New background", "es": "Nuevo fondo", "fr": "Nouveau fond", "it": "Nuovo sfondo", "de": "Neuer Hintergrund", "ar": "خلفية جديدة"}, "↶ Geri al": {"en": "↶ Undo", "es": "↶ Deshacer", "fr": "↶ Annuler", "it": "↶ Annulla", "de": "↶ Rückgängig", "ar": "↶ تراجع"}, "İsimsiz": {"en": "Unnamed", "es": "Sin nombre", "fr": "Sans nom", "it": "Senza nome", "de": "Ohne Namen", "ar": "بلا اسم"}, "Okula hoş geldin": {"en": "Welcome to school", "es": "Bienvenida al cole", "fr": "Bienvenue à l'école", "it": "Benvenuti a scuola", "de": "Willkommen in der Schule", "ar": "مرحبًا بالمدرسة"}, "Okulumuza Hoş Geldiniz": {"en": "Welcome to our school", "es": "Bienvenidos a nuestra escuela", "fr": "Bienvenue dans notre école", "it": "Benvenuti nella nostra scuola", "de": "Willkommen an unserer Schule", "ar": "أهلًا بكم في مدرستنا"}, "{}-{} Eğitim Öğretim Yılı": {"en": "{}-{} school year", "es": "Curso {}-{}", "fr": "Année scolaire {}-{}", "it": "Anno scolastico {}-{}", "de": "Schuljahr {}-{}", "ar": "العام الدراسي {}-{}"}, "Yeni bir yıl, yeni heyecanlar!": {"en": "A new year, new adventures!", "es": "¡Un año nuevo, nuevas ilusiones!", "fr": "Nouvelle année, nouvelles aventures !", "it": "Un nuovo anno, nuove emozioni!", "de": "Neues Jahr, neue Abenteuer!", "ar": "عام جديد وحماس جديد!"}, "Cumhuriyetimizin {}. yılı kutlu olsun": {"en": "Happy {}th anniversary of our Republic", "es": "Feliz {}.º aniversario de la República", "fr": "Joyeux {}e anniversaire de la République", "it": "Buon {}° anniversario della Repubblica", "de": "Alles Gute zum {}. Jahrestag der Republik", "ar": "كل عام وجمهوريتنا بخير في عامها {}"}, "Aramızdan ayrılışının {}. yılında saygı, sevgi ve özlemle anıyoruz": {"en": "On the {}th anniversary of his passing, we remember him with respect, love and longing", "es": "En el {}.º aniversario de su muerte, lo recordamos con respeto, amor y añoranza", "fr": "Pour le {}e anniversaire de sa disparition, nous nous souvenons avec respect, amour et nostalgie", "it": "Nel {}° anniversario della scomparsa lo ricordiamo con rispetto, amore e nostalgia", "de": "Zum {}. Todestag gedenken wir seiner mit Respekt, Liebe und Sehnsucht", "ar": "في الذكرى {} لرحيله نستذكره باحترام ومحبة وشوق"}, "Öğretmenler Günü": {"en": "Teachers' Day", "es": "Día del Maestro", "fr": "Fête des enseignants", "it": "Festa degli insegnanti", "de": "Tag der Lehrkräfte", "ar": "يوم المعلم"}, "{} Kasım · Öğretmenlerimizin günü kutlu olsun": {"en": "{} November · Happy Teachers' Day", "es": "{} de noviembre · Feliz Día del Maestro", "fr": "{} novembre · Bonne fête à nos enseignants", "it": "{} novembre · Buona festa ai nostri insegnanti", "de": "{}. November · Alles Gute, liebe Lehrkräfte", "ar": "{} نوفمبر · يوم معلم سعيد"}, "Öğretmenim, iyi ki varsın!": {"en": "Teacher, so glad you're here!", "es": "¡Profe, qué suerte tenerte!", "fr": "Merci d'être là, maîtresse / maître !", "it": "Grazie di esserci, maestra/o!", "de": "Schön, dass es dich gibt!", "ar": "معلمي، من حسن حظي أنك موجود!"}, "Tutum, Yatırım ve Türk Malları Haftası · {}-{} Aralık": {"en": "Thrift, Investment and Turkish Goods Week · {}–{} December", "es": "Semana del ahorro y el producto turco · {}-{} de diciembre", "fr": "Semaine de l'épargne et des produits turcs · {}-{} décembre", "it": "Settimana del risparmio e dei prodotti turchi · {}-{} dicembre", "de": "Woche der Sparsamkeit und türkischen Waren · {}.–{}. Dezember", "ar": "أسبوع الادخار والمنتجات التركية · {}-{} ديسمبر"}, "Yeni yılınız kutlu olsun": {"en": "Happy New Year", "es": "Feliz año nuevo", "fr": "Bonne année", "it": "Buon anno", "de": "Frohes neues Jahr", "ar": "سنة جديدة سعيدة"}, "{} Mart İstiklal Marşı": {"en": "{} March National Anthem", "es": "{} de marzo, Himno nacional", "fr": "{} mars, hymne national", "it": "{} marzo, Inno nazionale", "de": "{}. März – Nationalhymne", "ar": "{} مارس النشيد الوطني"}, "İstiklal Marşı'nın Kabulü": {"en": "Adoption of the National Anthem", "es": "Adopción del himno nacional", "fr": "Adoption de l'hymne national", "it": "Adozione dell'inno nazionale", "de": "Annahme der Nationalhymne", "ar": "اعتماد النشيد الوطني"}, "{} Mart {} · Mehmet Akif Ersoy'u rahmetle anıyoruz": {"en": "{} March {} · Remembering Mehmet Akif Ersoy", "es": "{} de marzo de {} · Recordamos a Mehmet Akif Ersoy", "fr": "{} mars {} · En mémoire de Mehmet Akif Ersoy", "it": "{} marzo {} · Ricordiamo Mehmet Akif Ersoy", "de": "{}. März {} · Im Gedenken an Mehmet Akif Ersoy", "ar": "{} مارس {} · نستذكر محمد عاكف أرصوي"}, "Çanakkale geçilmez!": {"en": "Çanakkale shall not be passed!", "es": "¡Çanakkale es infranqueable!", "fr": "Çanakkale ne sera pas franchie !", "it": "Çanakkale non si passa!", "de": "Çanakkale ist unbezwingbar!", "ar": "جناق قلعة لا تُعبر!"}, "Mart ayının son haftası": {"en": "Last week of March", "es": "Última semana de marzo", "fr": "Dernière semaine de mars", "it": "Ultima settimana di marzo", "de": "Letzte Märzwoche", "ar": "الأسبوع الأخير من مارس"}, "Kitap okumak geleceğimizdir": {"en": "Reading is our future", "es": "Leer es nuestro futuro", "fr": "Lire, c'est notre avenir", "it": "Leggere è il nostro futuro", "de": "Lesen ist unsere Zukunft", "ar": "القراءة مستقبلنا"}, "Bayramımız kutlu olsun!": {"en": "Happy holiday!", "es": "¡Feliz fiesta!", "fr": "Bonne fête !", "it": "Buona festa!", "de": "Schönes Fest!", "ar": "عيد سعيد!"}, "Egemenlik kayıtsız şartsız milletindir": {"en": "Sovereignty belongs unconditionally to the nation", "es": "La soberanía pertenece sin condiciones a la nación", "fr": "La souveraineté appartient sans condition à la nation", "it": "La sovranità appartiene incondizionatamente alla nazione", "de": "Die Souveränität gehört bedingungslos der Nation", "ar": "السيادة للأمة بلا قيد أو شرط"}, "Canım annem, seni çok seviyorum": {"en": "Dear mum, I love you so much", "es": "Mamá, te quiero mucho", "fr": "Maman chérie, je t'aime fort", "it": "Mamma cara, ti voglio tanto bene", "de": "Liebe Mama, ich hab dich so lieb", "ar": "أمي الغالية، أحبك كثيرًا"}, "İyi ki varsın anneciğim": {"en": "So glad you're my mum", "es": "Qué suerte tenerte, mamá", "fr": "Heureusement que tu es là, maman", "it": "Per fortuna ci sei, mamma", "de": "Schön, dass es dich gibt, Mama", "ar": "من حسن حظي أنك أمي"}, "Ey Türk gençliği!": {"en": "O Turkish youth!", "es": "¡Oh, juventud turca!", "fr": "Ô jeunesse turque !", "it": "O gioventù turca!", "de": "O türkische Jugend!", "ar": "أيها الشباب التركي!"}, "{} Haziran · Doğayı koru, geleceğini koru": {"en": "{} June · Protect nature, protect your future", "es": "{} de junio · Cuida la naturaleza, cuida tu futuro", "fr": "{} juin · Protège la nature, protège ton avenir", "it": "{} giugno · Proteggi la natura, proteggi il futuro", "de": "{}. Juni · Schütze die Natur, schütze deine Zukunft", "ar": "{} يونيو · احمِ الطبيعة تحمِ مستقبلك"}, "Canım babam, iyi ki varsın": {"en": "Dear dad, so glad you're here", "es": "Papá, qué suerte tenerte", "fr": "Papa chéri, heureusement que tu es là", "it": "Papà caro, per fortuna ci sei", "de": "Lieber Papa, schön, dass es dich gibt", "ar": "أبي الغالي، من حسن حظي أنك موجود"}, "Kahramanım babam": {"en": "My hero, my dad", "es": "Mi héroe, mi papá", "fr": "Mon héros, mon papa", "it": "Il mio eroe, papà", "de": "Mein Held, mein Papa", "ar": "أبي بطلي"}, "Karne ve yaz tatili": {"en": "Report card and summer break", "es": "Notas y vacaciones", "fr": "Bulletin et vacances", "it": "Pagella e vacanze", "de": "Zeugnis und Sommerferien", "ar": "الشهادة والعطلة الصيفية"}, "İyi Tatiller": {"en": "Happy holidays", "es": "Felices vacaciones", "fr": "Bonnes vacances", "it": "Buone vacanze", "de": "Schöne Ferien", "ar": "عطلة سعيدة"}, "Karne gününüz kutlu olsun": {"en": "Happy report-card day", "es": "Feliz día de entrega de notas", "fr": "Bonne journée des bulletins", "it": "Buon giorno delle pagelle", "de": "Alles Gute zum Zeugnistag", "ar": "يوم شهادات سعيد"}, "Bol kitaplı, bol oyunlu bir tatil!": {"en": "A holiday full of books and play!", "es": "¡Unas vacaciones llenas de libros y juegos!", "fr": "Des vacances pleines de livres et de jeux !", "it": "Vacanze piene di libri e giochi!", "de": "Ferien voller Bücher und Spiele!", "ar": "عطلة مليئة بالكتب واللعب!"}, "Sevgi, saygı ve huzur dolu bir bayram dileriz": {"en": "Wishing you a holiday full of love, respect and peace", "es": "Les deseamos unas fiestas llenas de amor, respeto y paz", "fr": "Nous vous souhaitons une fête pleine d'amour, de respect et de paix", "it": "Vi auguriamo una festa piena d'amore, rispetto e serenità", "de": "Wir wünschen ein Fest voller Liebe, Respekt und Frieden", "ar": "نتمنى لكم عيدًا مليئًا بالمحبة والاحترام والسكينة"}, "Nice mutlu bayramlara": {"en": "Many happy returns", "es": "Que vengan muchas más", "fr": "À de nombreuses autres fêtes", "it": "A tante altre feste felici", "de": "Auf viele weitere frohe Feste", "ar": "وعساكم من عواده"}});
+Object.assign(window.I18N_DICT, {"Takvim · tablo": {"en": "Calendars", "es": "Calendarios", "fr": "Calendriers", "it": "Calendari", "de": "Kalender", "ar": "التقاويم"}});
 Object.assign(window.I18N_DICT, {"<b>Resim, tasarım dosyası veya PDF seç</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS veya PDF · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz.</span>": {"en": "<b>Choose an image, design file or PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS or PDF · On a computer you can drag and drop, or paste with Ctrl+V.</span>", "es": "<b>Elige una imagen, un archivo de diseño o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · En el ordenador puedes arrastrar y soltar, o pegar con Ctrl+V.</span>", "fr": "<b>Choisissez une image, un fichier de conception ou un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS ou PDF · Sur ordinateur, vous pouvez glisser-déposer ou coller avec Ctrl+V.</span>", "it": "<b>Scegli un'immagine, un file di progetto o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · Sul computer puoi trascinare e rilasciare, o incollare con Ctrl+V.</span>", "de": "<b>Bild, Designdatei oder PDF wählen</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS oder PDF · Am Computer können Sie die Datei hineinziehen oder mit Strg+V einfügen.</span>", "ar": "<b>اختر صورة أو ملف تصميم أو PDF</b> <span>JPG أو PNG أو WEBP أو HEIC أو SVG أو PSD أو AI أو EPS أو PDF · على الحاسوب يمكنك السحب والإفلات أو اللصق بـ Ctrl+V.</span>"}, "JPG, PNG, WEBP, HEIC ve SVG resimleri; Photoshop (PSD), Illustrator (AI), EPS ve PDF dosyaları kullanılabilir.": {"en": "You can use JPG, PNG, WEBP, HEIC and SVG images, and Photoshop (PSD), Illustrator (AI), EPS and PDF files.", "es": "Puedes usar imágenes JPG, PNG, WEBP, HEIC y SVG, y archivos de Photoshop (PSD), Illustrator (AI), EPS y PDF.", "fr": "Vous pouvez utiliser des images JPG, PNG, WEBP, HEIC et SVG, ainsi que des fichiers Photoshop (PSD), Illustrator (AI), EPS et PDF.", "it": "Puoi usare immagini JPG, PNG, WEBP, HEIC e SVG e file Photoshop (PSD), Illustrator (AI), EPS e PDF.", "de": "Sie können JPG-, PNG-, WEBP-, HEIC- und SVG-Bilder sowie Photoshop- (PSD), Illustrator- (AI), EPS- und PDF-Dateien verwenden.", "ar": "يمكنك استخدام صور JPG وPNG وWEBP وHEIC وSVG، وملفات Photoshop (PSD) وIllustrator (AI) وEPS وPDF."}, "Artık iPhone fotoğrafları (HEIC), SVG çizimler, WebP resimler, Photoshop (PSD), Illustrator (AI) ve EPS dosyaları da açılıyor.": {"en": "iPhone photos (HEIC), SVG drawings, WebP images, Photoshop (PSD), Illustrator (AI) and EPS files now open too.", "es": "Ahora también se abren fotos de iPhone (HEIC), dibujos SVG, imágenes WebP y archivos de Photoshop (PSD), Illustrator (AI) y EPS.", "fr": "Les photos d'iPhone (HEIC), les dessins SVG, les images WebP et les fichiers Photoshop (PSD), Illustrator (AI) et EPS s'ouvrent désormais aussi.", "it": "Ora si aprono anche foto iPhone (HEIC), disegni SVG, immagini WebP e file Photoshop (PSD), Illustrator (AI) ed EPS.", "de": "Jetzt lassen sich auch iPhone-Fotos (HEIC), SVG-Zeichnungen, WebP-Bilder sowie Photoshop- (PSD), Illustrator- (AI) und EPS-Dateien öffnen.", "ar": "أصبح بالإمكان الآن فتح صور iPhone (HEIC) ورسومات SVG وصور WebP وملفات Photoshop (PSD) وIllustrator (AI) وEPS أيضًا."}, "EPS dosyaları vektör olarak basılır. İlk açılışta dönüştürücü indirildiği için internet gerekir ve biraz sürebilir.": {"en": "EPS files are printed as vectors. The first time, a converter is downloaded, so you need internet and it may take a moment.", "es": "Los archivos EPS se imprimen como vectores. La primera vez se descarga un conversor, así que necesitas internet y puede tardar un poco.", "fr": "Les fichiers EPS sont imprimés en vectoriel. La première fois, un convertisseur est téléchargé : il faut internet et cela peut prendre un moment.", "it": "I file EPS vengono stampati come vettori. La prima volta viene scaricato un convertitore, quindi serve internet e può richiedere un po' di tempo.", "de": "EPS-Dateien werden als Vektoren gedruckt. Beim ersten Mal wird ein Konverter geladen; dafür ist Internet nötig und es kann etwas dauern.", "ar": "تُطبع ملفات EPS كرسومات متجهة. في المرة الأولى يُنزَّل محوِّل، لذا تحتاج إلى الإنترنت وقد يستغرق ذلك بعض الوقت."}, "Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI), EPS veya PDF seçin.": {"en": "This file type is not supported. Choose an image (JPG, PNG, WebP, HEIC, SVG, PSD), an Illustrator file (AI), an EPS or a PDF.", "es": "Este tipo de archivo no es compatible. Elige una imagen (JPG, PNG, WebP, HEIC, SVG, PSD), un archivo de Illustrator (AI), un EPS o un PDF.", "fr": "Ce type de fichier n'est pas pris en charge. Choisissez une image (JPG, PNG, WebP, HEIC, SVG, PSD), un fichier Illustrator (AI), un EPS ou un PDF.", "it": "Questo tipo di file non è supportato. Scegli un'immagine (JPG, PNG, WebP, HEIC, SVG, PSD), un file Illustrator (AI), un EPS o un PDF.", "de": "Dieser Dateityp wird nicht unterstützt. Wählen Sie ein Bild (JPG, PNG, WebP, HEIC, SVG, PSD), eine Illustrator-Datei (AI), eine EPS- oder eine PDF-Datei.", "ar": "نوع الملف هذا غير مدعوم. اختر صورة (JPG أو PNG أو WebP أو HEIC أو SVG أو PSD) أو ملف Illustrator (AI) أو EPS أو PDF."}, "Bu EPS dosyası açılamadı. Tasarım programında PDF veya PNG olarak dışa aktarıp tekrar deneyin.": {"en": "This EPS file could not be opened. Export it as PDF or PNG from your design program and try again.", "es": "No se pudo abrir este archivo EPS. Expórtalo como PDF o PNG desde tu programa de diseño e inténtalo de nuevo.", "fr": "Impossible d'ouvrir ce fichier EPS. Exportez-le en PDF ou PNG depuis votre logiciel de conception et réessayez.", "it": "Impossibile aprire questo file EPS. Esportalo come PDF o PNG dal tuo programma di grafica e riprova.", "de": "Diese EPS-Datei konnte nicht geöffnet werden. Exportieren Sie sie im Designprogramm als PDF oder PNG und versuchen Sie es erneut.", "ar": "تعذّر فتح ملف EPS هذا. صدِّره بصيغة PDF أو PNG من برنامج التصميم وحاول مرة أخرى."}, "EPS dosyası dönüştürülüyor… İlk seferde biraz sürebilir.": {"en": "Converting EPS file… The first time may take a moment.", "es": "Convirtiendo el archivo EPS… La primera vez puede tardar un poco.", "fr": "Conversion du fichier EPS… La première fois peut prendre un moment.", "it": "Conversione del file EPS… La prima volta può richiedere un po'.", "de": "EPS-Datei wird umgewandelt… Beim ersten Mal kann es etwas dauern.", "ar": "جارٍ تحويل ملف EPS… قد يستغرق ذلك بعض الوقت في المرة الأولى."}});
 /* =================== ÇOK DİLLİ ARAYÜZ =================== */
 (() => {
@@ -30253,7 +30287,7 @@ document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () =
 /* =================== FOTOĞRAF IZGARASI =================== */
 const GR_SIZES = [[1.4, "Büyük"], [1, "Normal"], [0.75, "Küçük"]];
 const GR_DEF = { cols: 0, ratio: 0.75, fit: "cover", gap: 6, rad: 8, cap: "band", bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", center: true,
-  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "", perPage: 0, mode: "grid", free: null,
+  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "", perPage: 0, mode: "grid", free: null, art: [], titleFx: "",
   groups: [{ id: "g1", name: "", size: 1 }] };
 const gr = Object.assign(JSON.parse(JSON.stringify(GR_DEF)), { items: [], logo: null, bgImg: null });
 try { const o = JSON.parse(localStorage.getItem("posterBuyutucu.grid")) || {}; delete o.items; Object.assign(gr, o); } catch(e) {}
@@ -30285,7 +30319,7 @@ function grSave(){
 async function grPersist(){
   try {
     const items = [];
-    for (const it of gr.items) items.push({ id: it.id, name: it.name, sub: it.sub, gid: it.gid, no: it.no || "", noBg: !!it.noBg, w: it.w, h: it.h, face: it.face || null, px: it.px, py: it.py, pz: it.pz, blob: await itemBlob(it) });
+    for (const it of gr.items) items.push({ id: it.id, name: it.name, sub: it.sub, gid: it.gid, no: it.no || "", noBg: !!it.noBg, w: it.w, h: it.h, face: it.face || null, px: it.px, py: it.py, pz: it.pz, blob: await itemBlob(it), orig: it.imgOrig ? (it.origBlob || (it.origBlob = await blobOf(it.imgOrig))) : null, bgSet: it.bgSet || null });
     await grDbDo("readwrite", s => s.put({ v: 2, settings: grSettings(), logo: gr.logo, bgImg: gr.bgImg, items }, "cur"));
     $("gSaved").textContent = T("Kaydedildi ✓"); clearTimeout(grPersist.t); grPersist.t = setTimeout(() => $("gSaved").textContent = "", 2500);
   } catch(e) { console.warn("ızgara kaydedilemedi", e); }
@@ -30304,6 +30338,7 @@ async function grLoadData(d){
     } catch(e) { img = null; }
     const it = { id: s.id || grId(), name: s.name || "", sub: s.sub || "", gid: s.gid, no: s.no || grNoOf(s.name), noBg: !!s.noBg, w: img ? img.width : 600, h: img ? img.height : 800, img, blob, face: s.face || null, px: s.px, py: s.py, pz: s.pz };
     if (!gr.groups.some(g => g.id === it.gid)) it.gid = gr.groups[0].id;
+    if (s.orig instanceof Blob) try { it.imgOrig = await loadBlobImg(s.orig); it.origBlob = s.orig; it.bgSet = s.bgSet || undefined; } catch(e) {}
     it.thumb = grThumb(it); gr.items.push(it);
   }
   await grLoadAssets();
@@ -30488,7 +30523,9 @@ function grRender(x, Lg, hits){
     x.drawImage(b, (W - bw*k) / 2, (H - bh*k) / 2, bw*k, bh*k);
     if (gr.veil) { x.globalAlpha = gr.veil / 100; x.fillStyle = gr.bg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
   }
+  drawArtLayers(x, W, H, Lg, true);
   drawPattern(x, W, H, cellW);
+  drawArtLayers(x, W, H, Lg, false);
   /* üst bilgi: logo başlığın hemen yanında; logo + yazı birlikte ortalanır */
   if (Lg.headH) {
     const top = gap, hh = Lg.headH, L = grAsset.logo, title = gr.title.trim(), subt = gr.subtitle.trim();
@@ -30510,7 +30547,9 @@ function grRender(x, Lg, hits){
     if (L && gr.logoPos !== "left") x.drawImage(L, x0 + groupW - lw, ly, lw, lh);
     const th = Lg.titleH + Lg.subH, t0 = top + (hh - th) / 2;
     x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = gr.txt;
-    if (Lg.titleH) { x.font = `800 ${ts}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(title, tx, t0 + Lg.titleH / 2); }
+    if (Lg.titleH) { x.font = `800 ${ts}px 'Segoe UI', Roboto, Arial, sans-serif`; const ty = t0 + Lg.titleH / 2, fc = titleFxBefore(x, title, tx, ty, ts);
+      if (gr.titleFx === "outline") { x.save(); x.strokeStyle = "rgba(255,255,255,.96)"; x.lineWidth = ts * 0.16; x.lineJoin = "round"; x.strokeText(title, tx, ty); x.restore(); }
+      x.fillStyle = fc || gr.txt; x.fillText(title, tx, ty); x.fillStyle = gr.txt; }
     if (Lg.subH) { x.globalAlpha = 0.78; x.font = `600 ${ss}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(subt, tx, t0 + Lg.titleH + Lg.subH / 2); x.globalAlpha = 1; }
   }
   /* bölüm başlıkları */
@@ -30629,7 +30668,7 @@ function freeInit(){
 const freePage = () => FREE_PAGES[freeInit().page];
 const freeUnit = () => { const [W, H] = freePage(); return Math.min(W, H) / 4.2; };
 function freeHead(){
-  const [W, H] = freePage(), u = freeUnit(), gap = u * 0.06;
+  const [W, H] = freePage(), u = freeUnit(), gap = u * 0.06 + ((gr.art || []).some(a => a.t === "border") ? Math.min(W, H) * 0.045 : 0);
   const title = gr.title.trim(), subt = gr.subtitle.trim(), foot = gr.footer.trim(), logo = !!grAsset.logo;
   const titleH = title ? u * 0.36 : 0, subH = subt ? u * 0.15 : 0, headH = Math.max(titleH + subH, logo ? u * 0.6 : 0), footH = foot ? u * 0.18 : 0;
   return { W, H, cellW: u, gap, cells: [], heads: [], empties: [], headH, titleH, subH, footH, n: gr.items.length };
@@ -30897,14 +30936,8 @@ function freeAct(a){
   else if (a === "paint") { if (one && one.kind === "map") { gfree.paint = !gfree.paint; gfree.tool = null; gfree.crop = null; } }
   else if (a === "bgrm" || a === "bgback") {
     const its = [...new Set(S.filter(e => e.kind === "photo").map(e => gr.items.find(q => q.id === e.iid)).filter(Boolean))];
-    if (its.length) { (a === "bgrm" ? removeBgItems : restoreBgItems)(its); }
-    S.filter(e => e.kind === "image").forEach(e => {
-      if (a === "bgback") { if (e.srcOrig) { e.src = e.srcOrig; delete e.srcOrig; } return; }
-      const im = freeSrcImg(e.src); if (!im) return; const r = removeBgCanvas(im);
-      if (r.removed < 0.04) { toast(T("Düz renkli bir arka plan bulunamadı. Bu araç vesikalık gibi tek renk fonlu fotoğraflarda çalışır; karışık fonlarda Silgi'yi kullanın."), 6000); return; }
-      if (!e.srcOrig) e.srcOrig = e.src; e.src = r.canvas.toDataURL("image/png"); freeSrcCache.set(e.src, { ready: true, img: r.canvas });
-    });
-    if (!its.length) { grDraw(); grSave(); grHistPush(); }
+    if (a === "bgback") { if (its.length) restoreBgItems(its); S.filter(e => e.kind === "image" && e.srcOrig).forEach(e => { e.src = e.srcOrig; delete e.srcOrig; }); grDraw(); grSave(); return; }
+    bgeOpen(its.map(it => ({ kind: "item", it })).concat(S.filter(e => e.kind === "image").map(e => ({ kind: "img", e }))));
     return;
   }
   else if (a === "reset") { S.forEach(e => { if (e.kind === "photo") { delete e.px; delete e.py; delete e.pz; const it = gr.items.find(q => q.id === e.iid); e.h = e.w / freeRatio(it); } e.rot = 0; e.fx = e.fy = false; }); }
@@ -31343,7 +31376,7 @@ function galUI(){
 }
 $("gfGalCat").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { galCat = +b.dataset.i; galUI(); } });
 $("gfShowPh").addEventListener("change", e => { gr.free.elems.forEach(q => { if (q.kind === "photo") q.hidden = !e.target.checked; }); gfree.sels = []; grDraw(); grSave(); grHistPush(); });
-$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gfree.sels = []; grDraw(); grSave(); });
+$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gr.art = []; gr.titleFx = ""; gfree.sels = []; grDraw(); grSave(); });
 function freeSetMode(m){
   if (!$("gfGalCat").innerHTML) galUI();
   gr.mode = m; gfree.sels = []; gfree.crop = null; gfree.tool = null;
@@ -31598,41 +31631,15 @@ async function removeBgItems(list){
   else toast(T("Düz renkli bir arka plan bulunamadı. Bu araç vesikalık gibi tek renk fonlu fotoğraflarda çalışır; karışık fonlarda Silgi'yi kullanın."), 7000);
 }
 function restoreBgItems(list){
-  let n = 0; list.forEach(it => { if (it.imgOrig) { it.img = it.imgOrig; delete it.imgOrig; it.noBg = false; it.blob = null; it.thumb = thumbOf(it.img); n++; } });
+  let n = 0; list.forEach(it => { if (it.imgOrig) { it.img = it.imgOrig; delete it.imgOrig; it.w = it.img.width || it.img.naturalWidth; it.h = it.img.height || it.img.naturalHeight; it.noBg = false; it.blob = null; it.origBlob = null; delete it.bgSet; delete it.bgMan; it.thumb = grThumb(it); n++; } });
   freeImgCache.clear(); grList(); grDraw(); grSave(); grHistPush();
   toast(n ? T(`${n} fotoğrafın arka planı geri getirildi.`) : T("Geri getirilecek arka plan yok."), 3000);
 }
 
 /* ---------- şablonlar: özel günler, takvim, tablo, harita ---------- */
-const FTPL_CAT = [["kisi", "Kişi panoları"], ["gun", "Özel günler"], ["takvim", "Takvim ve tablolar"], ["harita", "Haritalar"]];
+const FTPL_CAT = [["kisi", "Kişi panoları"], ["gun", "Özel günler"], ["takvim", "Takvim · tablo"], ["harita", "Haritalar"]];
 const deco = (list) => list.map(([v, fx, fy, sz, rot]) => ({ v, fx, fy, sz: sz || 1, rot: rot || 0 }));
 const FTPL = [
-  { id: "g_cumhuriyet", cat: "gun", name: "29 Ekim Cumhuriyet Bayramı", title: "Cumhuriyet Bayramımız Kutlu Olsun", sub: "29 Ekim", s: { bg: "#fff5f5", txt: "#b00012", band: "#e30a17", pat: "stars", patCol: "#e30a17", frame: "card", cap: "band" },
-    deco: deco([["sym:flag_tr", 0.12, 0.1, 1.1, -8], ["sym:flag_tr", 0.88, 0.1, 1.1, 8], ["🎉", 0.08, 0.92], ["🎈", 0.92, 0.9], ["sym:ribbon", 0.5, 0.94, 1.5]]), band: "Ne mutlu Türk'üm diyene!" },
-  { id: "g_10kasim", cat: "gun", name: "10 Kasım Anma Günü", title: "10 Kasım Atatürk'ü Anma Günü", sub: "Saygı, sevgi ve özlemle anıyoruz", s: { bg: "#f3f3f1", txt: "#1d1d1d", band: "#3a3a3a", pat: "none", patCol: "#888888", frame: "plain", cap: "text" },
-    deco: deco([["sym:flag_tr", 0.5, 0.86, 1.2]]) },
-  { id: "g_ogretmen", cat: "gun", name: "24 Kasım Öğretmenler Günü", title: "Öğretmenler Günü Kutlu Olsun", sub: "24 Kasım", s: { bg: "#fff9f0", txt: "#7a3e00", band: "#e4572e", pat: "dots", patCol: "#e4572e", frame: "polaroid", cap: "text" },
-    deco: deco([["📚", 0.1, 0.1], ["🍎", 0.9, 0.1], ["✏️", 0.08, 0.9], ["💐", 0.92, 0.9], ["sym:heart", 0.5, 0.92, 0.6]]) },
-  { id: "g_yerli", cat: "gun", name: "Yerli Malı Haftası", title: "Yerli Malı Haftası", sub: "12-18 Aralık", s: { bg: "#f4faef", txt: "#2d5a16", band: "#4c8c2b", pat: "dots", patCol: "#4c8c2b", frame: "card", cap: "band" },
-    deco: deco([["🍎", 0.08, 0.1], ["🍐", 0.92, 0.1], ["🥕", 0.06, 0.37], ["🍇", 0.94, 0.37], ["🌰", 0.1, 0.64], ["🍊", 0.9, 0.64], ["🥜", 0.06, 0.9], ["🍯", 0.94, 0.9]]), band: "Yerli malı yurdun malı, herkes onu kullanmalı" },
-  { id: "g_cocuk", cat: "gun", name: "23 Nisan", title: "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı", sub: "Bayramımız kutlu olsun", s: { bg: "#fffaf0", txt: "#b00012", band: "#e30a17", pat: "confetti", patCol: "#e30a17", frame: "polaroid", cap: "text" },
-    deco: deco([["🎈", 0.08, 0.12], ["🎈", 0.92, 0.12], ["sym:flag_tr", 0.5, 0.92, 1.1], ["🎉", 0.1, 0.9], ["🎊", 0.9, 0.9]]) },
-  { id: "g_genclik", cat: "gun", name: "19 Mayıs", title: "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı", sub: "Bayramımız kutlu olsun", s: { bg: "#f2f8ff", txt: "#0b2e59", band: "#e30a17", pat: "lines", patCol: "#0b5ed7", frame: "card", cap: "band" },
-    deco: deco([["sym:flag_tr", 0.1, 0.1, 1, -6], ["sym:flag_tr", 0.9, 0.1, 1, 6], ["⚽", 0.08, 0.9], ["🏃", 0.92, 0.9], ["🏅", 0.5, 0.93]]) },
-  { id: "g_canakkale", cat: "gun", name: "18 Mart Çanakkale Zaferi", title: "18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü", sub: "Şehitlerimizi rahmetle anıyoruz", s: { bg: "#f5f2ec", txt: "#3b2f1e", band: "#8b1e1e", pat: "none", patCol: "#8b1e1e", frame: "plain", cap: "text" },
-    deco: deco([["sym:flag_tr", 0.5, 0.9, 1.2]]) },
-  { id: "g_anneler", cat: "gun", name: "Anneler Günü", title: "Anneler Günü Kutlu Olsun", sub: "Canım annem", s: { bg: "#fff0f6", txt: "#8a1c4a", band: "#e0457b", pat: "dots", patCol: "#e0457b", frame: "circle", cap: "band" },
-    deco: deco([["💐", 0.1, 0.12], ["sym:heart", 0.9, 0.12, 0.7], ["🌷", 0.08, 0.9], ["sym:heart", 0.92, 0.9, 0.5], ["🌸", 0.5, 0.93]]) },
-  { id: "g_babalar", cat: "gun", name: "Babalar Günü", title: "Babalar Günü Kutlu Olsun", sub: "Canım babam", s: { bg: "#eef5ff", txt: "#14306b", band: "#1f5fbf", pat: "grid", patCol: "#1f5fbf", frame: "circle", cap: "band" },
-    deco: deco([["⭐", 0.1, 0.12], ["sym:heart", 0.9, 0.12, 0.6], ["🏆", 0.08, 0.9], ["🎁", 0.92, 0.9]]) },
-  { id: "g_bayram", cat: "gun", name: "Bayram tebriği", title: "Bayramınız Kutlu Olsun", sub: "", s: { bg: "#fdf8ee", txt: "#5a3d00", band: "#2a9d8f", pat: "stars", patCol: "#c9a227", frame: "card", cap: "band" },
-    deco: deco([["🌙", 0.1, 0.12], ["⭐", 0.9, 0.12], ["✨", 0.08, 0.9], ["🎁", 0.92, 0.9], ["sym:ribbon", 0.5, 0.94, 1.5]]) },
-  { id: "g_yilbasi", cat: "gun", name: "Yeni yıl", title: "Mutlu Yıllar", sub: () => String(new Date().getMonth() >= 9 ? new Date().getFullYear() + 1 : new Date().getFullYear()), s: { bg: "#0f2747", txt: "#ffffff", band: "#d4a537", pat: "stars", patCol: "#ffffff", frame: "polaroid", cap: "text" },
-    deco: deco([["❄️", 0.1, 0.1], ["⛄", 0.9, 0.12], ["🎆", 0.08, 0.9], ["✨", 0.92, 0.9], ["🎁", 0.5, 0.93]]) },
-  { id: "g_cevre", cat: "gun", name: "Dünya Çevre Günü", title: "Dünya Çevre Günü", sub: "5 Haziran", s: { bg: "#eefaf0", txt: "#185a2b", band: "#2f9e44", pat: "dots", patCol: "#2f9e44", frame: "circle", cap: "band" },
-    deco: deco([["🌍", 0.1, 0.12], ["🌳", 0.9, 0.12], ["♻️", 0.08, 0.9], ["🌻", 0.92, 0.9], ["🦋", 0.5, 0.93]]) },
-  { id: "g_kitap", cat: "gun", name: "Kütüphaneler Haftası", title: "Kütüphaneler Haftası", sub: "Okumak geleceğimizdir", s: { bg: "#fbf6ee", txt: "#5a3418", band: "#9c4f1d", pat: "lines", patCol: "#9c4f1d", frame: "card", cap: "band" },
-    deco: deco([["📚", 0.1, 0.12], ["📖", 0.9, 0.12], ["🦉", 0.08, 0.9], ["✏️", 0.92, 0.9]]) },
   { id: "t_ay", cat: "takvim", name: "Aylık takvim", title: "", sub: "", page: "a4l", photos: false, s: { bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "cal", y: new Date().getFullYear(), m: new Date().getMonth(), fx0: 0.5, fy0: 0.5, wf: 0.94, hf: 0.9, color: "#1f5fbf", wkc: "#c1121f", mkc: "#f4b400", marks: "", today: true }] },
   { id: "t_yil", cat: "takvim", name: "Yıllık takvim", title: "", sub: "", page: "a4p", photos: false, s: { bg: "#ffffff", txt: "#1d2433", band: "#2a6f97", pat: "none", patCol: "#2a6f97" },
@@ -31643,50 +31650,135 @@ const FTPL = [
       { kind: "text", fx0: 0.5, fy0: 0.965, sizeF: 0.07, text: "Vakitleri Diyanet İşleri Başkanlığı'nın sitesinden kopyalayıp tabloya yapıştırın.", bold: false } ] },
   { id: "t_ders", cat: "takvim", name: "Ders programı", title: "Haftalık Ders Programı", sub: "", page: "a4l", photos: false, s: { bg: "#f7fbff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "table", fx0: 0.5, fy0: 0.57, wf: 0.94, hf: 0.74, color: "#1f5fbf", data: "Saat\tPazartesi\tSalı\tÇarşamba\tPerşembe\tCuma\n1. ders\t\t\t\t\t\n2. ders\t\t\t\t\t\n3. ders\t\t\t\t\t\n4. ders\t\t\t\t\t\n5. ders\t\t\t\t\t\n6. ders\t\t\t\t\t" }] },
-  { id: "t_nobet", cat: "takvim", name: "Nöbet listesi", title: "Nöbetçi Öğretmen Listesi", sub: "", page: "a4p", photos: false, s: { bg: "#ffffff", txt: "#1d2433", band: "#c1121f", pat: "none", patCol: "#c1121f" },
-    items: () => [{ kind: "table", fx0: 0.5, fy0: 0.55, wf: 0.92, hf: 0.7, color: "#c1121f", data: "Gün\tNöbet yeri\tÖğretmen\nPazartesi\t\t\nSalı\t\t\nÇarşamba\t\t\nPerşembe\t\t\nCuma\t\t" }] },
   { id: "m_tr", cat: "harita", name: "Türkiye haritası", title: "Türkiye", sub: "", page: "a4l", photos: false, s: { bg: "#f4f9ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "map", which: "tr", fx0: 0.5, fy0: 0.55, wf: 0.95, labels: "all", fill: "#e8f1fb", stroke: "#5a6b85", paint: "#f4b400" }] },
   { id: "m_world", cat: "harita", name: "Dünya haritası", title: "Dünya", sub: "", page: "a4l", photos: false, s: { bg: "#f4f9ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "map", which: "world", fx0: 0.5, fy0: 0.56, wf: 0.95, labels: "colored", fill: "#e8f1fb", stroke: "#5a6b85", paint: "#f4b400" }] },
 ];
+/* ---------- özel gün şablonları ---------- */
+const nowD = () => new Date(), eduY = () => { const d = nowD(); return d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; };
+const springY = () => { const d = nowD(); return d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear(); };
+const emo = (list) => list.map(([v, fx, fy]) => ({ v, fx, fy, sz: 1, rot: 0 }));
+const DAY_TPL = [
+  { id: "g_okul", name: "Okula hoş geldin", title: "Okulumuza Hoş Geldiniz", sub: () => `${eduY()}-${eduY() + 1} Eğitim Öğretim Yılı`, frame: "polaroid", cap: "text",
+    s: { bg: "#eef7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" }, titleFx: "outline",
+    art: [{ t: "grad", c1: "#d4ecff", c2: "#ffffff" }, { t: "clouds", n: 4 }, { t: "bunting", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"], n: 14 }, { t: "balloons", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"] }, { t: "confetti", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926"], n: 50, area: "all", sz: 0.02 }],
+    deco: emo([["🎒", 0.06, 0.62], ["✏️", 0.94, 0.6], ["📚", 0.06, 0.86], ["🖍️", 0.94, 0.86]]), banner: { text: "Yeni bir yıl, yeni heyecanlar!", color: "#1f5fbf" } },
+  { id: "g_cumhuriyet", name: "29 Ekim Cumhuriyet Bayramı", title: "29 Ekim Cumhuriyet Bayramı", sub: () => `Cumhuriyetimizin ${eduY() - 1923}. yılı kutlu olsun`, frame: "card", cap: "band",
+    s: { bg: "#ffffff", txt: "#b00012", band: "#e30a17", pat: "none", patCol: "#e30a17" }, titleFx: "outline",
+    art: [{ t: "grad", c1: "#ffffff", c2: "#ffe1e3" }, { t: "rays", cy: 0, color: "#e30a17", alpha: 0.045, n: 30 }, { t: "numeral", text: "29", x: 0.5, y: 0.56, size: 0.5, color: "#e30a17", alpha: 0.06 },
+      { t: "bunting", flags: true, n: 9 }, { t: "stars", colors: ["#e30a17"], n: 22, alpha: 0.5 }, { t: "wave", h: 0.11, colors: ["#ffc2c6", "#ff6b74", "#e30a17"] }],
+    banner: { text: "Ne mutlu Türk'üm diyene!", color: "#ffffff", tc: "#c1121f" } },
+  { id: "g_10kasim", name: "10 Kasım Anma Günü", title: "10 Kasım Atatürk'ü Anma Günü", sub: () => `Aramızdan ayrılışının ${eduY() - 1938}. yılında saygı, sevgi ve özlemle anıyoruz`, frame: "plain", cap: "band",
+    s: { bg: "#f2f1ee", txt: "#1f1f1f", band: "#2b2b2b", pat: "none", patCol: "#2b2b2b" }, titleFx: "",
+    art: [{ t: "grad", c1: "#fbfbf9", c2: "#dcdad3" }, { t: "border", color: "#2b2b2b" }, { t: "mourning" }, { t: "laurel", r: 0.075, color: "#6d7560", text: "1881 – 1938", tc: "#1f1f1f", ribbon: "#c1121f" }] },
+  { id: "g_ogretmen", name: "24 Kasım Öğretmenler Günü", title: "Öğretmenler Günü", sub: () => "24 Kasım · Öğretmenlerimizin günü kutlu olsun", frame: "polaroid", cap: "text",
+    s: { bg: "#fffaf2", txt: "#7a3e00", band: "#e76f51", pat: "none", patCol: "#e76f51" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#fff8ec", c2: "#ffe6d0" }, { t: "corners", colors: ["#f4a261", "#e9c46a", "#2a9d8f"], alpha: 0.3, r: 0.22, at: "bottom" }, { t: "bunting", colors: ["#e76f51", "#f4a261", "#e9c46a", "#2a9d8f", "#264653"], n: 13 }, { t: "confetti", colors: ["#e76f51", "#e9c46a", "#2a9d8f"], n: 40, sz: 0.02 }],
+    deco: emo([["📚", 0.06, 0.2], ["🍎", 0.94, 0.2], ["✏️", 0.06, 0.55], ["🎓", 0.94, 0.55]]), banner: { text: "Öğretmenim, iyi ki varsın!", color: "#2a9d8f" } },
+  { id: "g_yerli", name: "Yerli Malı Haftası", title: "Yerli Malı Haftası", sub: () => "Tutum, Yatırım ve Türk Malları Haftası · 12-18 Aralık", frame: "card", cap: "band",
+    s: { bg: "#fbfdf5", txt: "#2d5a16", band: "#4c8c2b", pat: "none", patCol: "#4c8c2b" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#fbfdf2", c2: "#e6f3d2" }, { t: "bunting", colors: ["#e63946", "#f4a261", "#e9c46a", "#90be6d", "#43aa8b"], n: 13 }, { t: "wave", h: 0.12, colors: ["#d4ebbf", "#93c86f", "#4c8c2b"] }],
+    deco: emo([["🍎", 0.06, 0.12], ["🍐", 0.94, 0.12], ["🥕", 0.06, 0.34], ["🍇", 0.94, 0.34], ["🌰", 0.06, 0.56], ["🍊", 0.94, 0.56], ["🥛", 0.06, 0.78], ["🍯", 0.94, 0.78]]),
+    banner: { text: "Yerli malı yurdun malı, herkes onu kullanmalı", color: "#f08c00" } },
+  { id: "g_yilbasi", name: "Yeni yıl", title: "Mutlu Yıllar", sub: () => String(springY()), frame: "card", cap: "band",
+    s: { bg: "#0f2747", txt: "#ffffff", band: "#c9a227", pat: "none", patCol: "#ffffff" }, titleFx: "",
+    art: [{ t: "grad", c1: "#1d4377", c2: "#081a33", dir: "r" }, { t: "numeral", text: String(springY()), x: 0.5, y: 0.55, size: 0.2, color: "#ffffff", alpha: 0.06 }, { t: "snow", colors: ["#ffffff"], n: 120, area: "all", sz: 0.03 }, { t: "stars", colors: ["#f6d365"], n: 18, sz: 0.026 }],
+    deco: emo([["🎄", 0.06, 0.3], ["⛄", 0.94, 0.3], ["🎁", 0.06, 0.75], ["✨", 0.94, 0.75]]), banner: { text: "Yeni yılınız kutlu olsun", color: "#c9a227", tc: "#0f2747" } },
+  { id: "g_istiklal", name: "12 Mart İstiklal Marşı", title: "İstiklal Marşı'nın Kabulü", sub: () => "12 Mart 1921 · Mehmet Akif Ersoy'u rahmetle anıyoruz", frame: "plain", cap: "band",
+    s: { bg: "#fff8f6", txt: "#8b0d14", band: "#c1121f", pat: "none", patCol: "#c1121f" }, titleFx: "",
+    art: [{ t: "grad", c1: "#ffffff", c2: "#fde6e3" }, { t: "border", color: "#c1121f" }, { t: "bunting", flags: true, n: 9 }, { t: "laurel", r: 0.07, color: "#7a7f55", text: "1921", tc: "#8b0d14" }] },
+  { id: "g_canakkale", name: "18 Mart Çanakkale Zaferi", title: "18 Mart Çanakkale Zaferi", sub: () => "Şehitlerimizi rahmetle anıyoruz", frame: "plain", cap: "band",
+    s: { bg: "#f3ead8", txt: "#5a1a12", band: "#8b1e1e", pat: "none", patCol: "#8b1e1e" }, titleFx: "",
+    art: [{ t: "grad", c1: "#f8f1e2", c2: "#e2d0a8" }, { t: "border", color: "#8b1e1e" }, { t: "flowers", colors: ["#c1121f"], leaf: "#5c7a3a" }, { t: "laurel", r: 0.07, color: "#6b5b2e", text: "1915", tc: "#5a1a12" }],
+    banner: { text: "Çanakkale geçilmez!", color: "#8b1e1e" } },
+  { id: "g_kitap", name: "Kütüphaneler Haftası", title: "Kütüphaneler Haftası", sub: () => "Mart ayının son haftası", frame: "card", cap: "band",
+    s: { bg: "#fbf6ee", txt: "#5a3418", band: "#9c4f1d", pat: "none", patCol: "#9c4f1d" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#fffaf2", c2: "#eddcc0" }, { t: "border", color: "#9c4f1d" }, { t: "bunting", colors: ["#9c4f1d", "#e9c46a", "#2a9d8f", "#e76f51", "#264653"], n: 13 }],
+    deco: emo([["📚", 0.06, 0.15], ["📖", 0.94, 0.15], ["🦉", 0.06, 0.45], ["🔖", 0.94, 0.45], ["✏️", 0.06, 0.75], ["📕", 0.94, 0.75]]), banner: { text: "Kitap okumak geleceğimizdir", color: "#2a9d8f" } },
+  { id: "g_cocuk", name: "23 Nisan", title: "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı", sub: () => "Bayramımız kutlu olsun!", frame: "polaroid", cap: "text",
+    s: { bg: "#eef7ff", txt: "#c1121f", band: "#e30a17", pat: "none", patCol: "#e30a17" }, titleFx: "outline",
+    art: [{ t: "grad", c1: "#cfeaff", c2: "#ffffff" }, { t: "clouds", n: 4 }, { t: "numeral", text: "23", x: 0.5, y: 0.55, size: 0.5, color: "#1f5fbf", alpha: 0.06 }, { t: "bunting", flags: true, n: 9 },
+      { t: "balloons", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"] }, { t: "confetti", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#9b5de5"], n: 60, area: "all", sz: 0.02 }],
+    banner: { text: "Egemenlik kayıtsız şartsız milletindir", color: "#e30a17" } },
+  { id: "g_anneler", name: "Anneler Günü", title: "Anneler Günü", sub: () => "Canım annem, seni çok seviyorum", frame: "circle", cap: "band",
+    s: { bg: "#fff3f7", txt: "#8a1c4a", band: "#e0457b", pat: "none", patCol: "#e0457b" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#fff7fa", c2: "#ffd6e5" }, { t: "hearts", colors: ["#e0457b", "#ff8fb1", "#ffc2d4"], n: 26, sz: 0.03 }, { t: "flowers", colors: ["#e0457b", "#ff8fb1", "#c77dff", "#ffffff"], leaf: "#5f9c4c" }],
+    banner: { text: "İyi ki varsın anneciğim", color: "#e0457b" } },
+  { id: "g_genclik", name: "19 Mayıs", title: "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı", sub: () => "Bayramımız kutlu olsun", frame: "card", cap: "band",
+    s: { bg: "#f4f9ff", txt: "#0b2e59", band: "#e30a17", pat: "none", patCol: "#1f5fbf" }, titleFx: "outline",
+    art: [{ t: "grad", c1: "#ffffff", c2: "#d7eaff" }, { t: "rays", cy: 0, color: "#1f5fbf", alpha: 0.045, n: 30 }, { t: "numeral", text: "19", x: 0.5, y: 0.56, size: 0.5, color: "#1f5fbf", alpha: 0.06 },
+      { t: "bunting", flags: true, n: 9 }, { t: "wave", h: 0.11, colors: ["#b5d6ff", "#4f8fe0", "#e30a17"] }],
+    deco: emo([["⚽", 0.06, 0.2], ["🏃", 0.94, 0.2], ["🚴", 0.06, 0.55], ["🏐", 0.94, 0.55]]), banner: { text: "Ey Türk gençliği!", color: "#ffffff", tc: "#c1121f" } },
+  { id: "g_cevre", name: "Dünya Çevre Günü", title: "Dünya Çevre Günü", sub: () => "5 Haziran · Doğayı koru, geleceğini koru", frame: "circle", cap: "band",
+    s: { bg: "#f2fbf1", txt: "#185a2b", band: "#2f9e44", pat: "none", patCol: "#2f9e44" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#e8f7ff", c2: "#dff3d8" }, { t: "clouds", n: 2 }, { t: "wave", h: 0.12, colors: ["#b7e4c7", "#52b788", "#2d6a4f"] }, { t: "flowers", colors: ["#ffd166", "#ffffff", "#ff8fab"], leaf: "#2d6a4f" }],
+    deco: emo([["🌍", 0.06, 0.15], ["♻️", 0.94, 0.15], ["🌳", 0.06, 0.45], ["🦋", 0.94, 0.45]]) },
+  { id: "g_babalar", name: "Babalar Günü", title: "Babalar Günü", sub: () => "Canım babam, iyi ki varsın", frame: "circle", cap: "band",
+    s: { bg: "#f3f7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" }, titleFx: "ribbon",
+    art: [{ t: "grad", c1: "#f7faff", c2: "#d5e3ff" }, { t: "corners", colors: ["#1f5fbf", "#4f8fe0", "#a9c9ff"], alpha: 0.3, r: 0.22, at: "bottom" }, { t: "stars", colors: ["#f4b400", "#1f5fbf"], n: 22, sz: 0.026 }],
+    deco: emo([["👔", 0.06, 0.3], ["🏆", 0.94, 0.3]]), banner: { text: "Kahramanım babam", color: "#f4b400", tc: "#14306b" } },
+  { id: "g_tatil", name: "Karne ve yaz tatili", title: "İyi Tatiller", sub: () => "Karne gününüz kutlu olsun", frame: "polaroid", cap: "text",
+    s: { bg: "#fff9e8", txt: "#0b4f6c", band: "#f08c00", pat: "none", patCol: "#f08c00" }, titleFx: "outline",
+    art: [{ t: "grad", c1: "#ffe8a3", c2: "#e3f6ff" }, { t: "rays", cy: 0, color: "#ff9f1c", alpha: 0.08, n: 26 }, { t: "wave", h: 0.12, colors: ["#bde7f7", "#4fb3d9", "#0b7fab"] }, { t: "confetti", colors: ["#ff9f1c", "#2ec4b6", "#e71d36"], n: 36, sz: 0.02 }],
+    deco: emo([["☀️", 0.06, 0.15], ["🍉", 0.94, 0.15], ["🏖️", 0.06, 0.5], ["⛱️", 0.94, 0.5]]), banner: { text: "Bol kitaplı, bol oyunlu bir tatil!", color: "#f08c00" } },
+  { id: "g_bayram", name: "Bayram tebriği", title: "Bayramınız Kutlu Olsun", sub: () => "Sevgi, saygı ve huzur dolu bir bayram dileriz", frame: "card", cap: "band",
+    s: { bg: "#0f4c45", txt: "#f6d98b", band: "#c9a227", pat: "none", patCol: "#c9a227" }, titleFx: "",
+    art: [{ t: "grad", c1: "#17675d", c2: "#08302b", dir: "r" }, { t: "stars", colors: ["#f6d98b"], n: 40, area: "all", sz: 0.016, alpha: 0.7 }, { t: "lanterns", colors: ["#c9a227", "#e76f51", "#2a9d8f", "#9b2226"] }, { t: "border", color: "#c9a227" }],
+    banner: { text: "Nice mutlu bayramlara", color: "#c9a227", tc: "#08302b" } },
+];
+FTPL.push(...DAY_TPL.map(t => ({ ...t, cat: "gun" })));
+function tplGrid(ph, x0, y0, x1, y1, M){
+  const n = ph.length, bw = x1 - x0, bh = y1 - y0, e0 = ph[0], r = freeRatio(gr.items.find(it => it.id === e0.iid));
+  const capF = (e) => { const c = freeCapH({ ...e, w: 1000 }) / 1000; return c; }, c = capF(e0), g = M * 0.028;
+  let best = null;
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols), w = Math.min((bw - g * (cols - 1)) / cols, (bh - g * (rows - 1)) / rows / (1 / r + c), M * 0.42);
+    if (!best || w > best.w) best = { cols, rows, w };
+  }
+  const { cols, rows, w } = best, h = w / r, cellH = h + w * c, totH = rows * cellH + (rows - 1) * g;
+  ph.forEach((e, i) => {
+    const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols, col = i - row * cols, rowW = inRow * w + (inRow - 1) * g;
+    e.w = w; e.h = h; e.rot = 0; e.x = x0 + (bw - rowW) / 2 + col * (w + g) + w / 2; e.y = y0 + (bh - totH) / 2 + row * (cellH + g) + cellH / 2;
+  });
+}
 function applyFreeTpl(t){
-  Object.assign(gr, t.s, { tpl: t.id, title: T(t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub) });
+  Object.assign(gr, t.s, { tpl: t.id, title: T(t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub), titleFx: t.titleFx || "", art: JSON.parse(JSON.stringify(t.art || [])) });
+  if (t.frame) gr.frame = t.frame; if (t.cap) gr.cap = t.cap;
+  if (t.banner) gr.art.push({ t: "banner", text: t.banner.text, color: t.banner.color, tc: t.banner.tc });
   if (gr.mode !== "free") freeSetMode("free");
-  freeInit(); if (t.page) gr.free.page = t.page;
+  freeInit(); gr.free.page = t.page || (t.cat === "gun" ? "a4p" : gr.free.page);
   gr.free.elems = gr.free.elems.filter(e => e.kind === "photo");
   gr.free.elems.forEach(e => { e.hidden = t.photos === false; });
-  const [W, H] = freePage(), u = freeUnit(), Hd = freeHead(), top = Hd.headH ? Hd.gap + Hd.headH + Hd.gap : 0, bot = Hd.footH ? Hd.footH + Hd.gap : 0;
-  const M = Math.min(W, H), side = t.deco && t.deco.length ? M * 0.12 : 0, bandH = (t.band || (t.deco || []).some(d => Math.abs(d.fx - 0.5) < 0.1)) ? M * 0.075 : 0;
+  const [W, H] = freePage(), u = freeUnit(), Hd = freeHead(), G = artGeo(W, H, Hd), M = G.M;
+  let top = Hd.headH ? Hd.gap + Hd.headH + Hd.gap : Hd.gap, botY = H - (Hd.footH ? Hd.footH + Hd.gap : Hd.gap);
+  const A = k => gr.art.find(a => a.t === k);
+  if (A("bunting")) top = Math.max(top, buntingGeo(A("bunting"), W, H, G).bottom);
+  if (A("border")) { top = Math.max(top, M * 0.05); botY = Math.min(botY, H - M * 0.05); }
+  if (A("wave")) botY = Math.min(botY, H - A("wave").h * H * 0.55);
+  if (A("banner")) { A("banner").y = (botY - M * 0.045) / H; botY -= M * 0.1; }
+  if (A("laurel")) { const L = A("laurel"), R = L.r * M; L.y = (botY - R * 1.42) / H; botY = L.y * H - R * 1.15; }
+  if (A("flowers") && !A("wave")) botY = Math.min(botY, H - M * 0.04);
+  const deco = t.deco || [], side = deco.length || gr.art.some(a => ["balloons", "stars", "hearts", "lanterns", "flowers", "clouds", "mourning"].includes(a.t)) ? G.side : (A("border") ? M * 0.06 : M * 0.03);
   const ph = gr.free.elems.filter(e => e.kind === "photo" && !e.hidden);
-  if (t.photos !== false && ph.length) {
+  if (t.photos !== false && ph.length && t.cat === "gun") tplGrid(ph, side, top, W - side, botY, M);
+  else if (t.photos !== false && ph.length) {
     freeArrange("grid");
-    if (side || bandH) {   /* fotoğrafları süslere yer kalacak iç kutuya sığdır */
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      ph.forEach(e => { const b = freeBox(e); x0 = Math.min(x0, e.x - b.w / 2); x1 = Math.max(x1, e.x + b.w / 2); y0 = Math.min(y0, e.y - b.h / 2); y1 = Math.max(y1, e.y + b.h / 2); });
-      const bx0 = side, bx1 = W - side, by0 = top, by1 = H - bot - bandH - M * 0.01, k = Math.min(1, (bx1 - bx0) / (x1 - x0), (by1 - by0) / (y1 - y0));
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, nx = (bx0 + bx1) / 2, ny = (by0 + by1) / 2;
-      ph.forEach(e => { e.x = nx + (e.x - cx) * k; e.y = ny + (e.y - cy) * k; e.w *= k; e.h *= k; });
-    }
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    ph.forEach(e => { const b = freeBox(e); x0 = Math.min(x0, e.x - b.w / 2); x1 = Math.max(x1, e.x + b.w / 2); y0 = Math.min(y0, e.y - b.h / 2); y1 = Math.max(y1, e.y + b.h / 2); });
+    const bx0 = side, bx1 = W - side, by0 = top, by1 = botY, k = Math.min(1, (bx1 - bx0) / (x1 - x0), (by1 - by0) / (y1 - y0));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, nx = (bx0 + bx1) / 2, ny = (by0 + by1) / 2;
+    ph.forEach(e => { e.x = nx + (e.x - cx) * k; e.y = ny + (e.y - cy) * k; e.w *= k; e.h *= k; });
   }
   const add = [];
-  (t.deco || []).forEach(d => {
-    const v = d.v, fx = d.fx < 0.5 ? side / 2 / W : 1 - side / 2 / W, mid = Math.abs(d.fx - 0.5) < 0.1;
-    const X = mid ? W * d.fx : W * fx, Y = mid ? H - bot - bandH / 2 : top + (H - top - bot - bandH) * Math.min(0.92, Math.max(0.08, d.fy));
-    if (mid && t.band) return;
-    if (v.startsWith("sym:")) { const s = v.slice(4), base = { flag_tr: [1.5, 1], ribbon: [2.6, 0.55], heart: [1, 0.9] }[s] || [1, 1], col = { flag_tr: "#e30a17", heart: "#e0457b" }[s] || gr.band;
-      const sw = Math.min(side * 0.9, M * 0.1 * base[0]) / base[0] * Math.min(1, d.sz);
-      add.push({ kind: "shape", shape: s, w: sw * base[0], h: sw * base[1], x: X, y: Y, rot: d.rot, color: col, op: 1 }); }
-    else add.push({ kind: "emoji", ch: v, size: Math.min(side * 0.75, M * 0.075), x: X, y: Y, rot: d.rot });
-  });
-  if (t.band) add.push({ kind: "text", text: T(t.band), size: M * 0.03, color: "#ffffff", bgc: gr.band, bold: true, font: "sans", al: "center", x: W / 2, y: H - bot - bandH / 2, rot: 0 });
+  deco.forEach(d => add.push({ kind: "emoji", ch: d.v, size: Math.min(side * 0.62, M * 0.07), x: d.fx < 0.5 ? side / 2 : W - side / 2, y: top + (botY - top) * d.fy, rot: d.fx < 0.5 ? -8 : 8 }));
   (t.items ? t.items() : []).forEach(o => {
-    const e = Object.assign({ rot: 0 }, o), y0 = top, ah = H - top - bot;
-    if (e.kind === "map") { const M = MAPS[e.which]; e.w = W * e.wf; e.h = e.w * M.h / M.w; if (e.h > ah * 0.95) { e.h = ah * 0.95; e.w = e.h * M.w / M.h; } }
+    const e = Object.assign({ rot: 0 }, o), ah = botY - top;
+    if (e.kind === "map") { const Mp = MAPS[e.which]; e.w = W * e.wf; e.h = e.w * Mp.h / Mp.w; if (e.h > ah * 0.95) { e.h = ah * 0.95; e.w = e.h * Mp.w / Mp.h; } }
     else if (e.kind === "text") { e.size = u * (e.sizeF || 0.1); e.text = T(e.text); e.color = gr.txt; e.font = "sans"; e.al = "center"; }
     else { e.w = W * e.wf; e.h = ah * e.hf; }
-    e.x = W * e.fx0; e.y = e.kind === "text" ? H * e.fy0 : y0 + ah * e.fy0 - (e.fy0 > 0.5 ? 0 : 0);
-    if (e.kind !== "text") e.y = Math.min(H - bot - e.h / 2 - u * 0.05, Math.max(y0 + e.h / 2 + u * 0.02, e.y));
+    e.x = W * e.fx0; e.y = e.kind === "text" ? H * e.fy0 : top + ah * e.fy0;
+    if (e.kind !== "text") e.y = Math.min(botY - e.h / 2, Math.max(top + e.h / 2, e.y));
     ["fx0", "fy0", "wf", "hf", "sizeF"].forEach(k => delete e[k]);
     add.push(e);
   });
@@ -31695,6 +31787,516 @@ function applyFreeTpl(t){
 }
 
 window.__grDbg = { get gr(){ return gr; }, get grView(){ return grView; }, get gfree(){ return gfree; }, get grCropI(){ return grCropI; }, grDraw: () => grDraw() };
+/* =================== PANO SÜSLERİ (vektör, internetsiz) =================== */
+function artRng(seed){ let a = seed >>> 0 || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)); return "#" + c.map(v => v.toString(16).padStart(2, "0")).join(""); };
+/* süslerin yerleşimi için ölçüler: başlık altı, kenar boşluğu */
+function artGeo(W, H, Lg){
+  const M = Math.min(W, H), headB = Lg.headH ? Lg.gap + Lg.headH : 0, footT = H - (Lg.footH ? Lg.footH + Lg.gap : 0);
+  return { M, headB, footT, side: M * 0.12 };
+}
+function buntingGeo(a, W, H, G){
+  const n = a.n || 12, pw = W / n * (a.flags ? 0.7 : 0.8), ph = a.flags ? pw * 0.67 : pw * 1.1, sag = G.M * 0.035;
+  const y0 = a.y != null ? a.y * H : G.headB + G.M * 0.012;
+  return { n, pw, ph, sag, y0, bottom: y0 + sag + ph + G.M * 0.015 };
+}
+function drawRibbon(x, cx, cy, w, h, col, tails = true, dd = 0.32){
+  const t = h * 0.95, d = h * dd, dark = shade(col, -0.35);
+  if (tails) for (const s of [-1, 1]) {
+    const ex = cx + s * w / 2;
+    x.fillStyle = shade(col, -0.15); x.beginPath();
+    x.moveTo(ex - s * t * 0.3, cy - h / 2 + d); x.lineTo(ex + s * t, cy - h / 2 + d); x.lineTo(ex + s * t * 0.62, cy + d / 2); x.lineTo(ex + s * t, cy + h / 2 + d); x.lineTo(ex - s * t * 0.3, cy + h / 2 + d); x.closePath(); x.fill();
+    x.fillStyle = dark; x.beginPath(); x.moveTo(ex, cy + h / 2); x.lineTo(ex - s * t * 0.3, cy + h / 2 + d); x.lineTo(ex - s * t * 0.3, cy + h / 2); x.closePath(); x.fill();
+  }
+  const g = x.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); g.addColorStop(0, shade(col, 0.12)); g.addColorStop(1, shade(col, -0.08));
+  x.fillStyle = g; x.fillRect(cx - w / 2, cy - h / 2, w, h);
+  x.fillStyle = "rgba(255,255,255,.18)"; x.fillRect(cx - w / 2, cy - h / 2, w, h * 0.08);
+}
+function drawBalloon(x, cx, cy, r, col, sway){
+  x.strokeStyle = "rgba(60,60,60,.55)"; x.lineWidth = r * 0.035; x.beginPath(); x.moveTo(cx, cy + r * 1.25);
+  x.bezierCurveTo(cx + r * 0.5 * sway, cy + r * 2.2, cx - r * 0.5 * sway, cy + r * 3, cx + r * 0.2 * sway, cy + r * 3.9); x.stroke();
+  const g = x.createRadialGradient(cx - r * 0.35, cy - r * 0.45, r * 0.1, cx, cy, r * 1.3); g.addColorStop(0, shade(col, 0.55)); g.addColorStop(0.45, col); g.addColorStop(1, shade(col, -0.3));
+  x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy, r, r * 1.2, 0, 0, 7); x.fill();
+  x.fillStyle = shade(col, -0.25); x.beginPath(); x.moveTo(cx, cy + r * 1.15); x.lineTo(cx - r * 0.12, cy + r * 1.32); x.lineTo(cx + r * 0.12, cy + r * 1.32); x.closePath(); x.fill();
+  x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(cx - r * 0.38, cy - r * 0.5, r * 0.16, r * 0.28, -0.5, 0, 7); x.fill();
+}
+function drawFlower(x, cx, cy, r, col, petals, rot){
+  x.save(); x.translate(cx, cy); x.rotate(rot);
+  for (let i = 0; i < petals; i++) { x.save(); x.rotate(i * Math.PI * 2 / petals); const g = x.createLinearGradient(0, 0, 0, -r); g.addColorStop(0, shade(col, -0.15)); g.addColorStop(1, shade(col, 0.25)); x.fillStyle = g; x.beginPath(); x.ellipse(0, -r * 0.55, r * 0.34, r * 0.55, 0, 0, 7); x.fill(); x.restore(); }
+  x.fillStyle = col === "#c1121f" ? "#1d1d1d" : "#ffc93c"; x.beginPath(); x.arc(0, 0, r * 0.26, 0, 7); x.fill();
+  x.restore();
+}
+function drawLeaf(x, cx, cy, len, ang, col){
+  x.save(); x.translate(cx, cy); x.rotate(ang); x.fillStyle = col; x.beginPath(); x.moveTo(0, 0);
+  x.quadraticCurveTo(len * 0.5, -len * 0.32, len, 0); x.quadraticCurveTo(len * 0.5, len * 0.32, 0, 0); x.fill();
+  x.strokeStyle = shade(col, -0.3); x.lineWidth = len * 0.03; x.beginPath(); x.moveTo(0, 0); x.lineTo(len * 0.9, 0); x.stroke(); x.restore();
+}
+function drawLantern(x, cx, top, len, r, col){
+  x.strokeStyle = "#c9a227"; x.lineWidth = r * 0.06; x.beginPath(); x.moveTo(cx, top); x.lineTo(cx, top + len); x.stroke();
+  const cy = top + len + r * 1.05;
+  const glow = x.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 2.4); glow.addColorStop(0, "rgba(255,214,120,.45)"); glow.addColorStop(1, "rgba(255,214,120,0)");
+  x.fillStyle = glow; x.beginPath(); x.arc(cx, cy, r * 2.4, 0, 7); x.fill();
+  x.fillStyle = "#c9a227"; x.fillRect(cx - r * 0.45, top + len, r * 0.9, r * 0.28); x.fillRect(cx - r * 0.45, cy + r * 0.85, r * 0.9, r * 0.22);
+  const g = x.createLinearGradient(cx - r, 0, cx + r, 0); g.addColorStop(0, shade(col, -0.3)); g.addColorStop(0.5, shade(col, 0.35)); g.addColorStop(1, shade(col, -0.3));
+  x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy, r * 0.72, r * 0.82, 0, 0, 7); x.fill();
+  x.strokeStyle = "rgba(201,162,39,.9)"; x.lineWidth = r * 0.05;
+  for (const k of [-0.4, 0, 0.4]) { x.beginPath(); x.ellipse(cx, cy, Math.abs(k) * r * 0.72 + 0.001, r * 0.82, 0, 0, 7); x.stroke(); }
+  x.strokeStyle = "#c9a227"; x.lineWidth = r * 0.08; x.beginPath(); x.moveTo(cx, cy + r * 1.07); x.lineTo(cx, cy + r * 1.5); x.stroke();
+}
+function drawMourning(x, cx, cy, s){
+  x.save(); x.translate(cx, cy); x.strokeStyle = "#151515"; x.lineWidth = s * 0.2; x.lineCap = "butt"; x.lineJoin = "round";
+  x.beginPath(); x.moveTo(-s * 0.42, s * 0.95);
+  x.bezierCurveTo(-s * 0.1, s * 0.35, s * 0.42, -s * 0.05, s * 0.26, -s * 0.45);
+  x.bezierCurveTo(s * 0.12, -s * 0.78, -s * 0.12, -s * 0.78, -s * 0.26, -s * 0.45);
+  x.bezierCurveTo(-s * 0.42, -s * 0.05, s * 0.1, s * 0.35, s * 0.42, s * 0.95); x.stroke(); x.restore();
+}
+/* kenar boşluklarına dağıtılmış rastgele konumlar */
+function artSpots(rnd, n, W, H, G, area){
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    if (area === "all") { out.push([rnd() * W, G.headB * 0.2 + rnd() * (H - G.headB * 0.2)]); continue; }
+    const left = i % 2 === 0, xx = left ? rnd() * G.side * 0.85 + G.side * 0.05 : W - (rnd() * G.side * 0.85 + G.side * 0.05);
+    out.push([xx, G.headB + rnd() * (G.footT - G.headB)]);
+  }
+  return out;
+}
+function drawArt(x, a, W, H, Lg){
+  const G = artGeo(W, H, Lg), M = G.M, rnd = artRng((a.seed || 7) * 9301 + W);
+  x.save(); x.globalAlpha = a.alpha != null ? a.alpha : 1;
+  switch (a.t) {
+    case "grad": {
+      const g = a.dir === "r" ? x.createRadialGradient(W / 2, H * 0.3, 0, W / 2, H * 0.3, Math.max(W, H) * 0.85) : x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, a.c1); g.addColorStop(1, a.c2); x.fillStyle = g; x.fillRect(0, 0, W, H); break;
+    }
+    case "rays": {
+      const cx = W / 2, cy = (a.cy || 0) * H, n = a.n || 24, R = Math.hypot(W, H);
+      x.fillStyle = a.color;
+      for (let i = 0; i < n; i++) { const a0 = i * Math.PI * 2 / n, a1 = a0 + Math.PI / n; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R); x.lineTo(cx + Math.cos(a1) * R, cy + Math.sin(a1) * R); x.closePath(); x.fill(); }
+      break;
+    }
+    case "numeral": {
+      x.fillStyle = a.color; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `900 ${a.size * H}px 'Segoe UI', Roboto, Arial, sans-serif`;
+      x.fillText(String(a.text), a.x * W, a.y * H); break;
+    }
+    case "border": {
+      const i1 = M * 0.02, i2 = M * 0.034; x.strokeStyle = a.color;
+      x.lineWidth = M * 0.006; rrect(x, i1, i1, W - i1 * 2, H - i1 * 2, M * 0.02); x.stroke();
+      x.lineWidth = M * 0.0022; rrect(x, i2, i2, W - i2 * 2, H - i2 * 2, M * 0.012); x.stroke();
+      x.fillStyle = a.color; for (const [px, py] of [[i1, i1], [W - i1, i1], [W - i1, H - i1], [i1, H - i1]]) { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillRect(-M * 0.011, -M * 0.011, M * 0.022, M * 0.022); x.restore(); }
+      break;
+    }
+    case "corners": {
+      const cs = a.colors, R = M * (a.r || 0.2);
+      for (const [px, py] of (a.at === "bottom" ? [[0, H], [W, H]] : a.at || [[0, H], [W, 0]])) cs.forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(px, py, R * (1 - i * 0.28), 0, 7); x.fill(); });
+      break;
+    }
+    case "wave": {
+      const h = a.h * H, L = a.colors.length;
+      a.colors.forEach((c, k) => {
+        const yb = H - h * (1 - k * 0.27), amp = h * 0.1, f = 1.2 + k * 0.35, ph = k * 1.7;
+        x.fillStyle = c; x.beginPath(); x.moveTo(0, H);
+        for (let i = 0; i <= 80; i++) { const xx = W * i / 80; x.lineTo(xx, yb + amp * Math.sin(i / 80 * Math.PI * 2 * f + ph)); }
+        x.lineTo(W, H); x.closePath(); x.fill();
+        if (k === L - 1) { x.fillStyle = "rgba(255,255,255,.18)"; x.fill(); x.fillStyle = c; x.globalAlpha *= 0.85; x.fill(); x.globalAlpha = a.alpha != null ? a.alpha : 1; }
+      });
+      break;
+    }
+    case "bunting": {
+      const B = buntingGeo(a, W, H, G), x0 = -M * 0.01, x1 = W + M * 0.01, P = t => [x0 + (x1 - x0) * t, B.y0 + B.sag * 4 * t * (1 - t)];
+      x.strokeStyle = "#6b5a45"; x.lineWidth = M * 0.0025; x.beginPath(); for (let i = 0; i <= 40; i++) { const [px, py] = P(i / 40); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+      for (let i = 0; i < B.n; i++) {
+        const t = (i + 0.5) / B.n, [px, py] = P(t), slope = Math.atan2(B.sag * 4 * (1 - 2 * t), x1 - x0);
+        x.save(); x.translate(px, py); x.rotate(slope);
+        if (a.flags) { x.translate(0, B.ph / 2 + M * 0.002); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = M * 0.006; x.shadowOffsetY = M * 0.003; drawFlagTR(x, B.pw, B.ph); }
+        else {
+          const c = a.colors[i % a.colors.length]; x.shadowColor = "rgba(0,0,0,.15)"; x.shadowBlur = M * 0.006; x.shadowOffsetY = M * 0.003;
+          x.fillStyle = c; x.beginPath(); x.moveTo(-B.pw / 2, 0); x.lineTo(B.pw / 2, 0); x.lineTo(0, B.ph); x.closePath(); x.fill();
+          x.shadowColor = "transparent"; x.fillStyle = "rgba(255,255,255,.22)"; x.beginPath(); x.moveTo(-B.pw / 2, 0); x.lineTo(0, 0); x.lineTo(0, B.ph); x.closePath(); x.fill();
+        }
+        x.restore();
+      }
+      break;
+    }
+    case "balloons": {
+      const r = M * 0.038, cl = a.colors;
+      const clusters = [[G.side * 0.5, G.headB + M * 0.06], [W - G.side * 0.5, G.headB + M * 0.03]];
+      clusters.forEach(([cx, cy], ci) => [[-0.55, 0.5], [0.5, 0.35], [0, -0.35]].forEach(([dx, dy], k) => drawBalloon(x, cx + dx * r * 1.3, cy + dy * r * 1.6 + r * 1.2, r * (k === 2 ? 1.1 : 0.95), cl[(ci * 3 + k) % cl.length], k % 2 ? 1 : -1)));
+      break;
+    }
+    case "laurel": {
+      const R = (a.r || 0.08) * M, cx = (a.x != null ? a.x : 0.5) * W, cy = a.y != null ? a.y * H : G.footT - R * 1.2;
+      const col = a.color || "#6b7a4a";
+      for (const s of [-1, 1]) {
+        x.strokeStyle = shade(col, -0.2); x.lineWidth = R * 0.05; x.beginPath();
+        for (let i = 0; i <= 30; i++) { const th = Math.PI / 2 + s * (0.25 + i / 30 * 2.25); const px = cx + Math.cos(th) * R, py = cy + Math.sin(th) * R; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+        for (let i = 0; i < 10; i++) {
+          const th = Math.PI / 2 + s * (0.35 + i / 10 * 2.15), px = cx + Math.cos(th) * R, py = cy + Math.sin(th) * R, tang = th + s * Math.PI / 2, ln = R * (0.34 - i * 0.012);
+          drawLeaf(x, px, py, ln, tang - s * 0.55, i % 2 ? col : shade(col, 0.15)); drawLeaf(x, px, py, ln * 0.9, tang + s * 0.5 + Math.PI * 0, shade(col, -0.1));
+        }
+      }
+      x.fillStyle = a.ribbon || "#c1121f"; x.beginPath(); x.moveTo(cx - R * 0.2, cy + R * 0.95); x.lineTo(cx + R * 0.2, cy + R * 0.95); x.lineTo(cx + R * 0.32, cy + R * 1.35); x.lineTo(cx + R * 0.08, cy + R * 1.18); x.lineTo(cx - R * 0.08, cy + R * 1.18); x.lineTo(cx - R * 0.32, cy + R * 1.35); x.closePath(); x.fill();
+      if (a.text) { x.fillStyle = a.tc || "#222"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 ${R * (String(a.text).length > 5 ? 0.24 : 0.36)}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(a.text, cx, cy); }
+      break;
+    }
+    case "mourning": { const s = M * 0.05, y = G.headB + s * 1.3; drawMourning(x, G.side * 0.5, y, s); drawMourning(x, W - G.side * 0.5, y, s); break; }
+    case "stars": case "hearts": case "confetti": case "snow": {
+      const S = artSpots(rnd, a.n || 24, W, H, G, a.area || "margins"), cs = a.colors || ["#ffffff"];
+      S.forEach(([px, py], i) => {
+        const c = cs[i % cs.length], sz = M * ((a.sz || 0.022) * (0.5 + rnd()));
+        x.save(); x.translate(px, py); x.rotate(rnd() * 6.28); x.fillStyle = c;
+        if (a.t === "stars") x.fill(symPath(x, "star", sz, sz * 0.95));
+        else if (a.t === "hearts") x.fill(symPath(x, "heart", sz, sz * 0.9));
+        else if (a.t === "snow") { x.globalAlpha *= 0.5 + rnd() * 0.5; if (i % 4) { x.beginPath(); x.arc(0, 0, sz * 0.18, 0, 7); x.fill(); } else { x.strokeStyle = c; x.lineWidth = sz * 0.07; x.lineCap = "round"; for (let k = 0; k < 3; k++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(-sz / 2, 0); x.lineTo(sz / 2, 0); x.stroke(); } } }
+        else if (i % 3) x.fillRect(-sz * 0.3, -sz * 0.12, sz * 0.6, sz * 0.24); else { x.beginPath(); x.arc(0, 0, sz * 0.18, 0, 7); x.fill(); }
+        x.restore();
+      });
+      break;
+    }
+    case "flowers": {
+      const cs = a.colors, lc = a.leaf || "#4c8c2b";
+      for (const [cx, cy, dir] of [[0, G.footT, 1], [W, G.footT, -1]]) {
+        for (let i = 0; i < 6; i++) drawLeaf(x, cx + dir * M * 0.02, cy - M * 0.01, M * (0.07 + rnd() * 0.04), -Math.PI / 2 + dir * (0.15 + i * 0.22), i % 2 ? lc : shade(lc, 0.2));
+        [[0.05, 0.05, 0.045], [0.12, 0.03, 0.035], [0.04, 0.13, 0.038], [0.11, 0.11, 0.03], [0.17, 0.08, 0.026], [0.07, 0.2, 0.028]].forEach(([dx, dy, r], k) =>
+          drawFlower(x, cx + dir * dx * M, cy - dy * M, r * M, cs[k % cs.length], k % 2 ? 6 : 5, rnd() * 3));
+      }
+      break;
+    }
+    case "clouds": {
+      const cs = [[G.side * 0.55, G.headB * 0.55 || M * 0.08, 1], [W - G.side * 0.6, G.headB * 0.4 || M * 0.06, 0.8], [W * 0.5 - M * 0.33, G.headB + M * 0.02, 0.6], [W * 0.5 + M * 0.36, G.headB + M * 0.04, 0.55]].slice(0, a.n || 4);
+      x.fillStyle = "#ffffff";
+      cs.forEach(([cx, cy, s]) => { x.save(); x.translate(cx, cy); x.shadowColor = "rgba(40,90,150,.18)"; x.shadowBlur = M * 0.01; x.shadowOffsetY = M * 0.004; x.fill(symPath(x, "cloud", M * 0.16 * s, M * 0.09 * s)); x.restore(); });
+      break;
+    }
+    case "lanterns": {
+      const cs = a.colors, r = M * 0.03;
+      [[G.side * 0.32, 0.14], [G.side * 0.72, 0.26], [W - G.side * 0.32, 0.2], [W - G.side * 0.72, 0.1]].forEach(([cx, ln], i) => drawLantern(x, cx, 0, ln * H, r * (i % 2 ? 0.85 : 1), cs[i % cs.length]));
+      break;
+    }
+    case "crescent": {
+      const r = (a.r || 0.06) * M, cx = a.x * W, cy = a.y != null ? a.y * H : G.headB * 0.5, c = mk(Math.ceil(r * 4), Math.ceil(r * 3)), cx2 = c.getContext("2d");
+      cx2.fillStyle = a.color; cx2.beginPath(); cx2.arc(r * 1.2, r * 1.5, r, 0, 7); cx2.fill();
+      cx2.globalCompositeOperation = "destination-out"; cx2.beginPath(); cx2.arc(r * 1.5, r * 1.5, r * 0.82, 0, 7); cx2.fill();
+      cx2.globalCompositeOperation = "source-over"; cx2.translate(r * 2.25, r * 1.5); cx2.fill(symPath(cx2, "star", r * 0.6, r * 0.57));
+      x.drawImage(c, cx - r * 1.6, cy - r * 1.5); break;
+    }
+    case "banner": {
+      const h = M * 0.062, cy = a.y != null ? a.y * H : G.footT - M * 0.05, txt = T(a.text);
+      x.font = `800 ${h * 0.48}px 'Segoe UI', Roboto, Arial, sans-serif`;
+      const w = Math.min(W * 0.78, Math.max(W * 0.42, x.measureText(txt).width + h * 1.6));
+      x.shadowColor = "rgba(0,0,0,.2)"; x.shadowBlur = M * 0.01; x.shadowOffsetY = M * 0.004; drawRibbon(x, W / 2, cy, w, h, a.color); x.shadowColor = "transparent";
+      x.fillStyle = a.tc || "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle"; fitText(x, txt, w - h * 0.8, h * 0.48, 800); x.fillText(txt, W / 2, cy + h * 0.03);
+      break;
+    }
+  }
+  x.restore();
+}
+function drawArtLayers(x, W, H, Lg, back){
+  for (const a of gr.art || []) if ((a.t === "grad") === back) drawArt(x, a, W, H, Lg);
+}
+/* başlık efekti: şerit ya da beyaz kontur */
+function titleFxBefore(x, title, tx, ty, ts){
+  if (gr.titleFx !== "ribbon") return null;
+  const w = x.measureText(title).width + ts * 1.2, h = ts * 1.08;
+  x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = ts * 0.2; x.shadowOffsetY = ts * 0.06; drawRibbon(x, tx, ty - ts * 0.04, w, h, gr.band, true, 0.16); x.restore();
+  return "#ffffff";
+}
+
+/* =================== ARKA PLAN KALDIRMA DÜZENLEYİCİSİ =================== */
+const SRGB_LIN = new Float32Array(256).map((_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+const labF = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+function rgbLab(r, g, b, out, o){
+  r = SRGB_LIN[r]; g = SRGB_LIN[g]; b = SRGB_LIN[b];
+  const X = labF((r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047), Y = labF(r * 0.2126 + g * 0.7152 + b * 0.0722), Z = labF((r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883);
+  out[o] = 116 * Y - 16; out[o + 1] = 500 * (X - Y); out[o + 2] = 200 * (Y - Z);
+}
+/* çalışma kopyası: küçültülmüş resim, Lab renkleri, kenardan bulunan fon renkleri */
+function bgPrep(src){
+  const W0 = src.naturalWidth || src.width, H0 = src.naturalHeight || src.height, k = Math.min(1, 720 / Math.max(W0, H0));
+  const W = Math.max(8, Math.round(W0 * k)), H = Math.max(8, Math.round(H0 * k)), N = W * H;
+  const c = mk(W, H), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(src, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data, lab = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) rgbLab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2], lab, i * 3);
+  /* fon örnekleri: üst kenar ve yanların üst %60'ı (alt kenarda genellikle kişinin omzu/kıyafeti olur) */
+  const smp = [], ring = 3;
+  for (let y = 0; y < ring; y++) for (let xx = 0; xx < W; xx += 2) smp.push(y * W + xx);
+  for (let y = ring; y < H * 0.6; y += 2) for (let r = 0; r < ring; r++) smp.push(y * W + r, y * W + W - 1 - r);
+  const S = { W, H, N, d, lab, src, W0, H0, man: new Uint8Array(N), seeds: [], refs: bgKmeans(lab, d, smp, 4), hist: [] };
+  S.border = []; for (let xx = 0; xx < W; xx++) S.border.push(xx, (H - 1) * W + xx); for (let y = 0; y < H; y++) S.border.push(y * W, y * W + W - 1);
+  return S;
+}
+function bgKmeans(lab, d, smp, k){
+  const P = smp.map(i => [lab[i * 3], lab[i * 3 + 1], lab[i * 3 + 2], d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+  if (!P.length) return [];
+  const C = [P[0].slice()], dist = (p, c) => (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2;
+  while (C.length < k) { let best = null, bd = -1; for (const p of P) { const m = Math.min(...C.map(c => dist(p, c))); if (m > bd) { bd = m; best = p; } } if (bd < 25) break; C.push(best.slice()); }
+  let as = [];
+  for (let it = 0; it < 8; it++) {
+    as = P.map(p => { let bi = 0, bd = 1e9; C.forEach((c, j) => { const v = dist(p, c); if (v < bd) { bd = v; bi = j; } }); return bi; });
+    C.forEach((c, j) => { const m = P.filter((_, i) => as[i] === j); if (!m.length) return; for (let q = 0; q < 6; q++) c[q] = m.reduce((s, p) => s + p[q], 0) / m.length; });
+  }
+  return C.map((c, j) => ({ lab: c.slice(0, 3), rgb: c.slice(3, 6), share: as.filter(a => a === j).length / P.length })).filter(c => c.share >= 0.12);
+}
+/* hesap: fon maskesi ve yumuşak kenarlı saydamlık */
+function bgCompute(S, P){
+  const { W, H, N, lab, man } = S, T = 3 + P.tol * 0.42, T2 = T * T, step2 = (T * 0.85) ** 2;
+  const refs = S.refs.concat(S.seeds.map(s => ({ lab: [lab[s * 3], lab[s * 3 + 1], lab[s * 3 + 2]], rgb: [S.d[s * 4], S.d[s * 4 + 1], S.d[s * 4 + 2]] })));
+  const D = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let m = 1e9; const o = i * 3; for (const r of refs) { const a = lab[o] - r.lab[0], b = lab[o + 1] - r.lab[1], c = lab[o + 2] - r.lab[2], v = a * a + b * b + c * c; if (v < m) m = v; } D[i] = m; }
+  /* yüz koruması */
+  const prot = new Uint8Array(N);
+  if (P.face && S.face) { const f = S.face, cx = f.x * W, cy = f.y * H, rx = f.s * H * 0.42, ry = f.s * H * 0.62;
+    for (let y = Math.max(0, cy - ry | 0); y < Math.min(H, cy + ry + 1); y++) for (let xx = Math.max(0, cx - rx | 0); xx < Math.min(W, cx + rx + 1); xx++) if (((xx - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) prot[y * W + xx] = 1; }
+  for (let i = 0; i < N; i++) if (man[i] === 2) prot[i] = 1;
+  if (!S.G) { const G = S.G = new Float32Array(N);
+    for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++) { const i = y * W + xx; let m = 0;
+      for (let ch = 0; ch < 3; ch++) { const v = (p) => lab[p * 3 + ch] * (ch ? 0.7 : 1);
+        const gx = v(i - W + 1) + 2 * v(i + 1) + v(i + W + 1) - v(i - W - 1) - 2 * v(i - 1) - v(i + W - 1), gy = v(i + W - 1) + 2 * v(i + W) + v(i + W + 1) - v(i - W - 1) - 2 * v(i - W) - v(i - W + 1);
+        m += gx * gx + gy * gy; }
+      G[i] = Math.sqrt(m) / 4; } }
+  const Gt = 3 + P.tol * 0.16, Gm = S.G;
+  const bg = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
+  const push = i => { if (!bg[i] && !prot[i]) { bg[i] = 1; q[qt++] = i; } };
+  if (P.auto !== false) for (const i of S.border) if (D[i] < T2) push(i);
+  for (const s of S.seeds) push(s);
+  for (let i = 0; i < N; i++) if (man[i] === 1) push(i);
+  while (qh < qt) {
+    const p = q[qh++], px = p % W, o = p * 3;
+    for (const n of [px > 0 ? p - 1 : -1, px < W - 1 ? p + 1 : -1, p >= W ? p - W : -1, p < N - W ? p + W : -1]) {
+      if (n < 0 || bg[n] || prot[n]) continue;
+      const o2 = n * 3, a = lab[o2] - lab[o], b = lab[o2 + 1] - lab[o + 1], c = lab[o2 + 2] - lab[o + 2];
+      if (man[n] === 1 || (D[n] < T2 && Gm[n] < Gt && a * a + b * b + c * c < step2)) { bg[n] = 1; q[qt++] = n; }
+    }
+  }
+  /* küçük kopuk parçaları temizle (fondaki leke, toz) */
+  const lbl = new Int32Array(N).fill(-1), sizes = []; let nl = 0;
+  for (let i = 0; i < N; i++) {
+    if (bg[i] || lbl[i] >= 0) continue;
+    let h = 0, t = 0; q[t++] = i; lbl[i] = nl;
+    while (h < t) { const p = q[h++], px = p % W; for (const n of [px > 0 ? p - 1 : -1, px < W - 1 ? p + 1 : -1, p >= W ? p - W : -1, p < N - W ? p + W : -1]) if (n >= 0 && !bg[n] && lbl[n] < 0) { lbl[n] = nl; q[t++] = n; } }
+    sizes.push(t); nl++;
+  }
+  const big = Math.max(0, ...sizes), minKeep = Math.max(25, big * 0.02);
+  for (let i = 0; i < N; i++) if (!bg[i] && sizes[lbl[i]] < minKeep && !prot[i]) bg[i] = 1;
+  /* kenar: renk farkına göre kısmi saydamlık + yumuşatma */
+  const A = new Float32Array(N);
+  for (let i = 0; i < N; i++) A[i] = bg[i] ? 0 : 1;
+  for (let i = 0; i < N; i++) {
+    if (bg[i] || prot[i]) continue; const px = i % W;
+    if ((px > 0 && bg[i - 1]) || (px < W - 1 && bg[i + 1]) || (i >= W && bg[i - W]) || (i < N - W && bg[i + W])) A[i] = Math.min(1, Math.max(0.12, (Math.sqrt(D[i]) - T * 0.55) / (T * 0.9)));
+  }
+  const r = Math.round(P.soft * 0.6);
+  if (r > 0) { const tmp = new Float32Array(N);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let y = 0; y < H; y++) { let s = 0; const o = y * W; for (let xx = -r; xx <= r; xx++) s += A[o + Math.min(W - 1, Math.max(0, xx))];
+        for (let xx = 0; xx < W; xx++) { tmp[o + xx] = s / (2 * r + 1); s += A[o + Math.min(W - 1, xx + r + 1)] - A[o + Math.max(0, xx - r)]; } }
+      for (let xx = 0; xx < W; xx++) { let s = 0; for (let y = -r; y <= r; y++) s += tmp[Math.min(H - 1, Math.max(0, y)) * W + xx];
+        for (let y = 0; y < H; y++) { A[y * W + xx] = s / (2 * r + 1); s += tmp[Math.min(H - 1, y + r + 1) * W + xx] - tmp[Math.max(0, y - r) * W + xx]; } }
+    }
+    for (let i = 0; i < N; i++) { if (man[i] === 2) A[i] = 1; else if (man[i] === 1) A[i] = 0; else { const v = A[i]; A[i] = v <= 0.15 ? 0 : v >= 0.85 ? 1 : ((t) => t * t * (3 - 2 * t))((v - 0.15) / 0.7); } }
+  }
+  let rm = 0; for (let i = 0; i < N; i++) rm += 1 - A[i];
+  S.A = A; S.refsAll = refs; S.removed = rm / N;
+  return S;
+}
+/* tam boyutta uygula: maskeyi büyüt, kenardaki fon rengini temizle, isterse yeni fon rengi koy */
+function bgFinal(S, bgc){
+  const { W, H, W0, H0, A } = S, cap = Math.min(1, 2400 / Math.max(W0, H0)), FW = Math.round(W0 * cap), FH = Math.round(H0 * cap);
+  const m = mk(W, H), mx = m.getContext("2d"), md = mx.createImageData(W, H);
+  for (let i = 0; i < W * H; i++) { md.data[i * 4 + 3] = Math.round(A[i] * 255); }
+  mx.putImageData(md, 0, 0);
+  const big = mk(FW, FH), bx = big.getContext("2d", { willReadFrequently: true }); bx.imageSmoothingQuality = "high"; bx.drawImage(m, 0, 0, FW, FH);
+  const ma = bx.getImageData(0, 0, FW, FH).data;
+  const out = mk(FW, FH), ox = out.getContext("2d", { willReadFrequently: true }); ox.drawImage(S.src, 0, 0, FW, FH);
+  const im = ox.getImageData(0, 0, FW, FH), p = im.data, R = S.refsAll.map(r => r.rgb);
+  const nb = bgc ? [parseInt(bgc.slice(1, 3), 16), parseInt(bgc.slice(3, 5), 16), parseInt(bgc.slice(5, 7), 16)] : null;
+  for (let j = 0; j < p.length; j += 4) {
+    const a = ma[j + 3] / 255;
+    if (a >= 0.999) continue;
+    if (a > 0.003 && R.length) {
+      let best = R[0], bd = 1e9; for (const c of R) { const v = (p[j] - c[0]) ** 2 + (p[j + 1] - c[1]) ** 2 + (p[j + 2] - c[2]) ** 2; if (v < bd) { bd = v; best = c; } }
+      const aa = Math.max(a, 0.25);
+      for (let ch = 0; ch < 3; ch++) p[j + ch] = Math.max(0, Math.min(255, (p[j + ch] - (1 - aa) * best[ch]) / aa));
+    }
+    if (nb) { for (let ch = 0; ch < 3; ch++) p[j + ch] = p[j + ch] * a + nb[ch] * (1 - a); p[j + 3] = 255; }
+    else p[j + 3] = Math.round(a * 255);
+  }
+  ox.putImageData(im, 0, 0);
+  return out;
+}
+
+const BG_COLS = [["", "Şeffaf"], ["#ffffff", "Beyaz"], ["#eef1f5", "Açık gri"], ["#cfe3f7", "Açık mavi"], ["#1f5fbf", "Mavi"], ["#c1121f", "Kırmızı"]];
+const bge = { list: [], i: 0, S: null, P: null, tool: "seed", brush: 26, view: "res", down: false, cache: new Map() };
+function bgeBuild(){
+  if ($("bgEd")) return;
+  const d = document.createElement("div"); d.id = "bgEd"; d.className = "bged hidden"; d.setAttribute("role", "dialog");
+  d.innerHTML = `<div class="bgcard">
+    <div class="bghead"><div><b>Arka planı kaldır</b><span id="bgeWho"></span></div>
+      <div class="bgnav"><button type="button" class="btn2" id="bgePrev" aria-label="Önceki kişi">‹</button><span id="bgeNum"></span><button type="button" class="btn2" id="bgeNext" aria-label="Sonraki kişi">›</button><button type="button" class="gx" id="bgeClose" aria-label="Kapat">✕</button></div></div>
+    <div class="bgbody">
+      <div class="bgview" id="bgeView"><canvas id="bgeCv"></canvas><div class="bgcmp" id="bgeCmp">Orijinal</div></div>
+      <div class="bgside">
+        <p class="bgwarn hidden" id="bgeWarn"></p><p class="bgnote">Arka plan kendiliğinden bulundu. <b>Silinen yerler</b> kaybolur; fotoğrafın arkasında seçtiğiniz renk ya da şeffafsa panonun / kartın rengi görünür.</p>
+        <div><div class="lab">Görünüm</div><div class="chips" id="bgeViewC"><button type="button" data-v="res">Sonuç</button><button type="button" data-v="mask">Silinecek yerler</button></div>
+          <button type="button" class="btn2 bghold" id="bgeHold">Basılı tutun: orijinali gösterir</button></div>
+        <div><div class="lab">Hassasiyet <output id="bgeTolV"></output></div><input type="range" id="bgeTol" min="1" max="100"><p class="bgtip">Az: yalnız fona çok yakın renkler silinir · Çok: daha geniş silinir</p></div>
+        <div><div class="lab">Kenar yumuşaklığı <output id="bgeSoftV"></output></div><input type="range" id="bgeSoft" min="0" max="10"></div>
+        <div><div class="lab">Araç</div><div class="chips" id="bgeTool"><button type="button" data-v="seed" title="Kalan fon parçasına tıklayın, o renk ve çevresi silinir">Fona tıkla</button><button type="button" data-v="erase" title="Boyadığınız yer silinir">Sil fırçası</button><button type="button" data-v="keep" title="Yanlış silinen yeri boyayın, geri gelir">Geri getir fırçası</button></div>
+          <div class="lab">Fırça boyu</div><input type="range" id="bgeBrush" min="6" max="90"></div>
+        <label class="check"><input type="checkbox" id="bgeFace"><span>Yüzü koru</span></label>
+        <div><div class="lab">Yeni arka plan</div><div class="bgcols" id="bgeCols">${BG_COLS.map(([c, n]) => `<button type="button" data-c="${c}" title="${n}" aria-label="${n}"${c ? ` style="background:${c}"` : ""}>${c ? "" : "<i></i>"}</button>`).join("")}<label title="Başka renk"><input type="color" id="bgeCol" value="#ffe08a"></label></div>
+          <p class="bgtip" id="bgeColTxt"></p></div>
+        <div class="gbtns"><button type="button" class="btn2" id="bgeUndo">↶ Geri al</button><button type="button" class="btn2" id="bgeReset">Sıfırla</button></div>
+        <div class="gbtns"><button type="button" class="btn2" id="bgeOrig">Orijinal fotoğrafa dön</button></div>
+        <div class="gbtns"><button type="button" class="btn2" id="bgeAll" title="Bu ayarlarla listedeki herkese otomatik uygular">Herkese uygula</button></div>
+        <button type="button" class="btn bgapply" id="bgeApply">Uygula</button>
+      </div></div></div>`;
+  document.body.appendChild(d);
+  const cv = $("bgeCv");
+  const pos = e => { const b = cv.getBoundingClientRect(), S = bge.S; return [Math.max(0, Math.min(S.W - 1, Math.floor((e.clientX - b.left) / b.width * S.W))), Math.max(0, Math.min(S.H - 1, Math.floor((e.clientY - b.top) / b.height * S.H)))]; };
+  const paint = e => { const S = bge.S, [px, py] = pos(e), r = bge.brush / 2 * S.W / cv.getBoundingClientRect().width, v = bge.tool === "erase" ? 1 : 2;
+    for (let y = Math.max(0, py - r | 0); y <= Math.min(S.H - 1, py + r); y++) for (let xx = Math.max(0, px - r | 0); xx <= Math.min(S.W - 1, px + r); xx++) if ((xx - px) ** 2 + (y - py) ** 2 <= r * r) S.man[y * S.W + xx] = v; };
+  const snap = () => { const S = bge.S; S.hist.push({ man: S.man.slice(), seeds: S.seeds.slice() }); if (S.hist.length > 25) S.hist.shift(); };
+  cv.addEventListener("pointerdown", e => {
+    if (!bge.S) return; snap();
+    if (bge.tool === "seed") { const [px, py] = pos(e); bge.S.seeds.push(py * bge.S.W + px); bgeRun(); return; }
+    bge.down = true; cv.setPointerCapture(e.pointerId); paint(e); bgeDraw(true);
+  });
+  cv.addEventListener("pointermove", e => { bgeCursor(e); if (!bge.down) return; paint(e); bgeDraw(true); });
+  const up = () => { if (!bge.down) return; bge.down = false; bgeRun(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("pointerleave", () => { $("bgeView").style.setProperty("--bx", "-999px"); });
+  $("bgeTol").addEventListener("input", e => { bge.P.tol = +e.target.value; $("bgeTolV").textContent = e.target.value; bgeRun(); });
+  $("bgeSoft").addEventListener("input", e => { bge.P.soft = +e.target.value; $("bgeSoftV").textContent = e.target.value; bgeRun(); });
+  $("bgeBrush").addEventListener("input", e => { bge.brush = +e.target.value; });
+  $("bgeFace").addEventListener("change", e => { bge.P.face = e.target.checked; bgeRun(); });
+  $("bgeTool").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bge.tool = b.dataset.v; bgeUI(); });
+  $("bgeViewC").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bge.view = b.dataset.v; bgeUI(); bgeDraw(); });
+  const hold = v => () => { bge.hold = v; $("bgeCmp").classList.toggle("on", v); bgeDraw(); };
+  $("bgeHold").addEventListener("pointerdown", hold(true)); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("bgeHold").addEventListener(ev, hold(false)));
+  $("bgeCols").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bge.P.bg = b.dataset.c; bgeUI(); bgeDraw(); });
+  $("bgeCol").addEventListener("input", e => { bge.P.bg = e.target.value; bgeUI(); bgeDraw(); });
+  $("bgeUndo").addEventListener("click", () => { const S = bge.S, h = S && S.hist.pop(); if (!h) return; S.man = h.man; S.seeds = h.seeds; bgeRun(); });
+  $("bgeReset").addEventListener("click", () => { const S = bge.S; snap(); S.man.fill(0); S.seeds = []; Object.assign(bge.P, { tol: 32, soft: 3, face: true }); bgeUI(); bgeRun(); });
+  $("bgeOrig").addEventListener("click", () => { const t = bge.list[bge.i]; bgeRestore(t); toast(T("Orijinal fotoğraf geri getirildi."), 2500); bgeNextOrClose(); });
+  $("bgeApply").addEventListener("click", () => { bgeCommit(bge.list[bge.i]); bgeNextOrClose(); });
+  $("bgeAll").addEventListener("click", bgeAll);
+  $("bgePrev").addEventListener("click", () => bgeGo(bge.i - 1));
+  $("bgeNext").addEventListener("click", () => bgeGo(bge.i + 1));
+  $("bgeClose").addEventListener("click", bgeClose);
+  d.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); bgeClose(); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.stopPropagation(); $("bgeUndo").click(); } });
+  new ResizeObserver(() => bge.S && bgeDraw()).observe($("bgeView"));
+}
+function bgeCursor(e){
+  const v = $("bgeView"), b = v.getBoundingClientRect();
+  v.style.setProperty("--bx", (e.clientX - b.left) + "px"); v.style.setProperty("--by", (e.clientY - b.top) + "px"); v.style.setProperty("--bs", (bge.tool === "seed" ? 14 : bge.brush) + "px");
+  v.dataset.tool = bge.tool;
+}
+const bgeSrc = t => t.kind === "item" ? (t.it.imgOrig || t.it.img) : (t.e.srcOrig ? freeSrcImg(t.e.srcOrig) : freeSrcImg(t.e.src));
+const bgeName = t => t.kind === "item" ? (t.it.name || T("İsimsiz")) : T("Resim");
+async function bgeOpen(list, start = 0){
+  list = list.filter(t => bgeSrc(t)); if (!list.length) { toast(T("Önce fotoğraf ekleyin.")); return; }
+  bgeBuild(); bge.list = list; bge.cache.clear();
+  $("bgEd").classList.remove("hidden"); await bgeGo(start);
+}
+async function bgeGo(i){
+  if (i < 0 || i >= bge.list.length) return;
+  bge.i = i; const t = bge.list[i], src = bgeSrc(t);
+  $("bgeWho").textContent = bgeName(t); $("bgeNum").textContent = bge.list.length > 1 ? `${i + 1} / ${bge.list.length}` : "";
+  $("bgePrev").disabled = i === 0; $("bgeNext").disabled = i === bge.list.length - 1;
+  $("bgeApply").textContent = T(i < bge.list.length - 1 ? "Uygula ve sonrakine geç" : "Uygula");
+  $("bgeAll").parentElement.classList.toggle("hidden", bge.list.length < 2);
+  $("bgeOrig").parentElement.classList.toggle("hidden", !(t.kind === "item" ? t.it.imgOrig : t.e.srcOrig));
+  let S = bge.cache.get(t);
+  if (!S) { S = bgPrep(src); bge.cache.set(t, S);
+    const mem = t.kind === "item" ? t.it.bgMan : t.e.bgMan; if (mem && mem.W === S.W && mem.H === S.H) { S.man = mem.man.slice(); S.seeds = mem.seeds.slice(); }
+    if (t.kind === "item") { if (t.it.face === undefined && gr.face !== false) await grFace(t.it); S.face = t.it.face || null; } }
+  bge.S = S; bge.P = Object.assign({ tol: 32, soft: 3, face: true, bg: "" }, (t.kind === "item" ? t.it.bgSet : t.e.bgSet) || bge.lastP || {});
+  bgeUI(); bgeRun();
+}
+function bgeUI(){
+  const P = bge.P; $("bgeTol").value = P.tol; $("bgeTolV").textContent = P.tol; $("bgeSoft").value = P.soft; $("bgeSoftV").textContent = P.soft; $("bgeBrush").value = bge.brush; $("bgeFace").checked = P.face;
+  $("bgeFace").closest("label").classList.toggle("hidden", !(bge.S && bge.S.face));
+  document.querySelectorAll("#bgeTool button").forEach(b => b.classList.toggle("on", b.dataset.v === bge.tool));
+  document.querySelectorAll("#bgeViewC button").forEach(b => b.classList.toggle("on", b.dataset.v === bge.view));
+  document.querySelectorAll("#bgeCols button").forEach(b => b.classList.toggle("on", b.dataset.c === P.bg));
+  $("bgeCols").querySelector("label").classList.toggle("on", !!P.bg && !BG_COLS.some(c => c[0] === P.bg));
+  $("bgeColTxt").textContent = T(P.bg ? "Silinen yerlere bu renk konur." : "Şeffaf: fotoğrafın arkasında panonun / kartın rengi görünür.");
+}
+let bgeT = 0;
+function bgeRun(){ clearTimeout(bgeT); bgeT = setTimeout(() => { bgCompute(bge.S, bge.P); bgeDraw(); }, 30); }
+function bgeDraw(live){
+  const S = bge.S; if (!S || !S.A) return;
+  const v = $("bgeView"), cv = $("bgeCv"), bw = v.clientWidth - 16, bh = v.clientHeight - 16, k = Math.min(bw / S.W, bh / S.H), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.style.width = Math.round(S.W * k) + "px"; cv.style.height = Math.round(S.H * k) + "px"; cv.width = S.W; cv.height = S.H;
+  const x = cv.getContext("2d"), id = x.createImageData(S.W, S.H), o = id.data, d = S.d, A = S.A, man = S.man, P = bge.P;
+  const nb = P.bg ? [parseInt(P.bg.slice(1, 3), 16), parseInt(P.bg.slice(3, 5), 16), parseInt(P.bg.slice(5, 7), 16)] : null;
+  for (let i = 0, j = 0; i < S.N; i++, j += 4) {
+    let a = A[i]; if (live && man[i] === 1) a = 0; else if (live && man[i] === 2) a = 1;
+    if (bge.hold) { o[j] = d[j]; o[j + 1] = d[j + 1]; o[j + 2] = d[j + 2]; o[j + 3] = 255; continue; }
+    if (bge.view === "mask") { const r = 1 - a; o[j] = d[j] * (1 - r * 0.55) + 230 * r * 0.55; o[j + 1] = d[j + 1] * (1 - r * 0.55) + 20 * r * 0.55; o[j + 2] = d[j + 2] * (1 - r * 0.55) + 60 * r * 0.55; o[j + 3] = 255; continue; }
+    if (nb) { o[j] = d[j] * a + nb[0] * (1 - a); o[j + 1] = d[j + 1] * a + nb[1] * (1 - a); o[j + 2] = d[j + 2] * a + nb[2] * (1 - a); o[j + 3] = 255; }
+    else { o[j] = d[j]; o[j + 1] = d[j + 1]; o[j + 2] = d[j + 2]; o[j + 3] = a * 255; }
+  }
+  x.putImageData(id, 0, 0);
+  const w = $("bgeWarn"), r = S.removed;
+  w.textContent = r > 0.86 ? T("Fotoğrafın büyük kısmı siliniyor; arka plan karışık olabilir. Hassasiyeti azaltın ya da yanlış silinen yerleri Geri getir fırçasıyla boyayın.") : r < 0.04 ? T("Arka plan bulunamadı. Fondaki bir yere Fona tıkla ile tıklayın ya da hassasiyeti artırın.") : "";
+  w.classList.toggle("hidden", !w.textContent);
+  cv.classList.toggle("checker", !P.bg && bge.view === "res" && !bge.hold);
+}
+function bgeCommit(t){
+  const S = bge.S; if (!S || !S.A) return;
+  const out = bgFinal(S, bge.P.bg), P = { ...bge.P }; bge.lastP = { tol: P.tol, soft: P.soft, face: P.face, bg: P.bg };
+  if (t.kind === "item") { const it = t.it; if (!it.imgOrig) it.imgOrig = it.img; it.img = out; it.w = out.width; it.h = out.height; it.noBg = !P.bg; it.blob = null; it.thumb = grThumb(it); it.bgSet = P; it.bgMan = { W: S.W, H: S.H, man: S.man.slice(), seeds: S.seeds.slice() }; }
+  else { const e = t.e; if (!e.srcOrig) e.srcOrig = e.src; e.src = out.toDataURL("image/png"); freeSrcCache.set(e.src, { ready: true, img: out }); e.bgSet = P; e.bgMan = { W: S.W, H: S.H, man: S.man.slice(), seeds: S.seeds.slice() }; }
+  freeImgCache.clear(); grList(); grDraw(); grSave(); grHistPush();
+}
+function bgeRestore(t){
+  if (t.kind === "item") { const it = t.it; if (it.imgOrig) { it.img = it.imgOrig; it.w = it.img.width || it.img.naturalWidth; it.h = it.img.height || it.img.naturalHeight; delete it.imgOrig; } it.noBg = false; it.blob = null; it.origBlob = null; delete it.bgSet; delete it.bgMan; it.thumb = grThumb(it); }
+  else { const e = t.e; if (e.srcOrig) { e.src = e.srcOrig; delete e.srcOrig; } delete e.bgSet; delete e.bgMan; }
+  bge.cache.delete(t); freeImgCache.clear(); grList(); grDraw(); grSave(); grHistPush();
+}
+function bgeNextOrClose(){ if (bge.i < bge.list.length - 1) bgeGo(bge.i + 1); else bgeClose(); }
+function bgeClose(){ $("bgEd").classList.add("hidden"); bge.S = null; bge.cache.clear(); }
+async function bgeAll(){
+  const P = { ...bge.P }, cur = bge.list[bge.i], busy = $("busy"), was = busy.textContent;
+  bgeCommit(cur);
+  busy.textContent = T("Arka planlar kaldırılıyor…"); busy.classList.remove("hidden"); await tick();
+  let ok = 1, weak = 0;
+  try {
+    for (const t of bge.list) {
+      if (t === cur) continue;
+      let S = bge.cache.get(t); if (!S) { S = bgPrep(bgeSrc(t)); if (t.kind === "item") { if (t.it.face === undefined && gr.face !== false) await grFace(t.it); S.face = t.it.face || null; } }
+      bgCompute(S, P);
+      if (S.removed < 0.03) { weak++; continue; }
+      bge.S = S; bgeCommit(t); ok++; await tick();
+    }
+  } finally { busy.classList.add("hidden"); busy.textContent = was; }
+  bgeClose();
+  toast(T(`${ok} fotoğrafın arka planı kaldırıldı. Beğenmezseniz Ctrl+Z ile geri alın.`) + (weak ? " " + T(`${weak} fotoğrafta düz fon bulunamadı.`) : ""), 6000);
+}
+
+/* özel gün şablonlarının küçük önizlemesi */
+const tplThumbs = new Map();
+function tplThumb(t){
+  if (tplThumbs.has(t.id)) return tplThumbs.get(t.id);
+  const W = 1000, H = 1414, k = 0.17, c = mk(Math.round(W * k), Math.round(H * k * 0.62)), x = c.getContext("2d"); x.scale(k, k);
+  const Lg = { headH: 170, gap: 24, footH: 0 }, S = t.s;
+  x.fillStyle = S.bg; x.fillRect(0, 0, W, H);
+  const art = (t.art || []).concat(t.banner ? [{ t: "banner", ...t.banner, y: 0.83 }] : []).map(a => a.t === "laurel" ? { ...a, y: 0.72 } : a.t === "wave" ? { ...a, h: a.h * 1.6 } : a);
+  art.filter(a => a.t === "grad").forEach(a => drawArt(x, a, W, H, Lg));
+  art.filter(a => a.t !== "grad" && a.t !== "banner" && a.t !== "numeral").forEach(a => drawArt(x, { ...a, y: a.t === "laurel" ? 0.7 : a.y }, W, H * 0.62 / 0.62, Lg));
+  const fr = t.frame || "card";
+  [[0.36, 0.43], [0.64, 0.43]].forEach(([fx, fy]) => { x.save(); x.shadowColor = "rgba(0,0,0,.2)"; x.shadowBlur = 12; x.fillStyle = "#fff";
+    if (fr === "circle") { x.beginPath(); x.arc(fx * W, fy * H, 120, 0, 7); x.fill(); x.shadowColor = "transparent"; x.fillStyle = "#cfd6e0"; x.beginPath(); x.arc(fx * W, fy * H, 104, 0, 7); x.fill(); }
+    else { rrect(x, fx * W - 120, fy * H - 150, 240, 300, 16); x.fill(); x.shadowColor = "transparent"; x.fillStyle = "#cfd6e0"; rrect(x, fx * W - 104, fy * H - 134, 208, 230, 10); x.fill(); x.fillStyle = S.band; rrect(x, fx * W - 104, fy * H + 106, 208, 30, 12); x.fill(); }
+    x.restore(); });
+  x.textAlign = "center"; x.textBaseline = "middle"; x.font = "800 90px 'Segoe UI', Roboto, Arial, sans-serif";
+  const ttl = T(t.title).length > 26 ? T(t.name) : T(t.title); fitText(x, ttl, W * 0.86, 92, 800);
+  if (t.titleFx === "ribbon") { const w = x.measureText(ttl).width + 110; drawRibbon(x, W / 2, 112, w, 104, S.band, true, 0.16); x.fillStyle = "#fff"; }
+  else { if (t.titleFx === "outline") { x.strokeStyle = "#fff"; x.lineWidth = 14; x.lineJoin = "round"; x.strokeText(ttl, W / 2, 115); } x.fillStyle = S.txt; }
+  x.fillText(ttl, W / 2, 115);
+  const url = c.toDataURL("image/png"); tplThumbs.set(t.id, url); return url;
+}
 /* ---------- kişi listesi ---------- */
 const grEsc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const grSel = new Set(); let grSelMode = false, grSelLast = -1;
@@ -31899,6 +32501,10 @@ function grTplUI(){
       + [18, 42, 66].map(l => `<s style="left:${l}%;${box}"></s>`).join("") + `</i><span class="gtn">${t.name}</span></button>`; }).join("");
     return;
   }
+  if (grTplCat === "gun") {
+    $("gTpls").innerHTML = FTPL.filter(t => t.cat === "gun").map(t => `<button type="button" class="gtpl gtplimg${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(T(t.title))}"><img alt="" src="${tplThumb(t)}"><span class="gtn">${t.name}</span></button>`).join("");
+    return;
+  }
   const icon = t => t.cat === "harita" ? "🗺️" : t.id === "t_imsakiye" ? "🌙" : t.cat === "takvim" ? (t.id.startsWith("t_ay") || t.id.startsWith("t_yil") ? "📅" : "📋") : ((t.deco || []).find(d => !d.v.startsWith("sym:")) || {}).v || "🇹🇷";
   $("gTpls").innerHTML = FTPL.filter(t => t.cat === grTplCat).map(t => { const S = t.s, bgi = pat[S.pat] ? pat[S.pat](S.patCol) + "," : "";
     return `<button type="button" class="gtpl gtplf${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(t.title || t.name)}"><i style="background:${bgi}${S.bg}"><b style="background:${S.band}"></b><em>${icon(t)}</em></i><span class="gtn">${t.name}</span></button>`; }).join("");
@@ -31907,6 +32513,7 @@ function grApplyTpl(id){
   const ft = FTPL.find(q => q.id === id); if (ft) { applyFreeTpl(ft); return; }
   const t = GR_TPL.find(q => q.id === id); if (!t) return;
   if (gr.free) gr.free.elems.forEach(e => { if (e.kind === "photo") e.hidden = false; });
+  gr.art = []; gr.titleFx = "";
   Object.assign(gr, t.s, { tpl: id, title: T(t.title), subtitle: T(t.sub()) });
   /* bölümler şablondan gelir; aynı adlı bölümdeki kişiler yerinde kalır, diğerleri ana bölüme geçer */
   const key = n => (n || "").trim().toLocaleLowerCase("tr");
@@ -32010,8 +32617,8 @@ $("gSelMove").addEventListener("change", e => {
   gr.items.forEach(it => { if (grSel.has(it.id)) it.gid = gid; });
   const n = grSel.size; grSel.clear(); grSelMode = false; grAll(); toast(T(`${n} kişi taşındı.`), 2500);
 });
-$("gSelBg").addEventListener("click", () => { const L = gr.items.filter(it => grSel.has(it.id)); if (L.length) removeBgItems(L); });
-$("gBgRm").addEventListener("click", () => { const L = grSel.size ? gr.items.filter(it => grSel.has(it.id)) : gr.items; if (!L.some(it => it.img)) { toast(T("Önce fotoğraf ekleyin.")); return; } removeBgItems(L); });
+$("gSelBg").addEventListener("click", () => { const L = gr.items.filter(it => grSel.has(it.id)); if (L.length) bgeOpen(L.map(it => ({ kind: "item", it }))); });
+$("gBgRm").addEventListener("click", () => { const L = grSel.size ? gr.items.filter(it => grSel.has(it.id)) : gr.items; bgeOpen(L.map(it => ({ kind: "item", it }))); });
 $("gBgBack").addEventListener("click", () => restoreBgItems(grSel.size ? gr.items.filter(it => grSel.has(it.id)) : gr.items));
 $("gSelDel").addEventListener("click", () => {
   if (!grSel.size) return; const n = grSel.size;
