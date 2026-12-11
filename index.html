@@ -1139,16 +1139,16 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
 .gtplbox{border:1.5px solid #e3d9fb;background:#faf8ff;border-radius:14px;padding:10px}
 .gtplbox .gnote{margin:8px 2px 0}
 .gphead{background:#fff}
-.gpbtns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:6px!important;margin-bottom:8px!important}
+.gpbtns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(66px,1fr))!important;gap:6px!important;margin-bottom:8px!important}
 .gpbtns .btn2{flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;min-height:58px!important;padding:6px 3px!important;font-size:11.5px!important;line-height:1.15;white-space:normal!important;text-align:center;overflow:hidden}
 .gpbtns .btn2 svg{flex:0 0 auto!important}
 .gltools{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
 .gltools input{flex:1;min-width:0;height:34px;border:1.5px solid var(--line);border-radius:9px;padding:0 10px;font:inherit;font-size:13px;background:#fff}
 .gltools input:focus{outline:none;border-color:var(--acc)}
 .gpcount{font-size:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-.gview{display:flex;background:var(--bg);border-radius:9px;padding:2px;flex:none}
-.gview button{border:0;background:none;width:32px;height:30px;border-radius:7px;font-size:15px;line-height:1;color:var(--mut);padding:0}
-.gview button.on{background:#fff;color:var(--acc-d);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.glview{display:flex;background:var(--bg);border-radius:9px;padding:2px;flex:none}
+.glview button{border:0;background:none;width:32px;height:30px;border-radius:7px;font-size:15px;line-height:1;color:var(--mut);padding:0}
+.glview button.on{background:#fff;color:var(--acc-d);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .gltools.nolist{display:none}
 .gtplcat button{white-space:normal!important;line-height:1.15}
 .glist{margin-top:2px!important}
@@ -1170,9 +1170,10 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
   .gphead.stuck{border-bottom-color:var(--line);box-shadow:0 6px 10px -8px rgba(0,0,0,.18)}
 }
 @media (min-width:1280px){
-  .gwrap{grid-template-columns:clamp(860px,60vw,1120px) 1fr!important}
-  .gside{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,.86fr) minmax(0,1.04fr)!important;overflow:hidden;padding:0}
-  .gpeople,.gtplcol,.gopts{overflow-y:auto;overflow-x:hidden;padding:12px 14px;min-height:0}
+  .gwrap{grid-template-columns:clamp(700px,43vw,860px) 1fr!important}
+  .gside{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1.08fr)!important;overflow:hidden;padding:0}
+  .gpeople,.gtplcol,.gopts{overflow-y:auto;overflow-x:hidden;padding:10px 10px;min-height:0}
+  .gphead{top:-10px!important;margin:-10px -10px 0!important;padding:10px 10px 2px!important}
   .gtplcol{margin:0;border-right:1px solid var(--line);background:#fcfbff}
   .gtplbox{border:0;background:none;padding:0}
 }
@@ -1180,6 +1181,19 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
   #gridM .gwrap[data-mp=people] .gtplcol{display:none!important}
   .gpbtns .btn2{min-height:52px!important;font-size:11px!important}
 }
+
+/* hazır şablonlar: sıkı döşeme, liste kısa kalsın */
+#gridM .gtplcol .gtpls{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:6px}
+#gridM .gtplcol .gtpl{font-size:11px;border-radius:9px}
+#gridM .gtplcol .gtpl i{height:30px}
+#gridM .gtplcol .gtpl i b{top:5px;height:4px}
+#gridM .gtplcol .gtpl i s{bottom:4px;height:13px}
+#gridM .gtplcol .gtpl i em{font-size:17px;padding-top:4px}
+#gridM .gtplcol .gtpl .gtn,#gridM .gtplcol .gtpl span{padding:4px 5px;line-height:1.15;min-height:0}
+#gridM .gtplcol .gtplimg img{aspect-ratio:auto;height:58px}
+#gridM .gtplcol .gtplcat{grid-template-columns:1fr 1fr;gap:5px;margin:0 0 8px}
+#gridM .gtplcol .gtplcat button{min-height:30px;font-size:11.5px;padding:3px 4px}
+#gridM .gtplcol .gnote{font-size:11px}
 </style>
 </head>
 <body>
@@ -1546,7 +1560,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
         <input type="file" id="gBgFile" accept="image/*,.heic,.heif,.svg,.psd,.ai,.eps,application/pdf,.pdf" hidden>
         <input type="file" id="gProjFile" accept=".izgara,.json,application/json" hidden>
         <div class="gselbar hidden" id="gSelBar"><span id="gSelN"></span><select id="gSelMove" aria-label="Bölüme taşı"></select><button type="button" class="btn2" id="gSelBg">Fonu kaldır</button><button type="button" class="btn2" id="gSelDel">Sil</button><button type="button" class="btn2" id="gSelAll">Tümü</button><button type="button" class="gselx" id="gSelX" aria-label="Seçimi kapat" title="Seçimi kapat">✕</button></div>
-        <div class="gltools" id="gLTools"><input type="search" id="gFind" placeholder="İsim ara…" aria-label="İsim ara"><span class="gpcount" id="gPCount"></span><div class="gview" id="gView" role="group" aria-label="Liste görünümü"><button type="button" data-v="list" title="Liste: isim ve görev birlikte" aria-label="Liste">☰</button><button type="button" data-v="card" title="Kartlar: çok kişide kısa liste" aria-label="Kartlar">▦</button></div></div>
+        <div class="gltools" id="gLTools"><input type="search" id="gFind" placeholder="İsim ara…" aria-label="İsim ara"><span class="gpcount" id="gPCount"></span><div class="glview" id="gView" role="group" aria-label="Liste görünümü"><button type="button" data-v="list" title="Liste: isim ve görev birlikte" aria-label="Liste">☰</button><button type="button" data-v="card" title="Kartlar: çok kişide kısa liste" aria-label="Kartlar">▦</button></div></div>
         </div>
         <div class="glist" id="gList"></div>
        </div>
