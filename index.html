@@ -1107,6 +1107,23 @@ details.adv.adv>summary+*{margin-top:12px}
 details.adv.adv>:last-child{margin-bottom:12px}
 details.adv.adv>.advin{margin:0;padding:12px 14px 2px}
 details.adv.adv>.advin:last-child{margin-bottom:0}
+
+/* ===== Düğme basma efekti + belirgin seçili durum ===== */
+:root{--on-bg:#ffe0d3;--press-bg:#ffd3c2}
+:where(button,.btn,.btn2,[role=button]){-webkit-tap-highlight-color:transparent;transition:scale .12s ease,filter .12s ease,background-color .12s ease,box-shadow .12s ease,border-color .12s ease,color .12s ease}
+:where(button,.btn,.btn2,[role=button]):not(:disabled):active,.ux-press{scale:.94}
+.ux-press.ux-tint{background:var(--press-bg)!important;border-color:var(--acc)!important;color:var(--acc-d)!important;box-shadow:inset 0 2px 6px rgba(196,64,26,.28),0 0 0 1px var(--acc)!important}
+.ux-press.ux-dark{filter:brightness(.84) saturate(1.1);box-shadow:inset 0 3px 7px rgba(0,0,0,.28)!important}
+.ux-press.ux-lite{filter:brightness(1.45)}
+.ux-press.ux-swatch{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc)!important}
+/* Seçili (açık) düğmeler: soluk değil, net renkli */
+.chips button.on,.styles button.on,#gridM .gset .chips button.on,#gridM .gtplcat button.on,#gfProps .chips button.on{background:var(--on-bg)!important;border-color:var(--acc)!important;color:var(--acc-d)!important;box-shadow:inset 0 0 0 1px var(--acc)!important;font-weight:700}
+.chips button.on small,.styles button.on b,.styles button.on span{color:var(--acc-d)!important}
+.wallbar .chips.wseg button.on{background:var(--acc)!important;color:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+.vseg button.on,.gsecs button.on{background:var(--acc)!important;color:#fff!important;box-shadow:0 1px 4px rgba(196,64,26,.35)!important}
+.gfstabs button.on{background:#0f8a8a!important;color:#fff!important;box-shadow:0 1px 4px rgba(15,138,138,.35)!important}
+.gbtns .gselbtn.on,.gpbtns .gselbtn.on{background:var(--on-bg)!important;border-color:var(--acc)!important;color:var(--acc-d)!important;box-shadow:inset 0 0 0 1px var(--acc)!important}
+.gfbpal button.on{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -33942,6 +33959,49 @@ addEventListener("resize", () => {
   schedule();
 });
 draw();
+})();
+</script>
+<script>
+/* ===== Düğme basma efekti ===== */
+(function(){
+  const SEL = 'button,.btn,.btn2,[role=button]';
+  const SWATCH = '[data-c],.gpal button,.bgcols button,.gfbpal button';
+  const MIN = 160;
+  let cur = null, t0 = 0, tm = null;
+  const rgb = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  function kind(el){
+    if (el.matches(SWATCH)) return 'ux-swatch';
+    const cs = getComputedStyle(el), bi = cs.backgroundImage;
+    let c = rgb(cs.backgroundColor);
+    if (bi && bi !== 'none') { const g = rgb(bi); if (g && g.a > .35) c = g; }
+    if (!c || c.a < .35) return 'ux-tint';
+    const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b), lum = .299 * c.r + .587 * c.g + .114 * c.b;
+    if (mx - mn < 30 && lum > 195) return 'ux-tint';   // beyaz / açık gri: renklensin
+    if (lum < 70) return 'ux-lite';                     // koyu düğme: açılsın
+    return 'ux-dark';                                   // renkli düğme: koyulaşsın
+  }
+  function release(){
+    if (!cur) return;
+    const el = cur; cur = null;
+    clearTimeout(tm);
+    tm = setTimeout(() => el.classList.remove('ux-press', 'ux-tint', 'ux-dark', 'ux-lite', 'ux-swatch'), Math.max(0, MIN - (performance.now() - t0)));
+  }
+  document.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    const el = e.target.closest(SEL);
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    if (cur && cur !== el) cur.classList.remove('ux-press', 'ux-tint', 'ux-dark', 'ux-lite', 'ux-swatch');
+    clearTimeout(tm);
+    cur = el; t0 = performance.now();
+    el.classList.add('ux-press', kind(el));
+  }, { capture: true, passive: true });
+  ['pointerup', 'pointercancel', 'dragstart'].forEach(ev => document.addEventListener(ev, release, { capture: true, passive: true }));
+  window.addEventListener('blur', release);
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(SEL) && !e.target.disabled) {
+      const el = e.target; el.classList.add('ux-press', kind(el)); cur = el; t0 = performance.now(); release();
+    }
+  }, true);
 })();
 </script>
 </body>
