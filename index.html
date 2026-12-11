@@ -30538,7 +30538,8 @@ function grRender(x, Lg, hits){
     }
     const avail = Math.max(cellW, W - 2 * gap - nL * (lw + gl));
     let tw = 0, ts = 0, ss = 0;
-    if (Lg.titleH) { ts = fitText(x, title, avail, Lg.titleH * 0.78, 800); tw = Math.max(tw, x.measureText(title).width); }
+    const rib = gr.titleFx === "ribbon";
+    if (Lg.titleH) { ts = fitText(x, title, rib ? avail - Lg.titleH * 2.2 : avail, Lg.titleH * (rib ? 0.5 : 0.78), 800); tw = Math.max(tw, x.measureText(title).width); }
     if (Lg.subH) { ss = fitText(x, subt, avail, Lg.subH * 0.8, 600); tw = Math.max(tw, x.measureText(subt).width); }
     const groupW = tw + nL * (lw + gl), x0 = (W - groupW) / 2;
     const leftLogo = nL && gr.logoPos !== "right", tx = x0 + (leftLogo ? lw + gl : 0) + tw / 2;
@@ -31349,9 +31350,10 @@ $("gfPage").addEventListener("click", ev => {
   const hb = () => { const Hd = freeHead(); return Hd.headH ? Hd.gap + Hd.headH + Hd.gap : 0; };
   const [W0, H0] = freePage(), t0 = hb(); gr.free.page = b.dataset.v; const [W, H] = freePage(), t1 = hb();
   gr.free.elems.forEach(e => { e.x = e.x / W0 * W; e.y = e.y < t0 ? e.y : t1 + (e.y - t0) / Math.max(1, H0 - t0) * (H - t1); });
+  const ta = dayTplOn(); if (ta) { applyFreeTpl(ta, true); return; }
   grDraw(); grSave();
 });
-$("gfGrid").addEventListener("click", () => { freeArrange("grid"); grDraw(); grSave(); grHistPush(); });
+$("gfGrid").addEventListener("click", () => { const ta = dayTplOn(); if (ta) { applyFreeTpl(ta, true); return; } freeArrange("grid"); grDraw(); grSave(); grHistPush(); });
 $("gfScatter").addEventListener("click", () => { freeArrange("scatter"); grDraw(); grSave(); grHistPush(); });
 $("gfText2").addEventListener("click", freeAddText);
 $("gfBand").addEventListener("click", () => freeAddShape("band"));
@@ -31742,14 +31744,18 @@ function tplGrid(ph, x0, y0, x1, y1, M){
     e.w = w; e.h = h; e.rot = 0; e.x = x0 + (bw - rowW) / 2 + col * (w + g) + w / 2; e.y = y0 + (bh - totH) / 2 + row * (cellH + g) + cellH / 2;
   });
 }
-function applyFreeTpl(t){
-  Object.assign(gr, t.s, { tpl: t.id, title: T(t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub), titleFx: t.titleFx || "", art: JSON.parse(JSON.stringify(t.art || [])) });
-  if (t.frame) gr.frame = t.frame; if (t.cap) gr.cap = t.cap;
-  if (t.banner) gr.art.push({ t: "banner", text: t.banner.text, color: t.banner.color, tc: t.banner.tc });
+/* özel gün şablonu açıkken sayfa değişince ya da "Düzenli diz"de fotoğrafları süslere göre yeniden yerleştir */
+function dayTplOn(){ const t = FTPL.find(q => q.id === gr.tpl); return t && t.cat === "gun" && gr.mode === "free" && (gr.art || []).length ? t : null; }
+function applyFreeTpl(t, re){
+  if (!re) {
+    Object.assign(gr, t.s, { tpl: t.id, title: T(t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub), titleFx: t.titleFx || "", art: JSON.parse(JSON.stringify(t.art || [])) });
+    if (t.frame) gr.frame = t.frame; if (t.cap) gr.cap = t.cap;
+    if (t.banner) gr.art.push({ t: "banner", text: t.banner.text, color: t.banner.color, tc: t.banner.tc });
+  }
   if (gr.mode !== "free") freeSetMode("free");
-  freeInit(); gr.free.page = t.page || (t.cat === "gun" ? "a4p" : gr.free.page);
-  gr.free.elems = gr.free.elems.filter(e => e.kind === "photo");
-  gr.free.elems.forEach(e => { e.hidden = t.photos === false; });
+  freeInit(); if (!re) gr.free.page = t.page || (t.cat === "gun" ? "a4p" : gr.free.page);
+  if (re) gr.free.elems = gr.free.elems.filter(e => !e.tplDeco);
+  else { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gr.free.elems.forEach(e => { e.hidden = t.photos === false; }); }
   const [W, H] = freePage(), u = freeUnit(), Hd = freeHead(), G = artGeo(W, H, Hd), M = G.M;
   let top = Hd.headH ? Hd.gap + Hd.headH + Hd.gap : Hd.gap, botY = H - (Hd.footH ? Hd.footH + Hd.gap : Hd.gap);
   const A = k => gr.art.find(a => a.t === k);
@@ -31760,7 +31766,7 @@ function applyFreeTpl(t){
   if (A("laurel")) { const L = A("laurel"), R = L.r * M; L.y = (botY - R * 1.42) / H; botY = L.y * H - R * 1.15; }
   if (A("flowers") && !A("wave")) botY = Math.min(botY, H - M * 0.04);
   const deco = t.deco || [], side = deco.length || gr.art.some(a => ["balloons", "stars", "hearts", "lanterns", "flowers", "clouds", "mourning"].includes(a.t)) ? G.side : (A("border") ? M * 0.06 : M * 0.03);
-  const ph = gr.free.elems.filter(e => e.kind === "photo" && !e.hidden);
+  const ph = gr.free.elems.filter(e => e.kind === "photo" && !e.hidden && !(re && e.lock));
   if (t.photos !== false && ph.length && t.cat === "gun") tplGrid(ph, side, top, W - side, botY, M);
   else if (t.photos !== false && ph.length) {
     freeArrange("grid");
@@ -31771,8 +31777,8 @@ function applyFreeTpl(t){
     ph.forEach(e => { e.x = nx + (e.x - cx) * k; e.y = ny + (e.y - cy) * k; e.w *= k; e.h *= k; });
   }
   const add = [];
-  deco.forEach(d => add.push({ kind: "emoji", ch: d.v, size: Math.min(side * 0.62, M * 0.07), x: d.fx < 0.5 ? side / 2 : W - side / 2, y: top + (botY - top) * d.fy, rot: d.fx < 0.5 ? -8 : 8 }));
-  (t.items ? t.items() : []).forEach(o => {
+  deco.forEach(d => add.push({ tplDeco: true, kind: "emoji", ch: d.v, size: Math.min(side * 0.62, M * 0.07), x: d.fx < 0.5 ? side / 2 : W - side / 2, y: top + (botY - top) * d.fy, rot: d.fx < 0.5 ? -8 : 8 }));
+  (t.items && !re ? t.items() : []).forEach(o => {
     const e = Object.assign({ rot: 0 }, o), ah = botY - top;
     if (e.kind === "map") { const Mp = MAPS[e.which]; e.w = W * e.wf; e.h = e.w * Mp.h / Mp.w; if (e.h > ah * 0.95) { e.h = ah * 0.95; e.w = e.h * Mp.w / Mp.h; } }
     else if (e.kind === "text") { e.size = u * (e.sizeF || 0.1); e.text = T(e.text); e.color = gr.txt; e.font = "sans"; e.al = "center"; }
@@ -31783,6 +31789,7 @@ function applyFreeTpl(t){
     add.push(e);
   });
   add.forEach(o => { o.id = freeId(); gr.free.elems.push(o); });
+  if (re) { const P = gr.free.elems.filter(e => e.kind === "photo"), O = gr.free.elems.filter(e => e.kind !== "photo"); gr.free.elems = O.filter(e => e.tplDeco).concat(P, O.filter(e => !e.tplDeco)); }
   gfree.sels = []; grSync(); grTplUI(); grAll(); grHistPush();
 }
 
@@ -31796,7 +31803,7 @@ function artGeo(W, H, Lg){
   return { M, headB, footT, side: M * 0.12 };
 }
 function buntingGeo(a, W, H, G){
-  const n = a.n || 12, pw = W / n * (a.flags ? 0.7 : 0.8), ph = a.flags ? pw * 0.67 : pw * 1.1, sag = G.M * 0.035;
+  const n0 = a.n || 12, pw = Math.min(W / n0 * (a.flags ? 0.7 : 0.8), G.M * (a.flags ? 0.075 : 0.07)), n = Math.max(n0, Math.round(W / (pw / (a.flags ? 0.7 : 0.8)))), ph = a.flags ? pw * 0.67 : pw * 1.1, sag = G.M * 0.035;
   const y0 = a.y != null ? a.y * H : G.headB + G.M * 0.012;
   return { n, pw, ph, sag, y0, bottom: y0 + sag + ph + G.M * 0.015 };
 }
@@ -31996,8 +32003,8 @@ function drawArtLayers(x, W, H, Lg, back){
 /* başlık efekti: şerit ya da beyaz kontur */
 function titleFxBefore(x, title, tx, ty, ts){
   if (gr.titleFx !== "ribbon") return null;
-  const w = x.measureText(title).width + ts * 1.2, h = ts * 1.08;
-  x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = ts * 0.2; x.shadowOffsetY = ts * 0.06; drawRibbon(x, tx, ty - ts * 0.04, w, h, gr.band, true, 0.16); x.restore();
+  const h = ts * 1.58, w = x.measureText(title).width + h * 0.9;
+  x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = ts * 0.2; x.shadowOffsetY = ts * 0.06; drawRibbon(x, tx, ty - ts * 0.05, w, h, gr.band, true, 0.12); x.restore();
   return "#ffffff";
 }
 
@@ -32292,7 +32299,7 @@ function tplThumb(t){
     x.restore(); });
   x.textAlign = "center"; x.textBaseline = "middle"; x.font = "800 90px 'Segoe UI', Roboto, Arial, sans-serif";
   const ttl = T(t.title).length > 26 ? T(t.name) : T(t.title); fitText(x, ttl, W * 0.86, 92, 800);
-  if (t.titleFx === "ribbon") { const w = x.measureText(ttl).width + 110; drawRibbon(x, W / 2, 112, w, 104, S.band, true, 0.16); x.fillStyle = "#fff"; }
+  if (t.titleFx === "ribbon") { fitText(x, ttl, W * 0.62, 66, 800); const w = x.measureText(ttl).width + 110; drawRibbon(x, W / 2, 112, w, 118, S.band, true, 0.16); x.fillStyle = "#fff"; }
   else { if (t.titleFx === "outline") { x.strokeStyle = "#fff"; x.lineWidth = 14; x.lineJoin = "round"; x.strokeText(ttl, W / 2, 115); } x.fillStyle = S.txt; }
   x.fillText(ttl, W / 2, 115);
   const url = c.toDataURL("image/png"); tplThumbs.set(t.id, url); return url;
