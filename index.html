@@ -344,6 +344,18 @@ details.gsec[open]{border-color:var(--c,var(--line));box-shadow:0 0 0 1px var(--
 details.gsec[open]>summary{border-radius:11px 11px 0 0;margin-bottom:10px;background:var(--cl,#faf8f4)}
 details.gsec>summary .advd{display:block;margin-top:2px;font-size:11.5px;font-weight:450;color:var(--mut)}
 details.gsec[open]>summary{color:var(--c,var(--ink))}
+.gbtns .gselbtn.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
+.gselbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0 2px;padding:7px 8px;border-radius:10px;background:#1d2433;color:#fff;font-size:12.5px;position:sticky;top:0;z-index:3}
+.gselbar #gSelN{flex:1;min-width:110px;font-weight:650}
+.gselbar select{font:inherit;font-size:12px;border:0;border-radius:7px;padding:5px 6px;max-width:150px}
+.gselbar .btn2{min-height:30px;padding:0 9px;font-size:12px}
+.gselbar .gselx{border:0;background:transparent;color:#fff;width:26px;height:26px;font-size:14px;cursor:pointer}
+.gitem .gchk{display:flex;align-items:center;justify-content:center}
+.gitem .gchk input{width:16px;height:16px;accent-color:var(--acc);margin:0}
+.gitem.sel{border-color:var(--acc);background:var(--acc-l)}
+.gfl .gicon{min-width:38px;padding:0 8px;font-size:17px}
+.gfl .gicon:disabled{opacity:.4}
+.gnamesbody .gnote .gns{display:inline}
 /* ---- ızgara: geniş ekranda iki sütunlu sol menü ---- */
 .gridbox{max-width:min(98vw,1800px)!important;height:min(95vh,1040px)}
 .gside{overflow-x:hidden}
@@ -1132,6 +1144,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
         <div class="gbtns">
           <button class="btn2" id="gAdd" type="button">+ Fotoğraf ekle</button>
           <button class="btn2" id="gDir" type="button" title="Bir klasördeki bütün fotoğrafları ekler">Klasör seç</button>
+          <button class="btn2 gselbtn" id="gSel" type="button" title="Birden çok kişiyi seçip birlikte taşıyın ya da silin (Ctrl veya Shift ile tıklama da olur)">Seç</button>
         </div>
         <div class="gbtns gbtns3">
           <button class="btn2" id="gNames" type="button" title="Excel veya e-Okul'dan kopyaladığınız isim listesini yapıştırın">İsim listesi</button>
@@ -1144,6 +1157,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
         <input type="file" id="gLogoFile" accept="image/*,.svg,.psd,.ai,.eps,application/pdf,.pdf" hidden>
         <input type="file" id="gBgFile" accept="image/*,.heic,.heif,.svg,.psd,.ai,.eps,application/pdf,.pdf" hidden>
         <input type="file" id="gProjFile" accept=".izgara,.json,application/json" hidden>
+        <div class="gselbar hidden" id="gSelBar"><span id="gSelN"></span><select id="gSelMove" aria-label="Bölüme taşı"></select><button type="button" class="btn2" id="gSelDel">Sil</button><button type="button" class="btn2" id="gSelAll">Tümü</button><button type="button" class="gselx" id="gSelX" aria-label="Seçimi kapat" title="Seçimi kapat">✕</button></div>
         <div class="glist" id="gList"></div>
        </div>
        <div class="gopts">
@@ -1182,6 +1196,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
             <label class="check" style="padding:2px 0"><input type="checkbox" id="gFace" checked><span>Yüzleri otomatik ortala</span></label>
             <div><div class="lab"><span>Boşluk</span><output id="gGapV"></output></div><input type="range" id="gGap" min="0" max="20" step="1" value="6"></div>
             <label class="check" style="padding:2px 0"><input type="checkbox" id="gCenter" checked><span>Son satırı ortala</span></label>
+            <div><div class="lab"><span>PDF'te sayfa başına kişi</span><output id="gPerV"></output></div><input type="range" id="gPer" min="0" max="60" step="1" value="0">
+              <p class="gnote">Kalabalık listeleri birden çok sayfaya böler; her sayfada başlık tekrar yazılır. 0 = hepsi tek sayfada.</p></div>
           </div>
         </details>
 
@@ -1211,6 +1227,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
     </div>
     <div class="gfoot2">
       <div class="gfl">
+        <button class="btn2 gicon" id="gUndo" type="button" title="Geri al (Ctrl+Z)" aria-label="Geri al" disabled>↶</button>
+        <button class="btn2 gicon" id="gRedo" type="button" title="Yinele (Ctrl+Y)" aria-label="Yinele" disabled>↷</button>
         <button class="btn2" id="gProjSave" type="button" title="Izgarayı fotoğraflarıyla birlikte dosya olarak kaydeder">Projeyi kaydet</button>
         <button class="btn2" id="gProjOpen" type="button">Projeyi aç</button>
         <button class="btn2" id="gClear" type="button">Temizle</button>
@@ -1230,6 +1248,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
     <div class="mbody gnamesbody">
       <textarea id="gNamesTxt" rows="12" placeholder="Ayşe Yılmaz&#10;Mehmet Demir&#10;Zeynep Kaya"></textarea>
       <label class="check"><input type="checkbox" id="gNamesBlank" checked><span>Fotoğrafı olmayan isimler için fotoğrafsız kutu ekle</span></label>
+      <label class="check"><input type="checkbox" id="gNamesCase" checked><span>Büyük harfleri düzelt (AYŞE YILMAZ → Ayşe Yılmaz)</span></label>
       <p class="gnote" id="gNamesInfo"></p>
     </div>
     <div class="mfoot"><button class="btn2" id="gNamesCancel" type="button">Vazgeç</button><button class="btn" id="gNamesOk" type="button">İsimleri yerleştir</button></div>
@@ -26647,6 +26666,8 @@ Object.assign(window.I18N_DICT, {"Kişiler": {"en": "People", "es": "Personas", 
 Object.assign(window.I18N_DICT, {"Otomatik, esnet, kırp ya da boş bırak": {"en": "Auto, stretch, crop or leave blank", "es": "Automático, estirar, recortar o dejar en blanco", "fr": "Auto, étirer, recadrer ou laisser vide", "it": "Auto, allunga, ritaglia o lascia vuoto", "de": "Automatisch, strecken, zuschneiden oder frei lassen", "ar": "تلقائي أو مط أو قص أو ترك فارغ"}, "Kenar payı ve yapıştırma payı": {"en": "Margin and glue overlap", "es": "Margen y solapamiento para pegar", "fr": "Marge et recouvrement de collage", "it": "Margine e sovrapposizione per incollare", "de": "Rand und Klebeüberlappung", "ar": "الهامش وهامش اللصق"}, "Parlaklık, kontrast ve negatif": {"en": "Brightness, contrast and negative", "es": "Brillo, contraste y negativo", "fr": "Luminosité, contraste et négatif", "it": "Luminosità, contrasto e negativo", "de": "Helligkeit, Kontrast und Negativ", "ar": "السطوع والتباين والصورة السالبة"}, "Postere başlık ya da açıklama yazısı": {"en": "A title or caption on the poster", "es": "Un título o texto en el póster", "fr": "Un titre ou une légende sur l'affiche", "it": "Un titolo o una didascalia sul poster", "de": "Ein Titel oder Text auf dem Poster", "ar": "عنوان أو نص على الملصق"}, "Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna": {"en": "Black and white, ink saving, sharpening, mirror", "es": "Blanco y negro, ahorro de tinta, nitidez, espejo", "fr": "Noir et blanc, économie d'encre, netteté, miroir", "it": "Bianco e nero, risparmio inchiostro, nitidezza, specchio", "de": "Schwarzweiß, Tinte sparen, Schärfen, Spiegeln", "ar": "أبيض وأسود، توفير الحبر، التوضيح، المرآة"}, "Sayfa numarası, kesim çizgileri ve sayfa seçimi": {"en": "Page numbers, cut lines and page selection", "es": "Números de página, líneas de corte y selección de páginas", "fr": "Numéros de page, traits de coupe et choix des pages", "it": "Numeri di pagina, linee di taglio e scelta delle pagine", "de": "Seitenzahlen, Schnittlinien und Seitenauswahl", "ar": "أرقام الصفحات وخطوط القص واختيار الصفحات"}});
 Object.assign(window.I18N_DICT, {"Görevlileri listede kendi bölümüne sürükleyin. Diğer herkes “{}” bölümünde kalır.": {"en": "Drag the office holders to their own section in the list. Everyone else stays in “{0}”.", "es": "Arrastra a los cargos a su sección en la lista. Los demás se quedan en «{0}».", "fr": "Faites glisser les responsables dans leur section de la liste. Les autres restent dans « {0} ».", "it": "Trascina chi ha un incarico nella sua sezione dell'elenco. Gli altri restano in «{0}».", "de": "Ziehen Sie die Amtsträger in der Liste in ihren Abschnitt. Alle anderen bleiben in „{0}“.", "ar": "اسحب أصحاب المهام إلى قسمهم في القائمة. يبقى الآخرون في «{0}»."}, "Bölümleri kaldır": {"en": "Remove sections", "es": "Quitar secciones", "fr": "Supprimer les sections", "it": "Rimuovi sezioni", "de": "Abschnitte entfernen", "ar": "إزالة الأقسام"}, "Herkesi başlıksız tek bir listede toplar": {"en": "Puts everyone in a single list without headings", "es": "Pone a todos en una sola lista sin títulos", "fr": "Regroupe tout le monde dans une seule liste sans titres", "it": "Mette tutti in un unico elenco senza titoli", "de": "Fasst alle in einer Liste ohne Überschriften zusammen", "ar": "يضع الجميع في قائمة واحدة بلا عناوين"}, "Başlığı kaldır": {"en": "Remove heading", "es": "Quitar título", "fr": "Supprimer le titre", "it": "Rimuovi titolo", "de": "Überschrift entfernen", "ar": "إزالة العنوان"}, "Bölümler kaldırıldı. Herkes başlıksız tek bir listede.": {"en": "Sections removed. Everyone is in one list without headings.", "es": "Secciones quitadas. Todos están en una sola lista sin títulos.", "fr": "Sections supprimées. Tout le monde est dans une seule liste sans titres.", "it": "Sezioni rimosse. Tutti sono in un unico elenco senza titoli.", "de": "Abschnitte entfernt. Alle stehen in einer Liste ohne Überschriften.", "ar": "أُزيلت الأقسام. الجميع في قائمة واحدة بلا عناوين."}, "Okul Meclis Başkanı": {"en": "Student council president", "es": "Presidente del consejo estudiantil", "fr": "Président du conseil des élèves", "it": "Presidente del consiglio studentesco", "de": "Schülersprecher", "ar": "رئيس مجلس الطلاب"}, "Başkan Yardımcısı ve Yazman": {"en": "Vice president and secretary", "es": "Vicepresidente y secretario", "fr": "Vice-président et secrétaire", "it": "Vicepresidente e segretario", "de": "Stellvertretung und Schriftführung", "ar": "نائب الرئيس والكاتب"}});
 Object.assign(window.I18N_DICT, {"Tek dokunuşla hazır tasarım": {"en": "Ready-made designs in one tap", "es": "Diseños listos con un toque", "fr": "Des modèles prêts en un clic", "it": "Design pronti con un tocco", "de": "Fertige Designs mit einem Klick", "ar": "تصاميم جاهزة بلمسة واحدة"}, "Başlık, alt başlık, alt bilgi ve logo": {"en": "Title, subtitle, footer and logo", "es": "Título, subtítulo, pie y logo", "fr": "Titre, sous-titre, pied de page et logo", "it": "Titolo, sottotitolo, piè di pagina e logo", "de": "Titel, Untertitel, Fußzeile und Logo", "ar": "العنوان والعنوان الفرعي والتذييل والشعار"}, "Başkan, üyeler gibi gruplara ayırın": {"en": "Split into groups such as president and members", "es": "Divide en grupos como presidente y miembros", "fr": "Répartissez en groupes : président, membres…", "it": "Dividi in gruppi come presidente e membri", "de": "In Gruppen wie Vorsitz und Mitglieder teilen", "ar": "قسّم إلى مجموعات مثل الرئيس والأعضاء"}, "Sütun, fotoğraf biçimi, yüz ortalama": {"en": "Columns, photo shape, face centering", "es": "Columnas, formato de foto, centrado de caras", "fr": "Colonnes, format photo, centrage des visages", "it": "Colonne, formato foto, centratura volti", "de": "Spalten, Fotoformat, Gesichtszentrierung", "ar": "الأعمدة وشكل الصورة وتوسيط الوجه"}, "Çerçeve, renkler, desen ve arka plan": {"en": "Frame, colours, pattern and background", "es": "Marco, colores, patrón y fondo", "fr": "Cadre, couleurs, motif et fond", "it": "Cornice, colori, motivo e sfondo", "de": "Rahmen, Farben, Muster und Hintergrund", "ar": "الإطار والألوان والنقش والخلفية"}});
+Object.assign(window.I18N_DICT, {"Seç": {"en": "Select", "es": "Seleccionar", "fr": "Sélectionner", "it": "Seleziona", "de": "Auswählen", "ar": "تحديد"}, "Birden çok kişiyi seçip birlikte taşıyın ya da silin (Ctrl veya Shift ile tıklama da olur)": {"en": "Select several people to move or delete them together (Ctrl or Shift click also works)", "es": "Selecciona varias personas para moverlas o borrarlas juntas (también con Ctrl o Mayús + clic)", "fr": "Sélectionnez plusieurs personnes pour les déplacer ou les supprimer ensemble (Ctrl ou Maj + clic fonctionne aussi)", "it": "Seleziona più persone per spostarle o eliminarle insieme (funziona anche Ctrl o Maiusc + clic)", "de": "Mehrere Personen auswählen, um sie gemeinsam zu verschieben oder zu löschen (auch mit Strg- oder Umschalt-Klick)", "ar": "حدّد عدة أشخاص لنقلهم أو حذفهم معًا (يعمل النقر مع Ctrl أو Shift أيضًا)"}, "{} kişi seçili": {"en": "{0} selected", "es": "{0} seleccionadas", "fr": "{0} sélectionnées", "it": "{0} selezionate", "de": "{0} ausgewählt", "ar": "تم تحديد {0}"}, "Kişilere dokunarak seçin": {"en": "Tap people to select them", "es": "Toca a las personas para seleccionarlas", "fr": "Touchez les personnes pour les sélectionner", "it": "Tocca le persone per selezionarle", "de": "Tippen Sie Personen an, um sie auszuwählen", "ar": "المس الأشخاص لتحديدهم"}, "Bölüme taşı…": {"en": "Move to section…", "es": "Mover a sección…", "fr": "Déplacer vers la section…", "it": "Sposta nella sezione…", "de": "In Abschnitt verschieben…", "ar": "انقل إلى قسم…"}, "Bölüme taşı": {"en": "Move to section", "es": "Mover a sección", "fr": "Déplacer vers la section", "it": "Sposta nella sezione", "de": "In Abschnitt verschieben", "ar": "انقل إلى قسم"}, "Sil": {"en": "Delete", "es": "Eliminar", "fr": "Supprimer", "it": "Elimina", "de": "Löschen", "ar": "حذف"}, "Tümü": {"en": "All", "es": "Todo", "fr": "Tout", "it": "Tutti", "de": "Alle", "ar": "الكل"}, "Seçimi kapat": {"en": "Close selection", "es": "Cerrar selección", "fr": "Fermer la sélection", "it": "Chiudi selezione", "de": "Auswahl schließen", "ar": "إغلاق التحديد"}, "{} kişi taşındı.": {"en": "{0} people moved.", "es": "{0} personas movidas.", "fr": "{0} personnes déplacées.", "it": "{0} persone spostate.", "de": "{0} Personen verschoben.", "ar": "نُقل {0} أشخاص."}, "{} kişi kaldırıldı. Ctrl+Z ile geri alabilirsiniz.": {"en": "{0} people removed. Press Ctrl+Z to undo.", "es": "{0} personas eliminadas. Pulsa Ctrl+Z para deshacer.", "fr": "{0} personnes supprimées. Ctrl+Z pour annuler.", "it": "{0} persone rimosse. Premi Ctrl+Z per annullare.", "de": "{0} Personen entfernt. Mit Strg+Z rückgängig machen.", "ar": "أُزيل {0} أشخاص. اضغط Ctrl+Z للتراجع."}, "Geri al (Ctrl+Z)": {"en": "Undo (Ctrl+Z)", "es": "Deshacer (Ctrl+Z)", "fr": "Annuler (Ctrl+Z)", "it": "Annulla (Ctrl+Z)", "de": "Rückgängig (Strg+Z)", "ar": "تراجع (Ctrl+Z)"}, "Yinele (Ctrl+Y)": {"en": "Redo (Ctrl+Y)", "es": "Rehacer (Ctrl+Y)", "fr": "Rétablir (Ctrl+Y)", "it": "Ripeti (Ctrl+Y)", "de": "Wiederholen (Strg+Y)", "ar": "إعادة (Ctrl+Y)"}, "Geri al": {"en": "Undo", "es": "Deshacer", "fr": "Annuler", "it": "Annulla", "de": "Rückgängig", "ar": "تراجع"}, "Yinele": {"en": "Redo", "es": "Rehacer", "fr": "Rétablir", "it": "Ripeti", "de": "Wiederholen", "ar": "إعادة"}, "Okul numarasıyla eşleştirilecek: {} kişi.": {"en": "Will be matched by school number: {0} people.", "es": "Se emparejarán por número escolar: {0} personas.", "fr": "Association par numéro d'élève : {0} personnes.", "it": "Abbinamento per numero di matricola: {0} persone.", "de": "Zuordnung über die Schülernummer: {0} Personen.", "ar": "ستُطابق حسب رقم الطالب: {0} أشخاص."}, "{} isim için fotoğrafsız kutu eklenecek.": {"en": "A box without a photo will be added for {0} names.", "es": "Se añadirá un recuadro sin foto para {0} nombres.", "fr": "Une case sans photo sera ajoutée pour {0} noms.", "it": "Verrà aggiunto un riquadro senza foto per {0} nomi.", "de": "Für {0} Namen wird ein Feld ohne Foto hinzugefügt.", "ar": "سيُضاف مربع بلا صورة لـ {0} أسماء."}, "{} isim dışarıda kalacak.": {"en": "{0} names will be left out.", "es": "{0} nombres quedarán fuera.", "fr": "{0} noms resteront de côté.", "it": "{0} nomi resteranno esclusi.", "de": "{0} Namen bleiben übrig.", "ar": "سيبقى {0} اسم خارجها."}, "{} fotoğrafın listede karşılığı yok.": {"en": "{0} photos have no match in the list.", "es": "{0} fotos no tienen correspondencia en la lista.", "fr": "{0} photos n'ont pas de correspondance dans la liste.", "it": "{0} foto non hanno corrispondenza nell'elenco.", "de": "{0} Fotos haben keine Entsprechung in der Liste.", "ar": "{0} صور ليس لها مقابل في القائمة."}, "Kişiler listedeki sıraya dizilecek.": {"en": "People will be arranged in the list's order.", "es": "Las personas se ordenarán como en la lista.", "fr": "Les personnes seront rangées dans l'ordre de la liste.", "it": "Le persone saranno ordinate come nell'elenco.", "de": "Die Personen werden in der Reihenfolge der Liste angeordnet.", "ar": "سيُرتب الأشخاص حسب ترتيب القائمة."}, "{} kişi okul numarasıyla eşleştirildi.": {"en": "{0} people matched by school number.", "es": "{0} personas emparejadas por número escolar.", "fr": "{0} personnes associées par numéro d'élève.", "it": "{0} persone abbinate per numero di matricola.", "de": "{0} Personen über die Schülernummer zugeordnet.", "ar": "طوبق {0} أشخاص حسب رقم الطالب."}, "<span>PDF'te sayfa başına kişi</span>": {"en": "<span>People per PDF page</span>", "es": "<span>Personas por página del PDF</span>", "fr": "<span>Personnes par page PDF</span>", "it": "<span>Persone per pagina PDF</span>", "de": "<span>Personen pro PDF-Seite</span>", "ar": "<span>الأشخاص في كل صفحة PDF</span>"}, "Kalabalık listeleri birden çok sayfaya böler; her sayfada başlık tekrar yazılır. 0 = hepsi tek sayfada.": {"en": "Splits long lists over several pages; the title is repeated on each page. 0 = everything on one page.", "es": "Divide listas largas en varias páginas; el título se repite en cada una. 0 = todo en una página.", "fr": "Répartit les longues listes sur plusieurs pages ; le titre est répété sur chaque page. 0 = tout sur une page.", "it": "Divide gli elenchi lunghi su più pagine; il titolo si ripete in ogni pagina. 0 = tutto in una pagina.", "de": "Verteilt lange Listen auf mehrere Seiten; der Titel steht auf jeder Seite. 0 = alles auf einer Seite.", "ar": "يقسم القوائم الطويلة على عدة صفحات ويتكرر العنوان في كل صفحة. 0 = الكل في صفحة واحدة."}, "Hepsi tek sayfada": {"en": "All on one page", "es": "Todo en una página", "fr": "Tout sur une page", "it": "Tutto in una pagina", "de": "Alles auf einer Seite", "ar": "الكل في صفحة واحدة"}, "PDF {} sayfa olarak hazırlandı.": {"en": "PDF ready with {0} pages.", "es": "PDF listo con {0} páginas.", "fr": "PDF prêt : {0} pages.", "it": "PDF pronto con {0} pagine.", "de": "PDF mit {0} Seiten erstellt.", "ar": "جُهّز ملف PDF من {0} صفحات."}, "{} kişi · {} × {} piksel · PDF {} sayfa": {"en": "{0} people · {1} × {2} pixels · PDF {3} pages", "es": "{0} personas · {1} × {2} píxeles · PDF {3} páginas", "fr": "{0} personnes · {1} × {2} pixels · PDF {3} pages", "it": "{0} persone · {1} × {2} pixel · PDF {3} pagine", "de": "{0} Personen · {1} × {2} Pixel · PDF {3} Seiten", "ar": "{0} أشخاص · {1} × {2} بكسل · PDF {3} صفحات"}, "{} kişi · {} × {} piksel · {} fotoğrafsız · PDF {} sayfa": {"en": "{0} people · {1} × {2} pixels · {3} without photo · PDF {4} pages", "es": "{0} personas · {1} × {2} píxeles · {3} sin foto · PDF {4} páginas", "fr": "{0} personnes · {1} × {2} pixels · {3} sans photo · PDF {4} pages", "it": "{0} persone · {1} × {2} pixel · {3} senza foto · PDF {4} pagine", "de": "{0} Personen · {1} × {2} Pixel · {3} ohne Foto · PDF {4} Seiten", "ar": "{0} أشخاص · {1} × {2} بكسل · {3} بلا صورة · PDF {4} صفحات"}, "<b>Numarayla eşleştirme</b><span>e-Okul listesindeki isimler fotoğraflara okul numarasıyla yerleşir.</span>": {"en": "<b>Match by number</b><span>Names from your school list go to the right photos by school number.</span>", "es": "<b>Emparejar por número</b><span>Los nombres de la lista escolar van a la foto correcta por número.</span>", "fr": "<b>Association par numéro</b><span>Les noms de la liste de l'école vont à la bonne photo grâce au numéro.</span>", "it": "<b>Abbinamento per numero</b><span>I nomi dell'elenco scolastico vanno alla foto giusta tramite il numero.</span>", "de": "<b>Zuordnung per Nummer</b><span>Namen aus der Schulliste landen über die Nummer beim richtigen Foto.</span>", "ar": "<b>المطابقة بالرقم</b><span>توضع أسماء قائمة المدرسة على الصور الصحيحة حسب رقم الطالب.</span>"}, "<b>Izgara şablonları</b><span>19 hazır tasarım, bölümler, logo ve yüz ortalama.</span>": {"en": "<b>Grid templates</b><span>19 ready-made designs, sections, logo and face centering.</span>", "es": "<b>Plantillas de cuadrícula</b><span>19 diseños, secciones, logo y centrado de caras.</span>", "fr": "<b>Modèles de grille</b><span>19 modèles, sections, logo et centrage des visages.</span>", "it": "<b>Modelli di griglia</b><span>19 design pronti, sezioni, logo e centratura dei volti.</span>", "de": "<b>Rastervorlagen</b><span>19 fertige Designs, Abschnitte, Logo und Gesichtszentrierung.</span>", "ar": "<b>قوالب الشبكة</b><span>19 تصميمًا جاهزًا وأقسام وشعار وتوسيط الوجوه.</span>"}, "<b>Geri al</b><span>Izgaradaki değişiklikleri Ctrl+Z ile geri alın.</span>": {"en": "<b>Undo</b><span>Undo grid changes with Ctrl+Z.</span>", "es": "<b>Deshacer</b><span>Deshaz cambios de la cuadrícula con Ctrl+Z.</span>", "fr": "<b>Annuler</b><span>Annulez les modifications de la grille avec Ctrl+Z.</span>", "it": "<b>Annulla</b><span>Annulla le modifiche alla griglia con Ctrl+Z.</span>", "de": "<b>Rückgängig</b><span>Änderungen am Raster mit Strg+Z zurücknehmen.</span>", "ar": "<b>تراجع</b><span>تراجع عن تغييرات الشبكة بـ Ctrl+Z.</span>"}, "<b>Toplu seçim</b><span>Birden çok kişiyi seçip birlikte taşıyın ya da silin.</span>": {"en": "<b>Multi-select</b><span>Select several people and move or delete them together.</span>", "es": "<b>Selección múltiple</b><span>Selecciona varias personas y muévelas o bórralas juntas.</span>", "fr": "<b>Sélection multiple</b><span>Sélectionnez plusieurs personnes et déplacez-les ou supprimez-les ensemble.</span>", "it": "<b>Selezione multipla</b><span>Seleziona più persone e spostale o eliminale insieme.</span>", "de": "<b>Mehrfachauswahl</b><span>Mehrere Personen auswählen und gemeinsam verschieben oder löschen.</span>", "ar": "<b>تحديد متعدد</b><span>حدّد عدة أشخاص وانقلهم أو احذفهم معًا.</span>"}, "<b>Çok sayfalı PDF</b><span>Kalabalık listeleri birden çok sayfaya böler.</span>": {"en": "<b>Multi-page PDF</b><span>Splits long lists over several pages.</span>", "es": "<b>PDF de varias páginas</b><span>Divide listas largas en varias páginas.</span>", "fr": "<b>PDF multipage</b><span>Répartit les longues listes sur plusieurs pages.</span>", "it": "<b>PDF multipagina</b><span>Divide gli elenchi lunghi su più pagine.</span>", "de": "<b>Mehrseitiges PDF</b><span>Verteilt lange Listen auf mehrere Seiten.</span>", "ar": "<b>PDF متعدد الصفحات</b><span>يقسم القوائم الطويلة على عدة صفحات.</span>"}, "<b>Yeni dosya türleri</b><span>EPS açılır; PSD ve iPhone fotoğrafları internetsiz çalışır.</span>": {"en": "<b>New file types</b><span>EPS opens; PSD and iPhone photos work offline.</span>", "es": "<b>Nuevos tipos de archivo</b><span>Se abre EPS; PSD y fotos de iPhone funcionan sin internet.</span>", "fr": "<b>Nouveaux types de fichiers</b><span>EPS s'ouvre ; PSD et photos d'iPhone fonctionnent hors ligne.</span>", "it": "<b>Nuovi tipi di file</b><span>Si apre EPS; PSD e foto iPhone funzionano offline.</span>", "de": "<b>Neue Dateitypen</b><span>EPS lässt sich öffnen; PSD und iPhone-Fotos funktionieren offline.</span>", "ar": "<b>أنواع ملفات جديدة</b><span>يُفتح EPS، وتعمل ملفات PSD وصور iPhone دون إنترنت.</span>"}});
+Object.assign(window.I18N_DICT, {"<span>Büyük harfleri düzelt (AYŞE YILMAZ → Ayşe Yılmaz)</span>": {"en": "<span>Fix capitals (JANE SMITH → Jane Smith)</span>", "es": "<span>Corregir mayúsculas (ANA GARCÍA → Ana García)</span>", "fr": "<span>Corriger les majuscules (MARIE DUPONT → Marie Dupont)</span>", "it": "<span>Correggi le maiuscole (MARIO ROSSI → Mario Rossi)</span>", "de": "<span>Großbuchstaben korrigieren (ANNA MÜLLER → Anna Müller)</span>", "ar": "<span>تصحيح الأحرف الكبيرة (JANE SMITH → Jane Smith)</span>"}});
 Object.assign(window.I18N_DICT, {"<b>Resim, tasarım dosyası veya PDF seç</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS veya PDF · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz.</span>": {"en": "<b>Choose an image, design file or PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS or PDF · On a computer you can drag and drop, or paste with Ctrl+V.</span>", "es": "<b>Elige una imagen, un archivo de diseño o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · En el ordenador puedes arrastrar y soltar, o pegar con Ctrl+V.</span>", "fr": "<b>Choisissez une image, un fichier de conception ou un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS ou PDF · Sur ordinateur, vous pouvez glisser-déposer ou coller avec Ctrl+V.</span>", "it": "<b>Scegli un'immagine, un file di progetto o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · Sul computer puoi trascinare e rilasciare, o incollare con Ctrl+V.</span>", "de": "<b>Bild, Designdatei oder PDF wählen</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS oder PDF · Am Computer können Sie die Datei hineinziehen oder mit Strg+V einfügen.</span>", "ar": "<b>اختر صورة أو ملف تصميم أو PDF</b> <span>JPG أو PNG أو WEBP أو HEIC أو SVG أو PSD أو AI أو EPS أو PDF · على الحاسوب يمكنك السحب والإفلات أو اللصق بـ Ctrl+V.</span>"}, "JPG, PNG, WEBP, HEIC ve SVG resimleri; Photoshop (PSD), Illustrator (AI), EPS ve PDF dosyaları kullanılabilir.": {"en": "You can use JPG, PNG, WEBP, HEIC and SVG images, and Photoshop (PSD), Illustrator (AI), EPS and PDF files.", "es": "Puedes usar imágenes JPG, PNG, WEBP, HEIC y SVG, y archivos de Photoshop (PSD), Illustrator (AI), EPS y PDF.", "fr": "Vous pouvez utiliser des images JPG, PNG, WEBP, HEIC et SVG, ainsi que des fichiers Photoshop (PSD), Illustrator (AI), EPS et PDF.", "it": "Puoi usare immagini JPG, PNG, WEBP, HEIC e SVG e file Photoshop (PSD), Illustrator (AI), EPS e PDF.", "de": "Sie können JPG-, PNG-, WEBP-, HEIC- und SVG-Bilder sowie Photoshop- (PSD), Illustrator- (AI), EPS- und PDF-Dateien verwenden.", "ar": "يمكنك استخدام صور JPG وPNG وWEBP وHEIC وSVG، وملفات Photoshop (PSD) وIllustrator (AI) وEPS وPDF."}, "Artık iPhone fotoğrafları (HEIC), SVG çizimler, WebP resimler, Photoshop (PSD), Illustrator (AI) ve EPS dosyaları da açılıyor.": {"en": "iPhone photos (HEIC), SVG drawings, WebP images, Photoshop (PSD), Illustrator (AI) and EPS files now open too.", "es": "Ahora también se abren fotos de iPhone (HEIC), dibujos SVG, imágenes WebP y archivos de Photoshop (PSD), Illustrator (AI) y EPS.", "fr": "Les photos d'iPhone (HEIC), les dessins SVG, les images WebP et les fichiers Photoshop (PSD), Illustrator (AI) et EPS s'ouvrent désormais aussi.", "it": "Ora si aprono anche foto iPhone (HEIC), disegni SVG, immagini WebP e file Photoshop (PSD), Illustrator (AI) ed EPS.", "de": "Jetzt lassen sich auch iPhone-Fotos (HEIC), SVG-Zeichnungen, WebP-Bilder sowie Photoshop- (PSD), Illustrator- (AI) und EPS-Dateien öffnen.", "ar": "أصبح بالإمكان الآن فتح صور iPhone (HEIC) ورسومات SVG وصور WebP وملفات Photoshop (PSD) وIllustrator (AI) وEPS أيضًا."}, "EPS dosyaları vektör olarak basılır. İlk açılışta dönüştürücü indirildiği için internet gerekir ve biraz sürebilir.": {"en": "EPS files are printed as vectors. The first time, a converter is downloaded, so you need internet and it may take a moment.", "es": "Los archivos EPS se imprimen como vectores. La primera vez se descarga un conversor, así que necesitas internet y puede tardar un poco.", "fr": "Les fichiers EPS sont imprimés en vectoriel. La première fois, un convertisseur est téléchargé : il faut internet et cela peut prendre un moment.", "it": "I file EPS vengono stampati come vettori. La prima volta viene scaricato un convertitore, quindi serve internet e può richiedere un po' di tempo.", "de": "EPS-Dateien werden als Vektoren gedruckt. Beim ersten Mal wird ein Konverter geladen; dafür ist Internet nötig und es kann etwas dauern.", "ar": "تُطبع ملفات EPS كرسومات متجهة. في المرة الأولى يُنزَّل محوِّل، لذا تحتاج إلى الإنترنت وقد يستغرق ذلك بعض الوقت."}, "Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI), EPS veya PDF seçin.": {"en": "This file type is not supported. Choose an image (JPG, PNG, WebP, HEIC, SVG, PSD), an Illustrator file (AI), an EPS or a PDF.", "es": "Este tipo de archivo no es compatible. Elige una imagen (JPG, PNG, WebP, HEIC, SVG, PSD), un archivo de Illustrator (AI), un EPS o un PDF.", "fr": "Ce type de fichier n'est pas pris en charge. Choisissez une image (JPG, PNG, WebP, HEIC, SVG, PSD), un fichier Illustrator (AI), un EPS ou un PDF.", "it": "Questo tipo di file non è supportato. Scegli un'immagine (JPG, PNG, WebP, HEIC, SVG, PSD), un file Illustrator (AI), un EPS o un PDF.", "de": "Dieser Dateityp wird nicht unterstützt. Wählen Sie ein Bild (JPG, PNG, WebP, HEIC, SVG, PSD), eine Illustrator-Datei (AI), eine EPS- oder eine PDF-Datei.", "ar": "نوع الملف هذا غير مدعوم. اختر صورة (JPG أو PNG أو WebP أو HEIC أو SVG أو PSD) أو ملف Illustrator (AI) أو EPS أو PDF."}, "Bu EPS dosyası açılamadı. Tasarım programında PDF veya PNG olarak dışa aktarıp tekrar deneyin.": {"en": "This EPS file could not be opened. Export it as PDF or PNG from your design program and try again.", "es": "No se pudo abrir este archivo EPS. Expórtalo como PDF o PNG desde tu programa de diseño e inténtalo de nuevo.", "fr": "Impossible d'ouvrir ce fichier EPS. Exportez-le en PDF ou PNG depuis votre logiciel de conception et réessayez.", "it": "Impossibile aprire questo file EPS. Esportalo come PDF o PNG dal tuo programma di grafica e riprova.", "de": "Diese EPS-Datei konnte nicht geöffnet werden. Exportieren Sie sie im Designprogramm als PDF oder PNG und versuchen Sie es erneut.", "ar": "تعذّر فتح ملف EPS هذا. صدِّره بصيغة PDF أو PNG من برنامج التصميم وحاول مرة أخرى."}, "EPS dosyası dönüştürülüyor… İlk seferde biraz sürebilir.": {"en": "Converting EPS file… The first time may take a moment.", "es": "Convirtiendo el archivo EPS… La primera vez puede tardar un poco.", "fr": "Conversion du fichier EPS… La première fois peut prendre un moment.", "it": "Conversione del file EPS… La prima volta può richiedere un po'.", "de": "EPS-Datei wird umgewandelt… Beim ersten Mal kann es etwas dauern.", "ar": "جارٍ تحويل ملف EPS… قد يستغرق ذلك بعض الوقت في المرة الأولى."}});
 /* =================== ÇOK DİLLİ ARAYÜZ =================== */
 (() => {
@@ -29573,6 +29594,12 @@ const GUIDE2 = [
     <li><i>📏</i><div><b>Okunabilirlik ölçümü</b><span>Yazının kaç metreden okunacağını gösterir.</span></div></li>
     <li><i>📄</i><div><b>B ve C kağıtları</b><span>Dosya adında gerçek ölçü yazar.</span></div></li>
     <li><i>🌍</i><div><b>7 dil</b><span>Arayüzü kendi dilinizde kullanın.</span></div></li>
+    <li><i>🔢</i><div><b>Numarayla eşleştirme</b><span>e-Okul listesindeki isimler fotoğraflara okul numarasıyla yerleşir.</span></div></li>
+    <li><i>🧩</i><div><b>Izgara şablonları</b><span>19 hazır tasarım, bölümler, logo ve yüz ortalama.</span></div></li>
+    <li><i>↩️</i><div><b>Geri al</b><span>Izgaradaki değişiklikleri Ctrl+Z ile geri alın.</span></div></li>
+    <li><i>☑️</i><div><b>Toplu seçim</b><span>Birden çok kişiyi seçip birlikte taşıyın ya da silin.</span></div></li>
+    <li><i>📑</i><div><b>Çok sayfalı PDF</b><span>Kalabalık listeleri birden çok sayfaya böler.</span></div></li>
+    <li><i>📦</i><div><b>Yeni dosya türleri</b><span>EPS açılır; PSD ve iPhone fotoğrafları internetsiz çalışır.</span></div></li>
   </ul>
   <div class="tipbox"><b>İpucu:</b> Temel adımlar için üstteki <b>Temel kullanım</b> bölümüne geçebilirsiniz.</div>` },
 
@@ -30086,7 +30113,7 @@ document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () =
 /* =================== FOTOĞRAF IZGARASI =================== */
 const GR_SIZES = [[1.4, "Büyük"], [1, "Normal"], [0.75, "Küçük"]];
 const GR_DEF = { cols: 0, ratio: 0.75, fit: "cover", gap: 6, rad: 8, cap: "band", bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", center: true,
-  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "",
+  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "", perPage: 0,
   groups: [{ id: "g1", name: "", size: 1 }] };
 const gr = Object.assign(JSON.parse(JSON.stringify(GR_DEF)), { items: [], logo: null, bgImg: null });
 try { const o = JSON.parse(localStorage.getItem("posterBuyutucu.grid")) || {}; delete o.items; Object.assign(gr, o); } catch(e) {}
@@ -30112,12 +30139,13 @@ let grSaveT = 0, grRestoring = false;
 function grSave(){
   try { localStorage.setItem("posterBuyutucu.grid", JSON.stringify(grSettings())); } catch(e) {}
   if (grRestoring) return;
+  grHistSched();
   clearTimeout(grSaveT); grSaveT = setTimeout(grPersist, 700);
 }
 async function grPersist(){
   try {
     const items = [];
-    for (const it of gr.items) items.push({ id: it.id, name: it.name, sub: it.sub, gid: it.gid, w: it.w, h: it.h, face: it.face || null, px: it.px, py: it.py, pz: it.pz, blob: await itemBlob(it) });
+    for (const it of gr.items) items.push({ id: it.id, name: it.name, sub: it.sub, gid: it.gid, no: it.no || "", w: it.w, h: it.h, face: it.face || null, px: it.px, py: it.py, pz: it.pz, blob: await itemBlob(it) });
     await grDbDo("readwrite", s => s.put({ v: 2, settings: grSettings(), logo: gr.logo, bgImg: gr.bgImg, items }, "cur"));
     $("gSaved").textContent = T("Kaydedildi ✓"); clearTimeout(grPersist.t); grPersist.t = setTimeout(() => $("gSaved").textContent = "", 2500);
   } catch(e) { console.warn("ızgara kaydedilemedi", e); }
@@ -30134,7 +30162,7 @@ async function grLoadData(d){
       if (s.blob instanceof Blob) { blob = s.blob; img = await loadBlobImg(blob); }
       else if (typeof s.img === "string" && s.img.startsWith("data:")) { blob = await (await fetch(s.img)).blob(); img = await loadBlobImg(blob); }
     } catch(e) { img = null; }
-    const it = { id: s.id || grId(), name: s.name || "", sub: s.sub || "", gid: s.gid, w: img ? img.width : 600, h: img ? img.height : 800, img, blob, face: s.face || null, px: s.px, py: s.py, pz: s.pz };
+    const it = { id: s.id || grId(), name: s.name || "", sub: s.sub || "", gid: s.gid, no: s.no || grNoOf(s.name), w: img ? img.width : 600, h: img ? img.height : 800, img, blob, face: s.face || null, px: s.px, py: s.py, pz: s.pz };
     if (!gr.groups.some(g => g.id === it.gid)) it.gid = gr.groups[0].id;
     it.thumb = grThumb(it); gr.items.push(it);
   }
@@ -30148,6 +30176,36 @@ async function grRestore(){
     else if (d) { if (d.logo) gr.logo = d.logo; if (d.bgImg) gr.bgImg = d.bgImg; await grLoadAssets(); }
   } catch(e) { grRestoring = false; }
 }
+
+/* ---------- geri al / yinele ---------- */
+const grHist = { list: [], idx: -1, t: 0, applying: false };
+const grImgTok = it => it.img ? (it.img._gv || (it.img._gv = ++grUid)) : 0;
+function grSig(){ return JSON.stringify([grSettings(), gr.logo ? gr.logo.length : 0, gr.bgImg ? gr.bgImg.length : 0, gr.items.map(it => [it.id, it.name, it.sub, it.gid, it.px, it.py, it.pz, grImgTok(it)])]); }
+function grSnap(){ return { sig: grSig(), settings: JSON.parse(JSON.stringify(grSettings())), logo: gr.logo, bgImg: gr.bgImg, items: gr.items.map(it => ({ ...it })) }; }
+function grHistReset(){ clearTimeout(grHist.t); grHist.list = [grSnap()]; grHist.idx = 0; grHistUI(); }
+function grHistSched(){ if (grHist.applying || grHist.idx < 0) return; clearTimeout(grHist.t); grHist.t = setTimeout(grHistPush, 350); }
+function grHistPush(){
+  clearTimeout(grHist.t); grHist.t = 0;
+  if (grHist.idx < 0) return;
+  const cur = grSnap(); if (cur.sig === grHist.list[grHist.idx].sig) return;
+  grHist.list = grHist.list.slice(0, grHist.idx + 1); grHist.list.push(cur);
+  if (grHist.list.length > 80) grHist.list.shift();
+  grHist.idx = grHist.list.length - 1; grHistUI();
+}
+async function grHistGo(d){
+  if (grHist.t) grHistPush();
+  const k = grHist.idx + d; if (k < 0 || k >= grHist.list.length) return;
+  grHist.idx = k; const S = grHist.list[k], live = new Map(gr.items.map(it => [it.id, it]));
+  grHist.applying = true;
+  try {
+    Object.assign(gr, JSON.parse(JSON.stringify(S.settings)));
+    const assets = gr.logo !== S.logo || gr.bgImg !== S.bgImg; gr.logo = S.logo; gr.bgImg = S.bgImg;
+    gr.items = S.items.map(o => { const l = live.get(o.id); return { ...o, face: l && l.face !== undefined ? l.face : o.face }; });
+    if (assets) await grLoadAssets();
+    grSel.clear(); grSync(); grTplUI(); grGroupsUI(); grList(); grDraw(); grSave();
+  } finally { grHist.applying = false; grHistUI(); }
+}
+function grHistUI(){ const u = $("gUndo"), r = $("gRedo"); if (u) u.disabled = grHist.idx <= 0; if (r) r.disabled = grHist.idx < 0 || grHist.idx >= grHist.list.length - 1; }
 
 /* ---------- logo ve arka plan resmi ---------- */
 const grAsset = { logo: null, bg: null };
@@ -30380,6 +30438,7 @@ function grDraw(){
   const cv = $("gCanvas"), Lg = grLayout(600, true);
   $("gColsV").textContent = gr.cols ? gr.cols : (Lg ? `Otomatik (${Lg.cols})` : "Otomatik");
   $("gGapV").textContent = gr.gap + "%"; $("gRadV").textContent = gr.rad + "%"; $("gVeilV").textContent = gr.veil + "%";
+  $("gPerV").textContent = gr.perPage ? `${gr.perPage} kişi` : "Hepsi tek sayfada";
   if (!Lg) { cv.width = 600; cv.height = 400; cv.style.width = cv.style.height = ""; const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 600, 400); x.fillStyle = "#9aa0aa"; x.font = "600 20px Arial"; x.textAlign = "center"; x.fillText(T("Fotoğraf ekleyin"), 300, 200); $("gInfo").textContent = ""; $("gUse").disabled = $("gPng").disabled = $("gPdf").disabled = true; grView.hits = []; return; }
   const box = cv.parentElement.getBoundingClientRect(), maxW = Math.max(200, box.width - 28), maxH = Math.max(150, box.height - 76);
   const k = Math.min(maxW / Lg.W, maxH / Lg.H), dpr = Math.min(2, devicePixelRatio || 1);
@@ -30388,7 +30447,8 @@ function grDraw(){
   const x = cv.getContext("2d"); x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
   grView.k = k; grView.hits = []; grRender(x, Lg, grView.hits);
   const F = grFull(), nPh = gr.items.filter(it => !it.img).length;
-  $("gInfo").textContent = `${Lg.n} kişi · ${F.W} × ${F.H} piksel` + (nPh ? ` · ${nPh} fotoğrafsız` : "");
+  const nPg = gr.perPage && Lg.n > gr.perPage ? Math.ceil(Lg.n / gr.perPage) : 1;
+  $("gInfo").textContent = `${Lg.n} kişi · ${F.W} × ${F.H} piksel` + (nPh ? ` · ${nPh} fotoğrafsız` : "") + (nPg > 1 ? ` · PDF ${nPg} sayfa` : "");
   $("gUse").disabled = $("gPng").disabled = $("gPdf").disabled = false;
   $("gHint").classList.toggle("hidden", gr.fit !== "cover" || !gr.items.some(it => it.img));
 }
@@ -30397,12 +30457,23 @@ function grCanvas(){ const { Lg, W, H } = grFull(), c = mk(W, H), x = c.getConte
 
 /* ---------- kişi listesi ---------- */
 const grEsc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const grSel = new Set(); let grSelMode = false, grSelLast = -1;
+function grSelBar(){
+  const bar = $("gSelBar"); if (!bar) return;
+  [...grSel].forEach(id => { if (!gr.items.some(it => it.id === id)) grSel.delete(id); });
+  bar.classList.toggle("hidden", !grSelMode && !grSel.size);
+  $("gSelN").textContent = grSel.size ? `${grSel.size} kişi seçili` : "Kişilere dokunarak seçin";
+  const mv = $("gSelMove"); mv.classList.toggle("hidden", gr.groups.length < 2);
+  mv.innerHTML = `<option value="">Bölüme taşı…</option>` + gr.groups.map((g, k) => `<option value="${g.id}">${grEsc(grGroupName(g, k))}</option>`).join("");
+  $("gSelDel").disabled = mv.disabled = !grSel.size;
+  $("gSel").classList.toggle("on", grSelMode);
+}
 const grGroupName = (g, k) => (g.name || "").trim() || `${k + 1}. bölüm`;
 function grList(){
-  const el = $("gList");
+  const el = $("gList"); grSelBar();
   if (!gr.items.length && gr.groups.length < 2) { el.innerHTML = `<div class="gempty">Fotoğrafları seçin ya da buraya sürükleyin. İsimler dosya adından alınır, değiştirebilirsiniz.</div>`; return; }
   const multi = gr.groups.length > 1, opts = gr.groups.map((g, k) => [g.id, grGroupName(g, k)]);
-  const row = (it, i) => `<div class="gitem" data-row="${i}"><span class="ghandle" data-h="${i}" title="Sürükleyerek sırasını değiştirin" aria-label="Taşı">⋮⋮</span>`
+  const row = (it, i) => `<div class="gitem${grSel.has(it.id) ? " sel" : ""}" data-row="${i}">` + (grSelMode ? `<span class="gchk"><input type="checkbox" data-sel="${i}"${grSel.has(it.id) ? " checked" : ""} aria-label="Seç"></span>` : `<span class="ghandle" data-h="${i}" title="Sürükleyerek sırasını değiştirin" aria-label="Taşı">⋮⋮</span>`)
       + `<button type="button" class="gthumb${it.img ? "" : " ph"}" data-ph="${i}" title="${it.img ? "Fotoğrafı değiştir" : "Fotoğraf ekle"}"><img src="${it.thumb}" alt=""></button>`
       + `<span class="gnm"><input type="text" value="${grEsc(it.name)}" data-i="${i}" aria-label="İsim" placeholder="İsim">`
       + `<span class="gsubrow"><input type="text" class="gsub" value="${grEsc(it.sub)}" data-j="${i}" aria-label="Görev / sınıf" placeholder="Görev / sınıf (isteğe bağlı)">`
@@ -30428,9 +30499,12 @@ async function grItemFrom(f, gid){
   const k = Math.min(1, 1400 / Math.max(iw, ih));
   const c = k < 1 ? downscale(im, Math.round(iw * k), Math.round(ih * k)) : (im.getContext ? im : (() => { const q = mk(iw, ih); q.getContext("2d").drawImage(im, 0, 0); return q; })());
   const name = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
-  const it = { id: grId(), img: c, w: c.width, h: c.height, name, sub: "", gid: gid || grTargetGroup(), face: null };
+  const it = { id: grId(), img: c, w: c.width, h: c.height, name, sub: "", gid: gid || grTargetGroup(), face: null, no: grNoOf(name) };
   it.thumb = thumbOf(c); return it;
 }
+/* dosya adındaki okul numarası (en uzun rakam dizisi) */
+function grNoOf(s){ const m = String(s || "").match(/\d+/g); if (!m) return ""; return m.sort((a, b) => b.length - a.length)[0]; }
+const grNoKey = n => String(n || "").replace(/^0+(?=\d)/, "");
 /* yeni kişiler: en kalabalık bölüme (boşsa ilk bölüme) */
 const grTargetGroup = () => {
   if (gr.defGid && gr.groups.some(g => g.id === gr.defGid)) return gr.defGid;
@@ -30448,7 +30522,7 @@ async function grAdd(files){
     try {
       /* aynı isimde fotoğrafsız kişi varsa fotoğrafı ona ver */
       const it = await grItemFrom(f);
-      const key = it.name.toLocaleLowerCase("tr"), ph = gr.items.find(q => !q.img && q.name.trim().toLocaleLowerCase("tr") === key && key);
+      const key = it.name.toLocaleLowerCase("tr"), nk = grNoKey(it.no), ph = gr.items.find(q => !q.img && ((key && q.name.trim().toLocaleLowerCase("tr") === key) || (nk && grNoKey(q.no) === nk)));
       if (ph) Object.assign(ph, { img: it.img, w: it.w, h: it.h, thumb: it.thumb, blob: null, face: null }), fresh.push(ph);
       else { gr.items.push(it); fresh.push(it); }
     } catch(e) { toast(/^Bu /.test(e.message) || e.message === NETMSG ? `${f.name}: ${e.message}` : `${f.name} açılamadı.`, 6000); }
@@ -30462,31 +30536,69 @@ async function grReplace(i, f){
   const it = gr.items[i]; if (!it) return;
   try {
     const n = await grItemFrom(f, it.gid);
-    Object.assign(it, { img: n.img, w: n.w, h: n.h, thumb: n.thumb, blob: null, face: null, px: undefined, py: undefined, pz: undefined });
+    Object.assign(it, { img: n.img, w: n.w, h: n.h, thumb: n.thumb, blob: null, face: null, px: undefined, py: undefined, pz: undefined }); if (n.no && !it.no) it.no = n.no;
     if (!it.name.trim()) it.name = n.name;
     grList(); grDraw(); await grFace(it); grDraw(); grSave();
   } catch(e) { toast(/^Bu /.test(e.message) ? e.message : `${f.name} açılamadı.`, 6000); }
 }
 
 /* ---------- isim listesi ---------- */
+const isClassish = x => /^\d+\s*[-\/.]?\s*[A-Za-zÇĞİÖŞÜçğıöşü]{1,2}$/.test(x) || /sınıf|şube/i.test(x);
 function parseNames(txt){
-  return txt.split(/\r?\n/).map(l => l.replace(/ /g, " ")).filter(l => l.trim()).map(l => {
-    const p = l.includes("\t") ? l.split("\t") : l.split(/\s*;\s*/);
-    const cells = p.map(s => s.trim()).filter(Boolean);
-    if (cells.length > 1 && /^\d+$/.test(cells[0])) cells.shift();      /* sıra numarası sütunu */
-    return { name: (cells[0] || "").replace(/^\d+[.)]\s*/, ""), sub: cells.slice(1).join(" ") };
+  return txt.split(/\r?\n/).map(l => l.replace(/\u00a0/g, " ")).filter(l => l.trim()).map(l => {
+    let cells = (l.includes("\t") ? l.split("\t") : l.split(/\s*;\s*/)).map(c => c.trim()).filter(Boolean);
+    if (cells.length === 1) { const m = cells[0].match(/^(\d+)[.)]?\s+(.+)$/); if (m) cells = [m[1], m[2]]; }
+    const nums = []; while (cells.length > 1 && /^\d+[.)]?$/.test(cells[0])) nums.push(cells.shift().replace(/[.)]$/, ""));
+    const no = nums.length >= 2 ? nums[1] : (nums[0] || "");
+    const t = cells; let name = t.shift() || "";
+    if (t.length && !/\d/.test(t[0]) && !/\s/.test(t[0]) && !isClassish(t[0]) && (t[0] === t[0].toLocaleUpperCase("tr") || t.length >= 2)) name += " " + t.shift();
+    name = name.replace(/^\d+[.)]\s*/, "");
+    if ($("gNamesCase") && $("gNamesCase").checked) name = name.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr") + w.slice(1).toLocaleLowerCase("tr") : w).join(" ");
+    return { no, name, sub: t.join(" ") };
   }).filter(r => r.name);
 }
+/* numarayla mı, sırayla mı? listedeki numaraların yarısı fotoğraflarla eşleşiyorsa numarayla */
+function grNamePlan(rows){
+  const byNo = new Map(); gr.items.forEach(it => { const k = grNoKey(it.no); if (k && !byNo.has(k)) byNo.set(k, it); });
+  const withNo = rows.filter(r => r.no), hits = withNo.filter(r => byNo.has(grNoKey(r.no)));
+  const useNo = hits.length > 0 && hits.length >= Math.ceil(withNo.length * 0.5);
+  return { useNo, byNo, hits: hits.length, miss: useNo ? rows.length - hits.length : 0, orphan: useNo ? gr.items.filter(it => !rows.some(r => r.no && grNoKey(r.no) === grNoKey(it.no))).length : 0 };
+}
 function grNamesInfo(){
-  const rows = parseNames($("gNamesTxt").value), n = gr.items.length, extra = Math.max(0, rows.length - n);
-  $("gNamesInfo").textContent = !rows.length ? "" : `${rows.length} isim bulundu. ${Math.min(rows.length, n)} kişiye sırayla yazılacak` + (extra ? (($("gNamesBlank").checked) ? `, ${extra} fotoğrafsız kutu eklenecek.` : `, ${extra} isim dışarıda kalacak.`) : ".");
+  const rows = parseNames($("gNamesTxt").value), el = $("gNamesInfo"), blank = $("gNamesBlank").checked;
+  if (!rows.length) { el.innerHTML = ""; return; }
+  const P = grNamePlan(rows), out = [];
+  if (P.useNo) {
+    out.push(`Okul numarasıyla eşleştirilecek: ${P.hits} kişi.`);
+    if (P.miss) out.push(blank ? `${P.miss} isim için fotoğrafsız kutu eklenecek.` : `${P.miss} isim dışarıda kalacak.`);
+    if (P.orphan) out.push(`${P.orphan} fotoğrafın listede karşılığı yok.`);
+    out.push("Kişiler listedeki sıraya dizilecek.");
+  } else {
+    const n = gr.items.length, extra = Math.max(0, rows.length - n);
+    out.push(`${rows.length} isim bulundu. ${Math.min(rows.length, n)} kişiye sırayla yazılacak` + (extra ? (blank ? `, ${extra} fotoğrafsız kutu eklenecek.` : `, ${extra} isim dışarıda kalacak.`) : "."));
+  }
+  el.innerHTML = out.map(t => `<span class="gns">${grEsc(t)}</span>`).join(" ");
 }
 function grNamesOpen(txt){ $("gNamesTxt").value = txt || ""; grNamesInfo(); $("gNamesM").classList.remove("hidden"); setTimeout(() => $("gNamesTxt").focus(), 50); }
 function grNamesApply(){
   const rows = parseNames($("gNamesTxt").value); if (!rows.length) { $("gNamesM").classList.add("hidden"); return; }
+  const blank = $("gNamesBlank").checked, P = grNamePlan(rows);
+  const mkBlank = r => { const it = { id: grId(), img: null, w: 600, h: 800, name: r.name, sub: r.sub, gid: grTargetGroup(), no: r.no }; it.thumb = grThumb(it); return it; };
+  if (P.useNo) {
+    const ordered = [], used = new Set();
+    for (const r of rows) {
+      const it = r.no && P.byNo.get(grNoKey(r.no));
+      if (it && !used.has(it)) { it.name = r.name; if (r.sub) it.sub = r.sub; if (!it.img) it.thumb = grThumb(it); used.add(it); ordered.push(it); }
+      else if (blank) ordered.push(mkBlank(r));
+    }
+    gr.items = [...ordered, ...gr.items.filter(it => !used.has(it))];
+    $("gNamesM").classList.add("hidden"); grAll();
+    toast(T(`${P.hits} kişi okul numarasıyla eşleştirildi.`), 4500);
+    return;
+  }
   rows.forEach((r, k) => {
-    if (k < gr.items.length) { gr.items[k].name = r.name; if (r.sub) gr.items[k].sub = r.sub; if (!gr.items[k].img) gr.items[k].thumb = grThumb(gr.items[k]); }
-    else if ($("gNamesBlank").checked) { const it = { id: grId(), img: null, w: 600, h: 800, name: r.name, sub: r.sub, gid: grTargetGroup() }; it.thumb = grThumb(it); gr.items.push(it); }
+    if (k < gr.items.length) { gr.items[k].name = r.name; if (r.sub) gr.items[k].sub = r.sub; if (r.no && !gr.items[k].no) gr.items[k].no = r.no; if (!gr.items[k].img) gr.items[k].thumb = grThumb(gr.items[k]); }
+    else if (blank) gr.items.push(mkBlank(r));
   });
   $("gNamesM").classList.add("hidden"); grAll();
   toast(T("İsimler yerleştirildi. Fotoğrafsız kişilerin kutusuna dokunarak fotoğraf ekleyebilirsiniz."), 4500);
@@ -30565,12 +30677,13 @@ function grSync(){
   on("#gFit", gr.fit); on("#gCap", gr.cap); on("#gFrame", gr.frame); on("#gPat", gr.pat); on("#gLogoPos", gr.logoPos);
   $("gCols").value = gr.cols; $("gGap").value = gr.gap; $("gRad").value = gr.rad; $("gBg").value = gr.bg; $("gTxt").value = gr.txt; $("gBand").value = gr.band;
   $("gPatCol").value = gr.patCol; $("gCenter").checked = gr.center; $("gFace").checked = gr.face; $("grTitle").value = gr.title; $("grSubtitle").value = gr.subtitle; $("grFooter").value = gr.footer;
-  $("gVeil").value = gr.veil; $("gPaper").value = gr.paper;
+  $("gVeil").value = gr.veil; $("gPaper").value = gr.paper; $("gPer").value = gr.perPage || 0;
   $("gLogoPos").classList.toggle("hidden", !gr.logo); $("gLogoRm").disabled = !gr.logo; $("gBgImgRm").disabled = !gr.bgImg; $("gVeilBox").classList.toggle("hidden", !gr.bgImg);
 }
 async function grOpen(){
   $("gridM").classList.remove("hidden"); grSync(); grTplUI(); grGroupsUI(); grList(); requestAnimationFrame(grDraw);
   await grRestore(); grSync(); grTplUI(); grGroupsUI(); grOrder(); grList(); grDraw();
+  if (grHist.idx < 0) grHistReset();
 }
 document.querySelectorAll(".gridopen").forEach(b => b.addEventListener("click", grOpen));
 $("grClose").addEventListener("click", () => $("gridM").classList.add("hidden"));
@@ -30592,6 +30705,7 @@ $("gSort").addEventListener("click", () => {
 $("gNames").addEventListener("click", () => grNamesOpen(""));
 $("gNamesTxt").addEventListener("input", grNamesInfo);
 $("gNamesBlank").addEventListener("change", grNamesInfo);
+$("gNamesCase").addEventListener("change", grNamesInfo);
 $("gNamesOk").addEventListener("click", grNamesApply);
 ["gNamesX", "gNamesCancel"].forEach(id => $(id).addEventListener("click", () => $("gNamesM").classList.add("hidden")));
 $("gNamesM").addEventListener("click", e => { if (e.target.id === "gNamesM") $("gNamesM").classList.add("hidden"); });
@@ -30613,10 +30727,35 @@ $("gList").addEventListener("paste", e => {        /* bir isim kutusuna çok sat
   if (e.target.dataset.i != null && t.split(/\r?\n/).filter(s => s.trim()).length > 1) { e.preventDefault(); grNamesOpen(t); }
 });
 let grPick = -1;
+function grSelToggle(i, range){
+  const it = gr.items[i]; if (!it) return;
+  if (range && grSelLast >= 0) { const [a, b] = [Math.min(grSelLast, i), Math.max(grSelLast, i)]; for (let k = a; k <= b; k++) grSel.add(gr.items[k].id); }
+  else if (grSel.has(it.id)) grSel.delete(it.id); else grSel.add(it.id);
+  grSelLast = i; grSelMode = true; grList();
+}
 $("gList").addEventListener("click", e => {
+  const rowEl = e.target.closest(".gitem");
+  const mod = e.ctrlKey || e.metaKey || e.shiftKey;
+  if (rowEl && (mod || grSelMode) && !e.target.closest("select,input[type=text],[data-rm]")) {
+    if (e.target.dataset.sel != null) { e.preventDefault(); grSelToggle(+e.target.dataset.sel, e.shiftKey); return; }
+    if (grSelMode || e.ctrlKey || e.metaKey || e.shiftKey) { grSelToggle(+rowEl.dataset.row, e.shiftKey); return; }
+  }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.ph != null) { grPick = +b.dataset.ph; $("gOne").click(); return; }
   if (b.dataset.rm != null) { gr.items.splice(+b.dataset.rm, 1); grAll(); }
+});
+$("gSel").addEventListener("click", () => { grSelMode = !grSelMode; if (!grSelMode) grSel.clear(); grList(); });
+$("gSelAll").addEventListener("click", () => { const all = gr.items.every(it => grSel.has(it.id)); grSel.clear(); if (!all) gr.items.forEach(it => grSel.add(it.id)); grSelMode = true; grList(); });
+$("gSelX").addEventListener("click", () => { grSel.clear(); grSelMode = false; grList(); });
+$("gSelMove").addEventListener("change", e => {
+  const gid = e.target.value; if (!gid || !grSel.size) return;
+  gr.items.forEach(it => { if (grSel.has(it.id)) it.gid = gid; });
+  const n = grSel.size; grSel.clear(); grSelMode = false; grAll(); toast(T(`${n} kişi taşındı.`), 2500);
+});
+$("gSelDel").addEventListener("click", () => {
+  if (!grSel.size) return; const n = grSel.size;
+  gr.items = gr.items.filter(it => !grSel.has(it.id)); grSel.clear(); grSelMode = false; grAll();
+  toast(T(`${n} kişi kaldırıldı. Ctrl+Z ile geri alabilirsiniz.`), 3500);
 });
 $("gOne").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f && grPick >= 0) grReplace(grPick, f); });
 
@@ -30625,6 +30764,7 @@ $("gOne").addEventListener("change", e => { const f = e.target.files[0]; e.targe
   const L = $("gList"); let drag = null;
   L.addEventListener("pointerdown", e => {
     const h = e.target.closest(".ghandle"); if (!h) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;            /* seçim tıklaması: sürükleme yok */
     e.preventDefault(); drag = { i: +h.dataset.h, id: e.pointerId }; L.setPointerCapture(e.pointerId);
     L.querySelector(`.gitem[data-row="${drag.i}"]`)?.classList.add("dragging");
   });
@@ -30712,6 +30852,7 @@ for (const [id, k, num] of [["gCols", "cols", 1], ["gGap", "gap", 1], ["gRad", "
 $("gCenter").addEventListener("change", e => grSet("center", e.target.checked));
 $("gFace").addEventListener("change", e => grSet("face", e.target.checked));
 $("gPaper").addEventListener("change", e => { gr.paper = e.target.value; grSave(); });
+$("gPer").addEventListener("input", e => { gr.perPage = +e.target.value; grSave(); grDraw(); });
 $("gTpls").addEventListener("click", e => { const b = e.target.closest("[data-tpl]"); if (b) grApplyTpl(b.dataset.tpl); });
 $("gLogo").addEventListener("click", () => $("gLogoFile").click());
 $("gLogoFile").addEventListener("change", async e => {
@@ -30735,7 +30876,7 @@ $("gProjSave").addEventListener("click", async () => {
   const btn = $("gProjSave"); btn.disabled = true;
   try {
     const items = [];
-    for (const it of gr.items) { const b = await itemBlob(it); items.push({ name: it.name, sub: it.sub, gid: it.gid, face: it.face || null, px: it.px, py: it.py, pz: it.pz, img: b ? await blobToDataUrl(b) : null }); }
+    for (const it of gr.items) { const b = await itemBlob(it); items.push({ name: it.name, sub: it.sub, gid: it.gid, no: it.no || "", face: it.face || null, px: it.px, py: it.py, pz: it.pz, img: b ? await blobToDataUrl(b) : null }); }
     const data = { app: "Poster Büyütücü", kind: "izgara", v: 2, settings: grSettings(), logo: gr.logo, bgImg: gr.bgImg, items };
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
     a.download = (gr.title.trim() ? slug(gr.title) : "fotograf-izgarasi") + ".izgara"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
@@ -30758,24 +30899,55 @@ $("gClear").addEventListener("click", () => {
 });
 
 addEventListener("resize", () => { if (grIsOpen()) grDraw(); });
+$("gUndo").addEventListener("click", () => grHistGo(-1));
+$("gRedo").addEventListener("click", () => grHistGo(1));
+addEventListener("keydown", e => {
+  if (!grIsOpen() || !$("gNamesM").classList.contains("hidden")) return;
+  const t = e.target; if (t && (t.tagName === "INPUT" && t.type === "text" || t.tagName === "TEXTAREA")) return;
+  if (!(e.ctrlKey || e.metaKey)) { if (e.key === "Escape" && grSel.size) { grSel.clear(); grSelMode = false; grList(); } return; }
+  const k = e.key.toLowerCase();
+  if (k === "z" && !e.shiftKey) { e.preventDefault(); grHistGo(-1); }
+  else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); grHistGo(1); }
+  else if (k === "a" && gr.items.length) { e.preventDefault(); grSelMode = true; gr.items.forEach(it => grSel.add(it.id)); grList(); }
+});
 $("gPng").addEventListener("click", () => {
   if (!gr.items.length) return;
   grCanvas().toBlob(bl => { const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = (gr.title.trim() ? slug(gr.title) : "fotograf-izgarasi") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, "image/png");
 });
+/* PDF sayfaları: sayfa başına kişi sınırı varsa her sayfa aynı ölçekte, başlık her sayfada */
+function grPdfPages(){
+  const all = gr.items, per = gr.perPage || 0;
+  if (!per || all.length <= per) return [grCanvas()];
+  const chunks = []; for (let k = 0; k < all.length; k += per) chunks.push(all.slice(k, k + per));
+  const keepCols = gr.cols, keepItems = gr.items, out = [];
+  try {
+    gr.items = chunks[0]; const L0 = grLayout(600); gr.cols = keepCols || L0.cols;
+    const { Lg } = grFull(), cw = Lg.cellW;
+    for (const ch of chunks) { gr.items = ch; const L = grLayout(cw), c = mk(L.W, L.H); grRender(c.getContext("2d"), L); out.push(c); }
+  } finally { gr.items = keepItems; gr.cols = keepCols; }
+  return out;
+}
 $("gPdf").addEventListener("click", async () => {
   if (!gr.items.length) return;
   const btn = $("gPdf"); btn.disabled = true;
   try {
     if (!window.jspdf) { try { await loadScript(CDN.jspdf); } catch(e) { throw new Error(NETMSG); } }
-    const c = grCanvas(), [a, b] = gr.paper === "a3" ? [297, 420] : [210, 297], land = c.width > c.height, pw = land ? b : a, ph = land ? a : b, m = 10;
-    const k = Math.min((pw - 2*m) / c.width, (ph - 2*m) / c.height), w = c.width * k, h = c.height * k;
-    const bg = mk(c.width, c.height), bx = bg.getContext("2d"); bx.fillStyle = "#fff"; bx.fillRect(0, 0, bg.width, bg.height); bx.drawImage(c, 0, 0);
+    const pages = grPdfPages(), c0 = pages[0], [a, b] = gr.paper === "a3" ? [297, 420] : [210, 297];
+    const land = c0.width > c0.height, pw = land ? b : a, ph = land ? a : b, m = 10, multi = pages.length > 1;
+    const k = Math.min((pw - 2*m) / c0.width, (ph - 2*m - (multi ? 6 : 0)) / c0.height);
     const pdf = new window.jspdf.jsPDF({ orientation: land ? "l" : "p", unit: "mm", format: [pw, ph], compress: true });
-    pdf.addImage(bg.toDataURL("image/jpeg", 0.93), "JPEG", (pw - w) / 2, (ph - h) / 2, w, h, undefined, "FAST");
+    pages.forEach((c, n) => {
+      if (n) pdf.addPage([pw, ph], land ? "l" : "p");
+      const bg = mk(c.width, c.height), bx = bg.getContext("2d"); bx.fillStyle = "#fff"; bx.fillRect(0, 0, bg.width, bg.height); bx.drawImage(c, 0, 0);
+      const w = c.width * k, h = c.height * k, y = multi ? m : (ph - h) / 2;
+      pdf.addImage(bg.toDataURL("image/jpeg", 0.93), "JPEG", (pw - w) / 2, y, w, h, undefined, "FAST");
+      if (multi) { pdf.setFontSize(9); pdf.setTextColor(120); pdf.text(`${n + 1} / ${pages.length}`, pw / 2, ph - 6, { align: "center" }); }
+    });
     const url = URL.createObjectURL(pdf.output("blob")), el = document.createElement("a");
     el.href = url; el.download = (gr.title.trim() ? slug(gr.title) : "fotograf-izgarasi") + "_" + gr.paper.toUpperCase() + ".pdf";
     if (COARSE) window.open(url, "_blank"); else el.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch(e) { toast(e.message === NETMSG ? NETMSG : T("PDF oluşturulamadı."), 4000); }
+    if (multi) toast(T(`PDF ${pages.length} sayfa olarak hazırlandı.`), 3000);
+  } catch(e) { console.error(e); toast(e.message === NETMSG ? NETMSG : T("PDF oluşturulamadı."), 4000); }
   finally { btn.disabled = false; }
 });
 $("gUse").addEventListener("click", () => {
