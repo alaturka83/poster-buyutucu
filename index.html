@@ -567,7 +567,8 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
   #gfProps input,#gfProps textarea,#gfProps select{font-size:16px!important}
 }
 .gzoomfit{position:absolute;top:8px;right:8px;z-index:5;border:0;border-radius:999px;background:rgba(29,36,51,.85);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:7px 12px}
-.gprev.gzoom{display:block!important;overflow:auto!important}.gprev.gzoom canvas{display:block;margin:8px auto}
+.gprev.gzoom{display:block!important;overflow:auto!important}.gprev.gpanning,.gprev.gpanning canvas{cursor:grabbing!important}
+.gzoomfit{position:sticky!important;float:right;margin:8px 8px -40px 0}.gprev.gzoom canvas{display:block;margin:8px auto}
 @media (max-width:760px){#gridM .gside{padding-bottom:90px!important}}
 
 .gfstabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:0 12px 10px;padding:4px;background:#eef2f6;border-radius:12px}
@@ -617,6 +618,36 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 .gchk2{display:flex;flex-wrap:wrap;gap:2px 14px}
 .gchk2 .check{padding:2px 0;font-size:12px;white-space:nowrap;min-width:0}
 .gchk2 .check.hidden{display:none}
+
+/* ---- Seçili öğe paneli: sıkı düzen ---- */
+#gfProps .gvrow{font-size:12.5px}
+#gfProps .gvrow>span{min-width:0}
+#gfProps .gicons{display:flex;gap:4px;margin-left:auto}
+#gfProps .gicons button,#gfProps .gfalign button{width:34px;height:32px;border:1.5px solid #e3e8ef;border-radius:9px;background:linear-gradient(#fff,#f8fafc);font-size:15px;color:#3a4558;cursor:pointer;padding:0}
+#gfProps .gicons button:hover,#gfProps .gfalign button:hover{border-color:#c5d0de;background:#fff}
+#gfProps .gfalign{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:-4px}
+#gfProps .gfalign button{width:auto}
+#gfProps .gfwho{display:flex;align-items:center;gap:8px;padding:4px 2px}
+#gfProps .gfwho img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+#gfProps .lab{font-size:12.5px;margin-bottom:4px}
+#gfProps .gbtns .btn2{min-height:34px;font-size:12.5px}
+#gfProps .crow label{font-size:12px}
+#gfProps #gfFrame button,#gfProps #gfFlt button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px!important;padding:5px 2px 4px!important;font-size:10.5px!important}
+#gfProps #gfFrame button::before,#gfProps #gfFlt button::before{content:"";display:block;width:24px;height:16px;border-radius:3px;flex:0 0 auto}
+#gfProps #gfFrame [data-v=""]::before{background:linear-gradient(135deg,#c3cedc 50%,#e3e8ef 50%);border:1.5px dashed #9aa7b8}
+#gfProps #gfFrame [data-v=plain]::before{background:#c3cedc}
+#gfProps #gfFrame [data-v=card]::before{background:linear-gradient(#c3cedc,#c3cedc) 3px 2px/18px 9px no-repeat,#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#gfProps #gfFrame [data-v=polaroid]::before{background:linear-gradient(#c3cedc,#c3cedc) 2px 2px/20px 9px no-repeat,#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transform:rotate(-4deg)}
+#gfProps #gfFrame [data-v=circle]::before{width:16px;border-radius:50%;background:#c3cedc;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--acc)}
+#gfProps #gfFrame [data-v=border]::before{background:#c3cedc;box-shadow:inset 0 0 0 2.5px #3d6fd1}
+#gfProps #gfFlt{grid-template-columns:repeat(3,1fr)!important}
+#gfProps #gfFlt button::before{background:linear-gradient(135deg,#f4a261,#2a9d8f 55%,#1f5fbf)}
+#gfProps #gfFlt [data-v=bw]::before{filter:grayscale(1)}
+#gfProps #gfFlt [data-v=sepia]::before{filter:sepia(1)}
+#gfProps #gfFlt [data-v=vivid]::before{filter:saturate(2.2) contrast(1.1)}
+#gfProps #gfFlt [data-v=fade]::before{filter:saturate(.45) brightness(1.15) contrast(.8)}
+#gfProps .gfgrp>summary{padding:8px 11px;font-size:12.5px}
+#gfProps .gfgb{padding:9px 11px;gap:9px}
 /* ---- ızgara: geniş ekranda iki sütunlu sol menü ---- */
 .gridbox{max-width:min(98vw,1800px)!important;height:min(95vh,1040px)}
 .gside{overflow-x:hidden}
@@ -26973,6 +27004,7 @@ Object.assign(window.I18N_DICT, {"Ana renk": {"en": "Main colour", "es": "Color 
 Object.assign(window.I18N_DICT, {"Çerçeve ve isim": {"en": "Frame and name", "es": "Marco y nombre", "fr": "Cadre et nom", "it": "Cornice e nome", "de": "Rahmen und Name", "ar": "الإطار والاسم"}, "Renk ve filtre": {"en": "Colour and filter", "es": "Color y filtro", "fr": "Couleur et filtre", "it": "Colore e filtro", "de": "Farbe und Filter", "ar": "اللون والمرشح"}, "Boyut, döndürme ve efekt": {"en": "Size, rotation and effects", "es": "Tamaño, giro y efectos", "fr": "Taille, rotation et effets", "it": "Dimensione, rotazione ed effetti", "de": "Größe, Drehung und Effekte", "ar": "الحجم والتدوير والتأثيرات"}, "Hizala ve katman": {"en": "Align and layer", "es": "Alinear y capa", "fr": "Aligner et calque", "it": "Allinea e livello", "de": "Ausrichten und Ebene", "ar": "المحاذاة والطبقة"}});
 Object.assign(window.I18N_DICT, {"Sayfa başına kişi": {"en": "People per page", "es": "Personas por página", "fr": "Personnes par page", "it": "Persone per pagina", "de": "Personen pro Seite", "ar": "أشخاص لكل صفحة"}, "Fotoğraf kutuya": {"en": "Photo in box", "es": "Foto en el marco", "fr": "Photo dans le cadre", "it": "Foto nel riquadro", "de": "Foto im Rahmen", "ar": "الصورة في الإطار"}, "Doldur": {"en": "Fill", "es": "Rellenar", "fr": "Remplir", "it": "Riempi", "de": "Füllen", "ar": "ملء"}, "Yüzleri ortala": {"en": "Centre faces", "es": "Centrar caras", "fr": "Centrer les visages", "it": "Centra i volti", "de": "Gesichter zentrieren", "ar": "توسيط الوجوه"}, "<span>Yüzleri ortala</span>": {"en": "<span>Centre faces</span>", "es": "<span>Centrar caras</span>", "fr": "<span>Centrer les visages</span>", "it": "<span>Centra i volti</span>", "de": "<span>Gesichter zentrieren</span>", "ar": "<span>توسيط الوجوه</span>"}, "Fotoğraflar düzenli satır ve sütunlara dizilir": {"en": "Photos are arranged in rows and columns", "es": "Las fotos se ordenan en filas y columnas", "fr": "Les photos sont rangées en lignes et colonnes", "it": "Le foto sono disposte in righe e colonne", "de": "Fotos werden in Reihen und Spalten angeordnet", "ar": "تُرتب الصور في صفوف وأعمدة"}, "Fotoğrafları istediğiniz yere taşır, döndürür, büyütür ve kırparsınız": {"en": "Move, rotate, resize and crop photos freely", "es": "Mueve, gira, amplía y recorta las fotos libremente", "fr": "Déplacez, tournez, agrandissez et recadrez librement", "it": "Sposta, ruota, ingrandisci e ritaglia liberamente", "de": "Fotos frei verschieben, drehen, skalieren und zuschneiden", "ar": "انقل الصور ودوّرها وكبّرها واقتصّها بحرية"}, "Kutuyu doldur (kenarlar kırpılabilir)": {"en": "Fill the box (edges may be cropped)", "es": "Rellenar (los bordes pueden recortarse)", "fr": "Remplir (les bords peuvent être rognés)", "it": "Riempi (i bordi possono essere tagliati)", "de": "Füllen (Ränder können beschnitten werden)", "ar": "ملء الإطار (قد تُقص الحواف)"}, "Fotoğrafın tamamı görünsün": {"en": "Show the whole photo", "es": "Mostrar la foto completa", "fr": "Afficher toute la photo", "it": "Mostra tutta la foto", "de": "Ganzes Foto zeigen", "ar": "إظهار الصورة كاملة"}});
 Object.assign(window.I18N_DICT, {"Sığdır": {"en": "Fit", "es": "Ajustar", "fr": "Ajuster", "it": "Adatta", "de": "Einpassen", "ar": "ملاءمة"}});
+Object.assign(window.I18N_DICT, {"Çevir": {"en": "Flip", "es": "Voltear", "fr": "Retourner", "it": "Capovolgi", "de": "Spiegeln", "ar": "قلب"}, "Sola 90°": {"en": "90° left", "es": "90° izquierda", "fr": "90° à gauche", "it": "90° a sinistra", "de": "90° links", "ar": "90° يسارًا"}, "Sağa 90°": {"en": "90° right", "es": "90° derecha", "fr": "90° à droite", "it": "90° a destra", "de": "90° rechts", "ar": "90° يمينًا"}, "<span>Gölge</span>": {"en": "<span>Shadow</span>", "es": "<span>Sombra</span>", "fr": "<span>Ombre</span>", "it": "<span>Ombra</span>", "de": "<span>Schatten</span>", "ar": "<span>ظل</span>"}, "<span>Yansıma</span>": {"en": "<span>Reflection</span>", "es": "<span>Reflejo</span>", "fr": "<span>Reflet</span>", "it": "<span>Riflesso</span>", "de": "<span>Spiegelung</span>", "ar": "<span>انعكاس</span>"}, "⤢ Sığdır · %{}": {"en": "⤢ Fit · {}%", "es": "⤢ Ajustar · {}%", "fr": "⤢ Ajuster · {} %", "it": "⤢ Adatta · {}%", "de": "⤢ Einpassen · {} %", "ar": "⤢ ملاءمة · {}%"}});
 Object.assign(window.I18N_DICT, {"<b>Resim, tasarım dosyası veya PDF seç</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS veya PDF · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz.</span>": {"en": "<b>Choose an image, design file or PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS or PDF · On a computer you can drag and drop, or paste with Ctrl+V.</span>", "es": "<b>Elige una imagen, un archivo de diseño o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · En el ordenador puedes arrastrar y soltar, o pegar con Ctrl+V.</span>", "fr": "<b>Choisissez une image, un fichier de conception ou un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS ou PDF · Sur ordinateur, vous pouvez glisser-déposer ou coller avec Ctrl+V.</span>", "it": "<b>Scegli un'immagine, un file di progetto o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · Sul computer puoi trascinare e rilasciare, o incollare con Ctrl+V.</span>", "de": "<b>Bild, Designdatei oder PDF wählen</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS oder PDF · Am Computer können Sie die Datei hineinziehen oder mit Strg+V einfügen.</span>", "ar": "<b>اختر صورة أو ملف تصميم أو PDF</b> <span>JPG أو PNG أو WEBP أو HEIC أو SVG أو PSD أو AI أو EPS أو PDF · على الحاسوب يمكنك السحب والإفلات أو اللصق بـ Ctrl+V.</span>"}, "JPG, PNG, WEBP, HEIC ve SVG resimleri; Photoshop (PSD), Illustrator (AI), EPS ve PDF dosyaları kullanılabilir.": {"en": "You can use JPG, PNG, WEBP, HEIC and SVG images, and Photoshop (PSD), Illustrator (AI), EPS and PDF files.", "es": "Puedes usar imágenes JPG, PNG, WEBP, HEIC y SVG, y archivos de Photoshop (PSD), Illustrator (AI), EPS y PDF.", "fr": "Vous pouvez utiliser des images JPG, PNG, WEBP, HEIC et SVG, ainsi que des fichiers Photoshop (PSD), Illustrator (AI), EPS et PDF.", "it": "Puoi usare immagini JPG, PNG, WEBP, HEIC e SVG e file Photoshop (PSD), Illustrator (AI), EPS e PDF.", "de": "Sie können JPG-, PNG-, WEBP-, HEIC- und SVG-Bilder sowie Photoshop- (PSD), Illustrator- (AI), EPS- und PDF-Dateien verwenden.", "ar": "يمكنك استخدام صور JPG وPNG وWEBP وHEIC وSVG، وملفات Photoshop (PSD) وIllustrator (AI) وEPS وPDF."}, "Artık iPhone fotoğrafları (HEIC), SVG çizimler, WebP resimler, Photoshop (PSD), Illustrator (AI) ve EPS dosyaları da açılıyor.": {"en": "iPhone photos (HEIC), SVG drawings, WebP images, Photoshop (PSD), Illustrator (AI) and EPS files now open too.", "es": "Ahora también se abren fotos de iPhone (HEIC), dibujos SVG, imágenes WebP y archivos de Photoshop (PSD), Illustrator (AI) y EPS.", "fr": "Les photos d'iPhone (HEIC), les dessins SVG, les images WebP et les fichiers Photoshop (PSD), Illustrator (AI) et EPS s'ouvrent désormais aussi.", "it": "Ora si aprono anche foto iPhone (HEIC), disegni SVG, immagini WebP e file Photoshop (PSD), Illustrator (AI) ed EPS.", "de": "Jetzt lassen sich auch iPhone-Fotos (HEIC), SVG-Zeichnungen, WebP-Bilder sowie Photoshop- (PSD), Illustrator- (AI) und EPS-Dateien öffnen.", "ar": "أصبح بالإمكان الآن فتح صور iPhone (HEIC) ورسومات SVG وصور WebP وملفات Photoshop (PSD) وIllustrator (AI) وEPS أيضًا."}, "EPS dosyaları vektör olarak basılır. İlk açılışta dönüştürücü indirildiği için internet gerekir ve biraz sürebilir.": {"en": "EPS files are printed as vectors. The first time, a converter is downloaded, so you need internet and it may take a moment.", "es": "Los archivos EPS se imprimen como vectores. La primera vez se descarga un conversor, así que necesitas internet y puede tardar un poco.", "fr": "Les fichiers EPS sont imprimés en vectoriel. La première fois, un convertisseur est téléchargé : il faut internet et cela peut prendre un moment.", "it": "I file EPS vengono stampati come vettori. La prima volta viene scaricato un convertitore, quindi serve internet e può richiedere un po' di tempo.", "de": "EPS-Dateien werden als Vektoren gedruckt. Beim ersten Mal wird ein Konverter geladen; dafür ist Internet nötig und es kann etwas dauern.", "ar": "تُطبع ملفات EPS كرسومات متجهة. في المرة الأولى يُنزَّل محوِّل، لذا تحتاج إلى الإنترنت وقد يستغرق ذلك بعض الوقت."}, "Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI), EPS veya PDF seçin.": {"en": "This file type is not supported. Choose an image (JPG, PNG, WebP, HEIC, SVG, PSD), an Illustrator file (AI), an EPS or a PDF.", "es": "Este tipo de archivo no es compatible. Elige una imagen (JPG, PNG, WebP, HEIC, SVG, PSD), un archivo de Illustrator (AI), un EPS o un PDF.", "fr": "Ce type de fichier n'est pas pris en charge. Choisissez une image (JPG, PNG, WebP, HEIC, SVG, PSD), un fichier Illustrator (AI), un EPS ou un PDF.", "it": "Questo tipo di file non è supportato. Scegli un'immagine (JPG, PNG, WebP, HEIC, SVG, PSD), un file Illustrator (AI), un EPS o un PDF.", "de": "Dieser Dateityp wird nicht unterstützt. Wählen Sie ein Bild (JPG, PNG, WebP, HEIC, SVG, PSD), eine Illustrator-Datei (AI), eine EPS- oder eine PDF-Datei.", "ar": "نوع الملف هذا غير مدعوم. اختر صورة (JPG أو PNG أو WebP أو HEIC أو SVG أو PSD) أو ملف Illustrator (AI) أو EPS أو PDF."}, "Bu EPS dosyası açılamadı. Tasarım programında PDF veya PNG olarak dışa aktarıp tekrar deneyin.": {"en": "This EPS file could not be opened. Export it as PDF or PNG from your design program and try again.", "es": "No se pudo abrir este archivo EPS. Expórtalo como PDF o PNG desde tu programa de diseño e inténtalo de nuevo.", "fr": "Impossible d'ouvrir ce fichier EPS. Exportez-le en PDF ou PNG depuis votre logiciel de conception et réessayez.", "it": "Impossibile aprire questo file EPS. Esportalo come PDF o PNG dal tuo programma di grafica e riprova.", "de": "Diese EPS-Datei konnte nicht geöffnet werden. Exportieren Sie sie im Designprogramm als PDF oder PNG und versuchen Sie es erneut.", "ar": "تعذّر فتح ملف EPS هذا. صدِّره بصيغة PDF أو PNG من برنامج التصميم وحاول مرة أخرى."}, "EPS dosyası dönüştürülüyor… İlk seferde biraz sürebilir.": {"en": "Converting EPS file… The first time may take a moment.", "es": "Convirtiendo el archivo EPS… La primera vez puede tardar un poco.", "fr": "Conversion du fichier EPS… La première fois peut prendre un moment.", "it": "Conversione del file EPS… La prima volta può richiedere un po'.", "de": "EPS-Datei wird umgewandelt… Beim ersten Mal kann es etwas dauern.", "ar": "جارٍ تحويل ملف EPS… قد يستغرق ذلك بعض الوقت في المرة الأولى."}});
 /* =================== ÇOK DİLLİ ARAYÜZ =================== */
 (() => {
@@ -31244,17 +31276,18 @@ function freePanel(){
   if (box.dataset.for === key && box.innerHTML) { if (e) freePanelVals(e); return; }
   box.dataset.for = key;
   if (!S.length) { box.innerHTML = `<p class="gnote">Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür. Birden çok öğe için boş alanda ya da farenin sağ tuşuyla sürükleyerek alan çizin; Ctrl veya Shift ile tıklayarak ekleyin.</p>`; return; }
-  const align = `<div><div class="lab">${S.length > 1 ? "Hizala" : "Sayfaya hizala"}</div><div class="gfalign">`
-    + [["al-l", "⇤", "Sola"], ["al-c", "⇹", "Ortaya"], ["al-r", "⇥", "Sağa"], ["al-t", "⤒", "Üste"], ["al-m", "⇳", "Ortaya (dikey)"], ["al-b", "⤓", "Alta"]].map(([a, i, t]) => `<button type="button" data-fa="${a}" title="${t}">${i}</button>`).join("") + `</div></div>`;
-  const common = `<div class="gbtns gbtns4">${FA_BTN("flipx", "⇋ Ayna")}${FA_BTN("flipy", "⇵ Ters")}${FA_BTN("rl", "↺ 90°")}${FA_BTN("rr", "↻ 90°")}</div>`;
-  const layers = `<div><div class="lab">Katman</div><div class="gbtns gbtns4">${FA_BTN("front", "En öne")}${FA_BTN("up", "Bir öne")}${FA_BTN("down", "Bir arkaya")}${FA_BTN("back", "En arkaya")}</div></div>`;
+  const align = `<div class="gvrow"><span>${S.length > 1 ? "Hizala" : "Sayfaya hizala"}</span></div><div class="gfalign">`
+    + [["al-l", "⇤", "Sola"], ["al-c", "⇹", "Ortaya"], ["al-r", "⇥", "Sağa"], ["al-t", "⤒", "Üste"], ["al-m", "⇳", "Ortaya (dikey)"], ["al-b", "⤓", "Alta"]].map(([a, i, t]) => `<button type="button" data-fa="${a}" title="${t}">${i}</button>`).join("") + `</div>`;
+  const ib = (a, i, t) => `<button type="button" data-fa="${a}" title="${t}" aria-label="${t}">${i}</button>`;
+  const common = `<div class="gvrow"><span>Çevir</span><div class="gicons">${ib("flipx", "⇋", "Ayna görüntüsü")}${ib("flipy", "⇵", "Ters çevir")}${ib("rl", "↺", "Sola 90°")}${ib("rr", "↻", "Sağa 90°")}</div></div>`;
+  const layers = `<div class="gvrow"><span>Katman</span><div class="gicons">${ib("front", "⤒", "En öne")}${ib("up", "↑", "Bir öne")}${ib("down", "↓", "Bir arkaya")}${ib("back", "⤓", "En arkaya")}</div></div>`;
   const tail = `<div class="gbtns">${FA_BTN("dup", "Çoğalt")}${FA_BTN("lock", S.every(q => q.lock) ? "Kilidi aç" : "Kilitle")}${FA_BTN("del", e && e.kind === "photo" ? "Kişiyi kaldır" : "Sil", "gfdel")}</div>`;
   if (!e) {
     box.innerHTML = `<p class="gfcount"><b>${S.length} öğe seçili</b></p>` + common + align
       + `<div><div class="lab">Dağıt ve boyut</div><div class="gbtns">${FA_BTN("ds-h", "Yatay eşit aralık")}${FA_BTN("ds-v", "Dikey eşit aralık")}${FA_BTN("same", "Aynı boyut")}</div></div>` + layers + tail;
     return;
   }
-  const rng = (id, lab, min, max, step = 1) => `<div><div class="lab"><span>${lab}</span><output id="${id}V"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"></div>`;
+  const rng = (id, lab, min, max, step = 1) => `<div class="gvrow"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"><output id="${id}V"></output></div>`;
   const GO = gfree.grpOpen || (gfree.grpOpen = { main: true });
   const grp = (id, title, html) => `<details class="gfgrp" data-g="${id}"${GO[id] ? " open" : ""}><summary>${title}</summary><div class="gfgb">${html}</div></details>`;
   let h = "";
@@ -31316,7 +31349,7 @@ function freePanel(){
   }
   if (e.kind !== "photo") h = grp("main", "Ayarlar", h);
   h += grp("size", "Boyut, döndürme ve efekt", rng("gfSize", "Boyut", 20, 400) + rng("gfRot", "Döndür", -180, 180) + rng("gfOp", "Saydamlık", 10, 100, 5)
-    + `<div class="crow"><label><input type="checkbox" id="gfSh">Gölge</label><label><input type="checkbox" id="gfRefl">Yansıma</label></div>` + common)
+    + `<div class="gchk2"><label class="check"><input type="checkbox" id="gfSh"><span>Gölge</span></label><label class="check"><input type="checkbox" id="gfRefl"><span>Yansıma</span></label></div>` + common)
     + grp("align", "Hizala ve katman", align + layers) + tail;
   box.innerHTML = h; freePanelVals(e);
 }
@@ -31484,7 +31517,7 @@ function freeSetSize(e, pct){
   cv.addEventListener("wheel", ev => {
     if (gr.mode !== "free") return;
     const e = freeSel(); if (!e || gfree.crop !== e.id || e.kind !== "photo") return;
-    ev.preventDefault(); const it = gr.items.find(q => q.id === e.iid); if (!it || !it.img) return;
+    ev.preventDefault(); ev.stopImmediatePropagation(); const it = gr.items.find(q => q.id === e.iid); if (!it || !it.img) return;
     const R = freePhotoRect(e), p = grPlace({ ...it, px: e.px, py: e.py, pz: e.pz }, R.w, R.h);
     if (e.pz == null) { e.pz = p.z; e.px = (R.w / 2 - p.ox) / p.dw; e.py = (R.h / 2 - p.oy) / p.dh; }
     e.pz = Math.min(6, Math.max(1, e.pz * (ev.deltaY < 0 ? 1.1 : 1 / 1.1))); grDraw(); grSave();
@@ -32227,6 +32260,38 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
   const setTab = p => { wrap.dataset.mp = p; tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === p)); if (grIsOpen()) requestAnimationFrame(() => grDraw()); };
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(wrap.dataset.mp === b.dataset.p && b.dataset.p === "full" ? "people" : b.dataset.p); });
   setTab("people");
+  const pv = $("gCanvas").parentElement;
+  window.grZoomTo = (z, cx, cy) => {
+    const r = pv.getBoundingClientRect(), z0 = grView.z || 1; z = Math.max(1, Math.min(6, z));
+    if (Math.abs(z - z0) < 0.001) return;
+    const mx = cx == null ? r.width / 2 : cx - r.left, my = cy == null ? r.height / 2 : cy - r.top, sx = pv.scrollLeft, sy = pv.scrollTop, q = z / z0;
+    grView.z = z; pv.classList.toggle("gzoom", z > 1.01); grDraw();
+    pv.scrollLeft = (sx + mx) * q - mx; pv.scrollTop = (sy + my) * q - my;
+    $("gZoomFit").classList.toggle("hidden", z <= 1.01); $("gZoomFit").textContent = `⤢ ${T("Sığdır")} · %${Math.round(z * 100)}`;
+  };
+  pv.addEventListener("wheel", ev => {
+    if (!ev.target.closest("#gCanvas")) return;
+    ev.preventDefault();
+    grZoomTo((grView.z || 1) * Math.pow(1.0018, -ev.deltaY * (ev.deltaMode === 1 ? 33 : 1)), ev.clientX, ev.clientY);
+  }, { passive: false });
+  /* orta tuşla (ya da boşlukla birlikte) sürükleyince görünüm kayar */
+  let mpan = null;
+  pv.addEventListener("pointerdown", ev => {
+    if (ev.button !== 1 || ev.pointerType !== "mouse") return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    mpan = { x: ev.clientX, y: ev.clientY, sx: pv.scrollLeft, sy: pv.scrollTop, id: ev.pointerId }; pv.setPointerCapture(ev.pointerId); pv.classList.add("gpanning");
+  }, true);
+  pv.addEventListener("pointermove", ev => { if (!mpan || ev.pointerId !== mpan.id) return; ev.stopImmediatePropagation(); pv.scrollLeft = mpan.sx - (ev.clientX - mpan.x); pv.scrollTop = mpan.sy - (ev.clientY - mpan.y); }, true);
+  const mend = ev => { if (!mpan) return; mpan = null; pv.classList.remove("gpanning"); ev.stopImmediatePropagation(); };
+  pv.addEventListener("pointerup", mend, true); pv.addEventListener("pointercancel", mend, true);
+  pv.addEventListener("mousedown", ev => { if (ev.button === 1) ev.preventDefault(); });
+  pv.addEventListener("auxclick", ev => { if (ev.button === 1) ev.preventDefault(); });
+  addEventListener("keydown", ev => {
+    if (!grIsOpen() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === "+" || ev.key === "=")) { ev.preventDefault(); grZoomTo((grView.z || 1) * 1.25); }
+    else if ((ev.ctrlKey || ev.metaKey) && ev.key === "-") { ev.preventDefault(); grZoomTo((grView.z || 1) / 1.25); }
+    else if ((ev.ctrlKey || ev.metaKey) && ev.key === "0") { ev.preventDefault(); $("gZoomFit").click(); }
+  });
   $("gZoomFit").addEventListener("click", () => { grView.z = 1; cv.parentElement.classList.remove("gzoom"); $("gZoomFit").classList.add("hidden"); grDraw(); });
   const foot = document.querySelector("#gridM .gfoot2");
   $("gMore").addEventListener("click", () => { const on = !foot.classList.contains("more"); foot.classList.toggle("more", on); $("gMore").setAttribute("aria-expanded", on); });
@@ -32262,7 +32327,7 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
     const [a, b] = [...pts.values()], f = Math.max(0.15, Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d), e = pinch.e;
     if (pinch.zoom) {
       const pv = cv.parentElement, r = pv.getBoundingClientRect(), z = Math.max(1, Math.min(5, pinch.z0 * f)), q = z / pinch.z0;
-      grView.z = z; pv.classList.toggle("gzoom", z > 1.01); grDraw();
+      grView.z = z; pv.classList.toggle("gzoom", z > 1.01); grDraw(); $("gZoomFit").textContent = `⤢ ${T("Sığdır")} · %${Math.round(z * 100)}`;
       const mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
       pv.scrollLeft = (pinch.sx + pinch.mx) * q - mx; pv.scrollTop = (pinch.sy + pinch.my) * q - my;
       $("gZoomFit").classList.toggle("hidden", z <= 1.01); return;
@@ -32288,12 +32353,12 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
   const tabs = $("gfTabs"), panes = document.querySelector("#gFreeSec .gfpanes");
   const set = t => { panes.dataset.t = t; tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); };
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.t); });
-  let last = 0;
+  let last = "";
   window.gfTabSync = () => {
-    const n = gr.mode === "free" ? gfree.sels.length : 0; $("gfSelN").textContent = n ? ` ${n}` : "";
-    if (n && !last) set("sel");
+    const n = gr.mode === "free" ? gfree.sels.length : 0, key = gr.mode === "free" ? gfree.sels.join(",") : ""; $("gfSelN").textContent = n ? ` ${n}` : "";
+    if (n && key !== last) set("sel");
     if (!n && last && panes.dataset.t === "sel") set("add");
-    last = n;
+    last = key;
   };
 })();
 document.addEventListener("toggle", ev => { const d = ev.target; if (d.classList && d.classList.contains("gfgrp") && gfree.grpOpen) gfree.grpOpen[d.dataset.g] = d.open; }, true);
@@ -33224,7 +33289,7 @@ let grCropI = null;
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   cv.addEventListener("wheel", e => {
     if (gr.mode === "free") return;
-    const [, , h] = at(e); if (!canPan(h)) return; e.preventDefault();
+    const [, , h] = at(e); if (!canPan(h) || !grCropI || gr.items[h.i].id !== grCropI) return; e.preventDefault(); e.stopImmediatePropagation();
     const it = gr.items[h.i]; freeze(it, h); it.pz = Math.min(5, Math.max(1, it.pz * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); grDraw(); grSave();
   }, { passive: false });
   cv.addEventListener("dblclick", e => {
