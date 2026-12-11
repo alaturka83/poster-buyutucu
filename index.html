@@ -648,6 +648,8 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 #gfProps #gfFlt [data-v=fade]::before{filter:saturate(.45) brightness(1.15) contrast(.8)}
 #gfProps .gfgrp>summary{padding:8px 11px;font-size:12.5px}
 #gfProps .gfgb{padding:9px 11px;gap:9px}
+#gridM .gtpl{text-align:center}
+#gridM .gtpl .gtn{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 6px}
 /* ---- ızgara: geniş ekranda iki sütunlu sol menü ---- */
 .gridbox{max-width:min(98vw,1800px)!important;height:min(95vh,1040px)}
 .gside{overflow-x:hidden}
@@ -33091,7 +33093,7 @@ function grTplUI(){
     $("gTpls").innerHTML = FTPL.filter(t => t.cat === "gun").map(t => `<button type="button" class="gtpl gtplimg${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(T(t.title))}"><img alt="" src="${tplThumb(t)}"><span class="gtn">${t.name}</span></button>`).join("");
     return;
   }
-  const icon = t => t.cat === "harita" ? "🗺️" : t.id === "t_imsakiye" ? "🌙" : t.cat === "takvim" ? (t.id.startsWith("t_ay") || t.id.startsWith("t_yil") ? "📅" : "📋") : ((t.deco || []).find(d => !d.v.startsWith("sym:")) || {}).v || "🇹🇷";
+  const icon = t => t.cat === "harita" ? (t.id === "m_world" ? "🌍" : "🗺️") : t.cat === "takvim" ? ({ t_ay: "📅", t_foto_ay: "🖼️", t_yil: "📆", t_egitim: "🎒", t_imsakiye: "🌙", t_sinif_imsak: "🕌", t_ders: "📋" }[t.id] || "📋") : ((t.deco || []).find(d => !d.v.startsWith("sym:")) || {}).v || "🇹🇷";
   $("gTpls").innerHTML = FTPL.filter(t => t.cat === grTplCat).map(t => { const S = t.s, bgi = pat[S.pat] ? pat[S.pat](S.patCol) + "," : "";
     return `<button type="button" class="gtpl gtplf${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(typeof t.title === "function" ? t.title() : (t.title || t.name))}"><i style="background:${bgi}${S.bg}"><b style="background:${S.band}"></b><em>${icon(t)}</em></i><span class="gtn">${t.name}</span></button>`; }).join("");
 }
