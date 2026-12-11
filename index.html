@@ -378,9 +378,7 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 .gfreebar .gfbgrip:hover{background-color:rgba(255,255,255,.12)}
 .gfreebar.pinned .gfbgrip{background-color:rgba(15,138,138,.55)}
 .gfreebar.gfbdrag,.gfreebar.gfbdrag .gfbgrip{cursor:grabbing}
-#gfProps .btn2[data-fa=mapzoom].on{background:#0f8a8a;border-color:#0f8a8a;color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.25)}
 #gfProps .btn2:active,.gfreebar button:active{transform:scale(.95)}
-.gfreebar button[data-fa=mapzoom].on{background:#0f8a8a;box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
 .gmz{position:fixed;inset:0;z-index:80;background:rgba(15,20,30,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 .gmz.hidden{display:none}
 .gmzc{background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.35);width:min(820px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
@@ -1124,6 +1122,16 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
 .gfstabs button.on{background:#0f8a8a!important;color:#fff!important;box-shadow:0 1px 4px rgba(15,138,138,.35)!important}
 .gbtns .gselbtn.on,.gpbtns .gselbtn.on{background:var(--on-bg)!important;border-color:var(--acc)!important;color:var(--acc-d)!important;box-shadow:inset 0 0 0 1px var(--acc)!important}
 .gfbpal button.on{outline:3px solid #fff;outline-offset:2px}
+
+/* ===== analiz düzeltmeleri ===== */
+.chips.paperchips{flex-wrap:wrap!important}
+.chips.paperchips button{flex:1 1 0;min-width:max-content;padding-left:7px;padding-right:7px}
+#gfProps #gfMapLab{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gfProps #gfMapLab button{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;padding:4px 3px!important}
+@media (max-width:760px){
+  #gridM .gfreebar{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important;row-gap:2px}
+  #gridM .gfreebar .gfbpal{flex-wrap:wrap;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -27038,7 +27046,7 @@ Object.assign(window.I18N_DICT, {"Araç": {"en": "Tool", "es": "Herramienta", "f
 Object.assign(window.I18N_DICT, {"Takvim · tablo": {"en": "Calendars", "es": "Calendarios", "fr": "Calendriers", "it": "Calendari", "de": "Kalender", "ar": "التقاويم"}});
 Object.assign(window.I18N_DICT, {"Fotoğrafsız": {"en": "No photo", "es": "Sin foto", "fr": "Sans photo", "it": "Senza foto", "de": "Ohne Foto", "ar": "بلا صورة"}, "Fonu geri al": {"en": "Restore bg", "es": "Recuperar fondo", "fr": "Rétablir le fond", "it": "Ripristina sfondo", "de": "Hgr. zurück", "ar": "استعادة الخلفية"}, "Spor": {"en": "Sport", "es": "Deporte", "fr": "Sport", "it": "Sport", "de": "Sport", "ar": "الرياضة"}, "Takvim": {"en": "Calendar", "es": "Calendario", "fr": "Calendrier", "it": "Calendario", "de": "Kalender", "ar": "تقويم"}, "Tablo": {"en": "Table", "es": "Tabla", "fr": "Tableau", "it": "Tabella", "de": "Tabelle", "ar": "جدول"}});
 Object.assign(window.I18N_DICT, {"Kenarlı": {"en": "Border", "es": "Borde", "fr": "Bordure", "it": "Bordo", "de": "Rahmen", "ar": "بإطار"}});
-Object.assign(window.I18N_DICT, {"Ana renk": {"en": "Main colour", "es": "Color principal", "fr": "Couleur principale", "it": "Colore principale", "de": "Hauptfarbe", "ar": "اللون الرئيسي"}, "<span>Resmî tatilleri göster</span>": {"en": "<span>Show public holidays</span>", "es": "<span>Mostrar festivos oficiales</span>", "fr": "<span>Afficher les jours fériés</span>", "it": "<span>Mostra festività ufficiali</span>", "de": "<span>Feiertage anzeigen</span>", "ar": "<span>إظهار العطل الرسمية</span>"}, "<span>Arka plan deseni</span>": {"en": "<span>Background pattern</span>", "es": "<span>Patrón de fondo</span>", "fr": "<span>Motif de fond</span>", "it": "<span>Motivo di sfondo</span>", "de": "<span>Hintergrundmuster</span>", "ar": "<span>نقش الخلفية</span>"}, "<span>Arka plan resmi</span>": {"en": "<span>Background image</span>", "es": "<span>Imagen de fondo</span>", "fr": "<span>Image de fond</span>", "it": "<span>Immagine di sfondo</span>", "de": "<span>Hintergrundbild</span>", "ar": "<span>صورة الخلفية</span>"}, "Bir renk seçip haritada ile ya da ülkeye dokunun. Her ili ayrı renkle boyayabilirsiniz; aynı renkle tekrar dokununca boya kalkar.": {"en": "Pick a colour, then tap a province or country. Each one can have its own colour; tap again with the same colour to clear it.", "es": "Elige un color y toca una provincia o país. Cada uno puede tener su color; toca de nuevo con el mismo color para quitarlo.", "fr": "Choisissez une couleur puis touchez une province ou un pays. Chacun peut avoir sa couleur ; touchez à nouveau avec la même couleur pour l'effacer.", "it": "Scegli un colore e tocca una provincia o un paese. Ognuno può avere il suo colore; tocca di nuovo con lo stesso colore per toglierlo.", "de": "Farbe wählen und eine Provinz oder ein Land antippen. Jedes kann eine eigene Farbe haben; erneut mit derselben Farbe tippen, um sie zu entfernen.", "ar": "اختر لونًا ثم المس محافظة أو بلدًا. يمكن لكل منها لون خاص؛ المس مجددًا باللون نفسه لإزالته."}, "Boyamaya başla": {"en": "Start painting", "es": "Empezar a pintar", "fr": "Commencer à colorier", "it": "Inizia a colorare", "de": "Färben starten", "ar": "ابدأ التلوين"}, "Bölgelere göre": {"en": "By region", "es": "Por regiones", "fr": "Par région", "it": "Per regione", "de": "Nach Regionen", "ar": "حسب الأقاليم"}, "Komşular farklı renk": {"en": "Neighbours in different colours", "es": "Vecinos de distinto color", "fr": "Voisins de couleurs différentes", "it": "Confinanti di colori diversi", "de": "Nachbarn verschiedenfarbig", "ar": "ألوان مختلفة للمتجاورين"}, "Otomatik renklendir": {"en": "Auto colour", "es": "Colorear automáticamente", "fr": "Coloriage automatique", "it": "Colora automaticamente", "de": "Automatisch färben", "ar": "تلوين تلقائي"}, "Silgi: boyayı kaldırır": {"en": "Eraser: removes colour", "es": "Borrador: quita el color", "fr": "Gomme : efface la couleur", "it": "Gomma: toglie il colore", "de": "Radierer: entfernt Farbe", "ar": "الممحاة: تزيل اللون"}, "Büyük önizleme": {"en": "Large preview", "es": "Vista grande", "fr": "Grand aperçu", "it": "Anteprima grande", "de": "Große Vorschau", "ar": "معاينة كبيرة"}, "Tasarım": {"en": "Design", "es": "Diseño", "fr": "Design", "it": "Design", "de": "Gestaltung", "ar": "التصميم"}, "⋯ Diğer": {"en": "⋯ More", "es": "⋯ Más", "fr": "⋯ Plus", "it": "⋯ Altro", "de": "⋯ Mehr", "ar": "⋯ المزيد"}, "⤢ Sığdır": {"en": "⤢ Fit", "es": "⤢ Ajustar", "fr": "⤢ Ajuster", "it": "⤢ Adatta", "de": "⤢ Einpassen", "ar": "⤢ ملاءمة"}, "Önceki yıl": {"en": "Previous year", "es": "Año anterior", "fr": "Année précédente", "it": "Anno precedente", "de": "Vorjahr", "ar": "السنة السابقة"}, "Sonraki yıl": {"en": "Next year", "es": "Año siguiente", "fr": "Année suivante", "it": "Anno successivo", "de": "Nächstes Jahr", "ar": "السنة التالية"}, "Gösterim": {"en": "View", "es": "Vista", "fr": "Affichage", "it": "Vista", "de": "Ansicht", "ar": "العرض"}, "Bütün yıl (Ocak–Aralık)": {"en": "Whole year (Jan–Dec)", "es": "Año completo (ene–dic)", "fr": "Année entière (janv.–déc.)", "it": "Anno intero (gen–dic)", "de": "Ganzes Jahr (Jan–Dez)", "ar": "السنة كاملة (يناير–ديسمبر)"}, "Eğitim öğretim yılı (Eylül–Ağustos)": {"en": "School year (Sep–Aug)", "es": "Curso escolar (sep–ago)", "fr": "Année scolaire (sept.–août)", "it": "Anno scolastico (set–ago)", "de": "Schuljahr (Sep–Aug)", "ar": "العام الدراسي (سبتمبر–أغسطس)"}, "Önemli günler": {"en": "Important days", "es": "Días importantes", "fr": "Jours importants", "it": "Giorni importanti", "de": "Wichtige Tage", "ar": "أيام مهمة"}, "Her satıra bir tane yazın: 29.10 15.03 Veli toplantısı 20-24.01 Yarıyıl tatili": {"en": "One per line: 29.10 15.03 Parents' meeting 20-24.01 Mid-term break", "es": "Uno por línea: 29.10 15.03 Reunión de padres 20-24.01 Vacaciones", "fr": "Un par ligne : 29.10 15.03 Réunion parents 20-24.01 Vacances", "it": "Uno per riga: 29.10 15.03 Incontro genitori 20-24.01 Vacanze", "de": "Eine pro Zeile: 29.10 15.03 Elternabend 20-24.01 Ferien", "ar": "واحد في كل سطر: 29.10 15.03 اجتماع أولياء الأمور 20-24.01 عطلة"}, "Gün.ay yazıp arkasına açıklama ekleyin; açıklamalar takvimin altında listelenir. Dini bayramlar her yıl değiştiği için onları buraya ekleyin.": {"en": "Write day.month followed by a note; notes are listed under the calendar. Religious holidays change every year, so add them here.", "es": "Escribe día.mes y una nota; las notas aparecen bajo el calendario. Las fiestas religiosas cambian cada año: añádelas aquí.", "fr": "Écrivez jour.mois puis une note ; les notes sont listées sous le calendrier. Les fêtes religieuses changent chaque année : ajoutez-les ici.", "it": "Scrivi giorno.mese e una nota; le note compaiono sotto il calendario. Le feste religiose cambiano ogni anno: aggiungile qui.", "de": "Tag.Monat und eine Notiz schreiben; Notizen erscheinen unter dem Kalender. Religiöse Feste ändern sich jährlich – hier eintragen.", "ar": "اكتب اليوم.الشهر ثم ملاحظة؛ تُعرض الملاحظات أسفل التقويم. الأعياد الدينية تتغير كل عام فأضفها هنا."}, "Yılbaşı": {"en": "New Year's Day", "es": "Año Nuevo", "fr": "Jour de l'an", "it": "Capodanno", "de": "Neujahr", "ar": "رأس السنة"}, "Ulusal Egemenlik ve Çocuk Bayramı": {"en": "National Sovereignty and Children's Day", "es": "Día de la Soberanía Nacional y de los Niños", "fr": "Fête de la souveraineté nationale et des enfants", "it": "Festa della sovranità nazionale e dei bambini", "de": "Tag der nationalen Souveränität und der Kinder", "ar": "عيد السيادة الوطنية والطفل"}, "Emek ve Dayanışma Günü": {"en": "Labour and Solidarity Day", "es": "Día del Trabajo", "fr": "Fête du travail", "it": "Festa del lavoro", "de": "Tag der Arbeit", "ar": "عيد العمال"}, "Atatürk'ü Anma, Gençlik ve Spor Bayramı": {"en": "Commemoration of Atatürk, Youth and Sports Day", "es": "Día de Atatürk, la Juventud y el Deporte", "fr": "Commémoration d'Atatürk, fête de la jeunesse et du sport", "it": "Commemorazione di Atatürk, festa della gioventù e dello sport", "de": "Atatürk-Gedenken, Tag der Jugend und des Sports", "ar": "ذكرى أتاتورك وعيد الشباب والرياضة"}, "Demokrasi ve Millî Birlik Günü": {"en": "Democracy and National Unity Day", "es": "Día de la Democracia y la Unidad Nacional", "fr": "Journée de la démocratie et de l'unité nationale", "it": "Giornata della democrazia e dell'unità nazionale", "de": "Tag der Demokratie und nationalen Einheit", "ar": "يوم الديمقراطية والوحدة الوطنية"}, "Zafer Bayramı": {"en": "Victory Day", "es": "Día de la Victoria", "fr": "Fête de la victoire", "it": "Festa della vittoria", "de": "Tag des Sieges", "ar": "عيد النصر"}, "Cumhuriyet Bayramı": {"en": "Republic Day", "es": "Día de la República", "fr": "Fête de la République", "it": "Festa della Repubblica", "de": "Tag der Republik", "ar": "عيد الجمهورية"}, "{} Yılı Takvimi": {"en": "{} Calendar", "es": "Calendario {}", "fr": "Calendrier {}", "it": "Calendario {}", "de": "Kalender {}", "ar": "تقويم {}"}, "{}-{} Eğitim Öğretim Yılı Takvimi": {"en": "{}-{} School Year Calendar", "es": "Calendario escolar {}-{}", "fr": "Calendrier scolaire {}-{}", "it": "Calendario scolastico {}-{}", "de": "Schuljahreskalender {}-{}", "ar": "تقويم العام الدراسي {}-{}"}, "Eğitim yılı takvimi": {"en": "School year calendar", "es": "Calendario escolar", "fr": "Calendrier scolaire", "it": "Calendario scolastico", "de": "Schuljahreskalender", "ar": "تقويم العام الدراسي"}, "Fotoğraflı aylık takvim": {"en": "Monthly calendar with photos", "es": "Calendario mensual con fotos", "fr": "Calendrier mensuel avec photos", "it": "Calendario mensile con foto", "de": "Monatskalender mit Fotos", "ar": "تقويم شهري بالصور"}, "Sınıf imsakiyesi": {"en": "Class Ramadan timetable", "es": "Horario de Ramadán de la clase", "fr": "Calendrier du ramadan de la classe", "it": "Calendario del Ramadan della classe", "de": "Ramadan-Kalender der Klasse", "ar": "إمساكية الصف"}, "Sınıfımızın Ramazan İmsakiyesi": {"en": "Our Class Ramadan Timetable", "es": "Horario de Ramadán de nuestra clase", "fr": "Calendrier du ramadan de notre classe", "it": "Calendario del Ramadan della nostra classe", "de": "Ramadan-Kalender unserer Klasse", "ar": "إمساكية رمضان لصفنا"}, "Ramazan İmsakiyesi": {"en": "Ramadan Timetable", "es": "Horario de Ramadán", "fr": "Calendrier du ramadan", "it": "Calendario del Ramadan", "de": "Ramadan-Kalender", "ar": "إمساكية رمضان"}, "İliniz": {"en": "Your city", "es": "Tu ciudad", "fr": "Votre ville", "it": "La tua città", "de": "Ihre Stadt", "ar": "مدينتك"}, "Gün adı": {"en": "Weekday", "es": "Día", "fr": "Jour", "it": "Giorno", "de": "Wochentag", "ar": "اليوم"}, "Gün sayısı": {"en": "Number of days", "es": "Número de días", "fr": "Nombre de jours", "it": "Numero di giorni", "de": "Anzahl der Tage", "ar": "عدد الأيام"}, "{} gün": {"en": "{} days", "es": "{} días", "fr": "{} jours", "it": "{} giorni", "de": "{} Tage", "ar": "{} يومًا"}, "İl": {"en": "City", "es": "Ciudad", "fr": "Ville", "it": "Città", "de": "Stadt", "ar": "المدينة"}, "Örn. İzmir": {"en": "e.g. İzmir", "es": "p. ej. İzmir", "fr": "ex. İzmir", "it": "es. İzmir", "de": "z. B. İzmir", "ar": "مثال: إزمير"}, "Ramazanın ilk günü": {"en": "First day of Ramadan", "es": "Primer día de Ramadán", "fr": "Premier jour du ramadan", "it": "Primo giorno del Ramadan", "de": "Erster Ramadan-Tag", "ar": "أول أيام رمضان"}, "Vakitler": {"en": "Times", "es": "Horarios", "fr": "Horaires", "it": "Orari", "de": "Zeiten", "ar": "المواقيت"}, "Diyanet'in sitesinden kopyaladığınız tabloyu buraya yapıştırın": {"en": "Paste the timetable you copied from the official site here", "es": "Pega aquí la tabla copiada del sitio oficial", "fr": "Collez ici le tableau copié du site officiel", "it": "Incolla qui la tabella copiata dal sito ufficiale", "de": "Hier die von der offiziellen Seite kopierte Tabelle einfügen", "ar": "الصق هنا الجدول المنسوخ من الموقع الرسمي"}, "Diyanet İşleri Başkanlığı'nın namaz vakitleri sayfasında ilinizi seçip Ramazan imsakiyesini açın, tabloyu seçip kopyalayın ve buraya yapıştırın. Tarihler tablodan okunur; okunamazsa ilk günden hesaplanır.": {"en": "Open your city's Ramadan timetable on the official prayer-times site, select and copy the table, and paste it here. Dates are read from the table; otherwise they are counted from the first day.", "es": "Abre el horario de Ramadán de tu ciudad en el sitio oficial, copia la tabla y pégala aquí. Las fechas se leen de la tabla o se calculan desde el primer día.", "fr": "Ouvrez le calendrier du ramadan de votre ville sur le site officiel, copiez le tableau et collez-le ici. Les dates sont lues dans le tableau, sinon calculées à partir du premier jour.", "it": "Apri il calendario del Ramadan della tua città sul sito ufficiale, copia la tabella e incollala qui. Le date vengono lette dalla tabella o calcolate dal primo giorno.", "de": "Ramadan-Kalender Ihrer Stadt auf der offiziellen Seite öffnen, Tabelle kopieren und hier einfügen. Daten werden aus der Tabelle gelesen oder ab dem ersten Tag berechnet.", "ar": "افتح إمساكية مدينتك في موقع مواقيت الصلاة الرسمي، وانسخ الجدول والصقه هنا. تُقرأ التواريخ من الجدول أو تُحسب من اليوم الأول."}, "{} günün vakitleri okundu.": {"en": "Times for {} days read.", "es": "Horarios de {} días leídos.", "fr": "Horaires de {} jours lus.", "it": "Orari di {} giorni letti.", "de": "Zeiten für {} Tage gelesen.", "ar": "قُرئت مواقيت {} يومًا."}, "Henüz vakit yapıştırılmadı.": {"en": "No times pasted yet.", "es": "Aún no se han pegado horarios.", "fr": "Aucun horaire collé pour l'instant.", "it": "Nessun orario incollato.", "de": "Noch keine Zeiten eingefügt.", "ar": "لم تُلصق المواقيت بعد."}, "Kadir Gecesi": {"en": "Laylat al-Qadr", "es": "Noche del Destino", "fr": "Nuit du Destin", "it": "Notte del Destino", "de": "Nacht der Bestimmung", "ar": "ليلة القدر"}, "Ramazan Bayramı": {"en": "Eid al-Fitr", "es": "Fiesta del fin del Ramadán", "fr": "Aïd el-Fitr", "it": "Eid al-Fitr", "de": "Ramadanfest", "ar": "عيد الفطر"}, "Kaynak: Diyanet İşleri Başkanlığı": {"en": "Source: Presidency of Religious Affairs", "es": "Fuente: Presidencia de Asuntos Religiosos", "fr": "Source : Présidence des affaires religieuses", "it": "Fonte: Presidenza degli Affari Religiosi", "de": "Quelle: Präsidium für religiöse Angelegenheiten", "ar": "المصدر: رئاسة الشؤون الدينية"}, "Vakitleri sağdaki panele yapıştırın": {"en": "Paste the times into the side panel", "es": "Pega los horarios en el panel lateral", "fr": "Collez les horaires dans le panneau latéral", "it": "Incolla gli orari nel pannello laterale", "de": "Zeiten im Seitenbereich einfügen", "ar": "الصق المواقيت في اللوحة الجانبية"}, "Marmara Bölgesi": {"en": "Marmara Region", "es": "Región de Mármara", "fr": "Région de Marmara", "it": "Regione di Marmara", "de": "Marmararegion", "ar": "إقليم مرمرة"}, "Ege Bölgesi": {"en": "Aegean Region", "es": "Región del Egeo", "fr": "Région égéenne", "it": "Regione dell'Egeo", "de": "Ägäisregion", "ar": "إقليم إيجه"}, "Akdeniz Bölgesi": {"en": "Mediterranean Region", "es": "Región Mediterránea", "fr": "Région méditerranéenne", "it": "Regione mediterranea", "de": "Mittelmeerregion", "ar": "إقليم البحر المتوسط"}, "İç Anadolu Bölgesi": {"en": "Central Anatolia Region", "es": "Anatolia Central", "fr": "Anatolie centrale", "it": "Anatolia centrale", "de": "Zentralanatolien", "ar": "إقليم وسط الأناضول"}, "Karadeniz Bölgesi": {"en": "Black Sea Region", "es": "Región del Mar Negro", "fr": "Région de la mer Noire", "it": "Regione del Mar Nero", "de": "Schwarzmeerregion", "ar": "إقليم البحر الأسود"}, "Doğu Anadolu Bölgesi": {"en": "Eastern Anatolia Region", "es": "Anatolia Oriental", "fr": "Anatolie orientale", "it": "Anatolia orientale", "de": "Ostanatolien", "ar": "إقليم شرق الأناضول"}, "Güneydoğu Anadolu Bölgesi": {"en": "Southeastern Anatolia Region", "es": "Anatolia Suroriental", "fr": "Anatolie du Sud-Est", "it": "Anatolia sud-orientale", "de": "Südostanatolien", "ar": "إقليم جنوب شرق الأناضول"}});
+Object.assign(window.I18N_DICT, {"Ana renk": {"en": "Main colour", "es": "Color principal", "fr": "Couleur principale", "it": "Colore principale", "de": "Hauptfarbe", "ar": "اللون الرئيسي"}, "<span>Resmî tatilleri göster</span>": {"en": "<span>Show public holidays</span>", "es": "<span>Mostrar festivos oficiales</span>", "fr": "<span>Afficher les jours fériés</span>", "it": "<span>Mostra festività ufficiali</span>", "de": "<span>Feiertage anzeigen</span>", "ar": "<span>إظهار العطل الرسمية</span>"}, "<span>Arka plan deseni</span>": {"en": "<span>Background pattern</span>", "es": "<span>Patrón de fondo</span>", "fr": "<span>Motif de fond</span>", "it": "<span>Motivo di sfondo</span>", "de": "<span>Hintergrundmuster</span>", "ar": "<span>نقش الخلفية</span>"}, "<span>Arka plan resmi</span>": {"en": "<span>Background image</span>", "es": "<span>Imagen de fondo</span>", "fr": "<span>Image de fond</span>", "it": "<span>Immagine di sfondo</span>", "de": "<span>Hintergrundbild</span>", "ar": "<span>صورة الخلفية</span>"}, "Bir renk seçip haritada bir ile ya da ülkeye dokunun. Her ili ayrı renkle boyayabilirsiniz; aynı renkle tekrar dokununca boya kalkar.": {"en": "Pick a colour, then tap a province or country. Each one can have its own colour; tap again with the same colour to clear it.", "es": "Elige un color y toca una provincia o país. Cada uno puede tener su color; toca de nuevo con el mismo color para quitarlo.", "fr": "Choisissez une couleur puis touchez une province ou un pays. Chacun peut avoir sa couleur ; touchez à nouveau avec la même couleur pour l'effacer.", "it": "Scegli un colore e tocca una provincia o un paese. Ognuno può avere il suo colore; tocca di nuovo con lo stesso colore per toglierlo.", "de": "Farbe wählen und eine Provinz oder ein Land antippen. Jedes kann eine eigene Farbe haben; erneut mit derselben Farbe tippen, um sie zu entfernen.", "ar": "اختر لونًا ثم المس محافظة أو بلدًا. يمكن لكل منها لون خاص؛ المس مجددًا باللون نفسه لإزالته."}, "Boyamaya başla": {"en": "Start painting", "es": "Empezar a pintar", "fr": "Commencer à colorier", "it": "Inizia a colorare", "de": "Färben starten", "ar": "ابدأ التلوين"}, "Bölgelere göre": {"en": "By region", "es": "Por regiones", "fr": "Par région", "it": "Per regione", "de": "Nach Regionen", "ar": "حسب الأقاليم"}, "Komşular farklı renk": {"en": "Neighbours in different colours", "es": "Vecinos de distinto color", "fr": "Voisins de couleurs différentes", "it": "Confinanti di colori diversi", "de": "Nachbarn verschiedenfarbig", "ar": "ألوان مختلفة للمتجاورين"}, "Otomatik renklendir": {"en": "Auto colour", "es": "Colorear automáticamente", "fr": "Coloriage automatique", "it": "Colora automaticamente", "de": "Automatisch färben", "ar": "تلوين تلقائي"}, "Silgi: boyayı kaldırır": {"en": "Eraser: removes colour", "es": "Borrador: quita el color", "fr": "Gomme : efface la couleur", "it": "Gomma: toglie il colore", "de": "Radierer: entfernt Farbe", "ar": "الممحاة: تزيل اللون"}, "Büyük önizleme": {"en": "Large preview", "es": "Vista grande", "fr": "Grand aperçu", "it": "Anteprima grande", "de": "Große Vorschau", "ar": "معاينة كبيرة"}, "Tasarım": {"en": "Design", "es": "Diseño", "fr": "Design", "it": "Design", "de": "Gestaltung", "ar": "التصميم"}, "⋯ Diğer": {"en": "⋯ More", "es": "⋯ Más", "fr": "⋯ Plus", "it": "⋯ Altro", "de": "⋯ Mehr", "ar": "⋯ المزيد"}, "⤢ Sığdır": {"en": "⤢ Fit", "es": "⤢ Ajustar", "fr": "⤢ Ajuster", "it": "⤢ Adatta", "de": "⤢ Einpassen", "ar": "⤢ ملاءمة"}, "Önceki yıl": {"en": "Previous year", "es": "Año anterior", "fr": "Année précédente", "it": "Anno precedente", "de": "Vorjahr", "ar": "السنة السابقة"}, "Sonraki yıl": {"en": "Next year", "es": "Año siguiente", "fr": "Année suivante", "it": "Anno successivo", "de": "Nächstes Jahr", "ar": "السنة التالية"}, "Gösterim": {"en": "View", "es": "Vista", "fr": "Affichage", "it": "Vista", "de": "Ansicht", "ar": "العرض"}, "Bütün yıl (Ocak–Aralık)": {"en": "Whole year (Jan–Dec)", "es": "Año completo (ene–dic)", "fr": "Année entière (janv.–déc.)", "it": "Anno intero (gen–dic)", "de": "Ganzes Jahr (Jan–Dez)", "ar": "السنة كاملة (يناير–ديسمبر)"}, "Eğitim öğretim yılı (Eylül–Ağustos)": {"en": "School year (Sep–Aug)", "es": "Curso escolar (sep–ago)", "fr": "Année scolaire (sept.–août)", "it": "Anno scolastico (set–ago)", "de": "Schuljahr (Sep–Aug)", "ar": "العام الدراسي (سبتمبر–أغسطس)"}, "Önemli günler": {"en": "Important days", "es": "Días importantes", "fr": "Jours importants", "it": "Giorni importanti", "de": "Wichtige Tage", "ar": "أيام مهمة"}, "Her satıra bir tane yazın: 29.10 15.03 Veli toplantısı 20-24.01 Yarıyıl tatili": {"en": "One per line: 29.10 15.03 Parents' meeting 20-24.01 Mid-term break", "es": "Uno por línea: 29.10 15.03 Reunión de padres 20-24.01 Vacaciones", "fr": "Un par ligne : 29.10 15.03 Réunion parents 20-24.01 Vacances", "it": "Uno per riga: 29.10 15.03 Incontro genitori 20-24.01 Vacanze", "de": "Eine pro Zeile: 29.10 15.03 Elternabend 20-24.01 Ferien", "ar": "واحد في كل سطر: 29.10 15.03 اجتماع أولياء الأمور 20-24.01 عطلة"}, "Gün.ay yazıp arkasına açıklama ekleyin; açıklamalar takvimin altında listelenir. Dini bayramlar her yıl değiştiği için onları buraya ekleyin.": {"en": "Write day.month followed by a note; notes are listed under the calendar. Religious holidays change every year, so add them here.", "es": "Escribe día.mes y una nota; las notas aparecen bajo el calendario. Las fiestas religiosas cambian cada año: añádelas aquí.", "fr": "Écrivez jour.mois puis une note ; les notes sont listées sous le calendrier. Les fêtes religieuses changent chaque année : ajoutez-les ici.", "it": "Scrivi giorno.mese e una nota; le note compaiono sotto il calendario. Le feste religiose cambiano ogni anno: aggiungile qui.", "de": "Tag.Monat und eine Notiz schreiben; Notizen erscheinen unter dem Kalender. Religiöse Feste ändern sich jährlich – hier eintragen.", "ar": "اكتب اليوم.الشهر ثم ملاحظة؛ تُعرض الملاحظات أسفل التقويم. الأعياد الدينية تتغير كل عام فأضفها هنا."}, "Yılbaşı": {"en": "New Year's Day", "es": "Año Nuevo", "fr": "Jour de l'an", "it": "Capodanno", "de": "Neujahr", "ar": "رأس السنة"}, "Ulusal Egemenlik ve Çocuk Bayramı": {"en": "National Sovereignty and Children's Day", "es": "Día de la Soberanía Nacional y de los Niños", "fr": "Fête de la souveraineté nationale et des enfants", "it": "Festa della sovranità nazionale e dei bambini", "de": "Tag der nationalen Souveränität und der Kinder", "ar": "عيد السيادة الوطنية والطفل"}, "Emek ve Dayanışma Günü": {"en": "Labour and Solidarity Day", "es": "Día del Trabajo", "fr": "Fête du travail", "it": "Festa del lavoro", "de": "Tag der Arbeit", "ar": "عيد العمال"}, "Atatürk'ü Anma, Gençlik ve Spor Bayramı": {"en": "Commemoration of Atatürk, Youth and Sports Day", "es": "Día de Atatürk, la Juventud y el Deporte", "fr": "Commémoration d'Atatürk, fête de la jeunesse et du sport", "it": "Commemorazione di Atatürk, festa della gioventù e dello sport", "de": "Atatürk-Gedenken, Tag der Jugend und des Sports", "ar": "ذكرى أتاتورك وعيد الشباب والرياضة"}, "Demokrasi ve Millî Birlik Günü": {"en": "Democracy and National Unity Day", "es": "Día de la Democracia y la Unidad Nacional", "fr": "Journée de la démocratie et de l'unité nationale", "it": "Giornata della democrazia e dell'unità nazionale", "de": "Tag der Demokratie und nationalen Einheit", "ar": "يوم الديمقراطية والوحدة الوطنية"}, "Zafer Bayramı": {"en": "Victory Day", "es": "Día de la Victoria", "fr": "Fête de la victoire", "it": "Festa della vittoria", "de": "Tag des Sieges", "ar": "عيد النصر"}, "Cumhuriyet Bayramı": {"en": "Republic Day", "es": "Día de la República", "fr": "Fête de la République", "it": "Festa della Repubblica", "de": "Tag der Republik", "ar": "عيد الجمهورية"}, "{} Yılı Takvimi": {"en": "{} Calendar", "es": "Calendario {}", "fr": "Calendrier {}", "it": "Calendario {}", "de": "Kalender {}", "ar": "تقويم {}"}, "{}-{} Eğitim Öğretim Yılı Takvimi": {"en": "{}-{} School Year Calendar", "es": "Calendario escolar {}-{}", "fr": "Calendrier scolaire {}-{}", "it": "Calendario scolastico {}-{}", "de": "Schuljahreskalender {}-{}", "ar": "تقويم العام الدراسي {}-{}"}, "Eğitim yılı takvimi": {"en": "School year calendar", "es": "Calendario escolar", "fr": "Calendrier scolaire", "it": "Calendario scolastico", "de": "Schuljahreskalender", "ar": "تقويم العام الدراسي"}, "Fotoğraflı aylık takvim": {"en": "Monthly calendar with photos", "es": "Calendario mensual con fotos", "fr": "Calendrier mensuel avec photos", "it": "Calendario mensile con foto", "de": "Monatskalender mit Fotos", "ar": "تقويم شهري بالصور"}, "Sınıf imsakiyesi": {"en": "Class Ramadan timetable", "es": "Horario de Ramadán de la clase", "fr": "Calendrier du ramadan de la classe", "it": "Calendario del Ramadan della classe", "de": "Ramadan-Kalender der Klasse", "ar": "إمساكية الصف"}, "Sınıfımızın Ramazan İmsakiyesi": {"en": "Our Class Ramadan Timetable", "es": "Horario de Ramadán de nuestra clase", "fr": "Calendrier du ramadan de notre classe", "it": "Calendario del Ramadan della nostra classe", "de": "Ramadan-Kalender unserer Klasse", "ar": "إمساكية رمضان لصفنا"}, "Ramazan İmsakiyesi": {"en": "Ramadan Timetable", "es": "Horario de Ramadán", "fr": "Calendrier du ramadan", "it": "Calendario del Ramadan", "de": "Ramadan-Kalender", "ar": "إمساكية رمضان"}, "İliniz": {"en": "Your city", "es": "Tu ciudad", "fr": "Votre ville", "it": "La tua città", "de": "Ihre Stadt", "ar": "مدينتك"}, "Gün adı": {"en": "Weekday", "es": "Día", "fr": "Jour", "it": "Giorno", "de": "Wochentag", "ar": "اليوم"}, "Gün sayısı": {"en": "Number of days", "es": "Número de días", "fr": "Nombre de jours", "it": "Numero di giorni", "de": "Anzahl der Tage", "ar": "عدد الأيام"}, "{} gün": {"en": "{} days", "es": "{} días", "fr": "{} jours", "it": "{} giorni", "de": "{} Tage", "ar": "{} يومًا"}, "İl": {"en": "City", "es": "Ciudad", "fr": "Ville", "it": "Città", "de": "Stadt", "ar": "المدينة"}, "Örn. İzmir": {"en": "e.g. İzmir", "es": "p. ej. İzmir", "fr": "ex. İzmir", "it": "es. İzmir", "de": "z. B. İzmir", "ar": "مثال: إزمير"}, "Ramazanın ilk günü": {"en": "First day of Ramadan", "es": "Primer día de Ramadán", "fr": "Premier jour du ramadan", "it": "Primo giorno del Ramadan", "de": "Erster Ramadan-Tag", "ar": "أول أيام رمضان"}, "Vakitler": {"en": "Times", "es": "Horarios", "fr": "Horaires", "it": "Orari", "de": "Zeiten", "ar": "المواقيت"}, "Diyanet'in sitesinden kopyaladığınız tabloyu buraya yapıştırın": {"en": "Paste the timetable you copied from the official site here", "es": "Pega aquí la tabla copiada del sitio oficial", "fr": "Collez ici le tableau copié du site officiel", "it": "Incolla qui la tabella copiata dal sito ufficiale", "de": "Hier die von der offiziellen Seite kopierte Tabelle einfügen", "ar": "الصق هنا الجدول المنسوخ من الموقع الرسمي"}, "Diyanet İşleri Başkanlığı'nın namaz vakitleri sayfasında ilinizi seçip Ramazan imsakiyesini açın, tabloyu seçip kopyalayın ve buraya yapıştırın. Tarihler tablodan okunur; okunamazsa ilk günden hesaplanır.": {"en": "Open your city's Ramadan timetable on the official prayer-times site, select and copy the table, and paste it here. Dates are read from the table; otherwise they are counted from the first day.", "es": "Abre el horario de Ramadán de tu ciudad en el sitio oficial, copia la tabla y pégala aquí. Las fechas se leen de la tabla o se calculan desde el primer día.", "fr": "Ouvrez le calendrier du ramadan de votre ville sur le site officiel, copiez le tableau et collez-le ici. Les dates sont lues dans le tableau, sinon calculées à partir du premier jour.", "it": "Apri il calendario del Ramadan della tua città sul sito ufficiale, copia la tabella e incollala qui. Le date vengono lette dalla tabella o calcolate dal primo giorno.", "de": "Ramadan-Kalender Ihrer Stadt auf der offiziellen Seite öffnen, Tabelle kopieren und hier einfügen. Daten werden aus der Tabelle gelesen oder ab dem ersten Tag berechnet.", "ar": "افتح إمساكية مدينتك في موقع مواقيت الصلاة الرسمي، وانسخ الجدول والصقه هنا. تُقرأ التواريخ من الجدول أو تُحسب من اليوم الأول."}, "{} günün vakitleri okundu.": {"en": "Times for {} days read.", "es": "Horarios de {} días leídos.", "fr": "Horaires de {} jours lus.", "it": "Orari di {} giorni letti.", "de": "Zeiten für {} Tage gelesen.", "ar": "قُرئت مواقيت {} يومًا."}, "Henüz vakit yapıştırılmadı.": {"en": "No times pasted yet.", "es": "Aún no se han pegado horarios.", "fr": "Aucun horaire collé pour l'instant.", "it": "Nessun orario incollato.", "de": "Noch keine Zeiten eingefügt.", "ar": "لم تُلصق المواقيت بعد."}, "Kadir Gecesi": {"en": "Laylat al-Qadr", "es": "Noche del Destino", "fr": "Nuit du Destin", "it": "Notte del Destino", "de": "Nacht der Bestimmung", "ar": "ليلة القدر"}, "Ramazan Bayramı": {"en": "Eid al-Fitr", "es": "Fiesta del fin del Ramadán", "fr": "Aïd el-Fitr", "it": "Eid al-Fitr", "de": "Ramadanfest", "ar": "عيد الفطر"}, "Kaynak: Diyanet İşleri Başkanlığı": {"en": "Source: Presidency of Religious Affairs", "es": "Fuente: Presidencia de Asuntos Religiosos", "fr": "Source : Présidence des affaires religieuses", "it": "Fonte: Presidenza degli Affari Religiosi", "de": "Quelle: Präsidium für religiöse Angelegenheiten", "ar": "المصدر: رئاسة الشؤون الدينية"}, "Vakitleri sağdaki panele yapıştırın": {"en": "Paste the times into the side panel", "es": "Pega los horarios en el panel lateral", "fr": "Collez les horaires dans le panneau latéral", "it": "Incolla gli orari nel pannello laterale", "de": "Zeiten im Seitenbereich einfügen", "ar": "الصق المواقيت في اللوحة الجانبية"}, "Marmara Bölgesi": {"en": "Marmara Region", "es": "Región de Mármara", "fr": "Région de Marmara", "it": "Regione di Marmara", "de": "Marmararegion", "ar": "إقليم مرمرة"}, "Ege Bölgesi": {"en": "Aegean Region", "es": "Región del Egeo", "fr": "Région égéenne", "it": "Regione dell'Egeo", "de": "Ägäisregion", "ar": "إقليم إيجه"}, "Akdeniz Bölgesi": {"en": "Mediterranean Region", "es": "Región Mediterránea", "fr": "Région méditerranéenne", "it": "Regione mediterranea", "de": "Mittelmeerregion", "ar": "إقليم البحر المتوسط"}, "İç Anadolu Bölgesi": {"en": "Central Anatolia Region", "es": "Anatolia Central", "fr": "Anatolie centrale", "it": "Anatolia centrale", "de": "Zentralanatolien", "ar": "إقليم وسط الأناضول"}, "Karadeniz Bölgesi": {"en": "Black Sea Region", "es": "Región del Mar Negro", "fr": "Région de la mer Noire", "it": "Regione del Mar Nero", "de": "Schwarzmeerregion", "ar": "إقليم البحر الأسود"}, "Doğu Anadolu Bölgesi": {"en": "Eastern Anatolia Region", "es": "Anatolia Oriental", "fr": "Anatolie orientale", "it": "Anatolia orientale", "de": "Ostanatolien", "ar": "إقليم شرق الأناضول"}, "Güneydoğu Anadolu Bölgesi": {"en": "Southeastern Anatolia Region", "es": "Anatolia Suroriental", "fr": "Anatolie du Sud-Est", "it": "Anatolia sud-orientale", "de": "Südostanatolien", "ar": "إقليم جنوب شرق الأناضول"}});
 Object.assign(window.I18N_DICT, {"Çerçeve ve isim": {"en": "Frame and name", "es": "Marco y nombre", "fr": "Cadre et nom", "it": "Cornice e nome", "de": "Rahmen und Name", "ar": "الإطار والاسم"}, "Renk ve filtre": {"en": "Colour and filter", "es": "Color y filtro", "fr": "Couleur et filtre", "it": "Colore e filtro", "de": "Farbe und Filter", "ar": "اللون والمرشح"}, "Boyut, döndürme ve efekt": {"en": "Size, rotation and effects", "es": "Tamaño, giro y efectos", "fr": "Taille, rotation et effets", "it": "Dimensione, rotazione ed effetti", "de": "Größe, Drehung und Effekte", "ar": "الحجم والتدوير والتأثيرات"}, "Hizala ve katman": {"en": "Align and layer", "es": "Alinear y capa", "fr": "Aligner et calque", "it": "Allinea e livello", "de": "Ausrichten und Ebene", "ar": "المحاذاة والطبقة"}});
 Object.assign(window.I18N_DICT, {"Sayfa başına kişi": {"en": "People per page", "es": "Personas por página", "fr": "Personnes par page", "it": "Persone per pagina", "de": "Personen pro Seite", "ar": "أشخاص لكل صفحة"}, "Fotoğraf kutuya": {"en": "Photo in box", "es": "Foto en el marco", "fr": "Photo dans le cadre", "it": "Foto nel riquadro", "de": "Foto im Rahmen", "ar": "الصورة في الإطار"}, "Doldur": {"en": "Fill", "es": "Rellenar", "fr": "Remplir", "it": "Riempi", "de": "Füllen", "ar": "ملء"}, "Yüzleri ortala": {"en": "Centre faces", "es": "Centrar caras", "fr": "Centrer les visages", "it": "Centra i volti", "de": "Gesichter zentrieren", "ar": "توسيط الوجوه"}, "<span>Yüzleri ortala</span>": {"en": "<span>Centre faces</span>", "es": "<span>Centrar caras</span>", "fr": "<span>Centrer les visages</span>", "it": "<span>Centra i volti</span>", "de": "<span>Gesichter zentrieren</span>", "ar": "<span>توسيط الوجوه</span>"}, "Fotoğraflar düzenli satır ve sütunlara dizilir": {"en": "Photos are arranged in rows and columns", "es": "Las fotos se ordenan en filas y columnas", "fr": "Les photos sont rangées en lignes et colonnes", "it": "Le foto sono disposte in righe e colonne", "de": "Fotos werden in Reihen und Spalten angeordnet", "ar": "تُرتب الصور في صفوف وأعمدة"}, "Fotoğrafları istediğiniz yere taşır, döndürür, büyütür ve kırparsınız": {"en": "Move, rotate, resize and crop photos freely", "es": "Mueve, gira, amplía y recorta las fotos libremente", "fr": "Déplacez, tournez, agrandissez et recadrez librement", "it": "Sposta, ruota, ingrandisci e ritaglia liberamente", "de": "Fotos frei verschieben, drehen, skalieren und zuschneiden", "ar": "انقل الصور ودوّرها وكبّرها واقتصّها بحرية"}, "Kutuyu doldur (kenarlar kırpılabilir)": {"en": "Fill the box (edges may be cropped)", "es": "Rellenar (los bordes pueden recortarse)", "fr": "Remplir (les bords peuvent être rognés)", "it": "Riempi (i bordi possono essere tagliati)", "de": "Füllen (Ränder können beschnitten werden)", "ar": "ملء الإطار (قد تُقص الحواف)"}, "Fotoğrafın tamamı görünsün": {"en": "Show the whole photo", "es": "Mostrar la foto completa", "fr": "Afficher toute la photo", "it": "Mostra tutta la foto", "de": "Ganzes Foto zeigen", "ar": "إظهار الصورة كاملة"}});
 Object.assign(window.I18N_DICT, {"Sığdır": {"en": "Fit", "es": "Ajustar", "fr": "Ajuster", "it": "Adatta", "de": "Einpassen", "ar": "ملاءمة"}});
@@ -27146,7 +27154,15 @@ function doRun(parent, nodes){
   if (nodes.every(n => mine.has(n))) return;
   const html = nodes.map(ser).join(""), key = html.replace(/\s+/g, " ").trim();
   if (!hasLetters(key)) return;
-  const val = tr(key); if (val == null || val === key) return;
+  let val = tr(key);
+  if (val == null) {              /* tek bir <span>…</span> gibi sarmalanmış düz metin: içindeki metni çevir */
+    const solid = nodes.filter(n => !(n.nodeType === 3 && !n.data.trim()));
+    if (solid.length === 1 && solid[0].nodeType === 1 && !solid[0].children.length) {
+      const inner = tr(escT(solid[0].textContent.replace(/\s+/g, " ").trim())), tg = solid[0].tagName.toLowerCase();
+      if (inner != null) val = `<${tg}>${inner}</${tg}>`;
+    }
+  }
+  if (val == null || val === key) return;
   const lead = /^\s/.test(html) ? " " : "", trail = /\s$/.test(html) ? " " : "";
   const tpl = document.createElement("template"); tpl.innerHTML = lead + val + trail;
   const orig = nodes.flatMap(n => n.nodeType === 1 ? [n, ...n.querySelectorAll("*")] : []), used = new Set();
@@ -27279,7 +27295,7 @@ const STORE = "posterBuyutucu.v1";
 let st = Object.assign({}, DEF);
 try { Object.assign(st, JSON.parse(localStorage.getItem(STORE)) || {}); } catch(e) {}
 if (!["koridor","sinif","ev"].includes(st.wallScene)) st.wallScene = "koridor";
-if (!localStorage.getItem("posterBuyutucu.kapakv1")) { st.guidePage = true; try { localStorage.setItem("posterBuyutucu.kapakv1", "1"); } catch(e) {} }
+try { if (!localStorage.getItem("posterBuyutucu.kapakv1")) { st.guidePage = true; localStorage.setItem("posterBuyutucu.kapakv1", "1"); } } catch(e) {}
 if (!PAPERS[st.paper] && st.paper !== "custom") st.paper = "A4";
 st.pagesAll = "all"; st.batchAll = false;
 const paperDims = () => st.paper === "custom" ? [clamp(+st.cw || 500, 80, 2000), clamp(+st.ch || 700, 80, 2000)] : PAPERS[st.paper];
@@ -27551,8 +27567,32 @@ function addShape(ctx, shape, cx, cy, cpx, d, scale, ang){
   }
 }
 
-/* Poster üzerindeki [x0,y0,w,h] mm bölgesini ctx'in (0,0) noktasına çizer. k = mm başına piksel */
+/* Önizlemede noktalı (yarım ton) çizim önbellekte tutulur: ilgisiz bir ayar değişince
+   on binlerce nokta yeniden çizilmez, ekran donmaz. Baskı çıktısı her zaman yeniden çizilir. */
+const htCache = [], HT_CHUNK = 400;
 function renderRegion(ctx, L, x0, y0, w, h, k){
+  if (st.mode !== "orig" && ctx.canvas && ctx.canvas.id === "preview") {
+    const M = ctx.getTransform(), s = Math.hypot(M.a, M.b) || 1;
+    const px0 = Math.max(0, x0), py0 = Math.max(0, y0), px1 = Math.min(L.W, x0 + w), py1 = Math.min(L.H, y0 + h);
+    if (px1 <= px0 || py1 <= py0) return;
+    const cw = Math.max(1, Math.round((px1 - px0) * k * s)), ch = Math.max(1, Math.round((py1 - py0) * k * s));
+    if (cw * ch <= 24e6) {
+      const g = grid(L), key = [g.key, st.mode, st.shape, st.cell, st.maxScale, st.sizeBy, st.dotColor, st.bgColor, L.W, L.H, px0, py0, px1, py1, cw, ch].join("|");
+      let hit = htCache.find(c => c.key === key);
+      if (!hit) {
+        const cv = mk(cw, ch), c2 = cv.getContext("2d"), kk = cw / ((px1 - px0));
+        renderRegion0(c2, L, px0, py0, px1 - px0, py1 - py0, kk);
+        hit = { key, cv }; htCache.unshift(hit); if (htCache.length > 3) htCache.pop();
+      }
+      ctx.save(); ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(hit.cv, (px0 - x0) * k, (py0 - y0) * k, (px1 - px0) * k, (py1 - py0) * k);
+      ctx.restore(); return;
+    }
+  }
+  renderRegion0(ctx, L, x0, y0, w, h, k);
+}
+/* Poster üzerindeki [x0,y0,w,h] mm bölgesini ctx'in (0,0) noktasına çizer. k = mm başına piksel */
+function renderRegion0(ctx, L, x0, y0, w, h, k){
   const px0 = Math.max(0, x0), py0 = Math.max(0, y0), px1 = Math.min(L.W, x0 + w), py1 = Math.min(L.H, y0 + h);
   if (px1 <= px0 || py1 <= py0) return;
   ctx.save();
@@ -27572,10 +27612,11 @@ function renderRegion(ctx, L, x0, y0, w, h, k){
   const lum = i => 0.299*g.R[i] + 0.587*g.G[i] + 0.114*g.B[i];
 
   if (st.mode === "mono") {
-    ctx.fillStyle = st.dotColor; ctx.beginPath();
+    ctx.fillStyle = st.dotColor; ctx.beginPath(); let nn = 0;
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       const i = r*g.gc + c;
       addShape(ctx, st.shape, ((c+.5)*cell - x0)*k, ((r+.5)*cell - y0)*k, cpx, st.sizeBy ? 1 - lum(i) : 0.6, st.maxScale, 0);
+      if (++nn === HT_CHUNK) { ctx.fill(); ctx.beginPath(); nn = 0; }   /* tek dev yol çok yavaş dolar */
     }
     ctx.fill();
   } else if (st.mode === "color") {
@@ -27587,15 +27628,18 @@ function renderRegion(ctx, L, x0, y0, w, h, k){
     }
   } else {
     const chans = [[15, "#00a0e3", 0], [75, "#e5007e", 1], [0, "#ffe600", 2], [45, "#1a1a1a", 3]];
-    ctx.globalCompositeOperation = "multiply";
+    /* her renk kanalı ayrı katmana parça parça çizilir, sonra bir kez "çarp" ile bindirilir:
+       üst üste binen noktalar iki kez koyulaşmaz, tek dev yolun yavaşlığı da olmaz */
+    const dst = ctx, lay = mk(dst.canvas.width, dst.canvas.height); ctx = lay.getContext("2d");
     for (const [deg, col, ci] of chans) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, lay.width, lay.height); ctx.setTransform(dst.getTransform());
       const a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
       let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
       for (const [x, y] of [[x0-cell, y0-cell], [x0+w+cell, y0-cell], [x0-cell, y0+h+cell], [x0+w+cell, y0+h+cell]]) {
         const u = x*co + y*si, v = -x*si + y*co;
         u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
       }
-      ctx.fillStyle = col; ctx.beginPath();
+      ctx.fillStyle = col; ctx.beginPath(); let nn = 0;
       for (let iv = Math.floor(v0/cell); iv <= Math.ceil(v1/cell); iv++) for (let iu = Math.floor(u0/cell); iu <= Math.ceil(u1/cell); iu++) {
         const u = (iu+.5)*cell, v = (iv+.5)*cell, x = u*co - v*si, y = u*si + v*co;
         if (x < px0 - cell || x > px1 + cell || y < py0 - cell || y > py1 + cell) continue;
@@ -27605,10 +27649,12 @@ function renderRegion(ctx, L, x0, y0, w, h, k){
         if (K < 1) { C = (C-K)/(1-K); M = (M-K)/(1-K); Y = (Y-K)/(1-K); } else C = M = Y = 0;
         let d = [C, M, Y, K][ci]; if (ci < 3) d *= 1 - K*0.6;
         addShape(ctx, st.shape, (x - x0)*k, (y - y0)*k, cpx, d, st.maxScale, a);
+        if (++nn === HT_CHUNK) { ctx.fill(); ctx.beginPath(); nn = 0; }
       }
       ctx.fill();
+      dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.globalCompositeOperation = "multiply"; dst.drawImage(lay, 0, 0); dst.restore();
     }
-    ctx.globalCompositeOperation = "source-over";
+    ctx = dst; lay.width = lay.height = 1;
   }
   ctx.restore();
 }
@@ -27774,18 +27820,6 @@ function drawMarks(ctx, L, r, c, k){
   }
 }
 
-function howtoSteps(L){
-  const s = [
-    "Yazdırırken ölçeği <b>%100</b> (Gerçek boyut) seçin. “Sayfaya sığdır” seçeneği kapalı olsun.",
-    "Sayfaları numara sırasıyla masaya dizin. Her sayfanın altındaki küçük harita, o sayfanın yerini gösterir.",
-    "Her sayfanın <b>sol</b> ve <b>üst</b> beyaz kenarını kesin. En soldaki sayfaların solunu, en üsttekilerin üstünü kesmenize gerek yok. Köşedeki kısa çizgiler kesim yerini gösterir."
-  ];
-  if (L && L.ov > 0 && st.glueStrip) s.push("Taralı <b>YAPIŞTIRICI</b> şeridine yapıştırıcı sürün. Yanındaki sayfanın kesilmiş kenarını <b>kesikli çizgiye</b> getirip bastırın. Önce her satırı kendi içinde, sonra satırları alt alta yapıştırın.");
-  else if (!L || L.ov > 0) s.push("Kestiğiniz kenarı, yanındaki sayfadaki <b>kesikli çizginin</b> üzerine getirin ve yapıştırın. Önce her satırı kendi içinde, sonra satırları alt alta yapıştırmak en kolayıdır.");
-  else s.push("Kestiğiniz kenarı yanındaki sayfanın resminin kenarına tam denk getirip arkadan bantlayın.");
-  s.push("Dış kenarlarda kalan beyazlığı isterseniz kesin. Posteriniz hazır!");
-  return s;
-}
 
 function wrap(ctx, text, maxW){
   text = T(text);
@@ -28387,6 +28421,8 @@ document.querySelectorAll("[data-pick]").forEach(el => el.addEventListener("clic
 $("file").addEventListener("change", e => { openFile(e.target.files[0]); e.target.value = ""; });
 
 function loadImg(url){ return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+/* dosyadan geçici adresle resim açar; resim çözülünce adres bırakılır (bellek birikmesin) */
+async function loadImgBlob(b){ const u = URL.createObjectURL(b); try { const i = await loadImg(u); if (i.decode) await i.decode().catch(() => {}); return i; } finally { URL.revokeObjectURL(u); } }
 
 /* ---------- HEIC (iPhone) · SVG · WebP ---------- */
 const HEIC_URL = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
@@ -28607,10 +28643,10 @@ async function decodeImage(f, svgSide){
   if (await isPsdFile(f)) return await psdToCanvas(f);
   /* 10 bitlik HEIC'i yalnızca Safari doğru renklerle çözer; diğerlerinde bozuk resim yerine uyarı */
   if (!/^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent) && (await isHeicFile(f)) && (await heicBitDepth(f)) > 8) throw new Error(HEIC10);
-  try { return await loadImg(URL.createObjectURL(f)); }
+  try { return await loadImgBlob(f); }
   catch(e) { if (!(await isHeicFile(f))) throw new Error("Bu resim açılamadı. Farklı bir biçim deneyin (JPG veya PNG)."); }
   const busy = $("busy"), was = busy.textContent; busy.textContent = "iPhone fotoğrafı (HEIC) dönüştürülüyor…";
-  try { return await loadImg(URL.createObjectURL(await heicToJpg(f))); }
+  try { return await loadImgBlob(await heicToJpg(f)); }
   catch(e) { if (e.message === NETMSG || /^Bu /.test(e.message)) throw e; throw new Error("Bu iPhone fotoğrafı (HEIC) açılamadı. Telefonda JPG olarak kaydedip tekrar deneyin."); }
   finally { busy.textContent = was; }
 }
@@ -28953,7 +28989,7 @@ $("resetExtras").addEventListener("click", () => {
 });
 
 /* =================== KIRPMA =================== */
-let cr = [0, 0, 1, 1], crScale = 1;
+let cr = [0, 0, 1, 1];
 function cropLayout(){
   const box = $("cropBox"); box.style.left = cr[0]*100 + "%"; box.style.top = cr[1]*100 + "%"; box.style.width = cr[2]*100 + "%"; box.style.height = cr[3]*100 + "%";
   const [w, h] = rotDims();
@@ -29366,7 +29402,6 @@ function drawScene(ctx, L, G, k, W, H){
   if (B) items.push([BC, `Pano ${cm(B.w)} × ${cm(B.h)} cm`]);
   if (narrow) { items.push(["#3d4656", `Yerden ${cm(PB)} cm`]); items.push(["#2a6f97", `Göz hizası ~${Math.round(eyeMm/10)} cm`]); }
   if (readMeas) { const [a] = readDist(readMeas); items.push(["#2a6f97", narrow ? `Yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m` : `Ölçülen yazı ${fmt(readMeas)} cm · ~${fmtM(a)} m'den rahat okunur`]); }
-  const rrFill = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
   if (!narrow) {
     ctx.font = `600 ${F*0.95}px system-ui, Arial, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
     const ly = F*1.4, widths = items.map(([, s]) => ctx.measureText(s).width + F*1.6);
@@ -29491,7 +29526,6 @@ let measureOn = false;
 let mState = null;            // { a:[xmm,ymm], b:[xmm,ymm], box:[x0,y0,x1,y1]|null, auto:bool }  (poster çerçevesi, mm)
 let mOp = null, mSel = "b";   // etkin işlem, klavye ile oynatılacak uç
 const mTouches = new Set();
-const mmPerPx = () => 1 / posterK;                                     // önizleme css px → mm
 function cvInfo(){
   const cv = $("preview"), b = cv.getBoundingClientRect(), sb = $("stage").getBoundingClientRect();
   return { cv, b, sb, s: b.width / cv.clientWidth, R: cv.width / cv.clientWidth };
@@ -31205,7 +31239,6 @@ function freeBarPos(){
   bar.querySelector('[data-fa="crop"]').classList.toggle("on", !!gfree.crop);
   bar.querySelector('[data-fa="erase"]').classList.toggle("on", !!gfree.tool);
   bar.querySelector('[data-fa="paint"]').classList.toggle("on", !!gfree.paint);
-  mapZoomBtns();
   bar.querySelectorAll('[data-fa="pc"]').forEach(q => q.classList.toggle("on", !!(one && gfree.paint && q.dataset.c === (one.paint || "#f4b400"))));
   if (one && one.kind === "map" && one.paint && one.paint !== "erase" && document.activeElement !== $("gfbPaint")) $("gfbPaint").value = one.paint;
   bar.querySelector('[data-fa="lock"]').textContent = one && one.lock ? "🔓" : "🔒";
@@ -31215,20 +31248,26 @@ function freeBarPos(){
   if (pin && !matchMedia("(max-width:760px)").matches) {
     bar.style.left = Math.max(4, Math.min(pr.width - bw - 4, pin.fx * pr.width)) + "px"; bar.style.top = Math.max(4, Math.min(pr.height - bh - 4, pin.fy * pr.height)) + "px"; return;
   }
-  let left = cr.left - pr.left + (G.x0 + G.x1) / 2 * k - bw / 2, top = cr.top - pr.top + G.y0 * k - bh - 34;
-  if (top < 4) top = cr.top - pr.top + G.y1 * k + 12;
-  left = Math.max(4, Math.min(pr.width - bw - 4, left)); top = Math.max(4, Math.min(pr.height - bh - 4, top));
+  const ox = cr.left - pr.left, oy = cr.top - pr.top;
+  let left = ox + (G.x0 + G.x1) / 2 * k - bw / 2;
+  left = Math.max(4, Math.min(pr.width - bw - 4, left));
+  /* önce seçimin üstü, sonra altı denenir; başka bir öğeyi (ör. sayfa başlığı) örtmeyen ilk yer seçilir */
+  const Hd = freeHead(), boxes = gr.free.elems.filter(q => !S.includes(q) && !q.hidden).map(freeAABB).map(a => [a.x0, a.y0, a.x1, a.y1]);
+  if (Hd.headH) boxes.push([0, Hd.gap, Hd.W, Hd.gap + Hd.headH]);                 /* sayfa başlığı */
+  if (Hd.footH) boxes.push([0, Hd.H - Hd.footH - Hd.gap, Hd.W, Hd.H]);            /* alt yazı */
+  const others = boxes.map(a => [ox + a[0] * k, oy + a[1] * k, ox + a[2] * k, oy + a[3] * k]);
+  const cover = t => others.reduce((s, o) => s + Math.max(0, Math.min(left + bw, o[2]) - Math.max(left, o[0])) * Math.max(0, Math.min(t + bh, o[3]) - Math.max(t, o[1])), 0);
+  const fits = t => t >= 4 && t + bh <= pr.height - 4;
+  const above = oy + G.y0 * k - bh - 34, below = oy + G.y1 * k + 12, inside = oy + G.y0 * k + 10;
+  const cands = [above, below]; if ((G.x1 - G.x0) * k > bw + 48 && (G.y1 - G.y0) * k > bh * 3) cands.push(inside);
+  const ok = cands.filter(fits);
+  let top = ok.find(t => !cover(t));
+  if (top === undefined) top = ok.length ? ok.reduce((b, t) => cover(t) < cover(b) ? t : b) : above;
+  top = Math.max(4, Math.min(pr.height - bh - 4, top));
   bar.style.left = left + "px"; bar.style.top = top + "px";
 }
 /* seçime uygulanan işlemler (tek ya da çoklu) */
-function mapZoomBtns(){ document.querySelectorAll('[data-fa="mapzoom"]').forEach(b => { b.classList.toggle("on", !!gfree.zpick); b.setAttribute("aria-pressed", gfree.zpick ? "true" : "false"); }); }
-function mapZoomToggle(){
-  const e = freeSel(); if (!e || e.kind !== "map") return;
-  gfree.zpick = !gfree.zpick; if (gfree.zpick) { gfree.paint = false; gfree.tool = null; gfree.crop = null; toast(T("Haritada yakından bakmak istediğin yere dokun.")); }
-  mapZoomBtns(); $("gCanvas").style.cursor = gfree.zpick ? "zoom-in" : "";
-}
 function freeAct(a){
-  if (a === "mapzoom") { mapZoomToggle(); return; }
   const F = gr.free, S = freeSels(); if (!S.length) return;
   const one = S.length === 1 ? S[0] : null, u = freeUnit();
   if (a === "rl" || a === "rr") {
@@ -31251,7 +31290,7 @@ function freeAct(a){
   else if (a === "crop") { if (one && one.kind === "photo") { gfree.crop = gfree.crop ? null : one.id; gfree.tool = null; } }
   else if (a === "erase") { if (one && one.kind === "photo") { gfree.tool = gfree.tool ? null : { mode: "erase" }; gfree.crop = null; } }
   else if (a === "lock") { const v = !S.every(e => e.lock); S.forEach(e => e.lock = v); }
-  else if (a === "paint") { if (one && one.kind === "map") { gfree.zpick = false; gfree.paint = !gfree.paint; gfree.tool = null; gfree.crop = null; } }
+  else if (a === "paint") { if (one && one.kind === "map") { gfree.paint = !gfree.paint; gfree.tool = null; gfree.crop = null; } }
   else if (a === "bgrm" || a === "bgback") {
     const its = [...new Set(S.filter(e => e.kind === "photo").map(e => gr.items.find(q => q.id === e.iid)).filter(Boolean))];
     if (a === "bgback") { if (its.length) restoreBgItems(its); S.filter(e => e.kind === "image" && e.srcOrig).forEach(e => { e.src = e.srcOrig; delete e.srcOrig; }); grDraw(); grSave(); return; }
@@ -31405,7 +31444,7 @@ function freePanel(){
     h = `<div class="gyear"><span class="lab">Yıl</span><button type="button" class="btn2" data-fa="yprev" aria-label="Önceki yıl">−</button><input type="number" id="gfCalY" min="1900" max="2200" step="1"><button type="button" class="btn2" data-fa="ynext" aria-label="Sonraki yıl">+</button></div>`
       + `<div><div class="lab">Gösterim</div><select id="gfCalM" class="gsel"><option value="year">Bütün yıl (Ocak–Aralık)</option><option value="school">Eğitim öğretim yılı (Eylül–Ağustos)</option>${N.mon.map((m, i) => `<option value="${i}">${m}</option>`).join("")}</select></div>`
       + `<label class="check"><input type="checkbox" id="gfCalHol"><span>Resmî tatilleri göster</span></label>`
-      + `<div><div class="lab">Önemli günler</div><textarea id="gfCalMarks" rows="3" placeholder="Her satıra bir tane yazın:
+      + `<div><div class="lab">Önemli günler</div><textarea id="gfCalMarks" rows="4" placeholder="Her satıra bir tane yazın:
 29.10
 15.03 Veli toplantısı
 20-24.01 Yarıyıl tatili"></textarea><p class="gnote">Gün.ay yazıp arkasına açıklama ekleyin; açıklamalar takvimin altında listelenir. Dini bayramlar her yıl değiştiği için onları buraya ekleyin.</p></div>`
@@ -31424,7 +31463,7 @@ function freePanel(){
       + `<div class="crow"><label><input type="checkbox" id="gfTblHead">İlk satır başlık</label><label><input type="checkbox" id="gfTblZebra">Satırları renklendir</label><label><input type="color" id="gfColor">Başlık rengi</label></div>`;
   } else if (e.kind === "map") {
     h = `<div><div class="lab">Boya rengi</div><div class="gpal" id="gfMapPal">${MAP_PAL.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<label title="Başka renk"><input type="color" id="gfMapPaint"></label><button type="button" data-c="erase" class="gpaler" title="Silgi: boyayı kaldırır">⌫</button></div>`
-      + `<p class="gnote">Bir renk seçip haritada ile ya da ülkeye dokunun. Her ili ayrı renkle boyayabilirsiniz; aynı renkle tekrar dokununca boya kalkar.</p></div>`
+      + `<p class="gnote">Bir renk seçip haritada bir ile ya da ülkeye dokunun. Her ili ayrı renkle boyayabilirsiniz; aynı renkle tekrar dokununca boya kalkar.</p></div>`
       + `<div class="gbtns">${FA_BTN("paint", gfree.paint ? "Boyamayı bitir" : "Boyamaya başla")}${FA_BTN("mapclear", "Temizle")}${FA_BTN("mapmute", "Dilsiz yap")}</div>`
       + `<div><div class="lab">Otomatik renklendir</div><div class="gbtns">${e.which === "tr" ? FA_BTN("mapreg", "Bölgelere göre") : FA_BTN("mapcont", "Kıtalara göre")}${FA_BTN("mapmix", "Komşular farklı renk")}</div></div>`
       + `<div class="crow"><label><input type="color" id="gfMapFill">Zemin</label><label><input type="color" id="gfMapStroke">Sınır</label></div>`
@@ -31534,11 +31573,6 @@ function freeSetSize(e, pct){
       }
       gfree.crop = null;
     }
-    if (gfree.zpick) {
-      gfree.zpick = false; mapZoomBtns();
-      if (cur && cur.kind === "map" && !right) { const [lx, ly] = local(cur, x, y), b = freeBox(cur); if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) { const r = mapRegionAt(cur, lx, ly); grDraw(); if (r >= 0) { mapZoomOpen(cur, r); return; } } }
-      grDraw();
-    }
     if (gfree.paint && cur && cur.kind === "map" && !right) {
       const [lx, ly] = local(cur, x, y), b = freeBox(cur);
       if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) { const r = mapRegionAt(cur, lx, ly); if (r >= 0) { cur.cols = Object.assign({}, cur.cols); const pc = cur.paint || "#f4b400"; if (pc === "erase" || cur.cols[r] === pc) delete cur.cols[r]; else cur.cols[r] = pc; grDraw(); grSave(); grHistPush(); } return; }
@@ -31569,7 +31603,7 @@ function freeSetSize(e, pct){
     const [x, y] = pt(ev), D = gfree.drag;
     if (gfree.tool) { gfree.cursor = { x, y }; gfree.brushR = brushR(); if (!D) { grDraw(); cv.style.cursor = gfree.tool.mode === "magic" ? "crosshair" : "none"; return; } }
     if (!D) { const cur = freeSel(), h = cur && !cur.lock && !gfree.crop && hitHandle(cur, x, y), e = h ? null : hitElem(x, y);
-      cv.style.cursor = gfree.zpick && e && e.kind === "map" ? "zoom-in" : h ? (h[2] === "rot" ? "grab" : h[2] === "side" ? (h[3] === "x" ? "ew-resize" : "ns-resize") : "nwse-resize") : gfree.crop && e === cur ? "move" : e ? (e.lock ? "not-allowed" : "pointer") : "crosshair"; return; }
+      cv.style.cursor = h ? (h[2] === "rot" ? "grab" : h[2] === "side" ? (h[3] === "x" ? "ew-resize" : "ns-resize") : "nwse-resize") : gfree.crop && e === cur ? "move" : e ? (e.lock ? "not-allowed" : "pointer") : "crosshair"; return; }
     if (D.mode === "paint") {
       const e = D.e, [lx, ly] = local(e, x, y), P = freeToImg(e, lx, ly); if (!P) return;
       freeBrush(gfree.maskEdit, P.u, P.v, D.last.u, D.last.v, gfree.tool.mode, D.rImg); D.last = P; freeImgCache.clear(); grDraw(); return;
@@ -31670,7 +31704,6 @@ $("gFreeBar").addEventListener("click", ev => { const b = ev.target.closest("[da
 $("gfbPaint").addEventListener("input", ev => { const e = freeSel(); if (e && e.kind === "map") { e.paint = ev.target.value; gfree.paint = true; grDraw(); grSave(); } });
 $("gfProps").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  if (b.dataset.fa === "mapzoom") { ev.preventDefault(); mapZoomToggle(); return; }
   if (b.dataset.fa === "mapclear") { const e = freeSel(); if (e) { e.cols = {}; mapLegKeep(e, () => { e.legend = ""; }); grDraw(); grSave(); grHistPush(); } return; }
   if (b.dataset.fa === "mapreg" || b.dataset.fa === "mapmix") { const e = freeSel(); if (e) { mapAutoColor(e, b.dataset.fa === "mapreg" ? "region" : "mix"); grDraw(); grSave(); grHistPush(); } return; }
   if (b.closest("#gfMapPal") && b.dataset.c) { const e = freeSel(); if (e) { e.paint = b.dataset.c; gfree.paint = true; gfree.tool = null; gfree.crop = null; grDraw(); freePanel(true); } return; }
