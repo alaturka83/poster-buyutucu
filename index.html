@@ -567,8 +567,8 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
   #gfProps input,#gfProps textarea,#gfProps select{font-size:16px!important}
 }
 .gzoomfit{position:absolute;top:8px;right:8px;z-index:5;border:0;border-radius:999px;background:rgba(29,36,51,.85);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:7px 12px}
-.gprev.gzoom{display:block!important;overflow:auto!important}.gprev.gpanning,.gprev.gpanning canvas{cursor:grabbing!important}
-.gzoomfit{position:sticky!important;float:right;margin:8px 8px -40px 0}.gprev.gzoom canvas{display:block;margin:8px auto}
+.gprev.gzoom{overflow:hidden!important;position:relative}.gprev.gzoom canvas{max-width:none!important;max-height:none!important}.gprev.gpanning,.gprev.gpanning canvas{cursor:grabbing!important}.gprev.gspace canvas{cursor:grab!important}
+.gprev.gzoom #gInfo,.gprev.gzoom .ghint{visibility:hidden}
 @media (max-width:760px){#gridM .gside{padding-bottom:90px!important}}
 
 .gfstabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:0 12px 10px;padding:4px;background:#eef2f6;border-radius:12px}
@@ -30515,7 +30515,7 @@ document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () =
 /* =================== FOTOĞRAF IZGARASI =================== */
 const GR_SIZES = [[1.4, "Büyük"], [1, "Normal"], [0.75, "Küçük"]];
 const GR_DEF = { cols: 0, ratio: 0.75, fit: "cover", gap: 6, rad: 8, cap: "band", bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", center: true,
-  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "", perPage: 0, mode: "grid", free: null, art: [], titleFx: "",
+  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "", perPage: 0, mode: "grid", free: null, art: [], titleFx: "", titleCol: "",
   groups: [{ id: "g1", name: "", size: 1 }] };
 const gr = Object.assign(JSON.parse(JSON.stringify(GR_DEF)), { items: [], logo: null, bgImg: null });
 try { const o = JSON.parse(localStorage.getItem("posterBuyutucu.grid")) || {}; delete o.items; Object.assign(gr, o); } catch(e) {}
@@ -30775,11 +30775,13 @@ function grRender(x, Lg, hits){
     if (L && gr.logoPos !== "right") x.drawImage(L, x0, ly, lw, lh);
     if (L && gr.logoPos !== "left") x.drawImage(L, x0 + groupW - lw, ly, lw, lh);
     const th = Lg.titleH + Lg.subH, t0 = top + (hh - th) / 2;
-    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = gr.txt;
+    const tcol = gr.titleCol || gr.txt; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = tcol;
+    if (gr.titleCol) { x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = Lg.titleH * 0.08; x.shadowOffsetY = Lg.titleH * 0.025; }
     if (Lg.titleH) { x.font = `800 ${ts}px 'Segoe UI', Roboto, Arial, sans-serif`; const ty = t0 + Lg.titleH / 2, fc = titleFxBefore(x, title, tx, ty, ts);
       if (gr.titleFx === "outline") { x.save(); x.strokeStyle = "rgba(255,255,255,.96)"; x.lineWidth = ts * 0.16; x.lineJoin = "round"; x.strokeText(title, tx, ty); x.restore(); }
-      x.fillStyle = fc || gr.txt; x.fillText(title, tx, ty); x.fillStyle = gr.txt; }
-    if (Lg.subH) { x.globalAlpha = 0.78; x.font = `600 ${ss}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(subt, tx, t0 + Lg.titleH + Lg.subH / 2); x.globalAlpha = 1; }
+      x.fillStyle = fc || tcol; x.fillText(title, tx, ty); x.fillStyle = tcol; }
+    if (Lg.subH) { x.globalAlpha = gr.titleCol ? 0.92 : 0.78; x.font = `600 ${ss}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(subt, tx, t0 + Lg.titleH + Lg.subH / 2); x.globalAlpha = 1; }
+    x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
   }
   /* bölüm başlıkları */
   for (const h of Lg.heads) {
@@ -30841,7 +30843,19 @@ function grCaption(x, C, capY, dark){
   } else { x.fillStyle = col; fitText(x, t, cw * 0.9, cw * 0.085, 800); }
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, X + cw/2, cy);
 }
-const grView = { k: 1, hits: [] };
+const grView = { k: 1, hits: [], z: 1, px: null, py: null };
+/* yakınlaştırılmış görünüm: tuval önizleme alanında serbestçe konumlanır */
+function grApplyView(cv, w, h){
+  const pv = cv.parentElement, V = grView;
+  if (!(V.z > 1.001)) { pv.classList.remove("gzoom"); cv.style.position = cv.style.left = cv.style.top = ""; V.px = V.py = null; return; }
+  pv.classList.add("gzoom");
+  const r = pv.getBoundingClientRect();
+  if (V.px == null) { V.px = (r.width - w) / 2; V.py = (r.height - h) / 2; }
+  const cl = (p, sz, v) => sz <= v ? (v - sz) / 2 : Math.min(0, Math.max(v - sz, p));
+  V.px = cl(V.px, w, r.width); V.py = cl(V.py, h, r.height);
+  cv.style.position = "absolute"; cv.style.left = V.px + "px"; cv.style.top = V.py + "px";
+}
+function grPanBy(dx, dy){ const cv = $("gCanvas"); if (!(grView.z > 1.001)) return; grView.px += dx; grView.py += dy; grApplyView(cv, cv.offsetWidth, cv.offsetHeight); if (gr.mode === "free") freeBarPos(); }
 function grDraw(){
   if (gr.mode === "free") { freeDraw(); return; }
   $("gFreeBar").classList.add("hidden"); $("gFreeHint").classList.add("hidden");
@@ -30851,8 +30865,10 @@ function grDraw(){
   $("gPerV").textContent = gr.perPage ? `${gr.perPage} kişi` : T("Tek sayfa");
   if (!Lg) { cv.width = 600; cv.height = 400; cv.style.width = cv.style.height = ""; const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 600, 400); x.fillStyle = "#9aa0aa"; x.font = "600 20px Arial"; x.textAlign = "center"; x.fillText(T("Fotoğraf ekleyin"), 300, 200); $("gInfo").textContent = ""; $("gUse").disabled = $("gPng").disabled = $("gPdf").disabled = true; grView.hits = []; return; }
   const box = cv.parentElement.getBoundingClientRect(), maxW = Math.max(200, box.width - 28), maxH = Math.max(150, box.height - 76);
-  const z = grView.z || 1, k = Math.min(maxW / Lg.W, maxH / Lg.H) * z, dpr = Math.min(2, devicePixelRatio || 1, 4096 / (Lg.W * k), 4096 / (Lg.H * k));
-  cv.style.width = Math.round(Lg.W * k) + "px"; cv.style.height = Math.round(Lg.H * k) + "px";
+  const z = grView.z || 1, kk0 = Math.min(maxW / Lg.W, maxH / Lg.H), kkey = Lg.W + "x" + Lg.H;
+  if (z <= 1.001 || grView.kbKey !== kkey) { grView.kb = kk0; grView.kbKey = kkey; }
+  const k = grView.kb * z, dpr = Math.min(2, devicePixelRatio || 1, 4096 / (Lg.W * k), 4096 / (Lg.H * k));
+  cv.style.width = Math.round(Lg.W * k) + "px"; cv.style.height = Math.round(Lg.H * k) + "px"; grApplyView(cv, Math.round(Lg.W * k), Math.round(Lg.H * k));
   cv.width = Math.round(Lg.W * k * dpr); cv.height = Math.round(Lg.H * k * dpr);
   const x = cv.getContext("2d"); x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
   grView.k = k; grView.hits = []; grRender(x, Lg, grView.hits);
@@ -31104,8 +31120,10 @@ function freeHandles(e, b){
 function freeDraw(){
   const cv = $("gCanvas"), Hd = freeHead();
   const box = cv.parentElement.getBoundingClientRect(), maxW = Math.max(200, box.width - 28), maxH = Math.max(150, box.height - 76);
-  const z = grView.z || 1, k = Math.min(maxW / Hd.W, maxH / Hd.H) * z, dpr = Math.min(2, devicePixelRatio || 1, 4096 / (Hd.W * k), 4096 / (Hd.H * k));
-  cv.style.width = Math.round(Hd.W * k) + "px"; cv.style.height = Math.round(Hd.H * k) + "px";
+  const z = grView.z || 1, kk0 = Math.min(maxW / Hd.W, maxH / Hd.H), kkey = Hd.W + "x" + Hd.H;
+  if (z <= 1.001 || grView.kbKey !== kkey) { grView.kb = kk0; grView.kbKey = kkey; }
+  const k = grView.kb * z, dpr = Math.min(2, devicePixelRatio || 1, 4096 / (Hd.W * k), 4096 / (Hd.H * k));
+  cv.style.width = Math.round(Hd.W * k) + "px"; cv.style.height = Math.round(Hd.H * k) + "px"; grApplyView(cv, Math.round(Hd.W * k), Math.round(Hd.H * k));
   cv.width = Math.round(Hd.W * k * dpr); cv.height = Math.round(Hd.H * k * dpr);
   const x = cv.getContext("2d"); x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
   grView.k = k; grView.hits = []; freeRender(x, { ui: true, s: k * dpr });
@@ -31642,7 +31660,7 @@ function galUI(){
 }
 $("gfGalCat").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { galCat = +b.dataset.i; galUI(); } });
 $("gfShowPh").addEventListener("change", e => { gr.free.elems.forEach(q => { if (q.kind === "photo") q.hidden = !e.target.checked; }); gfree.sels = []; grDraw(); grSave(); grHistPush(); });
-$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gr.art = []; gr.titleFx = ""; gfree.sels = []; grDraw(); grSave(); });
+$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gr.art = []; gr.titleFx = ""; gr.titleCol = ""; gfree.sels = []; grDraw(); grSave(); });
 function freeSetMode(m){
   if (!$("gfGalCat").innerHTML) galUI();
   gr.mode = m; gfree.sels = []; gfree.crop = null; gfree.tool = null;
@@ -32139,77 +32157,100 @@ const FTPL = [
   { id: "m_world", cat: "harita", name: "Dünya haritası", title: "Dünya", sub: "", page: "a4l", photos: false, s: { bg: "#f4f9ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "map", which: "world", fx0: 0.5, fy0: 0.56, wf: 0.95, labels: "colored", fill: "#e8f1fb", stroke: "#5a6b85", paint: "#f4b400" }] },
 ];
-/* ---------- özel gün şablonları ---------- */
+/* ---------- özel gün şablonları (zengin tasarım) ---------- */
 const nowD = () => new Date(), eduY = () => { const d = nowD(); return d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; };
 const springY = () => { const d = nowD(); return d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear(); };
 const emo = (list) => list.map(([v, fx, fy]) => ({ v, fx, fy, sz: 1, rot: 0 }));
+const RAINBOW = ["#e63946", "#f4a261", "#ffb703", "#8ac926", "#219ebc", "#9b5de5", "#ff70a6"];
 const DAY_TPL = [
-  { id: "g_okul", name: "Okula hoş geldin", title: "Okulumuza Hoş Geldiniz", sub: () => `${eduY()}-${eduY() + 1} Eğitim Öğretim Yılı`, frame: "polaroid", cap: "text",
-    s: { bg: "#eef7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" }, titleFx: "outline",
-    art: [{ t: "grad", c1: "#d4ecff", c2: "#ffffff" }, { t: "clouds", n: 4 }, { t: "bunting", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"], n: 14 }, { t: "balloons", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"] }, { t: "confetti", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926"], n: 50, area: "all", sz: 0.02 }],
-    deco: emo([["🎒", 0.06, 0.62], ["✏️", 0.94, 0.6], ["📚", 0.06, 0.86], ["🖍️", 0.94, 0.86]]), banner: { text: "Yeni bir yıl, yeni heyecanlar!", color: "#1f5fbf" } },
-  { id: "g_cumhuriyet", name: "29 Ekim Cumhuriyet Bayramı", title: "29 Ekim Cumhuriyet Bayramı", sub: () => `Cumhuriyetimizin ${eduY() - 1923}. yılı kutlu olsun`, frame: "card", cap: "band",
-    s: { bg: "#ffffff", txt: "#b00012", band: "#e30a17", pat: "none", patCol: "#e30a17" }, titleFx: "outline",
-    art: [{ t: "grad", c1: "#ffffff", c2: "#ffe1e3" }, { t: "rays", cy: 0, color: "#e30a17", alpha: 0.045, n: 30 }, { t: "numeral", text: "29", x: 0.5, y: 0.56, size: 0.5, color: "#e30a17", alpha: 0.06 },
-      { t: "bunting", flags: true, n: 9 }, { t: "stars", colors: ["#e30a17"], n: 22, alpha: 0.5 }, { t: "wave", h: 0.11, colors: ["#ffc2c6", "#ff6b74", "#e30a17"] }],
+  { id: "g_okul", name: "Okula hoş geldin", title: "Okulumuza Hoş Geldiniz", sub: () => `${eduY()}-${eduY() + 1} Eğitim Öğretim Yılı`, frame: "polaroid", cap: "text", titleCol: "#ffffff",
+    s: { bg: "#eef7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
+    art: [{ t: "grad", c1: "#e3f2ff", c2: "#ffffff" }, { t: "bokeh", colors: ["#9bd0ff", "#ffd166", "#ff8fab"], n: 16 }, { t: "confetti", colors: RAINBOW, n: 60, area: "all", sz: 0.018 },
+      { t: "headband", c1: "#3a86ff", c2: "#1f4fbf", acc: "#ffd166" }, { t: "bunting", colors: RAINBOW, n: 14 }, { t: "balloons", colors: RAINBOW }, { t: "wave", h: 0.1, colors: ["#c7f0bd", "#8ccf6e", "#4f9d3a"] }],
+    deco: emo([["🎒", 0.06, 0.62], ["✏️", 0.94, 0.62], ["📚", 0.06, 0.86], ["🖍️", 0.94, 0.86]]), banner: { text: "Yeni bir yıl, yeni heyecanlar!", color: "#ff8f00" } },
+  { id: "g_cumhuriyet", name: "29 Ekim Cumhuriyet Bayramı", title: "29 Ekim Cumhuriyet Bayramı", sub: () => `Cumhuriyetimizin ${eduY() - 1923}. yılı kutlu olsun`, frame: "card", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#ffffff", txt: "#b00012", band: "#d90416", pat: "none", patCol: "#e30a17" },
+    art: [{ t: "grad", c1: "#fff7f7", c2: "#ffe0e2" }, { t: "geo", color: "#e30a17", alpha2: 0.07, s: 0.075 }, { t: "numeral", text: "29", x: 0.5, y: 0.58, size: 0.5, color: "#e30a17", alpha: 0.05 },
+      { t: "fireworks", colors: ["#e30a17", "#ffb703", "#ff4d6d", "#ffffff"], at: [[0.5, 0.33, 0.18], [0.16, 0.5, 0.08], [0.84, 0.46, 0.09]], alpha: 0.55 }, { t: "bokeh", colors: ["#ff8a95", "#ffd166"], n: 14 },
+      { t: "headband", c1: "#ef233c", c2: "#a4000f", acc: "#ffd166", geo: true, emblem: "flag" }, { t: "flags", w: 0.17 }, { t: "stars", colors: ["#e30a17", "#ffb703"], n: 18, alpha: 0.6 },
+      { t: "wave", h: 0.11, colors: ["#ffc2c6", "#ff6b74", "#d90416"] }],
     banner: { text: "Ne mutlu Türk'üm diyene!", color: "#ffffff", tc: "#c1121f" } },
-  { id: "g_10kasim", name: "10 Kasım Anma Günü", title: "10 Kasım Atatürk'ü Anma Günü", sub: () => `Aramızdan ayrılışının ${eduY() - 1938}. yılında saygı, sevgi ve özlemle anıyoruz`, frame: "plain", cap: "band",
-    s: { bg: "#f2f1ee", txt: "#1f1f1f", band: "#2b2b2b", pat: "none", patCol: "#2b2b2b" }, titleFx: "",
-    art: [{ t: "grad", c1: "#fbfbf9", c2: "#dcdad3" }, { t: "border", color: "#2b2b2b" }, { t: "mourning" }, { t: "laurel", r: 0.075, color: "#6d7560", text: "1881 – 1938", tc: "#1f1f1f", ribbon: "#c1121f" }] },
-  { id: "g_ogretmen", name: "24 Kasım Öğretmenler Günü", title: "Öğretmenler Günü", sub: () => "24 Kasım · Öğretmenlerimizin günü kutlu olsun", frame: "polaroid", cap: "text",
-    s: { bg: "#fffaf2", txt: "#7a3e00", band: "#e76f51", pat: "none", patCol: "#e76f51" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#fff8ec", c2: "#ffe6d0" }, { t: "corners", colors: ["#f4a261", "#e9c46a", "#2a9d8f"], alpha: 0.3, r: 0.22, at: "bottom" }, { t: "bunting", colors: ["#e76f51", "#f4a261", "#e9c46a", "#2a9d8f", "#264653"], n: 13 }, { t: "confetti", colors: ["#e76f51", "#e9c46a", "#2a9d8f"], n: 40, sz: 0.02 }],
-    deco: emo([["📚", 0.06, 0.2], ["🍎", 0.94, 0.2], ["✏️", 0.06, 0.55], ["🎓", 0.94, 0.55]]), banner: { text: "Öğretmenim, iyi ki varsın!", color: "#2a9d8f" } },
-  { id: "g_yerli", name: "Yerli Malı Haftası", title: "Yerli Malı Haftası", sub: () => "Tutum, Yatırım ve Türk Malları Haftası · 12-18 Aralık", frame: "card", cap: "band",
-    s: { bg: "#fbfdf5", txt: "#2d5a16", band: "#4c8c2b", pat: "none", patCol: "#4c8c2b" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#fbfdf2", c2: "#e6f3d2" }, { t: "bunting", colors: ["#e63946", "#f4a261", "#e9c46a", "#90be6d", "#43aa8b"], n: 13 }, { t: "wave", h: 0.12, colors: ["#d4ebbf", "#93c86f", "#4c8c2b"] }],
-    deco: emo([["🍎", 0.06, 0.12], ["🍐", 0.94, 0.12], ["🥕", 0.06, 0.34], ["🍇", 0.94, 0.34], ["🌰", 0.06, 0.56], ["🍊", 0.94, 0.56], ["🥛", 0.06, 0.78], ["🍯", 0.94, 0.78]]),
+  { id: "g_10kasim", name: "10 Kasım Anma Günü", title: "10 Kasım Atatürk'ü Anma Günü", sub: () => `Aramızdan ayrılışının ${eduY() - 1938}. yılında saygı, sevgi ve özlemle anıyoruz`, frame: "plain", cap: "band", titleCol: "#f3e3b5",
+    s: { bg: "#f2f1ee", txt: "#1f1f1f", band: "#2b2b2b", pat: "none", patCol: "#2b2b2b" },
+    art: [{ t: "grad", c1: "#fbfaf6", c2: "#dcd8cd" }, { t: "geo", color: "#1f1f1f", alpha2: 0.045, s: 0.08 },
+      { t: "headband", c1: "#3a3a3a", c2: "#0f0f0f", acc: "#c9a227", geo: true }, { t: "mourning" }, { t: "border", color: "#8a7a4a" },
+      { t: "laurel", r: 0.075, color: "#8a7a4a", text: "1881 – 1938", tc: "#1f1f1f", ribbon: "#1f1f1f" }] },
+  { id: "g_ogretmen", name: "24 Kasım Öğretmenler Günü", title: "Öğretmenler Günü", sub: () => "24 Kasım · Öğretmenlerimizin günü kutlu olsun", frame: "polaroid", cap: "text", titleCol: "#ffffff",
+    s: { bg: "#fffaf2", txt: "#7a3e00", band: "#e76f51", pat: "none", patCol: "#e76f51" },
+    art: [{ t: "grad", c1: "#fff8ec", c2: "#ffe3cc" }, { t: "bokeh", colors: ["#f4a261", "#2a9d8f", "#e9c46a"], n: 16 }, { t: "confetti", colors: ["#e76f51", "#e9c46a", "#2a9d8f"], n: 40, sz: 0.02 },
+      { t: "corners", colors: ["#f4a261", "#e9c46a", "#2a9d8f"], alpha: 0.28, r: 0.22, at: "bottom" },
+      { t: "headband", c1: "#f08a5d", c2: "#d1495b", acc: "#2a9d8f" }, { t: "streamers", colors: ["#e76f51", "#2a9d8f", "#e9c46a", "#264653", "#f4a261", "#e76f51"] }, { t: "bunting", colors: ["#e76f51", "#f4a261", "#e9c46a", "#2a9d8f", "#264653"], n: 13 }],
+    deco: emo([["📚", 0.06, 0.35], ["🍎", 0.94, 0.35], ["✏️", 0.06, 0.65], ["🎓", 0.94, 0.65]]), banner: { text: "Öğretmenim, iyi ki varsın!", color: "#2a9d8f" } },
+  { id: "g_yerli", name: "Yerli Malı Haftası", title: "Yerli Malı Haftası", sub: () => "Tutum, Yatırım ve Türk Malları Haftası · 12-18 Aralık", frame: "card", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#fbfdf5", txt: "#2d5a16", band: "#4c8c2b", pat: "none", patCol: "#4c8c2b" },
+    art: [{ t: "grad", c1: "#fbfdf2", c2: "#e3f1cd" }, { t: "bokeh", colors: ["#b5e48c", "#ffd166", "#ff8fab"], n: 14 },
+      { t: "headband", c1: "#6ab04c", c2: "#2f7a1f", acc: "#ffb703" }, { t: "bunting", colors: ["#e63946", "#f4a261", "#ffb703", "#90be6d", "#43aa8b"], n: 13 }, { t: "wave", h: 0.12, colors: ["#d4ebbf", "#93c86f", "#4c8c2b"] }],
+    deco: emo([["🍎", 0.06, 0.12], ["🍐", 0.94, 0.12], ["🥕", 0.06, 0.37], ["🍇", 0.94, 0.37], ["🌰", 0.06, 0.62], ["🍊", 0.94, 0.62], ["🥛", 0.06, 0.88], ["🍯", 0.94, 0.88]]),
     banner: { text: "Yerli malı yurdun malı, herkes onu kullanmalı", color: "#f08c00" } },
-  { id: "g_yilbasi", name: "Yeni yıl", title: "Mutlu Yıllar", sub: () => String(springY()), frame: "card", cap: "band",
-    s: { bg: "#0f2747", txt: "#ffffff", band: "#c9a227", pat: "none", patCol: "#ffffff" }, titleFx: "",
-    art: [{ t: "grad", c1: "#1d4377", c2: "#081a33", dir: "r" }, { t: "numeral", text: String(springY()), x: 0.5, y: 0.55, size: 0.2, color: "#ffffff", alpha: 0.06 }, { t: "snow", colors: ["#ffffff"], n: 120, area: "all", sz: 0.03 }, { t: "stars", colors: ["#f6d365"], n: 18, sz: 0.026 }],
+  { id: "g_yilbasi", name: "Yeni yıl", title: "Mutlu Yıllar", sub: () => String(springY()), frame: "card", cap: "band", titleCol: "#f6d98b",
+    s: { bg: "#0f2747", txt: "#ffffff", band: "#c9a227", pat: "none", patCol: "#ffffff" },
+    art: [{ t: "grad", c1: "#1d4377", c2: "#06142b", dir: "r" }, { t: "bokeh", colors: ["#f6d98b", "#8ecae6", "#ffffff"], n: 22 }, { t: "fireworks", colors: ["#f6d98b", "#ff70a6", "#8ecae6", "#ffffff"], at: [[0.14, 0.14, 0.09], [0.86, 0.12, 0.1], [0.5, 0.06, 0.07]], alpha: 0.85 },
+      { t: "numeral", text: String(springY()), x: 0.5, y: 0.55, size: 0.2, color: "#ffffff", alpha: 0.06 }, { t: "snow", colors: ["#ffffff"], n: 120, area: "all", sz: 0.03 }, { t: "stars", colors: ["#f6d98b"], n: 18, sz: 0.026 }],
     deco: emo([["🎄", 0.06, 0.3], ["⛄", 0.94, 0.3], ["🎁", 0.06, 0.75], ["✨", 0.94, 0.75]]), banner: { text: "Yeni yılınız kutlu olsun", color: "#c9a227", tc: "#0f2747" } },
-  { id: "g_istiklal", name: "12 Mart İstiklal Marşı", title: "İstiklal Marşı'nın Kabulü", sub: () => "12 Mart 1921 · Mehmet Akif Ersoy'u rahmetle anıyoruz", frame: "plain", cap: "band",
-    s: { bg: "#fff8f6", txt: "#8b0d14", band: "#c1121f", pat: "none", patCol: "#c1121f" }, titleFx: "",
-    art: [{ t: "grad", c1: "#ffffff", c2: "#fde6e3" }, { t: "border", color: "#c1121f" }, { t: "bunting", flags: true, n: 9 }, { t: "laurel", r: 0.07, color: "#7a7f55", text: "1921", tc: "#8b0d14" }] },
-  { id: "g_canakkale", name: "18 Mart Çanakkale Zaferi", title: "18 Mart Çanakkale Zaferi", sub: () => "Şehitlerimizi rahmetle anıyoruz", frame: "plain", cap: "band",
-    s: { bg: "#f3ead8", txt: "#5a1a12", band: "#8b1e1e", pat: "none", patCol: "#8b1e1e" }, titleFx: "",
-    art: [{ t: "grad", c1: "#f8f1e2", c2: "#e2d0a8" }, { t: "border", color: "#8b1e1e" }, { t: "flowers", colors: ["#c1121f"], leaf: "#5c7a3a" }, { t: "laurel", r: 0.07, color: "#6b5b2e", text: "1915", tc: "#5a1a12" }],
-    banner: { text: "Çanakkale geçilmez!", color: "#8b1e1e" } },
-  { id: "g_kitap", name: "Kütüphaneler Haftası", title: "Kütüphaneler Haftası", sub: () => "Mart ayının son haftası", frame: "card", cap: "band",
-    s: { bg: "#fbf6ee", txt: "#5a3418", band: "#9c4f1d", pat: "none", patCol: "#9c4f1d" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#fffaf2", c2: "#eddcc0" }, { t: "border", color: "#9c4f1d" }, { t: "bunting", colors: ["#9c4f1d", "#e9c46a", "#2a9d8f", "#e76f51", "#264653"], n: 13 }],
-    deco: emo([["📚", 0.06, 0.15], ["📖", 0.94, 0.15], ["🦉", 0.06, 0.45], ["🔖", 0.94, 0.45], ["✏️", 0.06, 0.75], ["📕", 0.94, 0.75]]), banner: { text: "Kitap okumak geleceğimizdir", color: "#2a9d8f" } },
-  { id: "g_cocuk", name: "23 Nisan", title: "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı", sub: () => "Bayramımız kutlu olsun!", frame: "polaroid", cap: "text",
-    s: { bg: "#eef7ff", txt: "#c1121f", band: "#e30a17", pat: "none", patCol: "#e30a17" }, titleFx: "outline",
-    art: [{ t: "grad", c1: "#cfeaff", c2: "#ffffff" }, { t: "clouds", n: 4 }, { t: "numeral", text: "23", x: 0.5, y: 0.55, size: 0.5, color: "#1f5fbf", alpha: 0.06 }, { t: "bunting", flags: true, n: 9 },
-      { t: "balloons", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"] }, { t: "confetti", colors: ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#9b5de5"], n: 60, area: "all", sz: 0.02 }],
+  { id: "g_istiklal", name: "12 Mart İstiklal Marşı", title: "İstiklal Marşı'nın Kabulü", sub: () => "12 Mart 1921 · Mehmet Akif Ersoy'u rahmetle anıyoruz", frame: "plain", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#fff8f6", txt: "#8b0d14", band: "#b5101c", pat: "none", patCol: "#c1121f" },
+    art: [{ t: "grad", c1: "#ffffff", c2: "#fbe2df" }, { t: "geo", color: "#c1121f", alpha2: 0.06, s: 0.075 },
+      { t: "headband", c1: "#d62839", c2: "#8b0d14", acc: "#e9c46a", geo: true, emblem: "flag" }, { t: "flags", w: 0.15 }, { t: "border", color: "#b5101c" },
+      { t: "laurel", r: 0.07, color: "#8a7f4a", text: "1921", tc: "#8b0d14" }],
+    banner: { text: "Korkma, sönmez bu şafaklarda yüzen al sancak", color: "#b5101c" } },
+  { id: "g_canakkale", name: "18 Mart Çanakkale Zaferi", title: "18 Mart Çanakkale Zaferi", sub: () => "Şehitlerimizi rahmetle anıyoruz", frame: "plain", cap: "band", titleCol: "#f3e3b5",
+    s: { bg: "#f3ead8", txt: "#5a1a12", band: "#7a1c14", pat: "none", patCol: "#8b1e1e" },
+    art: [{ t: "grad", c1: "#f8f1e2", c2: "#e2d0a8" }, { t: "geo", color: "#5a1a12", alpha2: 0.05, s: 0.08 },
+      { t: "headband", c1: "#8b1e1e", c2: "#4a0f0a", acc: "#c9a227", geo: true }, { t: "flags", w: 0.14 }, { t: "border", color: "#7a1c14" },
+      { t: "wave", h: 0.1, colors: ["#b8c6cf", "#7f97a6", "#4d6676"] }, { t: "flowers", colors: ["#c1121f"], leaf: "#5c7a3a" }, { t: "laurel", r: 0.07, color: "#6b5b2e", text: "1915", tc: "#5a1a12" }],
+    banner: { text: "Çanakkale geçilmez!", color: "#7a1c14" } },
+  { id: "g_kitap", name: "Kütüphaneler Haftası", title: "Kütüphaneler Haftası", sub: () => "Mart ayının son haftası", frame: "card", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#fbf6ee", txt: "#5a3418", band: "#9c4f1d", pat: "none", patCol: "#9c4f1d" },
+    art: [{ t: "grad", c1: "#fffaf2", c2: "#ecd9bb" }, { t: "bokeh", colors: ["#e9c46a", "#2a9d8f", "#e76f51"], n: 14 },
+      { t: "headband", c1: "#b5652b", c2: "#6f3410", acc: "#2a9d8f" }, { t: "bunting", colors: ["#9c4f1d", "#e9c46a", "#2a9d8f", "#e76f51", "#264653"], n: 13 }, { t: "border", color: "#9c4f1d" }],
+    deco: emo([["📚", 0.06, 0.2], ["📖", 0.94, 0.2], ["🦉", 0.06, 0.5], ["🔖", 0.94, 0.5], ["✏️", 0.06, 0.8], ["📕", 0.94, 0.8]]), banner: { text: "Kitap okumak geleceğimizdir", color: "#2a9d8f" } },
+  { id: "g_cocuk", name: "23 Nisan", title: "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı", sub: () => "Bayramımız kutlu olsun!", frame: "polaroid", cap: "text", titleCol: "#ffffff",
+    s: { bg: "#eef7ff", txt: "#c1121f", band: "#e30a17", pat: "none", patCol: "#e30a17" },
+    art: [{ t: "grad", c1: "#cfeaff", c2: "#ffffff" }, { t: "bokeh", colors: ["#ffd166", "#ff8fab", "#9bd0ff"], n: 16 }, { t: "numeral", text: "23", x: 0.5, y: 0.55, size: 0.5, color: "#1f5fbf", alpha: 0.05 },
+      { t: "confetti", colors: RAINBOW, n: 70, area: "all", sz: 0.02 }, { t: "headband", c1: "#ff4d6d", c2: "#d90416", acc: "#ffd166", emblem: "flag" },
+      { t: "bunting", flags: true, n: 9 }, { t: "balloons", colors: RAINBOW }, { t: "wave", h: 0.1, colors: ["#c7f0bd", "#8ccf6e", "#4f9d3a"] }],
     banner: { text: "Egemenlik kayıtsız şartsız milletindir", color: "#e30a17" } },
-  { id: "g_anneler", name: "Anneler Günü", title: "Anneler Günü", sub: () => "Canım annem, seni çok seviyorum", frame: "circle", cap: "band",
-    s: { bg: "#fff3f7", txt: "#8a1c4a", band: "#e0457b", pat: "none", patCol: "#e0457b" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#fff7fa", c2: "#ffd6e5" }, { t: "hearts", colors: ["#e0457b", "#ff8fb1", "#ffc2d4"], n: 26, sz: 0.03 }, { t: "flowers", colors: ["#e0457b", "#ff8fb1", "#c77dff", "#ffffff"], leaf: "#5f9c4c" }],
-    banner: { text: "İyi ki varsın anneciğim", color: "#e0457b" } },
-  { id: "g_genclik", name: "19 Mayıs", title: "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı", sub: () => "Bayramımız kutlu olsun", frame: "card", cap: "band",
-    s: { bg: "#f4f9ff", txt: "#0b2e59", band: "#e30a17", pat: "none", patCol: "#1f5fbf" }, titleFx: "outline",
-    art: [{ t: "grad", c1: "#ffffff", c2: "#d7eaff" }, { t: "rays", cy: 0, color: "#1f5fbf", alpha: 0.045, n: 30 }, { t: "numeral", text: "19", x: 0.5, y: 0.56, size: 0.5, color: "#1f5fbf", alpha: 0.06 },
-      { t: "bunting", flags: true, n: 9 }, { t: "wave", h: 0.11, colors: ["#b5d6ff", "#4f8fe0", "#e30a17"] }],
-    deco: emo([["⚽", 0.06, 0.2], ["🏃", 0.94, 0.2], ["🚴", 0.06, 0.55], ["🏐", 0.94, 0.55]]), banner: { text: "Ey Türk gençliği!", color: "#ffffff", tc: "#c1121f" } },
-  { id: "g_cevre", name: "Dünya Çevre Günü", title: "Dünya Çevre Günü", sub: () => "5 Haziran · Doğayı koru, geleceğini koru", frame: "circle", cap: "band",
-    s: { bg: "#f2fbf1", txt: "#185a2b", band: "#2f9e44", pat: "none", patCol: "#2f9e44" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#e8f7ff", c2: "#dff3d8" }, { t: "clouds", n: 2 }, { t: "wave", h: 0.12, colors: ["#b7e4c7", "#52b788", "#2d6a4f"] }, { t: "flowers", colors: ["#ffd166", "#ffffff", "#ff8fab"], leaf: "#2d6a4f" }],
-    deco: emo([["🌍", 0.06, 0.15], ["♻️", 0.94, 0.15], ["🌳", 0.06, 0.45], ["🦋", 0.94, 0.45]]) },
-  { id: "g_babalar", name: "Babalar Günü", title: "Babalar Günü", sub: () => "Canım babam, iyi ki varsın", frame: "circle", cap: "band",
-    s: { bg: "#f3f7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" }, titleFx: "ribbon",
-    art: [{ t: "grad", c1: "#f7faff", c2: "#d5e3ff" }, { t: "corners", colors: ["#1f5fbf", "#4f8fe0", "#a9c9ff"], alpha: 0.3, r: 0.22, at: "bottom" }, { t: "stars", colors: ["#f4b400", "#1f5fbf"], n: 22, sz: 0.026 }],
-    deco: emo([["👔", 0.06, 0.3], ["🏆", 0.94, 0.3]]), banner: { text: "Kahramanım babam", color: "#f4b400", tc: "#14306b" } },
-  { id: "g_tatil", name: "Karne ve yaz tatili", title: "İyi Tatiller", sub: () => "Karne gününüz kutlu olsun", frame: "polaroid", cap: "text",
-    s: { bg: "#fff9e8", txt: "#0b4f6c", band: "#f08c00", pat: "none", patCol: "#f08c00" }, titleFx: "outline",
-    art: [{ t: "grad", c1: "#ffe8a3", c2: "#e3f6ff" }, { t: "rays", cy: 0, color: "#ff9f1c", alpha: 0.08, n: 26 }, { t: "wave", h: 0.12, colors: ["#bde7f7", "#4fb3d9", "#0b7fab"] }, { t: "confetti", colors: ["#ff9f1c", "#2ec4b6", "#e71d36"], n: 36, sz: 0.02 }],
-    deco: emo([["☀️", 0.06, 0.15], ["🍉", 0.94, 0.15], ["🏖️", 0.06, 0.5], ["⛱️", 0.94, 0.5]]), banner: { text: "Bol kitaplı, bol oyunlu bir tatil!", color: "#f08c00" } },
-  { id: "g_bayram", name: "Bayram tebriği", title: "Bayramınız Kutlu Olsun", sub: () => "Sevgi, saygı ve huzur dolu bir bayram dileriz", frame: "card", cap: "band",
-    s: { bg: "#0f4c45", txt: "#f6d98b", band: "#c9a227", pat: "none", patCol: "#c9a227" }, titleFx: "",
-    art: [{ t: "grad", c1: "#17675d", c2: "#08302b", dir: "r" }, { t: "stars", colors: ["#f6d98b"], n: 40, area: "all", sz: 0.016, alpha: 0.7 }, { t: "lanterns", colors: ["#c9a227", "#e76f51", "#2a9d8f", "#9b2226"] }, { t: "border", color: "#c9a227" }],
-    banner: { text: "Nice mutlu bayramlara", color: "#c9a227", tc: "#08302b" } },
+  { id: "g_anneler", name: "Anneler Günü", title: "Anneler Günü", sub: () => "Canım annem, seni çok seviyorum", frame: "circle", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#fff3f7", txt: "#8a1c4a", band: "#e0457b", pat: "none", patCol: "#e0457b" },
+    art: [{ t: "grad", c1: "#fff7fa", c2: "#ffd3e3" }, { t: "bokeh", colors: ["#ff8fb1", "#ffc2d4", "#c77dff"], n: 20 }, { t: "hearts", colors: ["#e0457b", "#ff8fb1", "#ffc2d4"], n: 26, sz: 0.03 },
+      { t: "headband", c1: "#ff7aa8", c2: "#c9184a", acc: "#ffd6e5" }, { t: "wave", h: 0.1, colors: ["#ffd6e5", "#ff9ec0", "#e0457b"] }, { t: "flowers", colors: ["#e0457b", "#ff8fb1", "#c77dff", "#ffffff"], leaf: "#5f9c4c" }],
+    banner: { text: "İyi ki varsın anneciğim", color: "#c9184a" } },
+  { id: "g_genclik", name: "19 Mayıs", title: "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı", sub: () => "Bayramımız kutlu olsun", frame: "card", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#f4f9ff", txt: "#0b2e59", band: "#d90416", pat: "none", patCol: "#1f5fbf" },
+    art: [{ t: "grad", c1: "#ffffff", c2: "#d4e8ff" }, { t: "rays", cy: 0.1, color: "#1f5fbf", alpha: 0.04, n: 30 }, { t: "numeral", text: "19", x: 0.5, y: 0.56, size: 0.5, color: "#1f5fbf", alpha: 0.05 },
+      { t: "fireworks", colors: ["#e30a17", "#ffb703", "#1f5fbf", "#ffffff"], at: [[0.5, 0.32, 0.16]], alpha: 0.4 },
+      { t: "headband", c1: "#1f5fbf", c2: "#0b2e59", acc: "#e30a17", geo: true }, { t: "flags", w: 0.16 }, { t: "wave", h: 0.11, colors: ["#b5d6ff", "#4f8fe0", "#d90416"] }],
+    deco: emo([["⚽", 0.06, 0.55], ["🏃", 0.94, 0.55], ["🚴", 0.06, 0.8], ["🏐", 0.94, 0.8]]), banner: { text: "Ey Türk gençliği!", color: "#ffffff", tc: "#c1121f" } },
+  { id: "g_cevre", name: "Dünya Çevre Günü", title: "Dünya Çevre Günü", sub: () => "5 Haziran · Doğayı koru, geleceğini koru", frame: "circle", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#f2fbf1", txt: "#185a2b", band: "#2f9e44", pat: "none", patCol: "#2f9e44" },
+    art: [{ t: "grad", c1: "#e8f7ff", c2: "#dff3d8" }, { t: "bokeh", colors: ["#b7e4c7", "#ffd166", "#9bd0ff"], n: 16 }, { t: "clouds", n: 2 },
+      { t: "headband", c1: "#52b788", c2: "#1b6b3a", acc: "#ffd166" }, { t: "wave", h: 0.12, colors: ["#b7e4c7", "#52b788", "#2d6a4f"] }, { t: "flowers", colors: ["#ffd166", "#ffffff", "#ff8fab"], leaf: "#2d6a4f" }],
+    deco: emo([["🌍", 0.06, 0.2], ["♻️", 0.94, 0.2], ["🌳", 0.06, 0.5], ["🦋", 0.94, 0.5]]), banner: { text: "Doğayı koru, geleceğini koru", color: "#2d6a4f" } },
+  { id: "g_babalar", name: "Babalar Günü", title: "Babalar Günü", sub: () => "Canım babam, iyi ki varsın", frame: "circle", cap: "band", titleCol: "#ffffff",
+    s: { bg: "#f3f7ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
+    art: [{ t: "grad", c1: "#f7faff", c2: "#d1e0ff" }, { t: "bokeh", colors: ["#a9c9ff", "#ffd166"], n: 18 }, { t: "geo", color: "#1f5fbf", alpha2: 0.05, s: 0.08 },
+      { t: "headband", c1: "#3a6fd8", c2: "#14306b", acc: "#ffd166", geo: true }, { t: "stars", colors: ["#f4b400", "#1f5fbf"], n: 22, sz: 0.026 }, { t: "wave", h: 0.1, colors: ["#c8dcff", "#7da7f0", "#14306b"] }],
+    deco: emo([["👔", 0.06, 0.35], ["🏆", 0.94, 0.35]]), banner: { text: "Kahramanım babam", color: "#f4b400", tc: "#14306b" } },
+  { id: "g_tatil", name: "Karne ve yaz tatili", title: "İyi Tatiller", sub: () => "Karne gününüz kutlu olsun", frame: "polaroid", cap: "text", titleCol: "#ffffff",
+    s: { bg: "#fff9e8", txt: "#0b4f6c", band: "#f08c00", pat: "none", patCol: "#f08c00" },
+    art: [{ t: "grad", c1: "#ffe8a3", c2: "#e3f6ff" }, { t: "rays", cy: 0.15, color: "#ff9f1c", alpha: 0.08, n: 26 }, { t: "bokeh", colors: ["#ffd166", "#4fb3d9"], n: 16 },
+      { t: "headband", c1: "#00b4d8", c2: "#0077b6", acc: "#ffd166" }, { t: "confetti", colors: ["#ff9f1c", "#2ec4b6", "#e71d36"], n: 36, sz: 0.02 }, { t: "wave", h: 0.12, colors: ["#bde7f7", "#4fb3d9", "#0b7fab"] }],
+    deco: emo([["☀️", 0.06, 0.2], ["🍉", 0.94, 0.2], ["🏖️", 0.06, 0.55], ["⛱️", 0.94, 0.55]]), banner: { text: "Bol kitaplı, bol oyunlu bir tatil!", color: "#f08c00" } },
+  { id: "g_bayram", name: "Bayram tebriği", title: "Bayramınız Kutlu Olsun", sub: () => "Sevgi, saygı ve huzur dolu bir bayram dileriz", frame: "card", cap: "band", titleCol: "#f6d98b",
+    s: { bg: "#0f4c45", txt: "#f6d98b", band: "#c9a227", pat: "none", patCol: "#c9a227" },
+    art: [{ t: "grad", c1: "#17675d", c2: "#06302a", dir: "r" }, { t: "geo", color: "#f6d98b", alpha2: 0.1, s: 0.08 }, { t: "bokeh", colors: ["#f6d98b", "#ffffff"], n: 18 },
+      { t: "stars", colors: ["#f6d98b"], n: 40, area: "all", sz: 0.016, alpha: 0.7 }, { t: "lanterns", colors: ["#c9a227", "#e76f51", "#2a9d8f", "#9b2226"] }, { t: "border", color: "#c9a227" }],
+    banner: { text: "Nice mutlu bayramlara", color: "#c9a227", tc: "#06302a" } },
 ];
 FTPL.push(...DAY_TPL.map(t => ({ ...t, cat: "gun" })));
 function tplGrid(ph, x0, y0, x1, y1, M){
@@ -32230,7 +32271,7 @@ function tplGrid(ph, x0, y0, x1, y1, M){
 function dayTplOn(){ const t = FTPL.find(q => q.id === gr.tpl); return t && (t.cat === "gun" || t.photoBox) && gr.mode === "free" && (gr.art || []).length ? t : null; }
 function applyFreeTpl(t, re){
   if (!re) {
-    Object.assign(gr, t.s, { tpl: t.id, title: T(typeof t.title === "function" ? t.title() : t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub), titleFx: t.titleFx || "", art: JSON.parse(JSON.stringify(t.art || [])) });
+    Object.assign(gr, t.s, { tpl: t.id, title: T(typeof t.title === "function" ? t.title() : t.title), subtitle: T(typeof t.sub === "function" ? t.sub() : t.sub), titleFx: t.titleFx || "", titleCol: t.titleCol || "", art: JSON.parse(JSON.stringify(t.art || [])) });
     if (t.frame) gr.frame = t.frame; if (t.cap) gr.cap = t.cap;
     if (t.banner) gr.art.push({ t: "banner", text: t.banner.text, color: t.banner.color, tc: t.banner.tc });
   }
@@ -32241,13 +32282,14 @@ function applyFreeTpl(t, re){
   const [W, H] = freePage(), u = freeUnit(), Hd = freeHead(), G = artGeo(W, H, Hd), M = G.M;
   let top = Hd.headH ? Hd.gap + Hd.headH + Hd.gap : Hd.gap, botY = H - (Hd.footH ? Hd.footH + Hd.gap : Hd.gap);
   const A = k => gr.art.find(a => a.t === k);
+  if (A("headband")) { top = Math.max(top, bandBottom(G) + M * 0.05); if (A("bunting")) A("bunting").y = (bandBottom(G) + M * 0.028) / H; }
   if (A("bunting")) top = Math.max(top, buntingGeo(A("bunting"), W, H, G).bottom);
   if (A("border")) { top = Math.max(top, M * 0.05); botY = Math.min(botY, H - M * 0.05); }
   if (A("wave")) botY = Math.min(botY, H - A("wave").h * H * 0.55);
   if (A("banner")) { A("banner").y = (botY - M * 0.045) / H; botY -= M * 0.1; }
   if (A("laurel")) { const L = A("laurel"), R = L.r * M; L.y = (botY - R * 1.42) / H; botY = L.y * H - R * 1.15; }
   if (A("flowers") && !A("wave")) botY = Math.min(botY, H - M * 0.04);
-  const deco = t.deco || [], side = deco.length || gr.art.some(a => ["balloons", "stars", "hearts", "lanterns", "flowers", "clouds", "mourning"].includes(a.t)) ? G.side : (A("border") ? M * 0.06 : M * 0.03);
+  const deco = t.deco || [], side = A("flags") ? M * 0.2 : deco.length || gr.art.some(a => ["balloons", "stars", "hearts", "lanterns", "flowers", "clouds", "mourning"].includes(a.t)) ? G.side : (A("border") ? M * 0.06 : M * 0.03);
   const ph = gr.free.elems.filter(e => e.kind === "photo" && !e.hidden && !(re && e.lock));
   let itTop = top;
   if (t.photos !== false && ph.length && t.photoBox) { const pb = top + (botY - top) * t.photoBox; tplGrid(ph, side, top, W - side, pb, M); itTop = pb + M * 0.025; }
@@ -32300,26 +32342,32 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
   setTab("people");
   const pv = $("gCanvas").parentElement;
   window.grZoomTo = (z, cx, cy) => {
-    const r = pv.getBoundingClientRect(), z0 = grView.z || 1; z = Math.max(1, Math.min(6, z));
-    if (Math.abs(z - z0) < 0.001) return;
-    const mx = cx == null ? r.width / 2 : cx - r.left, my = cy == null ? r.height / 2 : cy - r.top, sx = pv.scrollLeft, sy = pv.scrollTop, q = z / z0;
-    grView.z = z; pv.classList.toggle("gzoom", z > 1.01); grDraw();
-    pv.scrollLeft = (sx + mx) * q - mx; pv.scrollTop = (sy + my) * q - my;
-    $("gZoomFit").classList.toggle("hidden", z <= 1.01); $("gZoomFit").textContent = `⤢ ${T("Sığdır")} · %${Math.round(z * 100)}`;
+    const cv = $("gCanvas"), r = pv.getBoundingClientRect(), cr = cv.getBoundingClientRect(), z0 = grView.z || 1; z = Math.max(1, Math.min(8, z));
+    if (Math.abs(z - z0) < 0.0005) return;
+    if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    const fx = (cx - cr.left) / cr.width, fy = (cy - cr.top) / cr.height, q = z / z0;
+    grView.z = z;
+    if (z > 1.001) { grView.px = (cx - r.left) - fx * cr.width * q; grView.py = (cy - r.top) - fy * cr.height * q; } else grView.px = grView.py = null;
+    grDraw();
+    $("gZoomFit").classList.toggle("hidden", z <= 1.001); $("gZoomFit").textContent = `⤢ ${T("Sığdır")} · ${uiLang() === "tr" ? "%" + Math.round(z * 100) : Math.round(z * 100) + "%"}`;
   };
   pv.addEventListener("wheel", ev => {
-    if (!ev.target.closest("#gCanvas")) return;
+    if (!ev.target.closest(".gprev") || ev.target.closest(".gfreebar,.gnameed,button")) return;
     ev.preventDefault();
-    grZoomTo((grView.z || 1) * Math.pow(1.0018, -ev.deltaY * (ev.deltaMode === 1 ? 33 : 1)), ev.clientX, ev.clientY);
+    grZoomTo((grView.z || 1) * Math.pow(1.0017, -ev.deltaY * (ev.deltaMode === 1 ? 33 : 1)), ev.clientX, ev.clientY);
   }, { passive: false });
-  /* orta tuşla (ya da boşlukla birlikte) sürükleyince görünüm kayar */
-  let mpan = null;
+  /* basılı tutup kaydırma: orta tuş her zaman; Boşluk + sol tuş; ızgarada boş alanda sol tuş */
+  let mpan = null, space = false;
+  addEventListener("keydown", ev => { if (ev.code === "Space" && grIsOpen() && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (!space) { space = true; pv.classList.add("gspace"); } ev.preventDefault(); } });
+  addEventListener("keyup", ev => { if (ev.code === "Space") { space = false; pv.classList.remove("gspace"); } });
+  const onPhoto = ev => { const cv = $("gCanvas"), b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) / grView.k, y = (ev.clientY - b.top) / grView.k; return grView.hits.some(h => x >= h.X && x <= h.X + h.w && y >= h.Y && y <= h.Y + h.h); };
   pv.addEventListener("pointerdown", ev => {
-    if (ev.button !== 1 || ev.pointerType !== "mouse") return;
+    if (ev.pointerType !== "mouse" || !(grView.z > 1.001)) return;
+    if (!(ev.button === 1 || (ev.button === 0 && (space || (gr.mode !== "free" && ev.target.closest("#gCanvas") && !onPhoto(ev)) || ev.target === pv)))) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
-    mpan = { x: ev.clientX, y: ev.clientY, sx: pv.scrollLeft, sy: pv.scrollTop, id: ev.pointerId }; pv.setPointerCapture(ev.pointerId); pv.classList.add("gpanning");
+    mpan = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; pv.setPointerCapture(ev.pointerId); pv.classList.add("gpanning");
   }, true);
-  pv.addEventListener("pointermove", ev => { if (!mpan || ev.pointerId !== mpan.id) return; ev.stopImmediatePropagation(); pv.scrollLeft = mpan.sx - (ev.clientX - mpan.x); pv.scrollTop = mpan.sy - (ev.clientY - mpan.y); }, true);
+  pv.addEventListener("pointermove", ev => { if (!mpan || ev.pointerId !== mpan.id) return; ev.stopImmediatePropagation(); grPanBy(ev.clientX - mpan.x, ev.clientY - mpan.y); mpan.x = ev.clientX; mpan.y = ev.clientY; }, true);
   const mend = ev => { if (!mpan) return; mpan = null; pv.classList.remove("gpanning"); ev.stopImmediatePropagation(); };
   pv.addEventListener("pointerup", mend, true); pv.addEventListener("pointercancel", mend, true);
   pv.addEventListener("mousedown", ev => { if (ev.button === 1) ev.preventDefault(); });
@@ -32330,7 +32378,7 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
     else if ((ev.ctrlKey || ev.metaKey) && ev.key === "-") { ev.preventDefault(); grZoomTo((grView.z || 1) / 1.25); }
     else if ((ev.ctrlKey || ev.metaKey) && ev.key === "0") { ev.preventDefault(); $("gZoomFit").click(); }
   });
-  $("gZoomFit").addEventListener("click", () => { grView.z = 1; cv.parentElement.classList.remove("gzoom"); $("gZoomFit").classList.add("hidden"); grDraw(); });
+  $("gZoomFit").addEventListener("click", () => { grView.z = 1; grView.px = grView.py = null; $("gZoomFit").classList.add("hidden"); grDraw(); });
   const foot = document.querySelector("#gridM .gfoot2");
   $("gMore").addEventListener("click", () => { const on = !foot.classList.contains("more"); foot.classList.toggle("more", on); $("gMore").setAttribute("aria-expanded", on); });
   foot.addEventListener("click", e => { if (e.target.closest("button") && e.target.closest("button").id !== "gMore") foot.classList.remove("more"); });
@@ -32347,7 +32395,7 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
     if (pts.size === 2 && !was) {
       if (pre) { gfree.sels = pre; gfree.marq = null; }
       const [a, b] = [...pts.values()], pv = cv.parentElement, r = pv.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
-      pinch = { zoom: true, z0: grView.z || 1, d: Math.hypot(a[0] - b[0], a[1] - b[1]), mx, my, sx: pv.scrollLeft, sy: pv.scrollTop };
+      pinch = { zoom: true, z0: grView.z || 1, d: Math.hypot(a[0] - b[0], a[1] - b[1]), lx: (a[0] + b[0]) / 2, ly: (a[1] + b[1]) / 2 };
       ev.stopImmediatePropagation(); ev.preventDefault(); return;
     }
     if (pts.size === 2 && gr.mode === "free") {
@@ -32364,11 +32412,8 @@ document.querySelectorAll("#gridM .gopts > .gsec > summary").forEach(sm => sm.ad
     ev.stopImmediatePropagation();
     const [a, b] = [...pts.values()], f = Math.max(0.15, Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d), e = pinch.e;
     if (pinch.zoom) {
-      const pv = cv.parentElement, r = pv.getBoundingClientRect(), z = Math.max(1, Math.min(5, pinch.z0 * f)), q = z / pinch.z0;
-      grView.z = z; pv.classList.toggle("gzoom", z > 1.01); grDraw(); $("gZoomFit").textContent = `⤢ ${T("Sığdır")} · %${Math.round(z * 100)}`;
-      const mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
-      pv.scrollLeft = (pinch.sx + pinch.mx) * q - mx; pv.scrollTop = (pinch.sy + pinch.my) * q - my;
-      $("gZoomFit").classList.toggle("hidden", z <= 1.01); return;
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      grZoomTo(pinch.z0 * f, mx, my); grPanBy(mx - pinch.lx, my - pinch.ly); pinch.lx = mx; pinch.ly = my; return;
     }
     if (pinch.size != null) e.size = pinch.size * f; else { e.w = pinch.w * f; e.h = pinch.h * f; }
     e.rot = Math.round(pinch.rot + (Math.atan2(b[1] - a[1], b[0] - a[0]) - pinch.ang) * 180 / Math.PI);
@@ -32475,6 +32520,7 @@ function artSpots(rnd, n, W, H, G, area){
   return out;
 }
 function drawArt(x, a, W, H, Lg){
+  if (["headband", "geo", "flags", "fireworks", "bokeh", "streamers"].includes(a.t)) return drawArt2(x, a, W, H, Lg);
   const G = artGeo(W, H, Lg), M = G.M, rnd = artRng((a.seed || 7) * 9301 + W);
   x.save(); x.globalAlpha = a.alpha != null ? a.alpha : 1;
   switch (a.t) {
@@ -32604,6 +32650,87 @@ function drawArt(x, a, W, H, Lg){
   }
   x.restore();
 }
+/* ---------- ek süs çizimleri: başlık bandı, dalgalanan bayrak, havai fişek, ışık kabarcıkları, serpantin, geometrik desen ---------- */
+function bandBottom(G){ return G.headB + G.M * 0.03; }
+function drawHeadband(x, a, W, H, G){
+  const M = G.M, hb = bandBottom(G), amp = M * 0.018;
+  const path = off => { x.beginPath(); x.moveTo(0, 0); x.lineTo(W, 0); for (let i = 80; i >= 0; i--) { const xx = W * i / 80; x.lineTo(xx, hb + off + amp * Math.sin(i / 80 * Math.PI * 2 * 1.15 + 0.6)); } x.closePath(); };
+  /* altın kenar şeridi */
+  x.save(); path(M * 0.012); x.fillStyle = a.acc || "#f2c14e"; x.fill(); x.restore();
+  x.save(); path(0); const g = x.createLinearGradient(0, 0, W, hb); g.addColorStop(0, a.c1); g.addColorStop(1, a.c2); x.fillStyle = g;
+  x.shadowColor = "rgba(0,0,0,.22)"; x.shadowBlur = M * 0.02; x.shadowOffsetY = M * 0.006; x.fill(); x.restore();
+  x.save(); path(0); x.clip();
+  /* bant içinde ışık ve desen */
+  const lg = x.createRadialGradient(W * 0.5, -hb * 0.4, 0, W * 0.5, -hb * 0.4, W * 0.7); lg.addColorStop(0, "rgba(255,255,255,.28)"); lg.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = lg; x.fillRect(0, 0, W, hb + amp * 2);
+  if (a.geo) drawGeo(x, { color: "#ffffff", alpha: 0.1, s: M * 0.05 }, W, hb + amp * 2);
+  if (a.emblem === "flag") { x.globalAlpha = 0.16; x.fillStyle = "#fff"; const r = hb * 0.62;
+    for (const cx of [W * 0.07, W * 0.93]) { const t = mk(Math.ceil(r * 3.2), Math.ceil(r * 2.4)), q = t.getContext("2d"); q.fillStyle = "#fff"; q.beginPath(); q.arc(r * 1.2, r * 1.2, r, 0, 7); q.fill(); q.globalCompositeOperation = "destination-out"; q.beginPath(); q.arc(r * 1.45, r * 1.2, r * 0.8, 0, 7); q.fill(); q.globalCompositeOperation = "source-over"; q.translate(r * 2.35, r * 1.2); q.fill(symPath(q, "star", r * 0.62, r * 0.6)); x.drawImage(t, cx - r * 1.6, hb * 0.5 - r * 1.2); } }
+  x.restore();
+}
+function drawGeo(x, a, W, H){
+  const s = a.s || 60; x.save(); x.globalAlpha *= a.alpha != null ? a.alpha : 0.06; x.strokeStyle = a.color; x.lineWidth = Math.max(1, s * 0.035);
+  for (let yy = 0, r = 0; yy < H + s; yy += s, r++) for (let xx = (r % 2) * s / 2; xx < W + s; xx += s) {
+    x.beginPath(); const R = s * 0.36;
+    for (let k = 0; k < 16; k++) { const ang = k * Math.PI / 8 - Math.PI / 2, rr = k % 2 ? R * 0.68 : R; x.lineTo(xx + Math.cos(ang) * rr, yy + Math.sin(ang) * rr); }
+    x.closePath(); x.stroke();
+    x.beginPath(); x.arc(xx, yy, R * 0.25, 0, 7); x.stroke();
+  }
+  x.restore();
+}
+const flagCache = {};
+function drawFlagWave(x, cx, top, fw, angle, seed, flip){
+  const fh = fw * 2 / 3, key = Math.round(fw) + (flip ? "f" : "");
+  /* sağdaki direk aynalanarak çizildiği için bayrağın kendisi önceden ters çevrilir: ay-yıldız hep doğru yönde görünür */
+  let F = flagCache[key]; if (!F) { F = mk(Math.ceil(fw), Math.ceil(fh)); const q = F.getContext("2d"); if (flip) { q.translate(fw, 0); q.scale(-1, 1); } q.translate(fw / 2, fh / 2); drawFlagTR(q, fw, fh); flagCache[key] = F; }
+  x.save(); x.translate(cx, top); x.rotate(angle);
+  /* direk */
+  const pl = fh * 2.4, pw = fw * 0.035, pg = x.createLinearGradient(-pw, 0, pw, 0); pg.addColorStop(0, "#8a8f99"); pg.addColorStop(0.5, "#f1f2f4"); pg.addColorStop(1, "#7a808a");
+  x.fillStyle = pg; x.fillRect(-pw / 2, 0, pw, pl);
+  const bg = x.createRadialGradient(-pw * 0.4, -pw * 0.4, 0, 0, 0, pw * 1.3); bg.addColorStop(0, "#fff6c9"); bg.addColorStop(1, "#c9a227"); x.fillStyle = bg; x.beginPath(); x.arc(0, -pw * 0.2, pw * 1.1, 0, 7); x.fill();
+  /* dalgalanan bayrak: dilimlere bölüp kaydır, ışık-gölge ver */
+  const N = 36, sw = fw / N, amp = fh * 0.07;
+  x.shadowColor = "rgba(0,0,0,.2)"; x.shadowBlur = fw * 0.04; x.shadowOffsetY = fw * 0.02;
+  for (let i = 0; i < N; i++) { const t = i / N, dy = amp * Math.sin(t * Math.PI * 2.2 + (seed || 0)) * t; x.drawImage(F, i * sw, 0, sw + 0.8, fh, pw / 2 + i * sw, pw * 0.6 + dy, sw + 0.8, fh); }
+  x.shadowColor = "transparent";
+  for (let i = 0; i < N; i++) { const t = i / N, c = Math.cos(t * Math.PI * 2.2 + (seed || 0)), dy = amp * Math.sin(t * Math.PI * 2.2 + (seed || 0)) * t;
+    x.fillStyle = c > 0 ? `rgba(255,255,255,${0.16 * c * t})` : `rgba(0,0,0,${-0.2 * c * t})`; x.fillRect(pw / 2 + i * sw, pw * 0.6 + dy, sw + 0.8, fh); }
+  x.restore();
+}
+function drawFirework(x, cx, cy, r, cols, rnd){
+  const n = 26;
+  const glow = x.createRadialGradient(cx, cy, 0, cx, cy, r * 1.1); glow.addColorStop(0, hexA(cols[0], 0.35)); glow.addColorStop(1, hexA(cols[0], 0)); x.fillStyle = glow; x.beginPath(); x.arc(cx, cy, r * 1.1, 0, 7); x.fill();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + rnd() * 0.1, c = cols[i % cols.length], r0 = r * 0.18, r1 = r * (0.75 + rnd() * 0.25);
+    const g = x.createLinearGradient(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.addColorStop(0, hexA(c, 0)); g.addColorStop(1, c);
+    x.strokeStyle = g; x.lineWidth = r * 0.025; x.lineCap = "round"; x.beginPath(); x.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.stroke();
+    x.fillStyle = c; x.beginPath(); x.arc(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, r * 0.035, 0, 7); x.fill();
+  }
+}
+function drawArt2(x, a, W, H, Lg){
+  const G = artGeo(W, H, Lg), M = G.M, rnd = artRng((a.seed || 11) * 7919 + W);
+  x.save(); x.globalAlpha = a.alpha != null ? a.alpha : 1;
+  switch (a.t) {
+    case "headband": drawHeadband(x, a, W, H, G); break;
+    case "geo": drawGeo(x, { color: a.color, alpha: a.alpha2 != null ? a.alpha2 : 0.06, s: M * (a.s || 0.07) }, W, H); break;
+    case "flags": { const fw = Math.min(M * (a.w || 0.15), M * 0.15), px = M * 0.03, y = (a.y != null ? a.y * H : bandBottom(G) + M * 0.04);
+      drawFlagWave(x, px, y, fw, -0.08, 0.3); x.save(); x.translate(W, 0); x.scale(-1, 1); drawFlagWave(x, px, y, fw, -0.08, 1.4, true); x.restore(); break; }
+    case "fireworks": { const cs = a.colors, pts = a.at || [[0.1, 0.3, 0.09], [0.9, 0.24, 0.11], [0.88, 0.62, 0.07], [0.12, 0.7, 0.08]];
+      pts.forEach(([fx, fy, r]) => drawFirework(x, fx * W, fy * H, r * M, cs.slice().sort(() => rnd() - 0.5), rnd)); break; }
+    case "bokeh": { const cs = a.colors;
+      for (let i = 0; i < (a.n || 18); i++) { const cx = rnd() * W, cy = G.headB + rnd() * (H - G.headB), r = M * (0.02 + rnd() * 0.07), c = cs[i % cs.length];
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, hexA(c, 0.35)); g.addColorStop(0.7, hexA(c, 0.18)); g.addColorStop(1, hexA(c, 0)); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+      break; }
+    case "streamers": { const cs = a.colors, top = bandBottom(G);
+      [[0.02, 1], [0.98, -1]].forEach(([fx, dir], k) => { for (let j = 0; j < 3; j++) {
+        const c = cs[(k * 3 + j) % cs.length]; x.strokeStyle = c; x.lineWidth = M * 0.007; x.lineCap = "round"; x.beginPath();
+        let px = fx * W + dir * j * M * 0.03, py = top - M * 0.01; x.moveTo(px, py);
+        for (let s = 0; s < 7; s++) { const nx = px + dir * M * (0.015 + rnd() * 0.02), ny = py + M * (0.045 + rnd() * 0.02); x.bezierCurveTo(px + dir * M * 0.05, py + M * 0.01, nx - dir * M * 0.05, ny - M * 0.03, nx, ny); px = nx; py = ny; }
+        x.shadowColor = "rgba(0,0,0,.12)"; x.shadowBlur = M * 0.004; x.stroke(); x.shadowColor = "transparent"; } });
+      break; }
+  }
+  x.restore();
+}
+
 function drawArtLayers(x, W, H, Lg, back){
   for (const a of gr.art || []) if ((a.t === "grad") === back) drawArt(x, a, W, H, Lg);
 }
@@ -32907,7 +33034,7 @@ function tplThumb(t){
   x.textAlign = "center"; x.textBaseline = "middle"; x.font = "800 90px 'Segoe UI', Roboto, Arial, sans-serif";
   const ttl = T(t.title).length > 26 ? T(t.name) : T(t.title); fitText(x, ttl, W * 0.86, 92, 800);
   if (t.titleFx === "ribbon") { fitText(x, ttl, W * 0.62, 66, 800); const w = x.measureText(ttl).width + 110; drawRibbon(x, W / 2, 112, w, 118, S.band, true, 0.16); x.fillStyle = "#fff"; }
-  else { if (t.titleFx === "outline") { x.strokeStyle = "#fff"; x.lineWidth = 14; x.lineJoin = "round"; x.strokeText(ttl, W / 2, 115); } x.fillStyle = S.txt; }
+  else { if (t.titleFx === "outline") { x.strokeStyle = "#fff"; x.lineWidth = 14; x.lineJoin = "round"; x.strokeText(ttl, W / 2, 115); } x.fillStyle = t.titleCol || S.txt; }
   x.fillText(ttl, W / 2, 115);
   const url = c.toDataURL("image/png"); tplThumbs.set(t.id, url); return url;
 }
@@ -33127,7 +33254,7 @@ function grApplyTpl(id){
   const ft = FTPL.find(q => q.id === id); if (ft) { applyFreeTpl(ft); return; }
   const t = GR_TPL.find(q => q.id === id); if (!t) return;
   if (gr.free) gr.free.elems.forEach(e => { if (e.kind === "photo") e.hidden = false; });
-  gr.art = []; gr.titleFx = "";
+  gr.art = []; gr.titleFx = ""; gr.titleCol = "";
   Object.assign(gr, t.s, { tpl: id, title: T(t.title), subtitle: T(t.sub()) });
   /* bölümler şablondan gelir; aynı adlı bölümdeki kişiler yerinde kalır, diğerleri ana bölüme geçer */
   const key = n => (n || "").trim().toLocaleLowerCase("tr");
