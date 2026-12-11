@@ -373,6 +373,16 @@ details.gsec[open]>summary{color:var(--c,var(--ink))}
 .gfwho img{width:34px;height:34px;object-fit:cover;border-radius:7px}
 #gfProps textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px;resize:vertical}
 #gfProps .gfdel{color:#c1121f}
+.gfreebar{flex-wrap:nowrap;align-items:center}
+.gfreebar .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 3px}
+.gfalign{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gfalign button{border:1px solid var(--line);background:#fff;border-radius:8px;height:32px;font-size:16px;cursor:pointer;padding:0}
+.gfalign button:hover{border-color:var(--acc);background:var(--acc-l)}
+.gfcount{margin:0;font-size:13px}
+.gferase{border:1px solid #e4dcf7;background:#faf7ff;border-radius:10px;padding:8px 9px;display:grid;gap:7px}
+.gferase .lab small{font-weight:400;color:var(--mut)}
+.gflink{border:0;background:none;color:var(--blue);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}
+.gbtns .btn2.gfdel{color:#c1121f}
 /* ---- ızgara: geniş ekranda iki sütunlu sol menü ---- */
 .gridbox{max-width:min(98vw,1800px)!important;height:min(95vh,1040px)}
 .gside{overflow-x:hidden}
@@ -1188,10 +1198,11 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
           <div class="gset">
             <div><div class="lab">Sayfa</div><div class="chips" id="gfPage"><button type="button" data-v="a4p">A4 dikey</button><button type="button" data-v="a4l">A4 yatay</button><button type="button" data-v="a3p">A3 dikey</button><button type="button" data-v="sq">Kare</button><button type="button" data-v="pano">Pano 10:7</button><button type="button" data-v="wide">Geniş 16:9</button></div></div>
             <div><div class="lab">Tek tıkla diz</div><div class="gbtns"><button class="btn2" id="gfGrid" type="button">Düzenli diz</button><button class="btn2" id="gfScatter" type="button">Dağınık kolaj</button></div></div>
-            <div><div class="lab">Ekle</div><div class="gbtns gbtns4"><button class="btn2" id="gfText2" type="button">+ Yazı</button><button class="btn2" id="gfBand" type="button">+ Şerit</button><button class="btn2" id="gfRect" type="button">+ Kutu</button><button class="btn2" id="gfCircle" type="button">+ Daire</button></div>
+            <div><div class="lab">Ekle</div><div class="gbtns gbtns4"><button class="btn2" id="gfText2" type="button">+ Yazı</button><button class="btn2" id="gfBand" type="button">+ Şerit</button><button class="btn2" id="gfRect" type="button">+ Kutu</button><button class="btn2" id="gfCircle" type="button">+ Daire</button><button class="btn2" id="gfLine" type="button">+ Çizgi</button></div>
               <div class="gfemo" id="gfEmoji"></div></div>
-            <div class="gfsel"><div class="lab">Seçili öğe</div><div id="gfProps" class="gset"></div></div>
-            <p class="gnote">Sürükle: taşı · Köşe: büyüt · Kenar: kırp · Üstteki daire: döndür (Shift ile 15°) · Çift tık: fotoğrafın içini kaydır, tekerlekle yakınlaştır · Oklar: ince ayar · Del: sil · Ctrl+D: çoğalt</p>
+            <div class="gfsel"><div class="lab"><span>Seçili öğe</span><button type="button" class="gflink" id="gfSelAll">Tümünü seç</button></div><div id="gfProps" class="gset"></div></div>
+            <label class="check" style="padding:2px 0"><input type="checkbox" id="gfSnap" checked><span>Hizalama çizgileri ve mıknatıs</span></label>
+            <p class="gnote">Sürükle: taşı · Boş alanda ya da sağ tuşla sürükle: toplu seç · Ctrl/Shift + tık: seçime ekle · Köşe: büyüt · Kenar: kırp · Üstteki daire: döndür (Shift ile 15°) · Çift tık: fotoğrafın içini kaydır · Oklar: ince ayar · Ctrl+C / Ctrl+V: kopyala, yapıştır · Ctrl+D: çoğalt · Del: sil</p>
             <button class="btn2" id="gfClearDeco" type="button">Yazı ve süsleri temizle</button>
           </div>
         </details>
@@ -1255,11 +1266,14 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
        </div>
       </div>
       <div class="gprev"><canvas id="gCanvas" width="10" height="10"></canvas><p class="note" id="gInfo"></p><div class="gfreebar hidden" id="gFreeBar" role="toolbar" aria-label="Seçili öğe">
-        <button type="button" data-fa="rl" title="Sola döndür (90°)" aria-label="Sola döndür">↺</button><button type="button" data-fa="rr" title="Sağa döndür (90°)" aria-label="Sağa döndür">↻</button>
-        <button type="button" data-fa="crop" data-only="photo" title="Kırp / fotoğrafın içini kaydır">Kırp</button>
-        <button type="button" data-fa="front" title="Öne getir" aria-label="Öne getir">Öne</button><button type="button" data-fa="back" title="Arkaya gönder" aria-label="Arkaya gönder">Arkaya</button>
-        <button type="button" data-fa="dup" title="Çoğalt (Ctrl+D)" aria-label="Çoğalt">Çoğalt</button><button type="button" data-fa="del" class="del" title="Sil (Del)" aria-label="Sil">Sil</button></div>
-      <p class="note ghint hidden" id="gFreeHint">Bir öğeye dokunarak seçin. Köşelerden büyütün, kenarlardan kırpın, üstteki daireden döndürün. Fotoğrafa çift tıklayınca içini kaydırabilirsiniz.</p>
+        <button type="button" data-fa="rl" data-only="any" title="Sola döndür (90°)" aria-label="Sola döndür">↺</button><button type="button" data-fa="rr" data-only="any" title="Sağa döndür (90°)" aria-label="Sağa döndür">↻</button>
+        <button type="button" data-fa="flipx" data-only="any" title="Ayna görüntüsü (yatay çevir)" aria-label="Ayna görüntüsü">⇋</button><button type="button" data-fa="flipy" data-only="any" title="Ters çevir (dikey)" aria-label="Ters çevir">⇵</button>
+        <i class="sep"></i>
+        <button type="button" data-fa="crop" data-only="photo" title="Kırp / fotoğrafın içini kaydır">Kırp</button><button type="button" data-fa="erase" data-only="photo" title="Silgi: fotoğrafın istediğiniz yerini silin">Silgi</button>
+        <button type="button" data-fa="front" data-only="any" title="Öne getir" aria-label="Öne getir">Öne</button><button type="button" data-fa="back" data-only="any" title="Arkaya gönder" aria-label="Arkaya gönder">Arkaya</button>
+        <button type="button" data-fa="dup" data-only="any" title="Çoğalt (Ctrl+D)" aria-label="Çoğalt">Çoğalt</button><button type="button" data-fa="lock" data-only="any" title="Kilitle" aria-label="Kilitle">🔒</button>
+        <button type="button" data-fa="del" data-only="any" class="del" title="Sil (Del)" aria-label="Sil">Sil</button></div>
+      <p class="note ghint hidden" id="gFreeHint">Bir öğeye dokunarak seçin. Toplu seçim için boş alanda ya da farenin sağ tuşuyla sürükleyin. Köşelerden büyütün, kenarlardan kırpın, üstteki daireden döndürün.</p>
       <p class="note ghint" id="gHint">İpucu: Fotoğrafı sürükleyerek kaydırın, fare tekerleğiyle yakınlaştırın. Çift tıklayınca eski hâline döner.</p></div>
     </div>
     <div class="gfoot2">
@@ -26708,6 +26722,7 @@ Object.assign(window.I18N_DICT, {"<span>Büyük harfleri düzelt (AYŞE YILMAZ �
 Object.assign(window.I18N_DICT, {"İnternet olmadığı için EPS'in içindeki küçük önizleme ({} × {}) açıldı. Net baskı için internete bağlanıp dosyayı tekrar açın.": {"en": "Offline, so the small preview inside the EPS ({0} × {1}) was opened. For a sharp print, connect to the internet and open the file again.", "es": "Sin internet, se abrió la pequeña vista previa del EPS ({0} × {1}). Para imprimir nítido, conéctate y vuelve a abrir el archivo.", "fr": "Hors ligne : le petit aperçu contenu dans l'EPS ({0} × {1}) a été ouvert. Pour une impression nette, connectez-vous et rouvrez le fichier.", "it": "Senza internet è stata aperta la piccola anteprima dell'EPS ({0} × {1}). Per una stampa nitida, connettiti e riapri il file.", "de": "Ohne Internet wurde die kleine Vorschau aus der EPS-Datei ({0} × {1}) geöffnet. Für einen scharfen Druck verbinden Sie sich und öffnen die Datei erneut.", "ar": "لعدم وجود إنترنت فُتحت المعاينة الصغيرة داخل ملف EPS ({0} × {1}). للطباعة الواضحة اتصل بالإنترنت وافتح الملف مجددًا."}, "EPS dönüştürülemediği için içindeki küçük önizleme ({} × {}) açıldı. Net baskı için dosyayı PDF olarak dışa aktarın.": {"en": "The EPS could not be converted, so its small preview ({0} × {1}) was opened. For a sharp print, export the file as PDF.", "es": "No se pudo convertir el EPS; se abrió su pequeña vista previa ({0} × {1}). Para imprimir nítido, expórtalo como PDF.", "fr": "L'EPS n'a pas pu être converti ; son petit aperçu ({0} × {1}) a été ouvert. Pour une impression nette, exportez-le en PDF.", "it": "Impossibile convertire l'EPS: è stata aperta la piccola anteprima ({0} × {1}). Per una stampa nitida esportalo in PDF.", "de": "Die EPS-Datei ließ sich nicht umwandeln; ihre kleine Vorschau ({0} × {1}) wurde geöffnet. Für einen scharfen Druck als PDF exportieren.", "ar": "تعذّر تحويل ملف EPS ففُتحت معاينته الصغيرة ({0} × {1}). للطباعة الواضحة صدّره بصيغة PDF."}});
 Object.assign(window.I18N_DICT, {"Bu fotoğraf 10 bitlik (HDR) HEIC biçiminde; bu tarayıcı onu doğru renklerle açamıyor. Fotoğrafı JPG olarak kaydedip tekrar deneyin. iPhone'da Ayarlar › Kamera › Biçimler › En Uyumlu seçilirse fotoğraflar JPG çekilir.": {"en": "This photo is a 10-bit (HDR) HEIC; this browser cannot open it with correct colours. Save it as JPG and try again. On iPhone, Settings › Camera › Formats › Most Compatible takes photos as JPG.", "es": "Esta foto es un HEIC de 10 bits (HDR); este navegador no puede abrirla con los colores correctos. Guárdala como JPG y vuelve a intentarlo. En el iPhone, Ajustes › Cámara › Formatos › Más compatible hace las fotos en JPG.", "fr": "Cette photo est un HEIC 10 bits (HDR) ; ce navigateur ne peut pas l'ouvrir avec les bonnes couleurs. Enregistrez-la en JPG et réessayez. Sur iPhone, Réglages › Appareil photo › Formats › Le plus compatible prend les photos en JPG.", "it": "Questa foto è un HEIC a 10 bit (HDR); questo browser non riesce ad aprirla con i colori corretti. Salvala come JPG e riprova. Su iPhone, Impostazioni › Fotocamera › Formati › Più compatibile scatta in JPG.", "de": "Dieses Foto ist ein 10-Bit-HEIC (HDR); dieser Browser kann es nicht mit richtigen Farben öffnen. Speichern Sie es als JPG und versuchen Sie es erneut. Auf dem iPhone nimmt Einstellungen › Kamera › Formate › Maximale Kompatibilität Fotos als JPG auf.", "ar": "هذه الصورة بصيغة HEIC بعمق 10 بت (HDR) ولا يستطيع هذا المتصفح فتحها بألوان صحيحة. احفظها بصيغة JPG وحاول مجددًا. في iPhone يؤدي اختيار الإعدادات › الكاميرا › التنسيقات › الأكثر توافقًا إلى التقاط الصور بصيغة JPG."}});
 Object.assign(window.I18N_DICT, {"Açıklık ve karşıtlık<small>Parlaklık, kontrast ve negatif</small>": {"en": "Brightness and contrast<small>Brightness, contrast and negative</small>", "es": "Brillo y contraste<small>Brillo, contraste y negativo</small>", "fr": "Luminosité et contraste<small>Luminosité, contraste et négatif</small>", "it": "Luminosità e contrasto<small>Luminosità, contrasto e negativo</small>", "de": "Helligkeit und Kontrast<small>Helligkeit, Kontrast und Negativ</small>", "ar": "السطوع والتباين<small>السطوع والتباين والصورة السالبة</small>"}, "Başlık ve yazılar<small>Başlık, alt başlık, alt bilgi ve logo</small>": {"en": "Title and text<small>Title, subtitle, footer and logo</small>", "es": "Título y textos<small>Título, subtítulo, pie y logo</small>", "fr": "Titre et textes<small>Titre, sous-titre, pied de page et logo</small>", "it": "Titolo e testi<small>Titolo, sottotitolo, piè di pagina e logo</small>", "de": "Titel und Texte<small>Titel, Untertitel, Fußzeile und Logo</small>", "ar": "العنوان والنصوص<small>العنوان والعنوان الفرعي والتذييل والشعار</small>"}, "Bölümler<small>Başkan, üyeler gibi gruplara ayırın</small>": {"en": "Sections<small>Split into groups such as president and members</small>", "es": "Secciones<small>Divide en grupos como presidente y miembros</small>", "fr": "Sections<small>Répartissez en groupes : président, membres…</small>", "it": "Sezioni<small>Dividi in gruppi come presidente e membri</small>", "de": "Abschnitte<small>In Gruppen wie Vorsitz und Mitglieder teilen</small>", "ar": "الأقسام<small>قسّم إلى مجموعات مثل الرئيس والأعضاء</small>"}, "Düzen<small>Sütun, fotoğraf biçimi, yüz ortalama</small>": {"en": "Layout<small>Columns, photo shape, face centering</small>", "es": "Diseño<small>Columnas, formato de foto, centrado de caras</small>", "fr": "Mise en page<small>Colonnes, format photo, centrage des visages</small>", "it": "Layout<small>Colonne, formato foto, centratura volti</small>", "de": "Anordnung<small>Spalten, Fotoformat, Gesichtszentrierung</small>", "ar": "التخطيط<small>الأعمدة وشكل الصورة وتوسيط الوجه</small>"}, "Ek araçlar<small>Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna</small>": {"en": "Extra tools<small>Black and white, ink saving, sharpening, mirror</small>", "es": "Herramientas extra<small>Blanco y negro, ahorro de tinta, nitidez, espejo</small>", "fr": "Outils supplémentaires<small>Noir et blanc, économie d'encre, netteté, miroir</small>", "it": "Strumenti extra<small>Bianco e nero, risparmio inchiostro, nitidezza, specchio</small>", "de": "Zusatzwerkzeuge<small>Schwarzweiß, Tinte sparen, Schärfen, Spiegeln</small>", "ar": "أدوات إضافية<small>أبيض وأسود، توفير الحبر، التوضيح، المرآة</small>"}, "Gelişmiş ayarlar<small>Kenar payı ve yapıştırma payı</small>": {"en": "Advanced settings<small>Margin and glue overlap</small>", "es": "Ajustes avanzados<small>Margen y solapamiento para pegar</small>", "fr": "Réglages avancés<small>Marge et recouvrement de collage</small>", "it": "Impostazioni avanzate<small>Margine e sovrapposizione per incollare</small>", "de": "Erweiterte Einstellungen<small>Rand und Klebeüberlappung</small>", "ar": "إعدادات متقدمة<small>الهامش وهامش اللصق</small>"}, "Görünüm<small>Çerçeve, renkler, desen ve arka plan</small>": {"en": "Style<small>Frame, colours, pattern and background</small>", "es": "Estilo<small>Marco, colores, patrón y fondo</small>", "fr": "Style<small>Cadre, couleurs, motif et fond</small>", "it": "Stile<small>Cornice, colori, motivo e sfondo</small>", "de": "Stil<small>Rahmen, Farben, Muster und Hintergrund</small>", "ar": "المظهر<small>الإطار والألوان والنقش والخلفية</small>"}, "Hazır şablonlar<small>Tek dokunuşla hazır tasarım</small>": {"en": "Ready-made templates<small>Ready-made designs in one tap</small>", "es": "Plantillas<small>Diseños listos con un toque</small>", "fr": "Modèles prêts<small>Des modèles prêts en un clic</small>", "it": "Modelli pronti<small>Design pronti con un tocco</small>", "de": "Fertige Vorlagen<small>Fertige Designs mit einem Klick</small>", "ar": "قوالب جاهزة<small>تصاميم جاهزة بلمسة واحدة</small>"}, "Resim tam oturmazsa (yerleşim)<small>Otomatik, esnet, kırp ya da boş bırak</small>": {"en": "If the image doesn't fit exactly (layout)<small>Auto, stretch, crop or leave blank</small>", "es": "Si la imagen no encaja (disposición)<small>Automático, estirar, recortar o dejar en blanco</small>", "fr": "Si l'image ne tombe pas juste (mise en page)<small>Auto, étirer, recadrer ou laisser vide</small>", "it": "Se l'immagine non si adatta (disposizione)<small>Auto, allunga, ritaglia o lascia vuoto</small>", "de": "Wenn das Bild nicht genau passt (Anordnung)<small>Automatisch, strecken, zuschneiden oder frei lassen</small>", "ar": "إذا لم تتطابق الصورة تمامًا (التخطيط)<small>تلقائي أو مط أو قص أو ترك فارغ</small>"}, "Sayfa işaretleri, sayfa seçimi ve diğer çıktılar<small>Sayfa numarası, kesim çizgileri ve sayfa seçimi</small>": {"en": "Page marks, page selection and other outputs<small>Page numbers, cut lines and page selection</small>", "es": "Marcas de página, selección de páginas y otras salidas<small>Números de página, líneas de corte y selección de páginas</small>", "fr": "Repères, choix des pages et autres sorties<small>Numéros de page, traits de coupe et choix des pages</small>", "it": "Segni di pagina, selezione pagine e altre uscite<small>Numeri di pagina, linee di taglio e scelta delle pagine</small>", "de": "Seitenmarken, Seitenauswahl und weitere Ausgaben<small>Seitenzahlen, Schnittlinien und Seitenauswahl</small>", "ar": "علامات الصفحات واختيارها ومخرجات أخرى<small>أرقام الصفحات وخطوط القص واختيار الصفحات</small>"}, "Yazı ekle (başlık)<small>Postere başlık ya da açıklama yazısı</small>": {"en": "Add text (title)<small>A title or caption on the poster</small>", "es": "Añadir texto (título)<small>Un título o texto en el póster</small>", "fr": "Ajouter du texte (titre)<small>Un titre ou une légende sur l'affiche</small>", "it": "Aggiungi testo (titolo)<small>Un titolo o una didascalia sul poster</small>", "de": "Text hinzufügen (Titel)<small>Ein Titel oder Text auf dem Poster</small>", "ar": "إضافة نص (عنوان)<small>عنوان أو نص على الملصق</small>"}, "+ Daire": {"en": "+ Circle", "es": "+ Círculo", "fr": "+ Cercle", "it": "+ Cerchio", "de": "+ Kreis", "ar": "+ دائرة"}, "+ Kutu": {"en": "+ Box", "es": "+ Recuadro", "fr": "+ Boîte", "it": "+ Riquadro", "de": "+ Kasten", "ar": "+ مربع"}, "+ Yazı": {"en": "+ Text", "es": "+ Texto", "fr": "+ Texte", "it": "+ Testo", "de": "+ Text", "ar": "+ نص"}, "+ Şerit": {"en": "+ Banner", "es": "+ Banda", "fr": "+ Bandeau", "it": "+ Banda", "de": "+ Band", "ar": "+ شريط"}, "<span>Boyut</span>": {"en": "<span>Size</span>", "es": "<span>Tamaño</span>", "fr": "<span>Taille</span>", "it": "<span>Dimensione</span>", "de": "<span>Größe</span>", "ar": "<span>الحجم</span>"}, "<span>Döndür</span>": {"en": "<span>Rotate</span>", "es": "<span>Girar</span>", "fr": "<span>Rotation</span>", "it": "<span>Ruota</span>", "de": "<span>Drehen</span>", "ar": "<span>تدوير</span>"}, "<span>Saydamlık</span>": {"en": "<span>Opacity</span>", "es": "<span>Opacidad</span>", "fr": "<span>Opacité</span>", "it": "<span>Opacità</span>", "de": "<span>Deckkraft</span>", "ar": "<span>العتامة</span>"}, "<span>İsim etiketi göster</span>": {"en": "<span>Show name label</span>", "es": "<span>Mostrar etiqueta de nombre</span>", "fr": "<span>Afficher l'étiquette du nom</span>", "it": "<span>Mostra etichetta nome</span>", "de": "<span>Namensschild zeigen</span>", "ar": "<span>إظهار ملصق الاسم</span>"}, "Anı Panomuz": {"en": "Our memory board", "es": "Nuestro mural de recuerdos", "fr": "Notre panneau souvenirs", "it": "La nostra bacheca dei ricordi", "de": "Unsere Erinnerungswand", "ar": "لوحة ذكرياتنا"}, "Arkaya": {"en": "Back", "es": "Atrás", "fr": "Arrière", "it": "Dietro", "de": "Nach hinten", "ar": "للخلف"}, "Arkaya gönder": {"en": "Send to back", "es": "Enviar al fondo", "fr": "Mettre à l'arrière-plan", "it": "Porta in fondo", "de": "Nach hinten", "ar": "إرسال للخلف"}, "Öne": {"en": "Front", "es": "Delante", "fr": "Avant", "it": "Avanti", "de": "Nach vorn", "ar": "للأمام"}, "Öne getir": {"en": "Bring to front", "es": "Traer al frente", "fr": "Mettre au premier plan", "it": "Porta in primo piano", "de": "Nach vorn", "ar": "إحضار للأمام"}, "Bir öğeye dokunarak seçin. Köşelerden büyütün, kenarlardan kırpın, üstteki daireden döndürün. Fotoğrafa çift tıklayınca içini kaydırabilirsiniz.": {"en": "Tap an item to select it. Resize from the corners, crop from the sides, rotate with the circle on top. Double-click a photo to move it inside its frame.", "es": "Toca un elemento para seleccionarlo. Cambia el tamaño desde las esquinas, recorta desde los lados y gira con el círculo de arriba. Doble clic en una foto para moverla dentro del marco.", "fr": "Touchez un élément pour le sélectionner. Redimensionnez par les coins, recadrez par les côtés, faites pivoter avec le cercle du haut. Double-cliquez sur une photo pour la déplacer dans son cadre.", "it": "Tocca un elemento per selezionarlo. Ridimensiona dagli angoli, ritaglia dai lati, ruota con il cerchio in alto. Doppio clic su una foto per spostarla nella cornice.", "de": "Element antippen zum Auswählen. An den Ecken skalieren, an den Seiten zuschneiden, mit dem Kreis oben drehen. Doppelklick auf ein Foto verschiebt es im Rahmen.", "ar": "المس عنصرًا لتحديده. غيّر الحجم من الزوايا، وقص من الجوانب، ودوّر بالدائرة العلوية. انقر نقرًا مزدوجًا على الصورة لتحريكها داخل إطارها."}, "Biçim": {"en": "Shape", "es": "Forma", "fr": "Forme", "it": "Forma", "de": "Form", "ar": "الشكل"}, "Dağınık kolaj": {"en": "Scattered collage", "es": "Collage disperso", "fr": "Collage éparpillé", "it": "Collage sparso", "de": "Verstreute Collage", "ar": "كولاج متناثر"}, "Düzenli diz": {"en": "Arrange neatly", "es": "Ordenar", "fr": "Aligner proprement", "it": "Disponi in ordine", "de": "Ordentlich anordnen", "ar": "ترتيب منظم"}, "Ekle": {"en": "Add", "es": "Añadir", "fr": "Ajouter", "it": "Aggiungi", "de": "Hinzufügen", "ar": "إضافة"}, "Genel": {"en": "Default", "es": "General", "fr": "Par défaut", "it": "Predefinita", "de": "Standard", "ar": "افتراضي"}, "Geniş 16:9": {"en": "Wide 16:9", "es": "Panorámico 16:9", "fr": "Large 16:9", "it": "Largo 16:9", "de": "Breit 16:9", "ar": "عريض 16:9"}, "Pano 10:7": {"en": "Board 10:7", "es": "Mural 10:7", "fr": "Panneau 10:7", "it": "Bacheca 10:7", "de": "Tafel 10:7", "ar": "لوحة 10:7"}, "Kişiyi kaldır": {"en": "Remove person", "es": "Quitar persona", "fr": "Retirer la personne", "it": "Rimuovi persona", "de": "Person entfernen", "ar": "إزالة الشخص"}, "Kutu": {"en": "Box", "es": "Recuadro", "fr": "Boîte", "it": "Riquadro", "de": "Kasten", "ar": "مربع"}, "Kırp / fotoğrafın içini kaydır": {"en": "Crop / move the photo inside", "es": "Recortar / mover la foto dentro", "fr": "Recadrer / déplacer la photo dans le cadre", "it": "Ritaglia / sposta la foto nella cornice", "de": "Zuschneiden / Foto im Rahmen verschieben", "ar": "قص / تحريك الصورة داخل الإطار"}, "Kırp / kaydır": {"en": "Crop / move", "es": "Recortar / mover", "fr": "Recadrer / déplacer", "it": "Ritaglia / sposta", "de": "Zuschneiden / verschieben", "ar": "قص / تحريك"}, "Renk": {"en": "Colour", "es": "Color", "fr": "Couleur", "it": "Colore", "de": "Farbe", "ar": "اللون"}, "Sayfa": {"en": "Page", "es": "Página", "fr": "Page", "it": "Pagina", "de": "Seite", "ar": "الصفحة"}, "Sağa döndür": {"en": "Rotate right", "es": "Girar a la derecha", "fr": "Pivoter à droite", "it": "Ruota a destra", "de": "Nach rechts drehen", "ar": "تدوير لليمين"}, "Sağa döndür (90°)": {"en": "Rotate right (90°)", "es": "Girar a la derecha (90°)", "fr": "Pivoter à droite (90°)", "it": "Ruota a destra (90°)", "de": "Nach rechts drehen (90°)", "ar": "تدوير لليمين (90°)"}, "Sola döndür": {"en": "Rotate left", "es": "Girar a la izquierda", "fr": "Pivoter à gauche", "it": "Ruota a sinistra", "de": "Nach links drehen", "ar": "تدوير لليسار"}, "Sola döndür (90°)": {"en": "Rotate left (90°)", "es": "Girar a la izquierda (90°)", "fr": "Pivoter à gauche (90°)", "it": "Ruota a sinistra (90°)", "de": "Nach links drehen (90°)", "ar": "تدوير لليسار (90°)"}, "Serbest": {"en": "Free", "es": "Libre", "fr": "Libre", "it": "Libero", "de": "Frei", "ar": "حر"}, "Serbest Düzen": {"en": "Free layout", "es": "Diseño libre", "fr": "Mise en page libre", "it": "Layout libero", "de": "Freies Layout", "ar": "تخطيط حر"}, "Serbest düzen · {} öğe · {} × {} piksel": {"en": "Free layout · {0} items · {1} × {2} pixels", "es": "Diseño libre · {0} elementos · {1} × {2} píxeles", "fr": "Mise en page libre · {0} éléments · {1} × {2} pixels", "it": "Layout libero · {0} elementi · {1} × {2} pixel", "de": "Freies Layout · {0} Elemente · {1} × {2} Pixel", "ar": "تخطيط حر · {0} عناصر · {1} × {2} بكسل"}, "Serbest düzende fotoğrafları istediğiniz yere taşır, döndürür, büyütür ve kırparsınız.": {"en": "In free layout you move, rotate, resize and crop photos wherever you like.", "es": "En el diseño libre mueves, giras, escalas y recortas las fotos donde quieras.", "fr": "En mise en page libre, vous déplacez, faites pivoter, redimensionnez et recadrez les photos où vous voulez.", "it": "Nel layout libero sposti, ruoti, ridimensioni e ritagli le foto dove vuoi.", "de": "Im freien Layout verschieben, drehen, skalieren und beschneiden Sie Fotos nach Belieben.", "ar": "في التخطيط الحر تنقل الصور وتدوّرها وتغيّر حجمها وتقصّها كما تشاء."}, "Seçili öğe": {"en": "Selected item", "es": "Elemento seleccionado", "fr": "Élément sélectionné", "it": "Elemento selezionato", "de": "Ausgewähltes Element", "ar": "العنصر المحدد"}, "Sil (Del)": {"en": "Delete (Del)", "es": "Eliminar (Supr)", "fr": "Supprimer (Suppr)", "it": "Elimina (Canc)", "de": "Löschen (Entf)", "ar": "حذف (Del)"}, "Sürükle: taşı · Köşe: büyüt · Kenar: kırp · Üstteki daire: döndür (Shift ile 15°) · Çift tık: fotoğrafın içini kaydır, tekerlekle yakınlaştır · Oklar: ince ayar · Del: sil · Ctrl+D: çoğalt": {"en": "Drag: move · Corner: resize · Side: crop · Top circle: rotate (Shift for 15°) · Double-click: move photo inside, wheel to zoom · Arrows: nudge · Del: delete · Ctrl+D: duplicate", "es": "Arrastrar: mover · Esquina: tamaño · Lado: recortar · Círculo superior: girar (Mayús: 15°) · Doble clic: mover la foto dentro, rueda para zoom · Flechas: ajuste fino · Supr: eliminar · Ctrl+D: duplicar", "fr": "Glisser : déplacer · Coin : taille · Côté : recadrer · Cercle du haut : pivoter (Maj : 15°) · Double-clic : déplacer la photo dans le cadre, molette pour zoomer · Flèches : ajuster · Suppr : supprimer · Ctrl+D : dupliquer", "it": "Trascina: sposta · Angolo: dimensione · Lato: ritaglia · Cerchio in alto: ruota (Maiusc: 15°) · Doppio clic: sposta la foto dentro, rotellina per zoom · Frecce: ritocco · Canc: elimina · Ctrl+D: duplica", "de": "Ziehen: verschieben · Ecke: Größe · Seite: zuschneiden · Kreis oben: drehen (Umschalt: 15°) · Doppelklick: Foto im Rahmen verschieben, Mausrad zoomt · Pfeiltasten: fein verschieben · Entf: löschen · Strg+D: duplizieren", "ar": "اسحب: نقل · الزاوية: الحجم · الجانب: قص · الدائرة العلوية: تدوير (Shift لـ 15°) · نقر مزدوج: تحريك الصورة داخل الإطار، العجلة للتكبير · الأسهم: ضبط دقيق · Del: حذف · Ctrl+D: تكرار"}, "Süs ekle": {"en": "Add sticker", "es": "Añadir adorno", "fr": "Ajouter un autocollant", "it": "Aggiungi decorazione", "de": "Sticker hinzufügen", "ar": "إضافة ملصق"}, "Sıfırla": {"en": "Reset", "es": "Restablecer", "fr": "Réinitialiser", "it": "Ripristina", "de": "Zurücksetzen", "ar": "إعادة تعيين"}, "Tek tıkla diz": {"en": "One-click arrange", "es": "Ordenar con un clic", "fr": "Disposer en un clic", "it": "Disponi con un clic", "de": "Mit einem Klick anordnen", "ar": "ترتيب بنقرة"}, "Tırnaklı": {"en": "Serif", "es": "Con serifa", "fr": "Avec empattement", "it": "Con grazie", "de": "Serifen", "ar": "مذيل"}, "Sade": {"en": "Simple", "es": "Sencilla", "fr": "Simple", "it": "Semplice", "de": "Schlicht", "ar": "بسيط"}, "Yazı ve süsleri temizle": {"en": "Clear text and stickers", "es": "Borrar textos y adornos", "fr": "Effacer textes et autocollants", "it": "Cancella testi e decorazioni", "de": "Texte und Sticker entfernen", "ar": "مسح النصوص والملصقات"}, "Yazınızı buraya yazın": {"en": "Type your text here", "es": "Escribe tu texto aquí", "fr": "Saisissez votre texte ici", "it": "Scrivi qui il tuo testo", "de": "Text hier eingeben", "ar": "اكتب نصك هنا"}, "Yerleşim türü": {"en": "Layout type", "es": "Tipo de diseño", "fr": "Type de mise en page", "it": "Tipo di layout", "de": "Layout-Art", "ar": "نوع التخطيط"}, "Zemin": {"en": "Background", "es": "Fondo", "fr": "Fond", "it": "Sfondo", "de": "Hintergrund", "ar": "خلفية"}, "Çoğalt": {"en": "Duplicate", "es": "Duplicar", "fr": "Dupliquer", "it": "Duplica", "de": "Duplizieren", "ar": "تكرار"}, "Çoğalt (Ctrl+D)": {"en": "Duplicate (Ctrl+D)", "es": "Duplicar (Ctrl+D)", "fr": "Dupliquer (Ctrl+D)", "it": "Duplica (Ctrl+D)", "de": "Duplizieren (Strg+D)", "ar": "تكرار (Ctrl+D)"}, "Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür.": {"en": "Tap an item in the preview to select it; its settings appear here.", "es": "Toca un elemento en la vista previa; sus ajustes aparecen aquí.", "fr": "Touchez un élément dans l'aperçu ; ses réglages apparaissent ici.", "it": "Tocca un elemento nell'anteprima; le sue impostazioni appaiono qui.", "de": "Tippen Sie ein Element in der Vorschau an; seine Einstellungen erscheinen hier.", "ar": "المس عنصرًا في المعاينة لتظهر إعداداته هنا."}, "Kişi kaldırıldı. Ctrl+Z ile geri alabilirsiniz.": {"en": "Person removed. Press Ctrl+Z to undo.", "es": "Persona eliminada. Pulsa Ctrl+Z para deshacer.", "fr": "Personne retirée. Ctrl+Z pour annuler.", "it": "Persona rimossa. Premi Ctrl+Z per annullare.", "de": "Person entfernt. Mit Strg+Z rückgängig machen.", "ar": "أُزيل الشخص. اضغط Ctrl+Z للتراجع."}, "Taşı, döndür, büyüt, kırp; yazı ve süs ekle": {"en": "Move, rotate, resize, crop; add text and stickers", "es": "Mueve, gira, escala, recorta; añade texto y adornos", "fr": "Déplacer, pivoter, redimensionner, recadrer ; ajouter texte et autocollants", "it": "Sposta, ruota, ridimensiona, ritaglia; aggiungi testo e decorazioni", "de": "Verschieben, drehen, skalieren, zuschneiden; Text und Sticker hinzufügen", "ar": "انقل ودوّر وكبّر وقص؛ أضف نصًا وملصقات"}, "Serbest düzen": {"en": "Free layout", "es": "Diseño libre", "fr": "Mise en page libre", "it": "Layout libero", "de": "Freies Layout", "ar": "تخطيط حر"}, "A4 dikey": {"en": "A4 portrait", "es": "A4 vertical", "fr": "A4 portrait", "it": "A4 verticale", "de": "A4 hoch", "ar": "A4 عمودي"}, "A4 yatay": {"en": "A4 landscape", "es": "A4 horizontal", "fr": "A4 paysage", "it": "A4 orizzontale", "de": "A4 quer", "ar": "A4 أفقي"}, "A3 dikey": {"en": "A3 portrait", "es": "A3 vertical", "fr": "A3 portrait", "it": "A3 verticale", "de": "A3 hoch", "ar": "A3 عمودي"}, "Serbest düzen<small>Taşı, döndür, büyüt, kırp; yazı ve süs ekle</small>": {"en": "Free layout<small>Move, rotate, resize, crop; add text and stickers</small>", "es": "Diseño libre<small>Mueve, gira, escala, recorta; añade texto y adornos</small>", "fr": "Mise en page libre<small>Déplacer, pivoter, redimensionner, recadrer ; ajouter texte et autocollants</small>", "it": "Layout libero<small>Sposta, ruota, ridimensiona, ritaglia; aggiungi testo e decorazioni</small>", "de": "Freies Layout<small>Verschieben, drehen, skalieren, zuschneiden; Text und Sticker hinzufügen</small>", "ar": "تخطيط حر<small>انقل ودوّر وكبّر وقص؛ أضف نصًا وملصقات</small>"}});
+Object.assign(window.I18N_DICT, {"+ Çizgi": {"en": "+ Line", "es": "+ Línea", "fr": "+ Ligne", "it": "+ Linea", "de": "+ Linie", "ar": "+ خط"}, "<b>{} öğe seçili</b>": {"en": "<b>{0} items selected</b>", "es": "<b>{0} elementos seleccionados</b>", "fr": "<b>{0} éléments sélectionnés</b>", "it": "<b>{0} elementi selezionati</b>", "de": "<b>{0} Elemente ausgewählt</b>", "ar": "<b>تم تحديد {0} عناصر</b>"}, "<span>Fırça boyutu</span>": {"en": "<span>Brush size</span>", "es": "<span>Tamaño del pincel</span>", "fr": "<span>Taille du pinceau</span>", "it": "<span>Dimensione pennello</span>", "de": "<span>Pinselgröße</span>", "ar": "<span>حجم الفرشاة</span>"}, "<span>Hizalama çizgileri ve mıknatıs</span>": {"en": "<span>Guides and snapping</span>", "es": "<span>Guías y ajuste magnético</span>", "fr": "<span>Repères et magnétisme</span>", "it": "<span>Guide e calamita</span>", "de": "<span>Hilfslinien und Einrasten</span>", "ar": "<span>خطوط المحاذاة والالتقاط</span>"}, "<span>Karşıtlık</span>": {"en": "<span>Contrast</span>", "es": "<span>Contraste</span>", "fr": "<span>Contraste</span>", "it": "<span>Contrasto</span>", "de": "<span>Kontrast</span>", "ar": "<span>التباين</span>"}, "<span>Parlaklık</span>": {"en": "<span>Brightness</span>", "es": "<span>Brillo</span>", "fr": "<span>Luminosité</span>", "it": "<span>Luminosità</span>", "de": "<span>Helligkeit</span>", "ar": "<span>السطوع</span>"}, "<span>Renk doygunluğu</span>": {"en": "<span>Saturation</span>", "es": "<span>Saturación</span>", "fr": "<span>Saturation</span>", "it": "<span>Saturazione</span>", "de": "<span>Sättigung</span>", "ar": "<span>تشبع الألوان</span>"}, "<span>Seçili öğe</span>": {"en": "<span>Selected item</span>", "es": "<span>Elemento seleccionado</span>", "fr": "<span>Élément sélectionné</span>", "it": "<span>Elemento selezionato</span>", "de": "<span>Ausgewähltes Element</span>", "ar": "<span>العنصر المحدد</span>"}, "<span>Sihirli silgi hassasiyeti</span>": {"en": "<span>Magic eraser tolerance</span>", "es": "<span>Tolerancia del borrador mágico</span>", "fr": "<span>Tolérance de la gomme magique</span>", "it": "<span>Tolleranza gomma magica</span>", "de": "<span>Toleranz des Zauberradierers</span>", "ar": "<span>حساسية الممحاة السحرية</span>"}, "Alta": {"en": "Bottom", "es": "Abajo", "fr": "En bas", "it": "In basso", "de": "Unten", "ar": "للأسفل"}, "Üste": {"en": "Top", "es": "Arriba", "fr": "En haut", "it": "In alto", "de": "Oben", "ar": "للأعلى"}, "Sola": {"en": "Left", "es": "Izquierda", "fr": "À gauche", "it": "A sinistra", "de": "Links", "ar": "لليسار"}, "Sağa": {"en": "Right", "es": "Derecha", "fr": "À droite", "it": "A destra", "de": "Rechts", "ar": "لليمين"}, "Ortaya": {"en": "Centre", "es": "Centro", "fr": "Centre", "it": "Centro", "de": "Mitte", "ar": "للوسط"}, "Ortaya (dikey)": {"en": "Middle", "es": "Centro (vertical)", "fr": "Milieu", "it": "Centro (verticale)", "de": "Mitte (vertikal)", "ar": "للوسط (عموديًا)"}, "Ayna görüntüsü": {"en": "Mirror", "es": "Espejo", "fr": "Miroir", "it": "Specchia", "de": "Spiegeln", "ar": "مرآة"}, "Ayna görüntüsü (yatay çevir)": {"en": "Mirror (flip horizontally)", "es": "Espejo (voltear horizontal)", "fr": "Miroir (retourner horizontalement)", "it": "Specchia (capovolgi orizzontale)", "de": "Spiegeln (horizontal)", "ar": "مرآة (قلب أفقي)"}, "Ters çevir": {"en": "Flip", "es": "Voltear", "fr": "Retourner", "it": "Capovolgi", "de": "Kippen", "ar": "قلب"}, "Ters çevir (dikey)": {"en": "Flip vertically", "es": "Voltear vertical", "fr": "Retourner verticalement", "it": "Capovolgi verticale", "de": "Vertikal kippen", "ar": "قلب عمودي"}, "⇋ Ayna": {"en": "⇋ Mirror", "es": "⇋ Espejo", "fr": "⇋ Miroir", "it": "⇋ Specchia", "de": "⇋ Spiegeln", "ar": "⇋ مرآة"}, "⇵ Ters": {"en": "⇵ Flip", "es": "⇵ Voltear", "fr": "⇵ Retourner", "it": "⇵ Capovolgi", "de": "⇵ Kippen", "ar": "⇵ قلب"}, "Aynı boyut": {"en": "Same size", "es": "Mismo tamaño", "fr": "Même taille", "it": "Stessa dimensione", "de": "Gleiche Größe", "ar": "الحجم نفسه"}, "Bir arkaya": {"en": "Backward", "es": "Hacia atrás", "fr": "Reculer", "it": "Indietro di uno", "de": "Eine Ebene nach hinten", "ar": "للخلف خطوة"}, "Bir öne": {"en": "Forward", "es": "Hacia delante", "fr": "Avancer", "it": "Avanti di uno", "de": "Eine Ebene nach vorn", "ar": "للأمام خطوة"}, "En arkaya": {"en": "To back", "es": "Al fondo", "fr": "À l'arrière", "it": "In fondo", "de": "Ganz nach hinten", "ar": "إلى الخلف"}, "En öne": {"en": "To front", "es": "Al frente", "fr": "Au premier plan", "it": "In primo piano", "de": "Ganz nach vorn", "ar": "إلى الأمام"}, "Bir öğeye dokunarak seçin. Toplu seçim için boş alanda ya da farenin sağ tuşuyla sürükleyin. Köşelerden büyütün, kenarlardan kırpın, üstteki daireden döndürün.": {"en": "Tap an item to select it. To select several, drag on an empty area or with the right mouse button. Resize from the corners, crop from the sides, rotate with the circle on top.", "es": "Toca un elemento para seleccionarlo. Para seleccionar varios, arrastra en un área vacía o con el botón derecho. Cambia el tamaño desde las esquinas, recorta desde los lados y gira con el círculo superior.", "fr": "Touchez un élément pour le sélectionner. Pour en sélectionner plusieurs, faites glisser sur une zone vide ou avec le clic droit. Redimensionnez par les coins, recadrez par les côtés, pivotez avec le cercle du haut.", "it": "Tocca un elemento per selezionarlo. Per selezionarne più di uno, trascina su un'area vuota o con il tasto destro. Ridimensiona dagli angoli, ritaglia dai lati, ruota con il cerchio in alto.", "de": "Element antippen zum Auswählen. Für mehrere auf einer freien Fläche oder mit der rechten Maustaste ziehen. An den Ecken skalieren, an den Seiten zuschneiden, mit dem Kreis oben drehen.", "ar": "المس عنصرًا لتحديده. لتحديد عدة عناصر اسحب في مساحة فارغة أو بزر الفأرة الأيمن. غيّر الحجم من الزوايا، وقص من الجوانب، ودوّر بالدائرة العلوية."}, "Dağıt ve boyut": {"en": "Distribute and size", "es": "Distribuir y tamaño", "fr": "Répartir et taille", "it": "Distribuisci e dimensione", "de": "Verteilen und Größe", "ar": "التوزيع والحجم"}, "Dikey eşit aralık": {"en": "Even vertical spacing", "es": "Espaciado vertical igual", "fr": "Espacement vertical égal", "it": "Spaziatura verticale uguale", "de": "Gleicher vertikaler Abstand", "ar": "تباعد عمودي متساوٍ"}, "Yatay eşit aralık": {"en": "Even horizontal spacing", "es": "Espaciado horizontal igual", "fr": "Espacement horizontal égal", "it": "Spaziatura orizzontale uguale", "de": "Gleicher horizontaler Abstand", "ar": "تباعد أفقي متساوٍ"}, "Dış çizgi": {"en": "Outline", "es": "Contorno", "fr": "Contour", "it": "Contorno", "de": "Kontur", "ar": "حدّ خارجي"}, "Çizgi rengi": {"en": "Outline colour", "es": "Color del contorno", "fr": "Couleur du contour", "it": "Colore contorno", "de": "Konturfarbe", "ar": "لون الحد"}, "Filtre": {"en": "Filter", "es": "Filtro", "fr": "Filtre", "it": "Filtro", "de": "Filter", "ar": "مرشح"}, "Siyah-beyaz": {"en": "Black and white", "es": "Blanco y negro", "fr": "Noir et blanc", "it": "Bianco e nero", "de": "Schwarzweiß", "ar": "أبيض وأسود"}, "Sepya": {"en": "Sepia", "es": "Sepia", "fr": "Sépia", "it": "Seppia", "de": "Sepia", "ar": "بني داكن"}, "Canlı": {"en": "Vivid", "es": "Vivo", "fr": "Vif", "it": "Vivace", "de": "Lebhaft", "ar": "زاهٍ"}, "Soluk": {"en": "Faded", "es": "Desvaído", "fr": "Délavé", "it": "Sbiadito", "de": "Verblasst", "ar": "باهت"}, "Geri getir": {"en": "Restore", "es": "Restaurar", "fr": "Restaurer", "it": "Ripristina", "de": "Wiederherstellen", "ar": "استعادة"}, "Gölge": {"en": "Shadow", "es": "Sombra", "fr": "Ombre", "it": "Ombra", "de": "Schatten", "ar": "ظل"}, "Yansıma": {"en": "Reflection", "es": "Reflejo", "fr": "Reflet", "it": "Riflesso", "de": "Spiegelung", "ar": "انعكاس"}, "Hizala": {"en": "Align", "es": "Alinear", "fr": "Aligner", "it": "Allinea", "de": "Ausrichten", "ar": "محاذاة"}, "Sayfaya hizala": {"en": "Align to page", "es": "Alinear a la página", "fr": "Aligner sur la page", "it": "Allinea alla pagina", "de": "An Seite ausrichten", "ar": "محاذاة مع الصفحة"}, "Hizalama": {"en": "Alignment", "es": "Alineación", "fr": "Alignement", "it": "Allineamento", "de": "Ausrichtung", "ar": "المحاذاة"}, "Katman": {"en": "Layer", "es": "Capa", "fr": "Calque", "it": "Livello", "de": "Ebene", "ar": "الطبقة"}, "Kilidi aç": {"en": "Unlock", "es": "Desbloquear", "fr": "Déverrouiller", "it": "Sblocca", "de": "Entsperren", "ar": "فتح القفل"}, "Kilitle": {"en": "Lock", "es": "Bloquear", "fr": "Verrouiller", "it": "Blocca", "de": "Sperren", "ar": "قفل"}, "Kırp / içini kaydır": {"en": "Crop / move inside", "es": "Recortar / mover dentro", "fr": "Recadrer / déplacer dedans", "it": "Ritaglia / sposta dentro", "de": "Zuschneiden / innen verschieben", "ar": "قص / تحريك داخلي"}, "Serbest düzen · {} öğe · {} × {} piksel · {} öğe seçili": {"en": "Free layout · {0} items · {1} × {2} pixels · {3} selected", "es": "Diseño libre · {0} elementos · {1} × {2} píxeles · {3} seleccionados", "fr": "Mise en page libre · {0} éléments · {1} × {2} pixels · {3} sélectionnés", "it": "Layout libero · {0} elementi · {1} × {2} pixel · {3} selezionati", "de": "Freies Layout · {0} Elemente · {1} × {2} Pixel · {3} ausgewählt", "ar": "تخطيط حر · {0} عناصر · {1} × {2} بكسل · {3} محددة"}, "Sihirli silgi": {"en": "Magic eraser", "es": "Borrador mágico", "fr": "Gomme magique", "it": "Gomma magica", "de": "Zauberradierer", "ar": "ممحاة سحرية"}, "Sil ve Geri getir: fotoğrafın üzerinde fırçayla boyayın. Sihirli silgi: düz renkli arka plana bir kez tıklayın, benzer renkteki alan silinir.": {"en": "Erase and Restore: paint over the photo with the brush. Magic eraser: click once on a plain background and the similar-coloured area is erased.", "es": "Borrar y Restaurar: pinta sobre la foto con el pincel. Borrador mágico: haz clic una vez en un fondo liso y se borra el área de color similar.", "fr": "Effacer et Restaurer : peignez sur la photo au pinceau. Gomme magique : cliquez une fois sur un fond uni, la zone de couleur proche est effacée.", "it": "Cancella e Ripristina: dipingi sulla foto con il pennello. Gomma magica: fai clic una volta su uno sfondo uniforme e l'area di colore simile viene cancellata.", "de": "Löschen und Wiederherstellen: mit dem Pinsel über das Foto malen. Zauberradierer: einmal auf einen einfarbigen Hintergrund klicken, ähnliche Farben werden gelöscht.", "ar": "المسح والاستعادة: ارسم فوق الصورة بالفرشاة. الممحاة السحرية: انقر مرة على خلفية سادة فيُمسح الجزء ذو اللون المشابه."}, "Silgi": {"en": "Eraser", "es": "Borrador", "fr": "Gomme", "it": "Gomma", "de": "Radierer", "ar": "ممحاة"}, "Silgi <small>fotoğrafın istediğiniz yerini silin</small>": {"en": "Eraser <small>erase any part of the photo</small>", "es": "Borrador <small>borra cualquier parte de la foto</small>", "fr": "Gomme <small>effacez n'importe quelle partie de la photo</small>", "it": "Gomma <small>cancella qualsiasi parte della foto</small>", "de": "Radierer <small>beliebige Teile des Fotos löschen</small>", "ar": "ممحاة <small>امسح أي جزء من الصورة</small>"}, "Silgi: fotoğrafın istediğiniz yerini silin": {"en": "Eraser: erase any part of the photo", "es": "Borrador: borra cualquier parte de la foto", "fr": "Gomme : effacez n'importe quelle partie de la photo", "it": "Gomma: cancella qualsiasi parte della foto", "de": "Radierer: beliebige Teile des Fotos löschen", "ar": "ممحاة: امسح أي جزء من الصورة"}, "Silinenleri geri getir": {"en": "Restore erased areas", "es": "Restaurar lo borrado", "fr": "Restaurer les zones effacées", "it": "Ripristina le parti cancellate", "de": "Gelöschtes wiederherstellen", "ar": "استعادة الأجزاء الممسوحة"}, "Sürükle: taşı · Boş alanda ya da sağ tuşla sürükle: toplu seç · Ctrl/Shift + tık: seçime ekle · Köşe: büyüt · Kenar: kırp · Üstteki daire: döndür (Shift ile 15°) · Çift tık: fotoğrafın içini kaydır · Oklar: ince ayar · Ctrl+C / Ctrl+V: kopyala, yapıştır · Ctrl+D: çoğalt · Del: sil": {"en": "Drag: move · Drag on empty area or with right button: multi-select · Ctrl/Shift + click: add to selection · Corner: resize · Side: crop · Top circle: rotate (Shift for 15°) · Double-click: move photo inside · Arrows: nudge · Ctrl+C / Ctrl+V: copy, paste · Ctrl+D: duplicate · Del: delete", "es": "Arrastrar: mover · Arrastrar en área vacía o con botón derecho: selección múltiple · Ctrl/Mayús + clic: añadir · Esquina: tamaño · Lado: recortar · Círculo superior: girar (Mayús: 15°) · Doble clic: mover foto dentro · Flechas: ajuste fino · Ctrl+C / Ctrl+V: copiar, pegar · Ctrl+D: duplicar · Supr: eliminar", "fr": "Glisser : déplacer · Glisser sur une zone vide ou clic droit : sélection multiple · Ctrl/Maj + clic : ajouter · Coin : taille · Côté : recadrer · Cercle du haut : pivoter (Maj : 15°) · Double-clic : déplacer la photo dedans · Flèches : ajuster · Ctrl+C / Ctrl+V : copier, coller · Ctrl+D : dupliquer · Suppr : supprimer", "it": "Trascina: sposta · Trascina su area vuota o con tasto destro: selezione multipla · Ctrl/Maiusc + clic: aggiungi · Angolo: dimensione · Lato: ritaglia · Cerchio in alto: ruota (Maiusc: 15°) · Doppio clic: sposta la foto dentro · Frecce: ritocco · Ctrl+C / Ctrl+V: copia, incolla · Ctrl+D: duplica · Canc: elimina", "de": "Ziehen: verschieben · Auf freier Fläche oder mit rechter Taste ziehen: Mehrfachauswahl · Strg/Umschalt + Klick: hinzufügen · Ecke: Größe · Seite: zuschneiden · Kreis oben: drehen (Umschalt: 15°) · Doppelklick: Foto innen verschieben · Pfeile: fein verschieben · Strg+C / Strg+V: kopieren, einfügen · Strg+D: duplizieren · Entf: löschen", "ar": "اسحب: نقل · اسحب في مساحة فارغة أو بالزر الأيمن: تحديد متعدد · Ctrl/Shift + نقر: إضافة · الزاوية: الحجم · الجانب: قص · الدائرة العلوية: تدوير (Shift لـ 15°) · نقر مزدوج: تحريك الصورة داخليًا · الأسهم: ضبط دقيق · Ctrl+C / Ctrl+V: نسخ ولصق · Ctrl+D: تكرار · Del: حذف"}, "Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür. Birden çok öğe için boş alanda ya da farenin sağ tuşuyla sürükleyerek alan çizin; Ctrl veya Shift ile tıklayarak ekleyin.": {"en": "Tap an item in the preview to select it; its settings appear here. For several items, drag a box on an empty area or with the right mouse button; add more with Ctrl or Shift click.", "es": "Toca un elemento en la vista previa; sus ajustes aparecen aquí. Para varios, arrastra un recuadro en un área vacía o con el botón derecho; añade más con Ctrl o Mayús + clic.", "fr": "Touchez un élément dans l'aperçu ; ses réglages apparaissent ici. Pour plusieurs, tracez un cadre sur une zone vide ou au clic droit ; ajoutez-en avec Ctrl ou Maj + clic.", "it": "Tocca un elemento nell'anteprima; le impostazioni appaiono qui. Per più elementi, trascina un riquadro su un'area vuota o con il tasto destro; aggiungine con Ctrl o Maiusc + clic.", "de": "Tippen Sie ein Element in der Vorschau an; seine Einstellungen erscheinen hier. Für mehrere ziehen Sie einen Rahmen auf freier Fläche oder mit der rechten Maustaste; mit Strg/Umschalt-Klick ergänzen.", "ar": "المس عنصرًا في المعاينة لتظهر إعداداته هنا. لعدة عناصر ارسم مربعًا في مساحة فارغة أو بالزر الأيمن، وأضف المزيد بالنقر مع Ctrl أو Shift."}, "Seçilenler kaldırıldı. Ctrl+Z ile geri alabilirsiniz.": {"en": "Selected items removed. Press Ctrl+Z to undo.", "es": "Elementos eliminados. Pulsa Ctrl+Z para deshacer.", "fr": "Éléments supprimés. Ctrl+Z pour annuler.", "it": "Elementi rimossi. Premi Ctrl+Z per annullare.", "de": "Ausgewähltes entfernt. Mit Strg+Z rückgängig machen.", "ar": "أُزيلت العناصر المحددة. اضغط Ctrl+Z للتراجع."}, "{} öğe kopyalandı. Ctrl+V ile yapıştırın.": {"en": "{0} items copied. Paste with Ctrl+V.", "es": "{0} elementos copiados. Pega con Ctrl+V.", "fr": "{0} éléments copiés. Collez avec Ctrl+V.", "it": "{0} elementi copiati. Incolla con Ctrl+V.", "de": "{0} Elemente kopiert. Mit Strg+V einfügen.", "ar": "نُسخ {0} عناصر. الصق بـ Ctrl+V."}});
 Object.assign(window.I18N_DICT, {"<b>Resim, tasarım dosyası veya PDF seç</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS veya PDF · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz.</span>": {"en": "<b>Choose an image, design file or PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS or PDF · On a computer you can drag and drop, or paste with Ctrl+V.</span>", "es": "<b>Elige una imagen, un archivo de diseño o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · En el ordenador puedes arrastrar y soltar, o pegar con Ctrl+V.</span>", "fr": "<b>Choisissez une image, un fichier de conception ou un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS ou PDF · Sur ordinateur, vous pouvez glisser-déposer ou coller avec Ctrl+V.</span>", "it": "<b>Scegli un'immagine, un file di progetto o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · Sul computer puoi trascinare e rilasciare, o incollare con Ctrl+V.</span>", "de": "<b>Bild, Designdatei oder PDF wählen</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS oder PDF · Am Computer können Sie die Datei hineinziehen oder mit Strg+V einfügen.</span>", "ar": "<b>اختر صورة أو ملف تصميم أو PDF</b> <span>JPG أو PNG أو WEBP أو HEIC أو SVG أو PSD أو AI أو EPS أو PDF · على الحاسوب يمكنك السحب والإفلات أو اللصق بـ Ctrl+V.</span>"}, "JPG, PNG, WEBP, HEIC ve SVG resimleri; Photoshop (PSD), Illustrator (AI), EPS ve PDF dosyaları kullanılabilir.": {"en": "You can use JPG, PNG, WEBP, HEIC and SVG images, and Photoshop (PSD), Illustrator (AI), EPS and PDF files.", "es": "Puedes usar imágenes JPG, PNG, WEBP, HEIC y SVG, y archivos de Photoshop (PSD), Illustrator (AI), EPS y PDF.", "fr": "Vous pouvez utiliser des images JPG, PNG, WEBP, HEIC et SVG, ainsi que des fichiers Photoshop (PSD), Illustrator (AI), EPS et PDF.", "it": "Puoi usare immagini JPG, PNG, WEBP, HEIC e SVG e file Photoshop (PSD), Illustrator (AI), EPS e PDF.", "de": "Sie können JPG-, PNG-, WEBP-, HEIC- und SVG-Bilder sowie Photoshop- (PSD), Illustrator- (AI), EPS- und PDF-Dateien verwenden.", "ar": "يمكنك استخدام صور JPG وPNG وWEBP وHEIC وSVG، وملفات Photoshop (PSD) وIllustrator (AI) وEPS وPDF."}, "Artık iPhone fotoğrafları (HEIC), SVG çizimler, WebP resimler, Photoshop (PSD), Illustrator (AI) ve EPS dosyaları da açılıyor.": {"en": "iPhone photos (HEIC), SVG drawings, WebP images, Photoshop (PSD), Illustrator (AI) and EPS files now open too.", "es": "Ahora también se abren fotos de iPhone (HEIC), dibujos SVG, imágenes WebP y archivos de Photoshop (PSD), Illustrator (AI) y EPS.", "fr": "Les photos d'iPhone (HEIC), les dessins SVG, les images WebP et les fichiers Photoshop (PSD), Illustrator (AI) et EPS s'ouvrent désormais aussi.", "it": "Ora si aprono anche foto iPhone (HEIC), disegni SVG, immagini WebP e file Photoshop (PSD), Illustrator (AI) ed EPS.", "de": "Jetzt lassen sich auch iPhone-Fotos (HEIC), SVG-Zeichnungen, WebP-Bilder sowie Photoshop- (PSD), Illustrator- (AI) und EPS-Dateien öffnen.", "ar": "أصبح بالإمكان الآن فتح صور iPhone (HEIC) ورسومات SVG وصور WebP وملفات Photoshop (PSD) وIllustrator (AI) وEPS أيضًا."}, "EPS dosyaları vektör olarak basılır. İlk açılışta dönüştürücü indirildiği için internet gerekir ve biraz sürebilir.": {"en": "EPS files are printed as vectors. The first time, a converter is downloaded, so you need internet and it may take a moment.", "es": "Los archivos EPS se imprimen como vectores. La primera vez se descarga un conversor, así que necesitas internet y puede tardar un poco.", "fr": "Les fichiers EPS sont imprimés en vectoriel. La première fois, un convertisseur est téléchargé : il faut internet et cela peut prendre un moment.", "it": "I file EPS vengono stampati come vettori. La prima volta viene scaricato un convertitore, quindi serve internet e può richiedere un po' di tempo.", "de": "EPS-Dateien werden als Vektoren gedruckt. Beim ersten Mal wird ein Konverter geladen; dafür ist Internet nötig und es kann etwas dauern.", "ar": "تُطبع ملفات EPS كرسومات متجهة. في المرة الأولى يُنزَّل محوِّل، لذا تحتاج إلى الإنترنت وقد يستغرق ذلك بعض الوقت."}, "Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI), EPS veya PDF seçin.": {"en": "This file type is not supported. Choose an image (JPG, PNG, WebP, HEIC, SVG, PSD), an Illustrator file (AI), an EPS or a PDF.", "es": "Este tipo de archivo no es compatible. Elige una imagen (JPG, PNG, WebP, HEIC, SVG, PSD), un archivo de Illustrator (AI), un EPS o un PDF.", "fr": "Ce type de fichier n'est pas pris en charge. Choisissez une image (JPG, PNG, WebP, HEIC, SVG, PSD), un fichier Illustrator (AI), un EPS ou un PDF.", "it": "Questo tipo di file non è supportato. Scegli un'immagine (JPG, PNG, WebP, HEIC, SVG, PSD), un file Illustrator (AI), un EPS o un PDF.", "de": "Dieser Dateityp wird nicht unterstützt. Wählen Sie ein Bild (JPG, PNG, WebP, HEIC, SVG, PSD), eine Illustrator-Datei (AI), eine EPS- oder eine PDF-Datei.", "ar": "نوع الملف هذا غير مدعوم. اختر صورة (JPG أو PNG أو WebP أو HEIC أو SVG أو PSD) أو ملف Illustrator (AI) أو EPS أو PDF."}, "Bu EPS dosyası açılamadı. Tasarım programında PDF veya PNG olarak dışa aktarıp tekrar deneyin.": {"en": "This EPS file could not be opened. Export it as PDF or PNG from your design program and try again.", "es": "No se pudo abrir este archivo EPS. Expórtalo como PDF o PNG desde tu programa de diseño e inténtalo de nuevo.", "fr": "Impossible d'ouvrir ce fichier EPS. Exportez-le en PDF ou PNG depuis votre logiciel de conception et réessayez.", "it": "Impossibile aprire questo file EPS. Esportalo come PDF o PNG dal tuo programma di grafica e riprova.", "de": "Diese EPS-Datei konnte nicht geöffnet werden. Exportieren Sie sie im Designprogramm als PDF oder PNG und versuchen Sie es erneut.", "ar": "تعذّر فتح ملف EPS هذا. صدِّره بصيغة PDF أو PNG من برنامج التصميم وحاول مرة أخرى."}, "EPS dosyası dönüştürülüyor… İlk seferde biraz sürebilir.": {"en": "Converting EPS file… The first time may take a moment.", "es": "Convirtiendo el archivo EPS… La primera vez puede tardar un poco.", "fr": "Conversion du fichier EPS… La première fois peut prendre un moment.", "it": "Conversione del file EPS… La prima volta può richiedere un po'.", "de": "EPS-Datei wird umgewandelt… Beim ersten Mal kann es etwas dauern.", "ar": "جارٍ تحويل ملف EPS… قد يستغرق ذلك بعض الوقت في المرة الأولى."}});
 /* =================== ÇOK DİLLİ ARAYÜZ =================== */
 (() => {
@@ -30379,7 +30394,7 @@ function grLayout(cellW = 600, preview = false){
   const capK = gr.cap === "none" ? (gr.frame === "polaroid" ? 0.1 : 0) : (hasSub ? 0.27 : 0.17);
   const W = cols * cellW + (cols + 1) * gap;
   const title = gr.title.trim(), subt = gr.subtitle.trim(), foot = gr.footer.trim(), logo = !!grAsset.logo;
-  const titleH = title ? cellW * 0.42 : 0, subH = subt ? cellW * 0.2 : 0;
+  const titleH = title ? cellW * 0.36 : 0, subH = subt ? cellW * 0.15 : 0;
   const headH = Math.max(titleH + subH, logo ? cellW * 0.6 : 0);
   let y = gap + (headH ? headH + gap * 0.5 : 0);
   const cells = [], heads = [], empties = [];
@@ -30421,7 +30436,7 @@ function grPhoto(x, it, X, Y, w, h){
     x.fillStyle = gr.frame === "plain" ? gr.bg : "#fff"; x.fillRect(X, Y, w, h);
     const k = Math.min(w / it.w, h / it.h), dw = it.w * k, dh = it.h * k; x.drawImage(it.img, X + (w - dw)/2, Y + (h - dh)/2, dw, dh); return;
   }
-  const p = grPlace(it, w, h); x.fillStyle = "#ddd"; x.fillRect(X, Y, w, h); x.drawImage(it.img, X + p.ox, Y + p.oy, p.dw, p.dh);
+  const p = grPlace(it, w, h); if (!it.noBg) { x.fillStyle = "#ddd"; x.fillRect(X, Y, w, h); } x.drawImage(it.img, X + p.ox, Y + p.oy, p.dw, p.dh);
 }
 function drawPattern(x, W, H, u){
   if (gr.pat === "none") return;
@@ -30463,8 +30478,8 @@ function grRender(x, Lg, hits){
     }
     const avail = Math.max(cellW, W - 2 * gap - nL * (lw + gl));
     let tw = 0, ts = 0, ss = 0;
-    if (Lg.titleH) { ts = fitText(x, title, avail, Lg.titleH * 0.66, 800); tw = Math.max(tw, x.measureText(title).width); }
-    if (Lg.subH) { ss = fitText(x, subt, avail, Lg.subH * 0.62, 600); tw = Math.max(tw, x.measureText(subt).width); }
+    if (Lg.titleH) { ts = fitText(x, title, avail, Lg.titleH * 0.78, 800); tw = Math.max(tw, x.measureText(title).width); }
+    if (Lg.subH) { ss = fitText(x, subt, avail, Lg.subH * 0.8, 600); tw = Math.max(tw, x.measureText(subt).width); }
     const groupW = tw + nL * (lw + gl), x0 = (W - groupW) / 2;
     const leftLogo = nL && gr.logoPos !== "right", tx = x0 + (leftLogo ? lw + gl : 0) + tw / 2;
     const ly = top + (hh - lh) / 2;
@@ -30560,27 +30575,29 @@ function grFull(){ let cw = 700; let Lg = grLayout(cw); const lim = COARSE ? 15e
 function grCanvas(){ if (gr.mode === "free") return freeCanvas(); const { Lg, W, H } = grFull(), c = mk(W, H), x = c.getContext("2d"); grRender(x, Lg); return c; }
 
 /* =================== SERBEST DÜZEN (kolaj) =================== */
-/* Sayfa birimi: 1 birim = 0,1 mm. Öğeler: foto (kişi), yazı, süs (emoji), şekil. */
+/* Sayfa birimi: 1 birim = 0,1 mm. Öğeler: foto (kişi), yazı, süs (emoji), şekil.
+   Ortak özellikler: x, y (merkez), rot, fx/fy (ayna), op (saydamlık), sh (gölge), refl (yansıma), lock (kilit). */
 const FREE_PAGES = { a4p: [2100, 2970], a4l: [2970, 2100], a3p: [2970, 4200], sq: [2400, 2400], pano: [3000, 2100], wide: [3200, 1800] };
 const FREE_EMOJI = ["⭐", "🌟", "🏆", "🎉", "🎈", "❤️", "📚", "✏️", "🎓", "🌈", "☀️", "🍀", "🇹🇷", "👏", "🥇", "🎨"];
 const FREE_FONTS = { sans: "'Segoe UI', Roboto, Arial, sans-serif", hand: "'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive", serif: "Georgia, 'Times New Roman', serif" };
-const gfree = { sel: null, crop: null, guides: [], drag: null };
+const gfree = { sels: [], crop: null, guides: [], drag: null, marq: null, tool: null, brush: 6, tol: 28, cursor: null, clip: null, maskEdit: null };
 const freeId = () => "e" + Date.now().toString(36) + (++grUid);
 function freeInit(){
-  if (!gr.free || !Array.isArray(gr.free.elems)) gr.free = { page: "a4p", elems: [] };
+  if (!gr.free || !Array.isArray(gr.free.elems)) gr.free = { page: "a4p", elems: [], snap: true };
   if (!FREE_PAGES[gr.free.page]) gr.free.page = "a4p";
+  if (gr.free.snap === undefined) gr.free.snap = true;
   return gr.free;
 }
 const freePage = () => FREE_PAGES[freeInit().page];
-const freeUnit = () => { const [W, H] = freePage(); return Math.min(W, H) / 4.2; };   /* ızgaradaki "hücre genişliği" karşılığı */
+const freeUnit = () => { const [W, H] = freePage(); return Math.min(W, H) / 4.2; };
 function freeHead(){
   const [W, H] = freePage(), u = freeUnit(), gap = u * 0.06;
   const title = gr.title.trim(), subt = gr.subtitle.trim(), foot = gr.footer.trim(), logo = !!grAsset.logo;
-  const titleH = title ? u * 0.42 : 0, subH = subt ? u * 0.2 : 0, headH = Math.max(titleH + subH, logo ? u * 0.6 : 0), footH = foot ? u * 0.18 : 0;
+  const titleH = title ? u * 0.36 : 0, subH = subt ? u * 0.15 : 0, headH = Math.max(titleH + subH, logo ? u * 0.6 : 0), footH = foot ? u * 0.18 : 0;
   return { W, H, cellW: u, gap, cells: [], heads: [], empties: [], headH, titleH, subH, footH, n: gr.items.length };
 }
 function freeRatio(it){ if (gr.frame === "circle") return 1; return gr.ratio || (it && it.img ? it.w / it.h : 0.75); }
-/* öğe kutusu: foto için çerçeve + isim alanı */
+const freeOp = e => e.op != null ? e.op : (e.alpha != null ? e.alpha : 1);
 function freeBox(e){
   if (e.kind === "photo") { const capH = freeCapH(e); return { w: e.w, h: e.h + capH, capH }; }
   if (e.kind === "text" || e.kind === "emoji") return freeTextBox(e);
@@ -30597,7 +30614,7 @@ function freeTextBox(e){
   if (e.kind === "emoji") return { w: e.size * 1.15, h: e.size * 1.15 };
   x.font = `${e.bold ? 800 : 500} ${e.size}px ${FREE_FONTS[e.font] || FREE_FONTS.sans}`;
   const lines = String(e.text || " ").split("\n"), w = Math.max(...lines.map(l => x.measureText(l || " ").width));
-  const pad = e.bgc ? e.size * 0.45 : e.size * 0.1;
+  const pad = e.bgc ? e.size * 0.45 : e.size * 0.15;
   return { w: w + pad * 2, h: lines.length * e.size * 1.25 + pad * 1.2, pad, lines };
 }
 /* kişiler ↔ foto öğeleri eşitle */
@@ -30608,15 +30625,14 @@ function freeSync(){
   const miss = gr.items.filter(it => !have.has(it.id));
   if (!miss.length) return;
   const [W, H] = freePage(), w = W / 5;
-  miss.forEach((it, k) => {
+  miss.forEach(it => {
     const r = freeRatio(it), n = F.elems.length;
     F.elems.push({ id: freeId(), kind: "photo", iid: it.id, w, h: w / r, x: W * 0.2 + (n * W * 0.07) % (W * 0.6), y: H * 0.3 + ((n * H * 0.05) % (H * 0.45)), rot: 0 });
   });
 }
-/* tek tıkla dizme: düzenli ya da dağınık kolaj */
 function freeArrange(style){
   freeSync();
-  const F = gr.free, Hd = freeHead(), { W, H } = Hd, photos = F.elems.filter(e => e.kind === "photo");
+  const F = gr.free, Hd = freeHead(), { W, H } = Hd, photos = F.elems.filter(e => e.kind === "photo" && !e.lock);
   if (!photos.length) return;
   const m = Hd.cellW * 0.25, top = (Hd.headH ? Hd.gap + Hd.headH + Hd.gap : 0) + m, bot = (Hd.footH ? Hd.footH + Hd.gap : 0) + m;
   const aw = W - 2 * m, ah = H - top - bot, n = photos.length;
@@ -30632,68 +30648,145 @@ function freeArrange(style){
   order.forEach((e, i) => {
     const row = Math.floor(i / cols), col = i % cols, inRow = row === rows - 1 ? n - row * cols : cols;
     const off = (cols - inRow) * cellW / 2;
-    e.w = cw; e.h = ch;
-    e.x = m + off + col * cellW + cellW / 2; e.y = top + row * cellH + cellH / 2;
+    e.w = cw; e.h = ch; e.x = m + off + col * cellW + cellW / 2; e.y = top + row * cellH + cellH / 2;
     if (style === "scatter") { e.x += (rnd() - 0.5) * cellW * 0.22; e.y += (rnd() - 0.5) * cellH * 0.18; e.rot = Math.round((rnd() - 0.5) * 16); }
     else e.rot = 0;
   });
-  if (style === "scatter") { const rest = F.elems.filter(e => e.kind !== "photo"); F.elems = [...order, ...rest]; }
+  if (style === "scatter") { const rest = F.elems.filter(e => !order.includes(e)); F.elems = [...order, ...rest]; }
 }
+
+/* ---------- fotoğraf işleme: filtre + silgi maskesi ---------- */
+const freeImgCache = new Map(), freeMaskCache = new Map();
+function freeFilterStr(f){
+  if (!f) return "";
+  const p = [];
+  if (f.mode === "bw") p.push("grayscale(1)"); else if (f.mode === "sepia") p.push("sepia(0.85)"); else if (f.mode === "vivid") p.push("saturate(1.45)", "contrast(1.08)"); else if (f.mode === "fade") p.push("saturate(0.6)", "contrast(0.88)", "brightness(1.08)");
+  if (f.br != null && f.br !== 100) p.push(`brightness(${f.br}%)`);
+  if (f.ct != null && f.ct !== 100) p.push(`contrast(${f.ct}%)`);
+  if (f.sat != null && f.sat !== 100) p.push(`saturate(${f.sat}%)`);
+  return p.join(" ");
+}
+function freeMaskCanvas(e){
+  if (gfree.maskEdit && gfree.maskEdit.e === e) return gfree.maskEdit.c;
+  if (!e.mask) return null;
+  const hit = freeMaskCache.get(e.mask); if (hit) return hit.ready ? hit.c : null;
+  const rec = { ready: false, c: null }; freeMaskCache.set(e.mask, rec);
+  const im = new Image(); im.onload = () => { const c = mk(im.width, im.height); c.getContext("2d").drawImage(im, 0, 0); rec.c = c; rec.ready = true; freeImgCache.clear(); if (grIsOpen()) grDraw(); }; im.src = e.mask;
+  return null;
+}
+function freeImg(e, it){
+  const flt = freeFilterStr(e.flt), M = freeMaskCanvas(e), fx = !!e.fx, fy = !!e.fy;
+  if (!flt && !M && !fx && !fy) return it.img;
+  const key = grImgTok(it) + "|" + flt + "|" + (fx ? "X" : "") + (fy ? "Y" : "") + "|" + (M ? (gfree.maskEdit && gfree.maskEdit.e === e ? "edit" + gfree.maskEdit.v : e.mask.length + e.mask.slice(-24)) : "");
+  const hit = freeImgCache.get(key); if (hit && hit.e === e) return hit.c;
+  const c = mk(it.w, it.h), x = c.getContext("2d");
+  if (flt) x.filter = flt; x.drawImage(it.img, 0, 0); x.filter = "none";
+  if (M) { x.globalCompositeOperation = "destination-in"; x.drawImage(M, 0, 0, it.w, it.h); x.globalCompositeOperation = "source-over"; }
+  let out = c;
+  if (fx || fy) { out = mk(it.w, it.h); const o = out.getContext("2d"); o.translate(fx ? it.w : 0, fy ? it.h : 0); o.scale(fx ? -1 : 1, fy ? -1 : 1); o.drawImage(c, 0, 0); }
+  if (freeImgCache.size > 60) freeImgCache.clear();
+  freeImgCache.set(key, { e, c: out }); return out;
+}
+/* fotoğrafın öğe içindeki dikdörtgeni (çerçeveye göre), yerel koordinatlarda */
+function freePhotoRect(e){
+  const b = freeBox(e), X = -b.w / 2, Y = -b.h / 2, cw = e.w, ch = e.h, fr = e.fr || gr.frame;
+  if (fr === "card" || fr === "polaroid") { const p = cw * (fr === "polaroid" ? 0.06 : 0.045); return { x: X + p, y: Y + p, w: cw - 2 * p, h: b.capH ? ch - p : ch - 2 * p }; }
+  if (fr === "circle") { const d = Math.min(cw, ch); return { x: X + (cw - d) / 2, y: Y + (ch - d) / 2, w: d, h: d }; }
+  return { x: X, y: Y, w: cw, h: ch };
+}
+
 /* ---------- çizim ---------- */
-function freeDrawElem(x, e){
-  const b = freeBox(e);
-  x.save(); x.translate(e.x, e.y); if (e.rot) x.rotate(e.rot * Math.PI / 180);
+function freeContent(x, e, b){
   if (e.kind === "photo") {
-    const it = gr.items.find(q => q.id === e.iid);
-    if (it) {
-      const keepF = gr.frame; if (e.fr) gr.frame = e.fr;
-      const proxy = { ...it, px: e.px, py: e.py, pz: e.pz, sub: e.cap === false ? "" : it.sub, name: e.cap === false ? "" : it.name };
-      try { grCell(x, { it: proxy, i: 1, X: -b.w / 2, Y: -b.h / 2, cw: e.w, ch: e.h, capH: b.capH }, null); } finally { gr.frame = keepF; }
-    }
+    const it = gr.items.find(q => q.id === e.iid); if (!it) return;
+    const keepF = gr.frame; if (e.fr) gr.frame = e.fr;
+    const proxy = { ...it, img: it.img ? freeImg(e, it) : null, noBg: !!e.mask || !!(gfree.maskEdit && gfree.maskEdit.e === e), px: e.px, py: e.py, pz: e.pz, sub: e.cap === false ? "" : it.sub, name: e.cap === false ? "" : it.name };
+    try { grCell(x, { it: proxy, i: 1, X: -b.w / 2, Y: -b.h / 2, cw: e.w, ch: e.h, capH: b.capH }, null); } finally { gr.frame = keepF; }
   } else if (e.kind === "text") {
-    const t = freeTextBox(e);
+    const t = freeTextBox(e), al = e.al || "center";
     if (e.bgc) { x.fillStyle = e.bgc; rrect(x, -t.w / 2, -t.h / 2, t.w, t.h, e.size * 0.35); x.fill(); }
-    x.fillStyle = e.color || gr.txt; x.textAlign = "center"; x.textBaseline = "middle";
-    x.font = `${e.bold ? 800 : 500} ${e.size}px ${FREE_FONTS[e.font] || FREE_FONTS.sans}`;
-    t.lines.forEach((l, k) => x.fillText(l, 0, -t.h / 2 + t.pad * 0.6 + e.size * 1.25 * (k + 0.5)));
+    x.textAlign = al; x.textBaseline = "middle"; x.font = `${e.bold ? 800 : 500} ${e.size}px ${FREE_FONTS[e.font] || FREE_FONTS.sans}`;
+    const tx = al === "left" ? -t.w / 2 + t.pad : al === "right" ? t.w / 2 - t.pad : 0;
+    t.lines.forEach((l, k) => {
+      const ty = -t.h / 2 + t.pad * 0.6 + e.size * 1.25 * (k + 0.5);
+      if (e.out) { x.strokeStyle = e.out; x.lineWidth = e.size * 0.14; x.lineJoin = "round"; x.strokeText(l, tx, ty); }
+      x.fillStyle = e.color || gr.txt; x.fillText(l, tx, ty);
+    });
   } else if (e.kind === "emoji") {
     x.textAlign = "center"; x.textBaseline = "middle"; x.font = `${e.size}px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif`;
     x.fillText(e.ch, 0, e.size * 0.06);
   } else if (e.kind === "shape") {
-    x.globalAlpha = e.alpha == null ? 1 : e.alpha; x.fillStyle = e.color || gr.band;
+    x.fillStyle = e.color || gr.band;
     if (e.shape === "circle") { x.beginPath(); x.ellipse(0, 0, e.w / 2, e.h / 2, 0, 0, 7); x.fill(); }
+    else if (e.shape === "line") { x.fillRect(-e.w / 2, -e.h / 2, e.w, e.h); }
     else { rrect(x, -e.w / 2, -e.h / 2, e.w, e.h, e.shape === "band" ? Math.min(e.w, e.h) / 2 : Math.min(e.w, e.h) * 0.06); x.fill(); }
   }
+}
+/* gölge, saydamlık ve yansıma için öğe önce ayrı bir tuvale çizilir */
+function freeOffscreen(e, b, s){
+  const pad = Math.ceil(Math.max(b.w, b.h) * 0.02), c = mk(Math.ceil(b.w * s) + pad * 2, Math.ceil(b.h * s) + pad * 2), x = c.getContext("2d");
+  x.translate(c.width / 2, c.height / 2); x.scale(s, s); freeContent(x, e, b); return { c, pad };
+}
+function freeDrawElem(x, e, s = 1){
+  const b = freeBox(e), op = freeOp(e), fx = !!(e.sh || e.refl || op < 1);
+  x.save(); x.translate(e.x, e.y); if (e.rot) x.rotate(e.rot * Math.PI / 180);
+  if ((e.fx || e.fy) && e.kind !== "photo") x.scale(e.fx ? -1 : 1, e.fy ? -1 : 1);   /* fotoğrafta ayna yalnız resme */
+  if (!fx) { freeContent(x, e, b); x.restore(); return; }
+  const { c, pad } = freeOffscreen(e, b, s), w = c.width / s, h = c.height / s, u = freeUnit();
+  if (e.refl) {                                       /* yansıma: aşağıya, giderek kaybolan ters kopya */
+    const r = mk(c.width, Math.round(c.height * 0.45)), rx = r.getContext("2d");
+    rx.save(); rx.translate(0, c.height); rx.scale(1, -1); rx.drawImage(c, 0, 0); rx.restore();
+    const g = rx.createLinearGradient(0, 0, 0, r.height); g.addColorStop(0, "rgba(0,0,0,.38)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    rx.globalCompositeOperation = "destination-in"; rx.fillStyle = g; rx.fillRect(0, 0, r.width, r.height);
+    x.save(); x.globalAlpha *= op; x.drawImage(r, -w / 2, b.h / 2 - pad / s + u * 0.01, w, r.height / s); x.restore();
+  }
+  x.globalAlpha *= op;
+  if (e.sh) { x.shadowColor = "rgba(0,0,0,.38)"; x.shadowBlur = u * 0.08 * s; x.shadowOffsetX = u * 0.015 * s; x.shadowOffsetY = u * 0.03 * s; }
+  x.drawImage(c, -w / 2, -h / 2, w, h);
   x.restore();
 }
+const freeSels = () => gr.mode === "free" && gr.free ? gfree.sels.map(id => gr.free.elems.find(e => e.id === id)).filter(Boolean) : [];
+const freeSel = () => { const S = freeSels(); return S.length === 1 ? S[0] : null; };
+/* döndürülmüş öğenin eksenlere hizalı sınırları */
+function freeAABB(e){
+  const b = freeBox(e), r = (e.rot || 0) * Math.PI / 180, ex = Math.abs(b.w / 2 * Math.cos(r)) + Math.abs(b.h / 2 * Math.sin(r)), ey = Math.abs(b.w / 2 * Math.sin(r)) + Math.abs(b.h / 2 * Math.cos(r));
+  return { x0: e.x - ex, x1: e.x + ex, y0: e.y - ey, y1: e.y + ey };
+}
+function freeGroupBox(S){ const A = S.map(freeAABB); return { x0: Math.min(...A.map(a => a.x0)), x1: Math.max(...A.map(a => a.x1)), y0: Math.min(...A.map(a => a.y0)), y1: Math.max(...A.map(a => a.y1)) }; }
 function freeRender(x, opts = {}){
   const Hd = freeHead(); freeSync();
   grRender(x, Hd);
-  for (const e of gr.free.elems) freeDrawElem(x, e);
+  const s = opts.s || 1;
+  for (const e of gr.free.elems) freeDrawElem(x, e, s);
   if (!opts.ui) return;
-  const k = grView.k || 1, px = v => v / k;
+  const k = grView.k || 1, px = v => v / k, S = freeSels();
   for (const g of gfree.guides) { x.save(); x.strokeStyle = "#e4572e"; x.lineWidth = px(1); x.setLineDash([px(5), px(4)]); x.beginPath(); if (g.v != null) { x.moveTo(g.v, 0); x.lineTo(g.v, Hd.H); } else { x.moveTo(0, g.h); x.lineTo(Hd.W, g.h); } x.stroke(); x.restore(); }
-  const e = freeSel(); if (!e) return;
-  const b = freeBox(e);
-  x.save(); x.translate(e.x, e.y); if (e.rot) x.rotate(e.rot * Math.PI / 180);
-  x.strokeStyle = gfree.crop ? "#2a9d8f" : "#e4572e"; x.lineWidth = px(2); if (gfree.crop) x.setLineDash([px(6), px(4)]);
-  x.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h); x.setLineDash([]);
-  if (!gfree.crop) {
-    x.beginPath(); x.moveTo(0, -b.h / 2); x.lineTo(0, -b.h / 2 - px(26)); x.stroke();
-    for (const [hx, hy, kind] of freeHandles(e, b)) {
-      x.fillStyle = "#fff"; x.strokeStyle = "#e4572e"; x.lineWidth = px(2); x.beginPath();
-      if (kind === "rot") x.arc(hx, hy, px(7), 0, 7); else if (kind === "side") rrect(x, hx - px(4), hy - px(4), px(8), px(8), px(2)); else x.rect(hx - px(5.5), hy - px(5.5), px(11), px(11));
-      x.fill(); x.stroke();
+  if (gfree.marq) { const m = gfree.marq; x.save(); x.fillStyle = "rgba(228,87,46,.08)"; x.strokeStyle = "#e4572e"; x.lineWidth = px(1.5); x.setLineDash([px(5), px(3)]); x.fillRect(Math.min(m.x0, m.x1), Math.min(m.y0, m.y1), Math.abs(m.x1 - m.x0), Math.abs(m.y1 - m.y0)); x.strokeRect(Math.min(m.x0, m.x1), Math.min(m.y0, m.y1), Math.abs(m.x1 - m.x0), Math.abs(m.y1 - m.y0)); x.restore(); }
+  for (const e of S) {                                   /* her seçili öğenin çerçevesi */
+    const b = freeBox(e);
+    x.save(); x.translate(e.x, e.y); if (e.rot) x.rotate(e.rot * Math.PI / 180);
+    x.strokeStyle = gfree.tool ? "#7b4bd6" : gfree.crop ? "#2a9d8f" : e.lock ? "#6b7280" : "#e4572e"; x.lineWidth = px(2);
+    if (gfree.crop || S.length > 1 || e.lock) x.setLineDash([px(6), px(4)]);
+    x.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h); x.setLineDash([]);
+    if (e.lock) { x.fillStyle = "#6b7280"; x.font = `${px(14)}px sans-serif`; x.textAlign = "right"; x.textBaseline = "top"; x.fillText("🔒", b.w / 2 - px(3), -b.h / 2 + px(3)); }
+    if (S.length === 1 && !gfree.crop && !gfree.tool && !e.lock) {
+      x.beginPath(); x.moveTo(0, -b.h / 2); x.lineTo(0, -b.h / 2 - px(26)); x.stroke();
+      for (const [hx, hy, kind] of freeHandles(e, b)) {
+        x.fillStyle = "#fff"; x.strokeStyle = "#e4572e"; x.lineWidth = px(2); x.beginPath();
+        if (kind === "rot") x.arc(hx, hy, px(7), 0, 7); else if (kind === "side") rrect(x, hx - px(4), hy - px(4), px(8), px(8), px(2)); else x.rect(hx - px(5.5), hy - px(5.5), px(11), px(11));
+        x.fill(); x.stroke();
+      }
     }
+    x.restore();
   }
-  x.restore();
+  if (S.length > 1) { const G = freeGroupBox(S); x.save(); x.strokeStyle = "#e4572e"; x.lineWidth = px(1.5); x.strokeRect(G.x0 - px(4), G.y0 - px(4), G.x1 - G.x0 + px(8), G.y1 - G.y0 + px(8)); x.restore(); }
+  if (gfree.tool && gfree.cursor && gfree.tool.mode !== "magic") { const c = gfree.cursor; x.save(); x.strokeStyle = "#7b4bd6"; x.lineWidth = px(1.5); x.beginPath(); x.arc(c.x, c.y, gfree.brushR || 10, 0, 7); x.stroke(); x.restore(); }
 }
 function freeHandles(e, b){
   const k = grView.k || 1, w2 = b.w / 2, h2 = b.h / 2, out = [[-w2, -h2, "corner"], [w2, -h2, "corner"], [w2, h2, "corner"], [-w2, h2, "corner"], [0, -h2 - 26 / k, "rot"]];
   if (e.kind === "photo" || e.kind === "shape") out.push([w2, 0, "side", "x"], [-w2, 0, "side", "x"], [0, h2, "side", "y"]);
   return out;
 }
-const freeSel = () => gr.mode === "free" && gr.free ? gr.free.elems.find(e => e.id === gfree.sel) : null;
 function freeDraw(){
   const cv = $("gCanvas"), Hd = freeHead();
   const box = cv.parentElement.getBoundingClientRect(), maxW = Math.max(200, box.width - 28), maxH = Math.max(150, box.height - 76);
@@ -30701,104 +30794,232 @@ function freeDraw(){
   cv.style.width = Math.round(Hd.W * k) + "px"; cv.style.height = Math.round(Hd.H * k) + "px";
   cv.width = Math.round(Hd.W * k * dpr); cv.height = Math.round(Hd.H * k * dpr);
   const x = cv.getContext("2d"); x.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
-  grView.k = k; grView.hits = []; freeRender(x, { ui: true });
-  const F = freeFull();
-  $("gInfo").textContent = `Serbest düzen · ${gr.free.elems.length} öğe · ${F.W} × ${F.H} piksel`;
+  grView.k = k; grView.hits = []; freeRender(x, { ui: true, s: k * dpr });
+  const F = freeFull(), nS = gfree.sels.length;
+  $("gInfo").textContent = `Serbest düzen · ${gr.free.elems.length} öğe · ${F.W} × ${F.H} piksel` + (nS > 1 ? ` · ${nS} öğe seçili` : "");
   $("gUse").disabled = $("gPng").disabled = $("gPdf").disabled = !gr.free.elems.length;
   $("gHint").classList.add("hidden"); $("gFreeHint").classList.remove("hidden");
   freeBarPos(); freePanel();
 }
 function freeFull(){ const [W, H] = freePage(), lim = COARSE ? 15e6 : 34e6, s = Math.min(1.5, Math.sqrt(lim / (W * H))); return { s, W: Math.round(W * s), H: Math.round(H * s) }; }
-function freeCanvas(){ const F = freeFull(), c = mk(F.W, F.H), x = c.getContext("2d"); x.scale(F.s, F.s); freeRender(x); return c; }
+function freeCanvas(){ const F = freeFull(), c = mk(F.W, F.H), x = c.getContext("2d"); x.scale(F.s, F.s); freeRender(x, { s: F.s }); return c; }
 
-/* ---------- seçim çubuğu (önizleme üstünde) ---------- */
+/* ---------- hızlı araç çubuğu ---------- */
 function freeBarPos(){
-  const bar = $("gFreeBar"), e = freeSel();
-  if (!e) { bar.classList.add("hidden"); return; }
-  const cv = $("gCanvas"), pr = cv.parentElement.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = grView.k, b = freeBox(e);
-  const r = (e.rot || 0) * Math.PI / 180, ex = Math.abs(b.w / 2 * Math.cos(r)) + Math.abs(b.h / 2 * Math.sin(r)), ey = Math.abs(b.w / 2 * Math.sin(r)) + Math.abs(b.h / 2 * Math.cos(r));
+  const bar = $("gFreeBar"), S = freeSels();
+  if (!S.length) { bar.classList.add("hidden"); return; }
+  const cv = $("gCanvas"), pr = cv.parentElement.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = grView.k, G = freeGroupBox(S);
+  const one = S.length === 1 ? S[0] : null;
   bar.classList.remove("hidden");
-  bar.querySelectorAll("[data-only]").forEach(q => q.classList.toggle("hidden", !q.dataset.only.split(" ").includes(e.kind)));
+  bar.querySelectorAll("[data-only]").forEach(q => {
+    const need = q.dataset.only.split(" ");
+    q.classList.toggle("hidden", !(need.includes(one ? one.kind : "multi") || (need.includes("any"))));
+  });
   bar.querySelector('[data-fa="crop"]').classList.toggle("on", !!gfree.crop);
+  bar.querySelector('[data-fa="erase"]').classList.toggle("on", !!gfree.tool);
+  bar.querySelector('[data-fa="lock"]').textContent = one && one.lock ? "🔓" : "🔒";
+  bar.querySelector('[data-fa="lock"]').title = T(one && one.lock ? "Kilidi aç" : "Kilitle");
   const bw = bar.offsetWidth, bh = bar.offsetHeight;
-  let left = cr.left - pr.left + e.x * k - bw / 2, top = cr.top - pr.top + (e.y - ey) * k - bh - 34;
-  if (top < 4) top = cr.top - pr.top + (e.y + ey) * k + 12;
+  let left = cr.left - pr.left + (G.x0 + G.x1) / 2 * k - bw / 2, top = cr.top - pr.top + G.y0 * k - bh - 34;
+  if (top < 4) top = cr.top - pr.top + G.y1 * k + 12;
   left = Math.max(4, Math.min(pr.width - bw - 4, left)); top = Math.max(4, Math.min(pr.height - bh - 4, top));
   bar.style.left = left + "px"; bar.style.top = top + "px";
 }
+/* seçime uygulanan işlemler (tek ya da çoklu) */
 function freeAct(a){
-  const F = gr.free, e = freeSel(); if (!e) return;
-  const i = F.elems.indexOf(e);
-  if (a === "rl") e.rot = ((e.rot || 0) - 90) % 360;
-  else if (a === "rr") e.rot = ((e.rot || 0) + 90) % 360;
-  else if (a === "front") { F.elems.splice(i, 1); F.elems.push(e); }
-  else if (a === "back") { F.elems.splice(i, 1); F.elems.unshift(e); }
-  else if (a === "dup") { const c = { ...e, id: freeId(), x: e.x + freeUnit() * 0.15, y: e.y + freeUnit() * 0.15 }; F.elems.push(c); gfree.sel = c.id; }
-  else if (a === "crop") { gfree.crop = gfree.crop ? null : e.id; }
-  else if (a === "reset") { if (e.kind === "photo") { delete e.px; delete e.py; delete e.pz; const it = gr.items.find(q => q.id === e.iid); e.h = e.w / freeRatio(it); } e.rot = 0; }
-  else if (a === "del") {
-    if (e.kind === "photo") { gr.items = gr.items.filter(it => it.id !== e.iid); F.elems = F.elems.filter(q => q.iid !== e.iid); toast(T("Kişi kaldırıldı. Ctrl+Z ile geri alabilirsiniz."), 3000); }
-    else F.elems.splice(i, 1);
-    gfree.sel = null; gfree.crop = null; grAll(); return;
+  const F = gr.free, S = freeSels(); if (!S.length) return;
+  const one = S.length === 1 ? S[0] : null, u = freeUnit();
+  if (a === "rl" || a === "rr") {
+    const d = a === "rl" ? -90 : 90;
+    if (one) one.rot = (((one.rot || 0) + d) % 360 + 540) % 360 - 180;
+    else { const G = freeGroupBox(S), cx = (G.x0 + G.x1) / 2, cy = (G.y0 + G.y1) / 2, r = d * Math.PI / 180;
+      S.forEach(e => { const dx = e.x - cx, dy = e.y - cy; e.x = cx + dx * Math.cos(r) - dy * Math.sin(r); e.y = cy + dx * Math.sin(r) + dy * Math.cos(r); e.rot = (((e.rot || 0) + d) % 360 + 540) % 360 - 180; }); }
   }
-  grDraw(); grSave();
+  else if (a === "flipx" || a === "flipy") {
+    const G = freeGroupBox(S), cx = (G.x0 + G.x1) / 2, cy = (G.y0 + G.y1) / 2;
+    S.forEach(e => { if (a === "flipx") { e.fx = !e.fx; if (S.length > 1) e.x = 2 * cx - e.x; e.rot = -(e.rot || 0); } else { e.fy = !e.fy; if (S.length > 1) e.y = 2 * cy - e.y; e.rot = -(e.rot || 0); } });
+  }
+  else if (a === "front" || a === "back" || a === "up" || a === "down") {
+    if (a === "front") { F.elems = [...F.elems.filter(e => !S.includes(e)), ...S]; }
+    else if (a === "back") { F.elems = [...S, ...F.elems.filter(e => !S.includes(e))]; }
+    else { const L = F.elems; const idx = S.map(e => L.indexOf(e)).sort((p, q) => a === "up" ? q - p : p - q);
+      idx.forEach(i => { const j = a === "up" ? i + 1 : i - 1; if (j >= 0 && j < L.length && !S.includes(L[j])) [L[i], L[j]] = [L[j], L[i]]; }); }
+  }
+  else if (a === "dup") { const C = S.map(e => ({ ...e, id: freeId(), x: e.x + u * 0.15, y: e.y + u * 0.15, lock: false })); F.elems.push(...C); gfree.sels = C.map(e => e.id); }
+  else if (a === "crop") { if (one && one.kind === "photo") { gfree.crop = gfree.crop ? null : one.id; gfree.tool = null; } }
+  else if (a === "erase") { if (one && one.kind === "photo") { gfree.tool = gfree.tool ? null : { mode: "erase" }; gfree.crop = null; } }
+  else if (a === "lock") { const v = !S.every(e => e.lock); S.forEach(e => e.lock = v); }
+  else if (a === "reset") { S.forEach(e => { if (e.kind === "photo") { delete e.px; delete e.py; delete e.pz; const it = gr.items.find(q => q.id === e.iid); e.h = e.w / freeRatio(it); } e.rot = 0; e.fx = e.fy = false; }); }
+  else if (a === "del") {
+    const ph = S.filter(e => e.kind === "photo").map(e => e.iid);
+    if (ph.length) { gr.items = gr.items.filter(it => !ph.includes(it.id)); toast(T("Seçilenler kaldırıldı. Ctrl+Z ile geri alabilirsiniz."), 3000); }
+    F.elems = F.elems.filter(e => !S.includes(e) && !(e.kind === "photo" && ph.includes(e.iid)));
+    gfree.sels = []; gfree.crop = null; gfree.tool = null; grAll(); return;
+  }
+  else if (a.startsWith("al-") || a.startsWith("ds-") || a === "same") freeAlign(a, S);
+  grDraw(); grSave(); grHistPush();                 /* düğme işlemleri ayrı geri alma adımı olsun */
+}
+function freeAlign(a, S){
+  if (S.length < 2) { if (S.length === 1 && a.startsWith("al-")) { const e = S[0], A = freeAABB(e), [W, H] = freePage(), m = freeUnit() * 0.15;
+      if (a === "al-l") e.x += m - A.x0; if (a === "al-r") e.x += W - m - A.x1; if (a === "al-c") e.x = W / 2; if (a === "al-t") e.y += m - A.y0; if (a === "al-b") e.y += H - m - A.y1; if (a === "al-m") e.y = H / 2; } return; }
+  const G = freeGroupBox(S);
+  if (a === "al-l") S.forEach(e => e.x += G.x0 - freeAABB(e).x0);
+  if (a === "al-r") S.forEach(e => e.x += G.x1 - freeAABB(e).x1);
+  if (a === "al-c") S.forEach(e => e.x = (G.x0 + G.x1) / 2);
+  if (a === "al-t") S.forEach(e => e.y += G.y0 - freeAABB(e).y0);
+  if (a === "al-b") S.forEach(e => e.y += G.y1 - freeAABB(e).y1);
+  if (a === "al-m") S.forEach(e => e.y = (G.y0 + G.y1) / 2);
+  if (a === "ds-h" || a === "ds-v") {
+    const h = a === "ds-h", L = [...S].sort((p, q) => h ? p.x - q.x : p.y - q.y), sz = L.map(e => { const A = freeAABB(e); return h ? A.x1 - A.x0 : A.y1 - A.y0; });
+    const span = h ? G.x1 - G.x0 : G.y1 - G.y0, gap = (span - sz.reduce((p, q) => p + q, 0)) / (L.length - 1); let pos = h ? G.x0 : G.y0;
+    L.forEach((e, i) => { if (h) e.x = pos + sz[i] / 2; else e.y = pos + sz[i] / 2; pos += sz[i] + gap; });
+  }
+  if (a === "same") { const ref = S[0]; S.forEach(e => { if (e === ref) return; if ((e.kind === "photo" || e.kind === "shape") && (ref.kind === "photo" || ref.kind === "shape")) { const r = e.h / e.w; e.w = ref.w; e.h = e.w * r; } else if (e.size && ref.size) e.size = ref.size; }); }
 }
 
 /* ---------- ekleme ---------- */
 function freeAdd(el){
   freeInit(); const [W, H] = freePage(), u = freeUnit(), Hd = freeHead();
-  /* yeni öğeler üst üste binmesin: türüne göre başlangıç yeri, sonra kademeli kaydır */
   const same = gr.free.elems.filter(q => q.kind === el.kind).length, top = Hd.headH ? Hd.gap + Hd.headH + u * 0.35 : u * 0.5;
   const base = el.kind === "text" ? [W / 2, top] : el.kind === "emoji" ? [W - u * 0.6, top] : el.kind === "shape" && el.shape === "band" ? [W / 2, H - (Hd.footH ? Hd.footH + Hd.gap : 0) - u * 0.4] : [W / 2, H / 2];
   const off = (same % 6) * u * 0.22;
   const e = Object.assign({ id: freeId(), x: Math.min(W - u * 0.3, base[0] + (el.kind === "emoji" ? -off : off * 0.5)), y: Math.min(H - u * 0.3, base[1] + off), rot: 0 }, el);
   if (e.kind === "text" || e.kind === "emoji") e.y += freeTextBox(e).h / 2;
-  gr.free.elems.push(e); gfree.sel = e.id; gfree.crop = null; grDraw(); grSave();
+  gr.free.elems.push(e); gfree.sels = [e.id]; gfree.crop = null; gfree.tool = null; grDraw(); grSave(); grHistPush();
   return e;
 }
-const freeAddText = () => { const u = freeUnit(), e = freeAdd({ kind: "text", text: T("Yazınızı buraya yazın"), size: u * 0.16, color: gr.txt, bold: true, font: "sans", bgc: "" }); setTimeout(() => { const t = $("gfText"); if (t) { t.focus(); t.select(); } }, 30); return e; };
+const freeAddText = () => { const u = freeUnit(), e = freeAdd({ kind: "text", text: T("Yazınızı buraya yazın"), size: u * 0.16, color: gr.txt, bold: true, font: "sans", bgc: "", al: "center" }); setTimeout(() => { const t = $("gfText"); if (t) { t.focus(); t.select(); } }, 30); return e; };
 const freeAddEmoji = ch => freeAdd({ kind: "emoji", ch, size: freeUnit() * 0.35 });
-const freeAddShape = shape => { const u = freeUnit(); return freeAdd(shape === "band" ? { kind: "shape", shape, w: u * 2.4, h: u * 0.32, color: gr.band, alpha: 1 } : shape === "circle" ? { kind: "shape", shape, w: u * 0.9, h: u * 0.9, color: gr.band, alpha: 0.85 } : { kind: "shape", shape: "rect", w: u * 1.6, h: u * 1, color: gr.band, alpha: 0.25 }); };
+const freeAddShape = shape => { const u = freeUnit();
+  return freeAdd(shape === "band" ? { kind: "shape", shape, w: u * 2.4, h: u * 0.32, color: gr.band, op: 1 } : shape === "circle" ? { kind: "shape", shape, w: u * 0.9, h: u * 0.9, color: gr.band, op: 0.85 } : shape === "line" ? { kind: "shape", shape, w: u * 2.4, h: u * 0.025, color: gr.txt, op: 1 } : { kind: "shape", shape: "rect", w: u * 1.6, h: u * 1, color: gr.band, op: 0.25 }); };
 
-/* ---------- yan panel: seçili öğenin ayarları ---------- */
+/* ---------- silgi: fırça, geri getir, sihirli silgi ---------- */
+function freeMaskStart(e){
+  const it = gr.items.find(q => q.id === e.iid); if (!it || !it.img) return null;
+  const k = Math.min(1, 1000 / Math.max(it.w, it.h)), c = mk(it.w * k, it.h * k), x = c.getContext("2d");
+  const old = e.mask && freeMaskCache.get(e.mask);
+  if (old && old.ready) x.drawImage(old.c, 0, 0, c.width, c.height); else { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
+  gfree.maskEdit = { e, c, it, k, v: 0 }; return gfree.maskEdit;
+}
+function freeMaskCommit(){
+  const M = gfree.maskEdit; if (!M) return;
+  const d = M.c.toDataURL("image/png"), rec = { ready: true, c: M.c };
+  freeMaskCache.set(d, rec); M.e.mask = d; gfree.maskEdit = null; freeImgCache.clear();
+}
+/* önizleme noktasını fotoğrafın piksel koordinatına çevir */
+function freeToImg(e, lx, ly){
+  const it = gr.items.find(q => q.id === e.iid); if (!it) return null;
+  const R = freePhotoRect(e);
+  let p; if (gr.fit === "contain") { const k = Math.min(R.w / it.w, R.h / it.h), dw = it.w * k, dh = it.h * k; p = { ox: (R.w - dw) / 2, oy: (R.h - dh) / 2, dw, dh }; }
+  else p = grPlace({ ...it, px: e.px, py: e.py, pz: e.pz }, R.w, R.h);
+  let u = (lx - R.x - p.ox) / p.dw, v = (ly - R.y - p.oy) / p.dh;
+  if (e.fx) u = 1 - u; if (e.fy) v = 1 - v;
+  return { u, v, inside: lx >= R.x && lx <= R.x + R.w && ly >= R.y && ly <= R.y + R.h, scale: p.dw / it.w };
+}
+function freeBrush(M, u, v, u0, v0, mode, rImg){
+  const x = M.c.getContext("2d"), X = u * M.c.width, Y = v * M.c.height, r = rImg * M.k;
+  x.save(); x.lineCap = x.lineJoin = "round"; x.lineWidth = r * 2;
+  x.globalCompositeOperation = mode === "restore" ? "source-over" : "destination-out"; x.strokeStyle = x.fillStyle = "#fff";
+  x.beginPath(); if (u0 != null) { x.moveTo(u0 * M.c.width, v0 * M.c.height); x.lineTo(X, Y); x.stroke(); } x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); x.restore();
+  M.v++;
+}
+function freeMagic(M, u, v, tol){
+  const it = M.it, c = mk(M.c.width, M.c.height), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(it.img, 0, 0, c.width, c.height);
+  const W = c.width, H = c.height, d = x.getImageData(0, 0, W, H).data, mx = M.c.getContext("2d"), md = mx.getImageData(0, 0, W, H);
+  const sx = Math.max(0, Math.min(W - 1, Math.floor(u * W))), sy = Math.max(0, Math.min(H - 1, Math.floor(v * H))), s0 = (sy * W + sx) * 4;
+  const R = d[s0], G = d[s0 + 1], B = d[s0 + 2], t2 = tol * tol * 3, seen = new Uint8Array(W * H), st = [sy * W + sx];
+  let n = 0;
+  while (st.length) {
+    const p = st.pop(); if (seen[p]) continue; seen[p] = 1;
+    const o = p * 4, dr = d[o] - R, dg = d[o + 1] - G, db = d[o + 2] - B;
+    if (dr * dr + dg * dg + db * db > t2) continue;
+    md.data[o + 3] = 0; n++;
+    const px = p % W, py = (p / W) | 0;
+    if (px > 0) st.push(p - 1); if (px < W - 1) st.push(p + 1); if (py > 0) st.push(p - W); if (py < H - 1) st.push(p + W);
+  }
+  mx.putImageData(md, 0, 0);
+  /* kenarı biraz yumuşat */
+  const soft = mk(W, H), sx2 = soft.getContext("2d"); sx2.filter = "blur(0.8px)"; sx2.drawImage(M.c, 0, 0); mx.clearRect(0, 0, W, H); mx.drawImage(soft, 0, 0);
+  M.v++; return n;
+}
+
+/* ---------- yan panel ---------- */
+const FA_BTN = (a, t, cls = "") => `<button class="btn2 ${cls}" type="button" data-fa="${a}">${t}</button>`;
 function freePanel(){
   const box = $("gfProps"); if (!box) return;
-  const e = freeSel();
+  const S = freeSels(), e = S.length === 1 ? S[0] : null;
   document.querySelectorAll("#gfPage button").forEach(b => b.classList.toggle("on", b.dataset.v === gr.free.page));
-  if (!e) { box.innerHTML = `<p class="gnote">Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür.</p>`; box.dataset.for = ""; return; }
-  if (box.dataset.for === e.id + e.kind && box.contains(document.activeElement)) { freePanelVals(e); return; }
-  box.dataset.for = e.id + e.kind;
-  const rot = `<div><div class="lab"><span>Döndür</span><output id="gfRotV"></output></div><input type="range" id="gfRot" min="-180" max="180" step="1"></div>`;
-  const size = `<div><div class="lab"><span>Boyut</span><output id="gfSizeV"></output></div><input type="range" id="gfSize" min="20" max="400" step="1"></div>`;
+  $("gfSnap").checked = gr.free.snap !== false;
+  const key = S.map(q => q.id + (q.lock ? "L" : "")).join(",") + "|" + (e ? e.kind : "") + "|" + (gfree.tool ? "t" : "");
+  if (box.dataset.for === key && box.contains(document.activeElement)) { if (e) freePanelVals(e); return; }
+  if (box.dataset.for === key && box.innerHTML) { if (e) freePanelVals(e); return; }
+  box.dataset.for = key;
+  if (!S.length) { box.innerHTML = `<p class="gnote">Önizlemede bir öğeye dokunarak seçin; ayarları burada görünür. Birden çok öğe için boş alanda ya da farenin sağ tuşuyla sürükleyerek alan çizin; Ctrl veya Shift ile tıklayarak ekleyin.</p>`; return; }
+  const align = `<div><div class="lab">${S.length > 1 ? "Hizala" : "Sayfaya hizala"}</div><div class="gfalign">`
+    + [["al-l", "⇤", "Sola"], ["al-c", "⇹", "Ortaya"], ["al-r", "⇥", "Sağa"], ["al-t", "⤒", "Üste"], ["al-m", "⇳", "Ortaya (dikey)"], ["al-b", "⤓", "Alta"]].map(([a, i, t]) => `<button type="button" data-fa="${a}" title="${t}">${i}</button>`).join("") + `</div></div>`;
+  const common = `<div class="gbtns gbtns4">${FA_BTN("flipx", "⇋ Ayna")}${FA_BTN("flipy", "⇵ Ters")}${FA_BTN("rl", "↺ 90°")}${FA_BTN("rr", "↻ 90°")}</div>`;
+  const layers = `<div><div class="lab">Katman</div><div class="gbtns gbtns4">${FA_BTN("front", "En öne")}${FA_BTN("up", "Bir öne")}${FA_BTN("down", "Bir arkaya")}${FA_BTN("back", "En arkaya")}</div></div>`;
+  const tail = `<div class="gbtns">${FA_BTN("dup", "Çoğalt")}${FA_BTN("lock", S.every(q => q.lock) ? "Kilidi aç" : "Kilitle")}${FA_BTN("del", e && e.kind === "photo" ? "Kişiyi kaldır" : "Sil", "gfdel")}</div>`;
+  if (!e) {
+    box.innerHTML = `<p class="gfcount"><b>${S.length} öğe seçili</b></p>` + common + align
+      + `<div><div class="lab">Dağıt ve boyut</div><div class="gbtns">${FA_BTN("ds-h", "Yatay eşit aralık")}${FA_BTN("ds-v", "Dikey eşit aralık")}${FA_BTN("same", "Aynı boyut")}</div></div>` + layers + tail;
+    return;
+  }
+  const rng = (id, lab, min, max, step = 1) => `<div><div class="lab"><span>${lab}</span><output id="${id}V"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"></div>`;
   let h = "";
   if (e.kind === "photo") {
     const it = gr.items.find(q => q.id === e.iid);
     h = `<div class="gfwho"><img src="${it ? it.thumb : ""}" alt=""><b>${grEsc(it ? it.name : "")}</b></div>`
       + `<div><div class="lab">Çerçeve</div><div class="chips" id="gfFrame"><button type="button" data-v="">Genel</button><button type="button" data-v="plain">Düz</button><button type="button" data-v="card">Kart</button><button type="button" data-v="polaroid">Polaroid</button><button type="button" data-v="circle">Daire</button><button type="button" data-v="border">Kenarlıklı</button></div></div>`
-      + `<label class="check" style="padding:2px 0"><input type="checkbox" id="gfCap"><span>İsim etiketi göster</span></label>` + size + rot
-      + `<div class="gbtns"><button class="btn2" type="button" data-fa="crop">Kırp / kaydır</button><button class="btn2" type="button" data-fa="reset">Sıfırla</button></div>`;
+      + `<label class="check" style="padding:2px 0"><input type="checkbox" id="gfCap"><span>İsim etiketi göster</span></label>`
+      + `<div><div class="lab">Filtre</div><div class="chips" id="gfFlt"><button type="button" data-v="">Yok</button><button type="button" data-v="bw">Siyah-beyaz</button><button type="button" data-v="sepia">Sepya</button><button type="button" data-v="vivid">Canlı</button><button type="button" data-v="fade">Soluk</button></div></div>`
+      + rng("gfBr", "Parlaklık", 50, 160) + rng("gfCt", "Karşıtlık", 50, 160) + rng("gfSat", "Renk doygunluğu", 0, 200)
+      + `<div class="gferase"><div class="lab">Silgi <small>fotoğrafın istediğiniz yerini silin</small></div>`
+      + `<div class="chips" id="gfTool"><button type="button" data-v="">Kapalı</button><button type="button" data-v="erase">Sil</button><button type="button" data-v="restore">Geri getir</button><button type="button" data-v="magic">Sihirli silgi</button></div>`
+      + rng("gfBrush", "Fırça boyutu", 1, 30) + rng("gfTol", "Sihirli silgi hassasiyeti", 5, 90)
+      + `<p class="gnote">Sil ve Geri getir: fotoğrafın üzerinde fırçayla boyayın. Sihirli silgi: düz renkli arka plana bir kez tıklayın, benzer renkteki alan silinir.</p>`
+      + `<div class="gbtns">${FA_BTN("maskreset", "Silinenleri geri getir")}</div></div>`
+      + `<div class="gbtns">${FA_BTN("crop", "Kırp / içini kaydır")}${FA_BTN("reset", "Sıfırla")}</div>`;
   } else if (e.kind === "text") {
     h = `<div><div class="lab">Yazı</div><textarea id="gfText" rows="3"></textarea></div>`
       + `<div><div class="lab">Yazı tipi</div><div class="chips" id="gfFont"><button type="button" data-v="sans">Sade</button><button type="button" data-v="hand">El yazısı</button><button type="button" data-v="serif">Tırnaklı</button></div></div>`
-      + `<div class="crow"><label><input type="color" id="gfColor">Renk</label><label><input type="checkbox" id="gfBold">Kalın</label><label><input type="checkbox" id="gfBgOn">Zemin</label><label><input type="color" id="gfBg">Zemin rengi</label></div>` + size + rot;
+      + `<div><div class="lab">Hizalama</div><div class="chips" id="gfAl"><button type="button" data-v="left">Sola</button><button type="button" data-v="center">Ortaya</button><button type="button" data-v="right">Sağa</button></div></div>`
+      + `<div class="crow"><label><input type="color" id="gfColor">Renk</label><label><input type="checkbox" id="gfBold">Kalın</label></div>`
+      + `<div class="crow"><label><input type="checkbox" id="gfBgOn">Zemin</label><label><input type="color" id="gfBg">Zemin rengi</label></div>`
+      + `<div class="crow"><label><input type="checkbox" id="gfOutOn">Dış çizgi</label><label><input type="color" id="gfOut">Çizgi rengi</label></div>`;
   } else if (e.kind === "emoji") {
-    h = `<div class="gfemo" id="gfEmo">${FREE_EMOJI.map(c => `<button type="button" data-ch="${c}">${c}</button>`).join("")}</div>` + size + rot;
+    h = `<div class="gfemo" id="gfEmo">${FREE_EMOJI.map(c => `<button type="button" data-ch="${c}">${c}</button>`).join("")}</div>`;
   } else {
-    h = `<div><div class="lab">Biçim</div><div class="chips" id="gfShape"><button type="button" data-v="band">Şerit</button><button type="button" data-v="rect">Kutu</button><button type="button" data-v="circle">Daire</button></div></div>`
-      + `<div class="crow"><label><input type="color" id="gfColor">Renk</label></div><div><div class="lab"><span>Saydamlık</span><output id="gfAlphaV"></output></div><input type="range" id="gfAlpha" min="10" max="100" step="5"></div>` + size + rot;
+    h = `<div><div class="lab">Biçim</div><div class="chips" id="gfShape"><button type="button" data-v="band">Şerit</button><button type="button" data-v="rect">Kutu</button><button type="button" data-v="circle">Daire</button><button type="button" data-v="line">Çizgi</button></div></div>`
+      + `<div class="crow"><label><input type="color" id="gfColor">Renk</label></div>`;
   }
-  h += `<div class="gbtns"><button class="btn2" type="button" data-fa="front">Öne getir</button><button class="btn2" type="button" data-fa="back">Arkaya gönder</button></div>`
-    + `<div class="gbtns"><button class="btn2" type="button" data-fa="dup">Çoğalt</button><button class="btn2 gfdel" type="button" data-fa="del">${e.kind === "photo" ? "Kişiyi kaldır" : "Sil"}</button></div>`;
+  h += rng("gfSize", "Boyut", 20, 400) + rng("gfRot", "Döndür", -180, 180) + rng("gfOp", "Saydamlık", 10, 100, 5)
+    + `<div class="crow"><label><input type="checkbox" id="gfSh">Gölge</label><label><input type="checkbox" id="gfRefl">Yansıma</label></div>`
+    + common + align + layers + tail;
   box.innerHTML = h; freePanelVals(e);
 }
 function freeSizeOf(e){ const u = freeUnit(); return e.kind === "photo" || e.kind === "shape" ? e.w / u * 100 : e.kind === "text" ? e.size / (u * 0.16) * 100 : e.size / (u * 0.35) * 100; }
 function freePanelVals(e){
   const set = (id, v) => { const q = $(id); if (q && document.activeElement !== q) { if (q.type === "checkbox") q.checked = !!v; else q.value = v; } };
-  set("gfRot", Math.round(((e.rot || 0) + 540) % 360 - 180)); if ($("gfRotV")) $("gfRotV").textContent = Math.round(((e.rot || 0) + 540) % 360 - 180) + "°";
-  const sz = Math.round(freeSizeOf(e)); set("gfSize", Math.max(20, Math.min(400, sz))); if ($("gfSizeV")) $("gfSizeV").textContent = "%" + sz;
-  if (e.kind === "photo") { document.querySelectorAll("#gfFrame button").forEach(b => b.classList.toggle("on", b.dataset.v === (e.fr || ""))); set("gfCap", e.cap !== false); }
-  if (e.kind === "text") { set("gfText", e.text); set("gfColor", e.color || gr.txt); set("gfBold", e.bold); set("gfBgOn", !!e.bgc); set("gfBg", e.bgc || e.lastBg || "#ffffff"); document.querySelectorAll("#gfFont button").forEach(b => b.classList.toggle("on", b.dataset.v === (e.font || "sans"))); }
-  if (e.kind === "shape") { set("gfColor", e.color || gr.band); set("gfAlpha", Math.round((e.alpha == null ? 1 : e.alpha) * 100)); if ($("gfAlphaV")) $("gfAlphaV").textContent = "%" + Math.round((e.alpha == null ? 1 : e.alpha) * 100); document.querySelectorAll("#gfShape button").forEach(b => b.classList.toggle("on", b.dataset.v === e.shape)); }
+  const out = (id, t) => { const q = $(id + "V"); if (q) q.textContent = t; };
+  const rot = Math.round(((e.rot || 0) + 540) % 360 - 180); set("gfRot", rot); out("gfRot", rot + "°");
+  const sz = Math.round(freeSizeOf(e)); set("gfSize", Math.max(20, Math.min(400, sz))); out("gfSize", "%" + sz);
+  const op = Math.round(freeOp(e) * 100); set("gfOp", op); out("gfOp", "%" + op);
+  set("gfSh", e.sh); set("gfRefl", e.refl);
+  if (e.kind === "photo") {
+    document.querySelectorAll("#gfFrame button").forEach(b => b.classList.toggle("on", b.dataset.v === (e.fr || ""))); set("gfCap", e.cap !== false);
+    const f = e.flt || {}; document.querySelectorAll("#gfFlt button").forEach(b => b.classList.toggle("on", b.dataset.v === (f.mode || "")));
+    set("gfBr", f.br || 100); out("gfBr", "%" + (f.br || 100)); set("gfCt", f.ct || 100); out("gfCt", "%" + (f.ct || 100)); set("gfSat", f.sat == null ? 100 : f.sat); out("gfSat", "%" + (f.sat == null ? 100 : f.sat));
+    document.querySelectorAll("#gfTool button").forEach(b => b.classList.toggle("on", b.dataset.v === (gfree.tool ? gfree.tool.mode : "")));
+    set("gfBrush", gfree.brush); out("gfBrush", gfree.brush); set("gfTol", gfree.tol); out("gfTol", gfree.tol);
+  }
+  if (e.kind === "text") {
+    set("gfText", e.text); set("gfColor", e.color || gr.txt); set("gfBold", e.bold); set("gfBgOn", !!e.bgc); set("gfBg", e.bgc || e.lastBg || "#ffffff");
+    set("gfOutOn", !!e.out); set("gfOut", e.out || e.lastOut || "#ffffff");
+    document.querySelectorAll("#gfFont button").forEach(b => b.classList.toggle("on", b.dataset.v === (e.font || "sans")));
+    document.querySelectorAll("#gfAl button").forEach(b => b.classList.toggle("on", b.dataset.v === (e.al || "center")));
+  }
+  if (e.kind === "shape") { set("gfColor", e.color || gr.band); document.querySelectorAll("#gfShape button").forEach(b => b.classList.toggle("on", b.dataset.v === e.shape)); }
 }
 function freeSetSize(e, pct){
   const u = freeUnit(), f = pct / 100;
@@ -30813,70 +31034,117 @@ function freeSetSize(e, pct){
   const local = (e, x, y) => { const r = -(e.rot || 0) * Math.PI / 180, dx = x - e.x, dy = y - e.y; return [dx * Math.cos(r) - dy * Math.sin(r), dx * Math.sin(r) + dy * Math.cos(r)]; };
   const hitElem = (x, y) => { const L = gr.free.elems; for (let i = L.length - 1; i >= 0; i--) { const e = L[i], b = freeBox(e), [lx, ly] = local(e, x, y); if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) return e; } return null; };
   const hitHandle = (e, x, y) => { const b = freeBox(e), [lx, ly] = local(e, x, y), R = 11 / grView.k; return freeHandles(e, b).find(([hx, hy]) => Math.hypot(lx - hx, ly - hy) <= R) || null; };
-  const snap = (e, nx, ny) => {
-    const Hd = freeHead(), b = freeBox(e), T = 7 / grView.k, g = []; let x = nx, y = ny;
-    const vx = [Hd.W / 2], hy = [Hd.H / 2];
-    for (const o of gr.free.elems) if (o !== e && !o.rot) { const ob = freeBox(o); vx.push(o.x, o.x - ob.w / 2, o.x + ob.w / 2); hy.push(o.y, o.y - ob.h / 2, o.y + ob.h / 2); }
-    const tryAxis = (val, half, list, key) => { for (const c of list) for (const off of [0, -half, half]) if (Math.abs(val + off - c) < T) { g.push({ [key]: c }); return c - off; } return val; };
-    if (!e.rot) { x = tryAxis(nx, b.w / 2, vx, "v"); y = tryAxis(ny, b.h / 2, hy, "h"); }
-    gfree.guides = g; return [x, y];
+  const snap = (S, dx, dy) => {
+    gfree.guides = []; if (gr.free.snap === false) return [dx, dy];
+    const Hd = freeHead(), G0 = freeGroupBox(S), Tt = 7 / grView.k, g = [];
+    const G = { x0: G0.x0 + dx, x1: G0.x1 + dx, y0: G0.y0 + dy, y1: G0.y1 + dy };
+    const vx = [Hd.W / 2, 0, Hd.W], hy = [Hd.H / 2, 0, Hd.H];
+    for (const o of gr.free.elems) if (!S.includes(o)) { const A = freeAABB(o); vx.push(o.x, A.x0, A.x1); hy.push(o.y, A.y0, A.y1); }
+    const axis = (a0, a1, list, key) => { const pts = [a0, (a0 + a1) / 2, a1]; for (const c of list) for (const p of pts) if (Math.abs(p - c) < Tt) { g.push({ [key]: c }); return c - p; } return 0; };
+    dx += axis(G.x0, G.x1, vx, "v"); dy += axis(G.y0, G.y1, hy, "h");
+    gfree.guides = g; return [dx, dy];
   };
+  const brushR = () => { const e = freeSel(); return e ? Math.max(4, e.w * gfree.brush / 200) : 10; };
+  cv.addEventListener("contextmenu", ev => { if (gr.mode === "free") ev.preventDefault(); });
   cv.addEventListener("pointerdown", ev => {
     if (gr.mode !== "free") return;
-    const [x, y] = pt(ev), cur = freeSel();
-    if (gfree.crop && cur) {                       /* kırpma modu: fotoğrafın içini kaydır */
+    const [x, y] = pt(ev), cur = freeSel(), right = ev.button === 2, add = ev.shiftKey || ev.ctrlKey || ev.metaKey;
+    /* silgi */
+    if (gfree.tool && cur && !right) {
+      const [lx, ly] = local(cur, x, y), P = freeToImg(cur, lx, ly);
+      if (P && P.inside) {
+        const M = freeMaskStart(cur); if (!M) return;
+        if (gfree.tool.mode === "magic") { freeMagic(M, P.u, P.v, gfree.tol); freeMaskCommit(); grDraw(); grSave(); return; }
+        const rImg = brushR() / P.scale; freeBrush(M, P.u, P.v, null, null, gfree.tool.mode, rImg);
+        gfree.drag = { mode: "paint", e: cur, last: P, rImg }; cv.setPointerCapture(ev.pointerId); grDraw(); return;
+      }
+    }
+    /* kırpma: fotoğrafın içini kaydır */
+    if (gfree.crop && cur && !right) {
       const [lx, ly] = local(cur, x, y), b = freeBox(cur);
       if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) {
         const it = gr.items.find(q => q.id === cur.iid); if (!it || !it.img) return;
-        const p = grPlace({ ...it, px: cur.px, py: cur.py, pz: cur.pz }, cur.w, cur.h);
-        if (cur.pz == null) { cur.pz = p.z; cur.px = (cur.w / 2 - p.ox) / p.dw; cur.py = (cur.h / 2 - p.oy) / p.dh; }
-        gfree.drag = { mode: "pan", e: cur, sx: lx, sy: ly, px: cur.px, py: cur.py, it }; cv.setPointerCapture(ev.pointerId); return;
+        const R = freePhotoRect(cur), p = grPlace({ ...it, px: cur.px, py: cur.py, pz: cur.pz }, R.w, R.h);
+        if (cur.pz == null) { cur.pz = p.z; cur.px = (R.w / 2 - p.ox) / p.dw; cur.py = (R.h / 2 - p.oy) / p.dh; }
+        gfree.drag = { mode: "pan", e: cur, sx: lx, sy: ly, px: cur.px, py: cur.py, it, R }; cv.setPointerCapture(ev.pointerId); return;
       }
       gfree.crop = null;
     }
-    const h = cur && hitHandle(cur, x, y);
+    const h = !right && cur && !cur.lock && !gfree.tool && hitHandle(cur, x, y);
     if (h) {
-      const b = freeBox(cur), [lx, ly] = local(cur, x, y);
-      gfree.drag = { mode: h[2], axis: h[3], e: cur, sx: x, sy: y, w: cur.w, h: cur.h, size: cur.size, d0: Math.hypot(lx, ly), rot: cur.rot || 0, a0: Math.atan2(y - cur.y, x - cur.x) };
+      const [lx, ly] = local(cur, x, y);
+      gfree.drag = { mode: h[2], axis: h[3], e: cur, w: cur.w, h: cur.h, size: cur.size, d0: Math.hypot(lx, ly), rot: cur.rot || 0, a0: Math.atan2(y - cur.y, x - cur.x) };
       cv.setPointerCapture(ev.pointerId); return;
     }
-    const e = hitElem(x, y);
-    gfree.sel = e ? e.id : null; gfree.crop = null;
-    if (e) { gfree.drag = { mode: "move", e, dx: x - e.x, dy: y - e.y, moved: false }; cv.setPointerCapture(ev.pointerId); }
+    const e = right ? null : hitElem(x, y);
+    if (!e) {                                       /* boş alan ya da sağ tuş: alan seçimi */
+      if (!add) gfree.sels = [];
+      gfree.crop = null; gfree.tool = null;
+      gfree.marq = { x0: x, y0: y, x1: x, y1: y, base: [...gfree.sels] }; gfree.drag = { mode: "marq" };
+      cv.setPointerCapture(ev.pointerId); grDraw(); return;
+    }
+    if (add) { gfree.sels = gfree.sels.includes(e.id) ? gfree.sels.filter(i => i !== e.id) : [...gfree.sels, e.id]; gfree.crop = null; gfree.tool = null; grDraw(); return; }
+    if (!gfree.sels.includes(e.id)) { gfree.sels = [e.id]; gfree.crop = null; gfree.tool = null; }
+    const S = freeSels().filter(q => !q.lock);
+    if (S.length) { gfree.drag = { mode: "move", S, start: S.map(q => [q.x, q.y]), x0: x, y0: y }; cv.setPointerCapture(ev.pointerId); }
     grDraw();
   });
   cv.addEventListener("pointermove", ev => {
     if (gr.mode !== "free") return;
     const [x, y] = pt(ev), D = gfree.drag;
-    if (!D) { const cur = freeSel(), h = cur && !gfree.crop && hitHandle(cur, x, y), e = h ? null : hitElem(x, y);
-      cv.style.cursor = h ? (h[2] === "rot" ? "grab" : h[2] === "side" ? (h[3] === "x" ? "ew-resize" : "ns-resize") : "nwse-resize") : gfree.crop && e === cur ? "move" : e ? "pointer" : ""; return; }
+    if (gfree.tool) { gfree.cursor = { x, y }; gfree.brushR = brushR(); if (!D) { grDraw(); cv.style.cursor = gfree.tool.mode === "magic" ? "crosshair" : "none"; return; } }
+    if (!D) { const cur = freeSel(), h = cur && !cur.lock && !gfree.crop && hitHandle(cur, x, y), e = h ? null : hitElem(x, y);
+      cv.style.cursor = h ? (h[2] === "rot" ? "grab" : h[2] === "side" ? (h[3] === "x" ? "ew-resize" : "ns-resize") : "nwse-resize") : gfree.crop && e === cur ? "move" : e ? (e.lock ? "not-allowed" : "pointer") : "crosshair"; return; }
+    if (D.mode === "paint") {
+      const e = D.e, [lx, ly] = local(e, x, y), P = freeToImg(e, lx, ly); if (!P) return;
+      freeBrush(gfree.maskEdit, P.u, P.v, D.last.u, D.last.v, gfree.tool.mode, D.rImg); D.last = P; freeImgCache.clear(); grDraw(); return;
+    }
+    if (D.mode === "marq") {
+      const m = gfree.marq; m.x1 = x; m.y1 = y;
+      const X0 = Math.min(m.x0, m.x1), X1 = Math.max(m.x0, m.x1), Y0 = Math.min(m.y0, m.y1), Y1 = Math.max(m.y0, m.y1);
+      const inside = gr.free.elems.filter(o => { const A = freeAABB(o); return A.x1 >= X0 && A.x0 <= X1 && A.y1 >= Y0 && A.y0 <= Y1; }).map(o => o.id);
+      gfree.sels = [...new Set([...m.base, ...inside])]; grDraw(); return;
+    }
+    if (D.mode === "move") {
+      let dx = x - D.x0, dy = y - D.y0;
+      D.S.forEach((q, i) => { q.x = D.start[i][0]; q.y = D.start[i][1]; });
+      [dx, dy] = snap(D.S, dx, dy);
+      D.S.forEach((q, i) => { q.x = D.start[i][0] + dx; q.y = D.start[i][1] + dy; });
+      grDraw(); return;
+    }
     const e = D.e;
-    if (D.mode === "move") { const [sx, sy] = snap(e, x - D.dx, y - D.dy); e.x = sx; e.y = sy; D.moved = true; }
-    else if (D.mode === "corner") {
+    if (D.mode === "corner") {
       const [lx, ly] = local(e, x, y), f = Math.max(0.08, Math.hypot(lx, ly) / D.d0);
       if (e.kind === "photo" || e.kind === "shape") { e.w = D.w * f; e.h = D.h * f; } else e.size = D.size * f;
     } else if (D.mode === "side") {
-      const [lx, ly] = local(e, x, y), u = freeUnit() * 0.15;
-      if (D.axis === "x") e.w = Math.max(u, Math.abs(lx) * 2);
-      else { const capH = e.kind === "photo" ? freeCapH(e) : 0; e.h = Math.max(u, (Math.abs(ly) + (ly > 0 ? 0 : 0)) * 2 - capH); }
+      const [lx, ly] = local(e, x, y), u = freeUnit() * 0.02;
+      if (D.axis === "x") e.w = Math.max(u * 4, Math.abs(lx) * 2);
+      else { const capH = e.kind === "photo" ? freeCapH(e) : 0; e.h = Math.max(u, Math.abs(ly) * 2 - capH); }
     } else if (D.mode === "rot") {
       let a = D.rot + (Math.atan2(y - e.y, x - e.x) - D.a0) * 180 / Math.PI;
       a = ((a % 360) + 540) % 360 - 180;
-      const st = ev.shiftKey ? 15 : 90; const near = Math.round(a / st) * st; if (ev.shiftKey || Math.abs(a - near) < 4) a = near;
+      const st = ev.shiftKey ? 15 : 90, near = Math.round(a / st) * st; if (ev.shiftKey || Math.abs(a - near) < 4) a = near;
       e.rot = a;
     } else if (D.mode === "pan") {
-      const [lx, ly] = local(e, x, y), k0 = Math.max(e.w / D.it.w, e.h / D.it.h), dw = D.it.w * k0 * e.pz, dh = D.it.h * k0 * e.pz;
-      e.px = Math.min(1 - e.w / 2 / dw, Math.max(e.w / 2 / dw, D.px - (lx - D.sx) / dw));
-      e.py = Math.min(1 - e.h / 2 / dh, Math.max(e.h / 2 / dh, D.py - (ly - D.sy) / dh));
+      const [lx, ly] = local(e, x, y);
+      const R = D.R, k0 = Math.max(R.w / D.it.w, R.h / D.it.h), dw = D.it.w * k0 * e.pz, dh = D.it.h * k0 * e.pz;
+      e.px = Math.min(1 - R.w / 2 / dw, Math.max(R.w / 2 / dw, D.px - (lx - D.sx) / dw));
+      e.py = Math.min(1 - R.h / 2 / dh, Math.max(R.h / 2 / dh, D.py - (ly - D.sy) / dh));
     }
     grDraw();
   });
-  const end = () => { if (!gfree.drag) return; gfree.drag = null; gfree.guides = []; grDraw(); grSave(); };
+  const end = () => {
+    const D = gfree.drag; if (!D) return; gfree.drag = null; gfree.guides = [];
+    if (D.mode === "paint") freeMaskCommit();
+    if (D.mode === "marq") { gfree.marq = null; grDraw(); return; }
+    grDraw(); grSave();
+  };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointerleave", () => { if (gfree.tool && !gfree.drag) { gfree.cursor = null; grDraw(); } });
   cv.addEventListener("dblclick", ev => {
-    if (gr.mode !== "free") return;
+    if (gr.mode !== "free" || gfree.tool) return;
     const [x, y] = pt(ev), e = hitElem(x, y); if (!e) return;
-    gfree.sel = e.id;
+    gfree.sels = [e.id];
     if (e.kind === "photo") gfree.crop = gfree.crop ? null : e.id;
     else if (e.kind === "text") setTimeout(() => { const t = $("gfText"); if (t) { t.focus(); t.select(); } }, 30);
     grDraw();
@@ -30885,68 +31153,87 @@ function freeSetSize(e, pct){
     if (gr.mode !== "free") return;
     const e = freeSel(); if (!e || gfree.crop !== e.id || e.kind !== "photo") return;
     ev.preventDefault(); const it = gr.items.find(q => q.id === e.iid); if (!it || !it.img) return;
-    const p = grPlace({ ...it, px: e.px, py: e.py, pz: e.pz }, e.w, e.h);
-    if (e.pz == null) { e.pz = p.z; e.px = (e.w / 2 - p.ox) / p.dw; e.py = (e.h / 2 - p.oy) / p.dh; }
+    const R = freePhotoRect(e), p = grPlace({ ...it, px: e.px, py: e.py, pz: e.pz }, R.w, R.h);
+    if (e.pz == null) { e.pz = p.z; e.px = (R.w / 2 - p.ox) / p.dw; e.py = (R.h / 2 - p.oy) / p.dh; }
     e.pz = Math.min(6, Math.max(1, e.pz * (ev.deltaY < 0 ? 1.1 : 1 / 1.1))); grDraw(); grSave();
   }, { passive: false });
   addEventListener("keydown", ev => {
     if (gr.mode !== "free" || !grIsOpen() || !$("gNamesM").classList.contains("hidden")) return;
     const t = ev.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
-    const e = freeSel(); if (!e) return;
+    const mod = ev.ctrlKey || ev.metaKey, k = ev.key.toLowerCase(), S = freeSels();
+    if (mod && k === "a") { ev.preventDefault(); gfree.sels = gr.free.elems.map(e => e.id); grDraw(); return; }
+    if (mod && k === "v" && gfree.clip) { ev.preventDefault(); const u = freeUnit(), C = gfree.clip.map(o => ({ ...JSON.parse(JSON.stringify(o)), id: freeId(), x: o.x + u * 0.2, y: o.y + u * 0.2 })).filter(o => o.kind !== "photo" || gr.items.some(it => it.id === o.iid)); gr.free.elems.push(...C); gfree.sels = C.map(o => o.id); gfree.clip = C.map(o => JSON.parse(JSON.stringify(o))); grDraw(); grSave(); return; }
+    if (!S.length) return;
     const step = (ev.shiftKey ? 10 : 1) * freeUnit() * 0.02;
     if (ev.key === "Delete" || ev.key === "Backspace") { ev.preventDefault(); freeAct("del"); }
-    else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "d") { ev.preventDefault(); freeAct("dup"); }
-    else if (ev.key === "Escape") { gfree.sel = null; gfree.crop = null; grDraw(); }
-    else if (ev.key.startsWith("Arrow")) { ev.preventDefault(); if (ev.key === "ArrowLeft") e.x -= step; if (ev.key === "ArrowRight") e.x += step; if (ev.key === "ArrowUp") e.y -= step; if (ev.key === "ArrowDown") e.y += step; grDraw(); grSave(); }
+    else if (mod && k === "d") { ev.preventDefault(); freeAct("dup"); }
+    else if (mod && k === "c") { ev.preventDefault(); gfree.clip = S.map(o => JSON.parse(JSON.stringify(o))); toast(T(`${S.length} öğe kopyalandı. Ctrl+V ile yapıştırın.`), 2200); }
+    else if (ev.key === "Escape") { gfree.sels = []; gfree.crop = null; gfree.tool = null; grDraw(); }
+    else if (ev.key.startsWith("Arrow")) { ev.preventDefault(); S.filter(q => !q.lock).forEach(e => { if (ev.key === "ArrowLeft") e.x -= step; if (ev.key === "ArrowRight") e.x += step; if (ev.key === "ArrowUp") e.y -= step; if (ev.key === "ArrowDown") e.y += step; }); grDraw(); grSave(); }
   });
 })();
 
 /* ---------- panel olayları ---------- */
 $("gFreeBar").addEventListener("click", ev => { const b = ev.target.closest("[data-fa]"); if (b) freeAct(b.dataset.fa); });
 $("gfProps").addEventListener("click", ev => {
-  const e = freeSel(); if (!e) return;
   const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.fa === "maskreset") { const e = freeSel(); if (e) { delete e.mask; freeImgCache.clear(); grDraw(); grSave(); } return; }
   if (b.dataset.fa) { freeAct(b.dataset.fa); return; }
+  const e = freeSel(); if (!e) return;
   if (b.closest("#gfFrame")) { e.fr = b.dataset.v || undefined; const it = gr.items.find(q => q.id === e.iid); if (e.fr === "circle" || (!e.fr && gr.frame === "circle")) e.h = e.w; else if (it) e.h = e.w / freeRatio(it); }
   else if (b.closest("#gfFont")) e.font = b.dataset.v;
-  else if (b.closest("#gfShape")) { e.shape = b.dataset.v; if (e.shape === "circle") e.h = e.w; }
+  else if (b.closest("#gfAl")) e.al = b.dataset.v;
+  else if (b.closest("#gfShape")) { e.shape = b.dataset.v; if (e.shape === "circle") e.h = e.w; if (e.shape === "line") e.h = freeUnit() * 0.025; }
+  else if (b.closest("#gfFlt")) { e.flt = Object.assign({}, e.flt, { mode: b.dataset.v }); freeImgCache.clear(); }
+  else if (b.closest("#gfTool")) { gfree.tool = b.dataset.v ? { mode: b.dataset.v } : null; gfree.crop = null; $("gfProps").dataset.for = ""; }
   else if (b.dataset.ch) e.ch = b.dataset.ch;
   else return;
   grDraw(); grSave();
 });
 $("gfProps").addEventListener("input", ev => {
-  const e = freeSel(); if (!e) return; const t = ev.target;
+  const t = ev.target;
+  if (t.id === "gfBrush") { gfree.brush = +t.value; grDraw(); return; }
+  if (t.id === "gfTol") { gfree.tol = +t.value; grDraw(); return; }
+  const e = freeSel(); if (!e) return;
+  const fl = k => { e.flt = Object.assign({}, e.flt, { [k]: +t.value }); freeImgCache.clear(); };
   if (t.id === "gfRot") e.rot = +t.value;
   else if (t.id === "gfSize") freeSetSize(e, +t.value);
+  else if (t.id === "gfOp") { e.op = +t.value / 100; delete e.alpha; }
+  else if (t.id === "gfSh") e.sh = t.checked;
+  else if (t.id === "gfRefl") e.refl = t.checked;
   else if (t.id === "gfText") e.text = t.value;
   else if (t.id === "gfColor") e.color = t.value;
   else if (t.id === "gfBold") e.bold = t.checked;
   else if (t.id === "gfBgOn") e.bgc = t.checked ? (e.lastBg || gr.band) : "";
-  else if (t.id === "gfBg") { e.lastBg = t.value; if (e.bgc) e.bgc = t.value; else { e.bgc = t.value; } }
+  else if (t.id === "gfBg") { e.lastBg = t.value; e.bgc = t.value; }
+  else if (t.id === "gfOutOn") e.out = t.checked ? (e.lastOut || "#ffffff") : "";
+  else if (t.id === "gfOut") { e.lastOut = t.value; e.out = t.value; }
   else if (t.id === "gfCap") e.cap = t.checked;
-  else if (t.id === "gfAlpha") e.alpha = +t.value / 100;
+  else if (t.id === "gfBr") fl("br"); else if (t.id === "gfCt") fl("ct"); else if (t.id === "gfSat") fl("sat");
   else return;
   grDraw(); grSave();
 });
+$("gfSnap").addEventListener("change", e => { gr.free.snap = e.target.checked; grSave(); });
 $("gfPage").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  /* yerleri başlığın altındaki alana göre ölçekle; başlık sabit kalır */
   const hb = () => { const Hd = freeHead(); return Hd.headH ? Hd.gap + Hd.headH + Hd.gap : 0; };
   const [W0, H0] = freePage(), t0 = hb(); gr.free.page = b.dataset.v; const [W, H] = freePage(), t1 = hb();
   gr.free.elems.forEach(e => { e.x = e.x / W0 * W; e.y = e.y < t0 ? e.y : t1 + (e.y - t0) / Math.max(1, H0 - t0) * (H - t1); });
   grDraw(); grSave();
 });
-$("gfGrid").addEventListener("click", () => { freeArrange("grid"); grDraw(); grSave(); });
-$("gfScatter").addEventListener("click", () => { freeArrange("scatter"); grDraw(); grSave(); });
+$("gfGrid").addEventListener("click", () => { freeArrange("grid"); grDraw(); grSave(); grHistPush(); });
+$("gfScatter").addEventListener("click", () => { freeArrange("scatter"); grDraw(); grSave(); grHistPush(); });
 $("gfText2").addEventListener("click", freeAddText);
 $("gfBand").addEventListener("click", () => freeAddShape("band"));
 $("gfRect").addEventListener("click", () => freeAddShape("rect"));
 $("gfCircle").addEventListener("click", () => freeAddShape("circle"));
+$("gfLine").addEventListener("click", () => freeAddShape("line"));
 $("gfEmoji").innerHTML = FREE_EMOJI.map(c => `<button type="button" data-ch="${c}" title="Süs ekle">${c}</button>`).join("");
 $("gfEmoji").addEventListener("click", ev => { const b = ev.target.closest("[data-ch]"); if (b) freeAddEmoji(b.dataset.ch); });
-$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gfree.sel = null; grDraw(); grSave(); });
+$("gfSelAll").addEventListener("click", () => { gfree.sels = gr.free.elems.map(e => e.id); grDraw(); });
+$("gfClearDeco").addEventListener("click", () => { gr.free.elems = gr.free.elems.filter(e => e.kind === "photo"); gfree.sels = []; grDraw(); grSave(); });
 function freeSetMode(m){
-  gr.mode = m; gfree.sel = null; gfree.crop = null;
+  gr.mode = m; gfree.sels = []; gfree.crop = null; gfree.tool = null;
   if (m === "free") { const fresh = !gr.free || !gr.free.elems.some(e => e.kind === "photo"); freeInit(); freeSync(); if (fresh) freeArrange("grid"); }
   document.querySelectorAll("#gMode button").forEach(b => b.classList.toggle("on", b.dataset.v === m));
   const sec = $("gFreeSec"); sec.classList.toggle("hidden", m !== "free"); if (m === "free") sec.open = true;
@@ -31416,7 +31703,7 @@ addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if (k === "z" && !e.shiftKey) { e.preventDefault(); grHistGo(-1); }
   else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); grHistGo(1); }
-  else if (k === "a" && gr.items.length) { e.preventDefault(); grSelMode = true; gr.items.forEach(it => grSel.add(it.id)); grList(); }
+  else if (k === "a" && gr.items.length && gr.mode !== "free") { e.preventDefault(); grSelMode = true; gr.items.forEach(it => grSel.add(it.id)); grList(); }
 });
 $("gPng").addEventListener("click", () => {
   if (!gr.items.length) return;
