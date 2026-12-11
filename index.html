@@ -755,16 +755,17 @@ details.adv summary{padding:8px 0;font-size:13.5px}
 #aiScale button.rec{position:relative}#aiScale button.rec::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#2a9d8f}
 /* ---- açılır bölümler: tek tip kart tasarımı (masaüstü ve telefon) ---- */
 details.adv.adv{border:1px solid var(--line);border-radius:13px;margin:12px 0;padding:0;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,22,30,.04)}
-details.adv.adv>summary{display:flex;align-items:center;gap:11px;padding:10px 12px;margin:0;background:#fff;color:var(--ink);font-size:14px;font-weight:650;line-height:1.25;border:0;transition:background .15s}
+details.adv.adv>summary{display:block;position:relative;padding:10px 40px 10px 58px;min-height:56px;margin:0;background:#fff;color:var(--ink);font-size:14px;font-weight:650;line-height:1.3;border:0;transition:background .15s;text-align:left}
 details.adv.adv>summary:hover{background:#faf8f4}
-details.adv.adv>summary::before{content:none;display:none}
-details.adv.adv>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 2px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-2px) rotate(45deg);transition:transform .2s;font-size:0}
-details.adv.adv[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.adv.adv>summary::before{content:"";display:block;position:absolute;left:12px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:10px;background:var(--acc-l) var(--ico) center/18px 18px no-repeat;font-size:0}
+details.adv.adv[open]>summary::before{content:"";background-color:var(--acc);background-image:var(--icow)}
+details.adv.adv>summary::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;font-size:0}
+details.adv.adv[open]>summary::after{transform:translateY(4px) rotate(-135deg)}
 details.adv.adv[open]>summary{background:#faf8f4;border-bottom:1px solid var(--line)}
-.advico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--acc-l);color:var(--acc);display:grid;place-items:center}
-details.adv[open] .advico{background:var(--acc);color:#fff}
-.advt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.advd{display:block;font-size:11.5px;font-weight:450;color:var(--mut);line-height:1.3}
+details.adv.adv>summary .advd{display:block;margin-top:2px;font-size:11.5px;font-weight:450;color:var(--mut);line-height:1.3}
+[dir=rtl] details.adv.adv>summary{padding:10px 58px 10px 40px;text-align:right}
+[dir=rtl] details.adv.adv>summary::before{left:auto;right:12px}
+[dir=rtl] details.adv.adv>summary::after{right:auto;left:17px}
 details.adv.adv>:not(summary){margin-left:14px;margin-right:14px}
 details.adv.adv>summary+*{margin-top:12px}
 details.adv.adv>:last-child{margin-bottom:12px}
@@ -923,7 +924,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
     <div class="result hidden" id="result">Önce bir dosya seçin.</div>
     <div class="saver smart hidden" id="smart"><div><b>Daha uygun boyut var</b><span id="smartTxt"></span></div><button class="btn" id="smartBtn">Uygula</button></div>
     <div class="saver hidden" id="saver"><div><b>Daha az kağıtla olur</b><span id="saverTxt"></span></div><button class="btn2" id="saverBtn">Uygula</button></div>
-    <details class="adv" id="fillAdv"><summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8v6H8z"/></svg></span><span class="advt">Resim tam oturmazsa (yerleşim)<small class="advd">Otomatik, esnet, kırp ya da boş bırak</small></span></summary><div class="advin">
+    <details class="adv" id="fillAdv" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%209h8v6H8z%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%209h8v6H8z%22%2F%3E%3C%2Fsvg%3E&quot;)"><summary>Resim tam oturmazsa (yerleşim)<small class="advd">Otomatik, esnet, kırp ya da boş bırak</small></summary><div class="advin">
     <div class="field" id="fillField">
       <div class="chips" data-key="fill">
         <button data-v="auto" title="Önerilen: fark küçükse esnetir, büyükse boş bırakır">Otomatik</button>
@@ -941,8 +942,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
       </div>
     </div>
     </div></details>
-    <details class="adv">
-      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="advt">Gelişmiş ayarlar<small class="advd">Kenar payı ve yapıştırma payı</small></span></summary>
+    <details class="adv" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h10M18%207h2M4%2017h4M12%2017h8%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%227%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h10M18%207h2M4%2017h4M12%2017h8%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%227%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E&quot;)">
+      <summary>Gelişmiş ayarlar<small class="advd">Kenar payı ve yapıştırma payı</small></summary>
       <div class="advgrid">
         <div class="rng" title="Yazıcıların çoğu kağıdın en kenarına basamaz. 10 mm çoğu yazıcıya uyar."><div class="top"><span>Kenar payı</span><output id="marginV"></output></div>
           <input type="range" data-key="margin" min="0" max="25" step="1"></div>
@@ -995,8 +996,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
       </div>
     </div>
 
-    <details class="adv">
-      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span class="advt">Açıklık ve karşıtlık<small class="advd">Parlaklık, kontrast ve negatif</small></span></summary>
+    <details class="adv" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M12%204v16%22%20%2F%3E%3Cpath%20d%3D%22M12%204a8%208%200%200%201%200%2016z%22%20fill%3D%22%23e4572e%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M12%204v16%22%20%2F%3E%3Cpath%20d%3D%22M12%204a8%208%200%200%201%200%2016z%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E&quot;)">
+      <summary>Açıklık ve karşıtlık<small class="advd">Parlaklık, kontrast ve negatif</small></summary>
       <div class="rng"><div class="top"><span>Açıklık</span><output id="brightV"></output></div>
         <input type="range" data-key="bright" min="-0.5" max="0.5" step="0.01"></div>
       <div class="rng"><div class="top"><span>Karşıtlık (kontrast)</span><output id="contrastV"></output></div>
@@ -1004,8 +1005,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
       <label class="check"><input type="checkbox" data-key="invert"><span>Renkleri tersine çevir (negatif)</span></label>
       <button class="btn2" id="resetTone" style="width:100%">Varsayılana döndür</button>
     </details>
-    <details class="adv" id="textBox">
-      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span><span class="advt">Yazı ekle (başlık)<small class="advd">Postere başlık ya da açıklama yazısı</small></span></summary>
+    <details class="adv" id="textBox" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206V4h14v2M12%204v16M9%2020h6%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206V4h14v2M12%204v16M9%2020h6%22%2F%3E%3C%2Fsvg%3E&quot;)">
+      <summary>Yazı ekle (başlık)<small class="advd">Postere başlık ya da açıklama yazısı</small></summary>
       <div class="field"><span class="lbl">Üst yazı</span><input type="text" class="tin" data-key="txtTop" maxlength="80" placeholder="Ör. YUNUS EMRE İLKOKULU"></div>
       <div class="field"><span class="lbl">Alt yazı</span><input type="text" class="tin" data-key="txtBottom" maxlength="80" placeholder="Ör. Öğrenci Meclisi 2026–2027"></div>
       <div id="txtOpts">
@@ -1019,8 +1020,8 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
         <p class="note" id="txtRead" style="color:var(--blue)"></p>
       </div>
     </details>
-    <details class="adv" id="extras">
-      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg></span><span class="advt">Ek araçlar<small class="advd">Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna</small></span></summary>
+    <details class="adv" id="extras" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%204l5%205L9%2020H4v-5z%22%2F%3E%3Cpath%20d%3D%22M13%206l5%205%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%204l5%205L9%2020H4v-5z%22%2F%3E%3Cpath%20d%3D%22M13%206l5%205%22%2F%3E%3C%2Fsvg%3E&quot;)">
+      <summary>Ek araçlar<small class="advd">Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna</small></summary>
       <label class="check"><input type="checkbox" data-key="gray"><span>Siyah-beyaz bas<small>Renkli mürekkep harcamaz.</small></span></label>
       <div class="rng"><div class="top"><span>Mürekkep tasarrufu</span><output id="inkSaveV"></output></div>
         <input type="range" data-key="inkSave" min="0" max="1" step="0.05">
@@ -1067,7 +1068,7 @@ details.adv.adv>.advin:last-child{margin-bottom:0}
     </div>
     <p class="note" id="qNote" style="margin:-6px 0 10px"></p>
     <label class="tog wide kapakrow" title="Poster bilgileri, sayfa yerleşimi ve birleştirme adımları (1 sayfa fazla basılır)"><input type="checkbox" data-key="guidePage"><span>Başa kapak sayfası <small>(+1 sayfa, isteğe bağlı)</small></span></label>
-    <details class="adv" id="advPrint"><summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M14 14l6 6M20 14l-6 6"/></svg></span><span class="advt">Sayfa işaretleri, sayfa seçimi ve diğer çıktılar<small class="advd">Sayfa numarası, kesim çizgileri ve sayfa seçimi</small></span></summary><div class="advin">
+    <details class="adv" id="advPrint" style="--ico:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e4572e%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h7v7H4zM13%204h7v7h-7zM4%2013h7v7H4z%22%2F%3E%3Cpath%20d%3D%22M14%2014l6%206M20%2014l-6%206%22%2F%3E%3C%2Fsvg%3E&quot;);--icow:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h7v7H4zM13%204h7v7h-7zM4%2013h7v7H4z%22%2F%3E%3Cpath%20d%3D%22M14%2014l6%206M20%2014l-6%206%22%2F%3E%3C%2Fsvg%3E&quot;)"><summary>Sayfa işaretleri, sayfa seçimi ve diğer çıktılar<small class="advd">Sayfa numarası, kesim çizgileri ve sayfa seçimi</small></summary><div class="advin">
     <div class="field">
       <span class="lbl">Sayfalara eklenecekler <small>· önizlemede görünür</small></span>
       <div class="tgrid">
