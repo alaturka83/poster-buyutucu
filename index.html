@@ -328,6 +328,11 @@ details.adv summary::-webkit-details-marker{display:none}
 .gnamesbox{max-width:min(96vw,560px)!important}
 .gnamesbody{display:block;background:#fff;padding:12px 16px}
 .gnamesbody textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.5;resize:vertical;min-height:200px}
+.gset .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
+.gset #gFit{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.gset #gRatio{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+.gside .chips button{padding:4px 6px;overflow:hidden;text-overflow:ellipsis}
+.ggrp button:disabled{opacity:.35;cursor:default}
 /* ---- ızgara: geniş ekranda iki sütunlu sol menü ---- */
 .gridbox{max-width:min(98vw,1800px)!important;height:min(95vh,1040px)}
 .gside{overflow-x:hidden}
@@ -748,6 +753,23 @@ details.adv summary{padding:8px 0;font-size:13.5px}
   .chips.paperchips button{flex:1 1 0;padding:5px 2px}
 }
 #aiScale button.rec{position:relative}#aiScale button.rec::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#2a9d8f}
+/* ---- açılır bölümler: tek tip kart tasarımı (masaüstü ve telefon) ---- */
+details.adv.adv{border:1px solid var(--line);border-radius:13px;margin:12px 0;padding:0;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(20,22,30,.04)}
+details.adv.adv>summary{display:flex;align-items:center;gap:11px;padding:10px 12px;margin:0;background:#fff;color:var(--ink);font-size:14px;font-weight:650;line-height:1.25;border:0;transition:background .15s}
+details.adv.adv>summary:hover{background:#faf8f4}
+details.adv.adv>summary::before{content:none;display:none}
+details.adv.adv>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 2px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-2px) rotate(45deg);transition:transform .2s;font-size:0}
+details.adv.adv[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.adv.adv[open]>summary{background:#faf8f4;border-bottom:1px solid var(--line)}
+.advico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--acc-l);color:var(--acc);display:grid;place-items:center}
+details.adv[open] .advico{background:var(--acc);color:#fff}
+.advt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.advd{display:block;font-size:11.5px;font-weight:450;color:var(--mut);line-height:1.3}
+details.adv.adv>:not(summary){margin-left:14px;margin-right:14px}
+details.adv.adv>summary+*{margin-top:12px}
+details.adv.adv>:last-child{margin-bottom:12px}
+details.adv.adv>.advin{margin:0;padding:12px 14px 2px}
+details.adv.adv>.advin:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -901,7 +923,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     <div class="result hidden" id="result">Önce bir dosya seçin.</div>
     <div class="saver smart hidden" id="smart"><div><b>Daha uygun boyut var</b><span id="smartTxt"></span></div><button class="btn" id="smartBtn">Uygula</button></div>
     <div class="saver hidden" id="saver"><div><b>Daha az kağıtla olur</b><span id="saverTxt"></span></div><button class="btn2" id="saverBtn">Uygula</button></div>
-    <details class="adv" id="fillAdv"><summary>Resim tam oturmazsa (yerleşim)</summary><div class="advin">
+    <details class="adv" id="fillAdv"><summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8v6H8z"/></svg></span><span class="advt">Resim tam oturmazsa (yerleşim)<small class="advd">Otomatik, esnet, kırp ya da boş bırak</small></span></summary><div class="advin">
     <div class="field" id="fillField">
       <div class="chips" data-key="fill">
         <button data-v="auto" title="Önerilen: fark küçükse esnetir, büyükse boş bırakır">Otomatik</button>
@@ -920,7 +942,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     </div>
     </div></details>
     <details class="adv">
-      <summary>Gelişmiş ayarlar</summary>
+      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="advt">Gelişmiş ayarlar<small class="advd">Kenar payı ve yapıştırma payı</small></span></summary>
       <div class="advgrid">
         <div class="rng" title="Yazıcıların çoğu kağıdın en kenarına basamaz. 10 mm çoğu yazıcıya uyar."><div class="top"><span>Kenar payı</span><output id="marginV"></output></div>
           <input type="range" data-key="margin" min="0" max="25" step="1"></div>
@@ -974,7 +996,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     </div>
 
     <details class="adv">
-      <summary>Açıklık ve karşıtlık</summary>
+      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span class="advt">Açıklık ve karşıtlık<small class="advd">Parlaklık, kontrast ve negatif</small></span></summary>
       <div class="rng"><div class="top"><span>Açıklık</span><output id="brightV"></output></div>
         <input type="range" data-key="bright" min="-0.5" max="0.5" step="0.01"></div>
       <div class="rng"><div class="top"><span>Karşıtlık (kontrast)</span><output id="contrastV"></output></div>
@@ -983,7 +1005,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
       <button class="btn2" id="resetTone" style="width:100%">Varsayılana döndür</button>
     </details>
     <details class="adv" id="textBox">
-      <summary>Yazı ekle (başlık)</summary>
+      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span><span class="advt">Yazı ekle (başlık)<small class="advd">Postere başlık ya da açıklama yazısı</small></span></summary>
       <div class="field"><span class="lbl">Üst yazı</span><input type="text" class="tin" data-key="txtTop" maxlength="80" placeholder="Ör. YUNUS EMRE İLKOKULU"></div>
       <div class="field"><span class="lbl">Alt yazı</span><input type="text" class="tin" data-key="txtBottom" maxlength="80" placeholder="Ör. Öğrenci Meclisi 2026–2027"></div>
       <div id="txtOpts">
@@ -998,7 +1020,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
       </div>
     </details>
     <details class="adv" id="extras">
-      <summary>Ek araçlar</summary>
+      <summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg></span><span class="advt">Ek araçlar<small class="advd">Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna</small></span></summary>
       <label class="check"><input type="checkbox" data-key="gray"><span>Siyah-beyaz bas<small>Renkli mürekkep harcamaz.</small></span></label>
       <div class="rng"><div class="top"><span>Mürekkep tasarrufu</span><output id="inkSaveV"></output></div>
         <input type="range" data-key="inkSave" min="0" max="1" step="0.05">
@@ -1045,7 +1067,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     </div>
     <p class="note" id="qNote" style="margin:-6px 0 10px"></p>
     <label class="tog wide kapakrow" title="Poster bilgileri, sayfa yerleşimi ve birleştirme adımları (1 sayfa fazla basılır)"><input type="checkbox" data-key="guidePage"><span>Başa kapak sayfası <small>(+1 sayfa, isteğe bağlı)</small></span></label>
-    <details class="adv" id="advPrint"><summary>Sayfa işaretleri, sayfa seçimi ve diğer çıktılar</summary><div class="advin">
+    <details class="adv" id="advPrint"><summary><span class="advico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M14 14l6 6M20 14l-6 6"/></svg></span><span class="advt">Sayfa işaretleri, sayfa seçimi ve diğer çıktılar<small class="advd">Sayfa numarası, kesim çizgileri ve sayfa seçimi</small></span></summary><div class="advin">
     <div class="field">
       <span class="lbl">Sayfalara eklenecekler <small>· önizlemede görünür</small></span>
       <div class="tgrid">
@@ -1134,7 +1156,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
           <div class="gset">
             <p class="gnote">Kişileri bölümlere ayırın: örneğin üstte okul yönetimi büyük, altında öğretmenler. Bölüm adını boş bırakırsanız başlık yazılmaz.</p>
             <div id="gGroups" class="ggroups"></div>
-            <button class="btn2" id="gGroupAdd" type="button">+ Bölüm ekle</button>
+            <div class="gbtns"><button class="btn2" id="gGroupAdd" type="button">+ Bölüm ekle</button><button class="btn2" id="gGroupNone" type="button" title="Herkesi başlıksız tek bir listede toplar">Bölümleri kaldır</button></div>
           </div>
         </details>
 
@@ -26610,6 +26632,8 @@ Object.assign(window.I18N_DICT, {"Klasör seç": {"en": "Choose folder", "es": "
 Object.assign(window.I18N_DICT, {"<small>{} kişi</small>": {"en": "<small>{0} people</small>", "es": "<small>{0} personas</small>", "fr": "<small>{0} personnes</small>", "it": "<small>{0} persone</small>", "de": "<small>{0} Personen</small>", "ar": "<small>{0} أشخاص</small>"}});
 Object.assign(window.I18N_DICT, {"<span class=\"ui\">+ Fotoğraf ekle</span> ya da <span class=\"ui\">Klasör seç</span> ile fotoğrafları ekleyin; pencereye sürükleyebilirsiniz de.": {"en": "Add photos with <span class=\"ui\">+ Add photos</span> or <span class=\"ui\">Choose folder</span>, or drag them onto the window.", "es": "Añade fotos con <span class=\"ui\">+ Añadir fotos</span> o <span class=\"ui\">Elegir carpeta</span>, o arrástralas a la ventana.", "fr": "Ajoutez des photos avec <span class=\"ui\">+ Ajouter des photos</span> ou <span class=\"ui\">Choisir un dossier</span>, ou faites-les glisser dans la fenêtre.", "it": "Aggiungi le foto con <span class=\"ui\">+ Aggiungi foto</span> o <span class=\"ui\">Scegli cartella</span>, oppure trascinale nella finestra.", "de": "Fügen Sie Fotos mit <span class=\"ui\">+ Fotos hinzufügen</span> oder <span class=\"ui\">Ordner wählen</span> hinzu oder ziehen Sie sie ins Fenster.", "ar": "أضف الصور عبر <span class=\"ui\">+ إضافة صور</span> أو <span class=\"ui\">اختر مجلدًا</span>، أو اسحبها إلى النافذة."}, "İsimleri <span class=\"ui\">İsim listesi</span> ile Excel'den tek seferde yapıştırın. Fotoğrafı olmayan kişiler için baş harfli kutu eklenir; kutuya dokunup fotoğrafı sonra ekleyebilirsiniz.": {"en": "Paste all names from Excel at once with <span class=\"ui\">Name list</span>. People without a photo get a box with their initials; tap it to add the photo later.", "es": "Pega todos los nombres de Excel de una vez con <span class=\"ui\">Lista de nombres</span>. Quien no tenga foto recibe un recuadro con sus iniciales; tócalo para añadir la foto después.", "fr": "Collez tous les noms depuis Excel en une fois avec <span class=\"ui\">Liste de noms</span>. Les personnes sans photo ont une case avec leurs initiales ; touchez-la pour ajouter la photo plus tard.", "it": "Incolla tutti i nomi da Excel in una volta con <span class=\"ui\">Elenco nomi</span>. Chi non ha la foto riceve un riquadro con le iniziali; toccalo per aggiungerla in seguito.", "de": "Fügen Sie alle Namen aus Excel auf einmal mit <span class=\"ui\">Namensliste</span> ein. Personen ohne Foto erhalten ein Feld mit Initialen; tippen Sie darauf, um das Foto später hinzuzufügen.", "ar": "الصق كل الأسماء من Excel دفعة واحدة عبر <span class=\"ui\">قائمة الأسماء</span>. يحصل من ليس له صورة على مربع بأحرفه الأولى؛ المسه لإضافة الصورة لاحقًا."}, "Bir <b>hazır şablon</b> seçin ya da başlığı, logoyu, çerçeveyi ve arka planı kendiniz ayarlayın. Kadro panosu için <b>Bölümler</b> ile yönetimi büyük, öğretmenleri normal boyutta dizin.": {"en": "Pick a <b>ready-made template</b> or set the title, logo, frame and background yourself. For a staff board, use <b>Sections</b> to show the leadership large and teachers at normal size.", "es": "Elige una <b>plantilla</b> o ajusta tú el título, el logo, el marco y el fondo. Para un panel del personal, usa <b>Secciones</b> para mostrar la dirección en grande y el profesorado en tamaño normal.", "fr": "Choisissez un <b>modèle</b> ou réglez vous-même le titre, le logo, le cadre et le fond. Pour un tableau du personnel, utilisez les <b>Sections</b> : la direction en grand, les enseignants en taille normale.", "it": "Scegli un <b>modello pronto</b> o imposta tu titolo, logo, cornice e sfondo. Per una bacheca del personale usa le <b>Sezioni</b>: dirigenza in grande, insegnanti in formato normale.", "de": "Wählen Sie eine <b>fertige Vorlage</b> oder stellen Sie Titel, Logo, Rahmen und Hintergrund selbst ein. Für eine Kollegiumstafel zeigen Sie mit <b>Abschnitten</b> die Schulleitung groß und die Lehrkräfte normal.", "ar": "اختر <b>قالبًا جاهزًا</b> أو اضبط العنوان والشعار والإطار والخلفية بنفسك. للوحة الكادر استخدم <b>الأقسام</b> لعرض الإدارة بحجم كبير والمعلمين بحجم عادي."}, "Sırayı ⋮⋮ tutamağından sürükleyerek ya da <span class=\"ui\">A→Z</span> ile değiştirin. Yüzler kendiliğinden ortalanır; gerekirse önizlemede fotoğrafı sürükleyip kaydırın.": {"en": "Change the order by dragging the ⋮⋮ handle or with <span class=\"ui\">A→Z</span>. Faces are centered automatically; if needed, drag a photo in the preview to move it.", "es": "Cambia el orden arrastrando el asa ⋮⋮ o con <span class=\"ui\">A→Z</span>. Las caras se centran solas; si hace falta, arrastra la foto en la vista previa.", "fr": "Changez l'ordre en faisant glisser la poignée ⋮⋮ ou avec <span class=\"ui\">A→Z</span>. Les visages sont centrés automatiquement ; au besoin, faites glisser la photo dans l'aperçu.", "it": "Cambia l'ordine trascinando la maniglia ⋮⋮ o con <span class=\"ui\">A→Z</span>. I volti vengono centrati da soli; se serve, trascina la foto nell'anteprima.", "de": "Ändern Sie die Reihenfolge am Griff ⋮⋮ oder mit <span class=\"ui\">A→Z</span>. Gesichter werden automatisch zentriert; bei Bedarf ziehen Sie das Foto in der Vorschau.", "ar": "غيّر الترتيب بسحب المقبض ⋮⋮ أو عبر <span class=\"ui\">A→Z</span>. تُوسَّط الوجوه تلقائيًا، ويمكنك عند الحاجة سحب الصورة في المعاينة."}, "<span class=\"ui\">PDF indir</span> ile A4 ya da A3 basın veya <span class=\"ui\">Postere aktar</span> ile büyük poster yapın.": {"en": "Print on A4 or A3 with <span class=\"ui\">Download PDF</span>, or make a big poster with <span class=\"ui\">Send to poster</span>.", "es": "Imprime en A4 o A3 con <span class=\"ui\">Descargar PDF</span> o crea un póster grande con <span class=\"ui\">Pasar al póster</span>.", "fr": "Imprimez en A4 ou A3 avec <span class=\"ui\">Télécharger PDF</span>, ou faites une grande affiche avec <span class=\"ui\">Envoyer vers l'affiche</span>.", "it": "Stampa in A4 o A3 con <span class=\"ui\">Scarica PDF</span>, oppure crea un poster grande con <span class=\"ui\">Usa come poster</span>.", "de": "Drucken Sie mit <span class=\"ui\">PDF laden</span> auf A4 oder A3 oder machen Sie mit <span class=\"ui\">Als Poster verwenden</span> ein großes Poster.", "ar": "اطبع على A4 أو A3 عبر <span class=\"ui\">تنزيل PDF</span>، أو اصنع ملصقًا كبيرًا عبر <span class=\"ui\">نقل إلى الملصق</span>."}, "<b>İpucu:</b> Izgaranız bu tarayıcıda kendiliğinden saklanır. Başka bir bilgisayarda devam etmek için <span class=\"ui\">Projeyi kaydet</span> ile dosya olarak alın.": {"en": "<b>Tip:</b> Your grid is saved automatically in this browser. To continue on another computer, use <span class=\"ui\">Save project</span> to keep it as a file.", "es": "<b>Consejo:</b> tu cuadrícula se guarda sola en este navegador. Para seguir en otro ordenador, usa <span class=\"ui\">Guardar proyecto</span> y guárdala como archivo.", "fr": "<b>Astuce :</b> votre grille est enregistrée automatiquement dans ce navigateur. Pour continuer sur un autre ordinateur, utilisez <span class=\"ui\">Enregistrer le projet</span>.", "it": "<b>Suggerimento:</b> la griglia si salva da sola in questo browser. Per continuare su un altro computer, usa <span class=\"ui\">Salva progetto</span> e conservala come file.", "de": "<b>Tipp:</b> Ihr Raster wird in diesem Browser automatisch gespeichert. Um an einem anderen Computer weiterzumachen, nutzen Sie <span class=\"ui\">Projekt speichern</span>.", "ar": "<b>تلميح:</b> تُحفظ شبكتك تلقائيًا في هذا المتصفح. لمتابعة العمل على حاسوب آخر استخدم <span class=\"ui\">حفظ المشروع</span> لحفظها كملف."}});
 Object.assign(window.I18N_DICT, {"Kişiler": {"en": "People", "es": "Personas", "fr": "Personnes", "it": "Persone", "de": "Personen", "ar": "الأشخاص"}, "Ayarlar": {"en": "Settings", "es": "Ajustes", "fr": "Réglages", "it": "Impostazioni", "de": "Einstellungen", "ar": "الإعدادات"}, "Bu bölüm boş. Kişileri buraya sürükleyin ya da listedeki bölüm seçimini değiştirin.": {"en": "This section is empty. Drag people here or change their section in the list.", "es": "Esta sección está vacía. Arrastra personas aquí o cambia su sección en la lista.", "fr": "Cette section est vide. Faites glisser des personnes ici ou changez leur section dans la liste.", "it": "Questa sezione è vuota. Trascina qui le persone o cambia la loro sezione nell'elenco.", "de": "Dieser Abschnitt ist leer. Ziehen Sie Personen hierher oder ändern Sie ihren Abschnitt in der Liste.", "ar": "هذا القسم فارغ. اسحب الأشخاص إلى هنا أو غيّر قسمهم من القائمة."}, "Bu bölüm boş. Kişileri listeden bu bölüme sürükleyin.": {"en": "This section is empty. Drag people into it from the list.", "es": "Esta sección está vacía. Arrastra personas desde la lista.", "fr": "Cette section est vide. Faites-y glisser des personnes depuis la liste.", "it": "Questa sezione è vuota. Trascinaci le persone dall'elenco.", "de": "Dieser Abschnitt ist leer. Ziehen Sie Personen aus der Liste hinein.", "ar": "هذا القسم فارغ. اسحب الأشخاص إليه من القائمة."}, "Kulübümüz": {"en": "Our club", "es": "Nuestro club", "fr": "Notre club", "it": "Il nostro club", "de": "Unsere AG", "ar": "نادينا"}, "Kulüp Başkanı": {"en": "Club president", "es": "Presidente del club", "fr": "Président du club", "it": "Presidente del club", "de": "AG-Leitung", "ar": "رئيس النادي"}, "Üyelerimiz": {"en": "Members", "es": "Miembros", "fr": "Membres", "it": "Membri", "de": "Mitglieder", "ar": "الأعضاء"}, "Sınıf Öğretmenlerimiz": {"en": "Our class teachers", "es": "Nuestros tutores", "fr": "Nos enseignants", "it": "I nostri maestri", "de": "Unsere Klassenlehrkräfte", "ar": "معلمو صفوفنا"}, "Okul Aile Birliği": {"en": "Parent-teacher association", "es": "Asociación de familias", "fr": "Association des parents", "it": "Associazione genitori", "de": "Elternbeirat", "ar": "مجلس الآباء والمعلمين"}, "Başkan": {"en": "President", "es": "Presidencia", "fr": "Présidence", "it": "Presidente", "de": "Vorsitz", "ar": "الرئيس"}, "Yönetim Kurulu": {"en": "Board", "es": "Junta directiva", "fr": "Bureau", "it": "Consiglio direttivo", "de": "Vorstand", "ar": "مجلس الإدارة"}, "Başarılı Öğrencilerimiz": {"en": "Our top students", "es": "Alumnos destacados", "fr": "Nos élèves à l'honneur", "it": "I nostri studenti migliori", "de": "Unsere besten Schüler", "ar": "طلابنا المتفوقون"}, "Okuma Şampiyonları": {"en": "Reading champions", "es": "Campeones de lectura", "fr": "Champions de lecture", "it": "Campioni di lettura", "de": "Lesechampions", "ar": "أبطال القراءة"}, "Okuma Şampiyonlarımız": {"en": "Our reading champions", "es": "Nuestros campeones de lectura", "fr": "Nos champions de lecture", "it": "I nostri campioni di lettura", "de": "Unsere Lesechampions", "ar": "أبطال القراءة لدينا"}, "Bu Ay Doğanlar": {"en": "Birthdays this month", "es": "Cumpleaños del mes", "fr": "Anniversaires du mois", "it": "Compleanni del mese", "de": "Geburtstage des Monats", "ar": "أعياد ميلاد هذا الشهر"}, "Okul Takımımız": {"en": "Our school team", "es": "Nuestro equipo", "fr": "Notre équipe", "it": "La nostra squadra", "de": "Unser Schulteam", "ar": "فريق مدرستنا"}, "Antrenörümüz": {"en": "Coach", "es": "Entrenador", "fr": "Entraîneur", "it": "Allenatore", "de": "Trainer", "ar": "المدرب"}, "Oyuncularımız": {"en": "Players", "es": "Jugadores", "fr": "Joueurs", "it": "Giocatori", "de": "Spieler", "ar": "اللاعبون"}, "Eko-Okul Timi": {"en": "Eco-school team", "es": "Equipo Ecoescuela", "fr": "Équipe éco-école", "it": "Squadra Eco-Scuola", "de": "Öko-Schulteam", "ar": "فريق المدرسة البيئية"}, "Eko-Okul Timimiz": {"en": "Our eco-school team", "es": "Nuestro equipo Ecoescuela", "fr": "Notre équipe éco-école", "it": "La nostra squadra Eco-Scuola", "de": "Unser Öko-Schulteam", "ar": "فريق مدرستنا البيئية"}, "Bilim Ekibi": {"en": "Science team", "es": "Equipo de ciencias", "fr": "Équipe scientifique", "it": "Squadra di scienze", "de": "Wissenschaftsteam", "ar": "فريق العلوم"}, "Bilim Şenliği Ekibimiz": {"en": "Our science fair team", "es": "Nuestro equipo de la feria de ciencias", "fr": "Notre équipe de la fête de la science", "it": "La nostra squadra della fiera della scienza", "de": "Unser Team für die Wissenschaftsmesse", "ar": "فريق معرض العلوم لدينا"}, "Mezunlarımız": {"en": "Our graduates", "es": "Nuestros graduados", "fr": "Nos diplômés", "it": "I nostri diplomati", "de": "Unsere Absolventen", "ar": "خريجونا"}, "Nöbetçi Öğrenciler": {"en": "Students on duty", "es": "Alumnos de guardia", "fr": "Élèves de service", "it": "Studenti di turno", "de": "Schülerdienst", "ar": "الطلاب المناوبون"}, "Nöbetçi Öğrencilerimiz": {"en": "Our students on duty", "es": "Nuestros alumnos de guardia", "fr": "Nos élèves de service", "it": "I nostri studenti di turno", "de": "Unser Schülerdienst", "ar": "طلابنا المناوبون"}, "Minik Yıldızlarımız": {"en": "Our little stars", "es": "Nuestras pequeñas estrellas", "fr": "Nos petites étoiles", "it": "Le nostre piccole stelle", "de": "Unsere kleinen Sterne", "ar": "نجومنا الصغار"}, "Değerler Elçileri": {"en": "Values ambassadors", "es": "Embajadores de valores", "fr": "Ambassadeurs des valeurs", "it": "Ambasciatori dei valori", "de": "Werte-Botschafter", "ar": "سفراء القيم"}, "Değerler Elçilerimiz": {"en": "Our values ambassadors", "es": "Nuestros embajadores de valores", "fr": "Nos ambassadeurs des valeurs", "it": "I nostri ambasciatori dei valori", "de": "Unsere Werte-Botschafter", "ar": "سفراء القيم لدينا"}});
+Object.assign(window.I18N_DICT, {"Otomatik, esnet, kırp ya da boş bırak": {"en": "Auto, stretch, crop or leave blank", "es": "Automático, estirar, recortar o dejar en blanco", "fr": "Auto, étirer, recadrer ou laisser vide", "it": "Auto, allunga, ritaglia o lascia vuoto", "de": "Automatisch, strecken, zuschneiden oder frei lassen", "ar": "تلقائي أو مط أو قص أو ترك فارغ"}, "Kenar payı ve yapıştırma payı": {"en": "Margin and glue overlap", "es": "Margen y solapamiento para pegar", "fr": "Marge et recouvrement de collage", "it": "Margine e sovrapposizione per incollare", "de": "Rand und Klebeüberlappung", "ar": "الهامش وهامش اللصق"}, "Parlaklık, kontrast ve negatif": {"en": "Brightness, contrast and negative", "es": "Brillo, contraste y negativo", "fr": "Luminosité, contraste et négatif", "it": "Luminosità, contrasto e negativo", "de": "Helligkeit, Kontrast und Negativ", "ar": "السطوع والتباين والصورة السالبة"}, "Postere başlık ya da açıklama yazısı": {"en": "A title or caption on the poster", "es": "Un título o texto en el póster", "fr": "Un titre ou une légende sur l'affiche", "it": "Un titolo o una didascalia sul poster", "de": "Ein Titel oder Text auf dem Poster", "ar": "عنوان أو نص على الملصق"}, "Siyah-beyaz, mürekkep tasarrufu, netleştirme, ayna": {"en": "Black and white, ink saving, sharpening, mirror", "es": "Blanco y negro, ahorro de tinta, nitidez, espejo", "fr": "Noir et blanc, économie d'encre, netteté, miroir", "it": "Bianco e nero, risparmio inchiostro, nitidezza, specchio", "de": "Schwarzweiß, Tinte sparen, Schärfen, Spiegeln", "ar": "أبيض وأسود، توفير الحبر، التوضيح، المرآة"}, "Sayfa numarası, kesim çizgileri ve sayfa seçimi": {"en": "Page numbers, cut lines and page selection", "es": "Números de página, líneas de corte y selección de páginas", "fr": "Numéros de page, traits de coupe et choix des pages", "it": "Numeri di pagina, linee di taglio e scelta delle pagine", "de": "Seitenzahlen, Schnittlinien und Seitenauswahl", "ar": "أرقام الصفحات وخطوط القص واختيار الصفحات"}});
+Object.assign(window.I18N_DICT, {"Görevlileri listede kendi bölümüne sürükleyin. Diğer herkes “{}” bölümünde kalır.": {"en": "Drag the office holders to their own section in the list. Everyone else stays in “{0}”.", "es": "Arrastra a los cargos a su sección en la lista. Los demás se quedan en «{0}».", "fr": "Faites glisser les responsables dans leur section de la liste. Les autres restent dans « {0} ».", "it": "Trascina chi ha un incarico nella sua sezione dell'elenco. Gli altri restano in «{0}».", "de": "Ziehen Sie die Amtsträger in der Liste in ihren Abschnitt. Alle anderen bleiben in „{0}“.", "ar": "اسحب أصحاب المهام إلى قسمهم في القائمة. يبقى الآخرون في «{0}»."}, "Bölümleri kaldır": {"en": "Remove sections", "es": "Quitar secciones", "fr": "Supprimer les sections", "it": "Rimuovi sezioni", "de": "Abschnitte entfernen", "ar": "إزالة الأقسام"}, "Herkesi başlıksız tek bir listede toplar": {"en": "Puts everyone in a single list without headings", "es": "Pone a todos en una sola lista sin títulos", "fr": "Regroupe tout le monde dans une seule liste sans titres", "it": "Mette tutti in un unico elenco senza titoli", "de": "Fasst alle in einer Liste ohne Überschriften zusammen", "ar": "يضع الجميع في قائمة واحدة بلا عناوين"}, "Başlığı kaldır": {"en": "Remove heading", "es": "Quitar título", "fr": "Supprimer le titre", "it": "Rimuovi titolo", "de": "Überschrift entfernen", "ar": "إزالة العنوان"}, "Bölümler kaldırıldı. Herkes başlıksız tek bir listede.": {"en": "Sections removed. Everyone is in one list without headings.", "es": "Secciones quitadas. Todos están en una sola lista sin títulos.", "fr": "Sections supprimées. Tout le monde est dans une seule liste sans titres.", "it": "Sezioni rimosse. Tutti sono in un unico elenco senza titoli.", "de": "Abschnitte entfernt. Alle stehen in einer Liste ohne Überschriften.", "ar": "أُزيلت الأقسام. الجميع في قائمة واحدة بلا عناوين."}, "Okul Meclis Başkanı": {"en": "Student council president", "es": "Presidente del consejo estudiantil", "fr": "Président du conseil des élèves", "it": "Presidente del consiglio studentesco", "de": "Schülersprecher", "ar": "رئيس مجلس الطلاب"}, "Başkan Yardımcısı ve Yazman": {"en": "Vice president and secretary", "es": "Vicepresidente y secretario", "fr": "Vice-président et secrétaire", "it": "Vicepresidente e segretario", "de": "Stellvertretung und Schriftführung", "ar": "نائب الرئيس والكاتب"}});
 Object.assign(window.I18N_DICT, {"<b>Resim, tasarım dosyası veya PDF seç</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS veya PDF · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz.</span>": {"en": "<b>Choose an image, design file or PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS or PDF · On a computer you can drag and drop, or paste with Ctrl+V.</span>", "es": "<b>Elige una imagen, un archivo de diseño o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · En el ordenador puedes arrastrar y soltar, o pegar con Ctrl+V.</span>", "fr": "<b>Choisissez une image, un fichier de conception ou un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS ou PDF · Sur ordinateur, vous pouvez glisser-déposer ou coller avec Ctrl+V.</span>", "it": "<b>Scegli un'immagine, un file di progetto o un PDF</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS o PDF · Sul computer puoi trascinare e rilasciare, o incollare con Ctrl+V.</span>", "de": "<b>Bild, Designdatei oder PDF wählen</b> <span>JPG, PNG, WEBP, HEIC, SVG, PSD, AI, EPS oder PDF · Am Computer können Sie die Datei hineinziehen oder mit Strg+V einfügen.</span>", "ar": "<b>اختر صورة أو ملف تصميم أو PDF</b> <span>JPG أو PNG أو WEBP أو HEIC أو SVG أو PSD أو AI أو EPS أو PDF · على الحاسوب يمكنك السحب والإفلات أو اللصق بـ Ctrl+V.</span>"}, "JPG, PNG, WEBP, HEIC ve SVG resimleri; Photoshop (PSD), Illustrator (AI), EPS ve PDF dosyaları kullanılabilir.": {"en": "You can use JPG, PNG, WEBP, HEIC and SVG images, and Photoshop (PSD), Illustrator (AI), EPS and PDF files.", "es": "Puedes usar imágenes JPG, PNG, WEBP, HEIC y SVG, y archivos de Photoshop (PSD), Illustrator (AI), EPS y PDF.", "fr": "Vous pouvez utiliser des images JPG, PNG, WEBP, HEIC et SVG, ainsi que des fichiers Photoshop (PSD), Illustrator (AI), EPS et PDF.", "it": "Puoi usare immagini JPG, PNG, WEBP, HEIC e SVG e file Photoshop (PSD), Illustrator (AI), EPS e PDF.", "de": "Sie können JPG-, PNG-, WEBP-, HEIC- und SVG-Bilder sowie Photoshop- (PSD), Illustrator- (AI), EPS- und PDF-Dateien verwenden.", "ar": "يمكنك استخدام صور JPG وPNG وWEBP وHEIC وSVG، وملفات Photoshop (PSD) وIllustrator (AI) وEPS وPDF."}, "Artık iPhone fotoğrafları (HEIC), SVG çizimler, WebP resimler, Photoshop (PSD), Illustrator (AI) ve EPS dosyaları da açılıyor.": {"en": "iPhone photos (HEIC), SVG drawings, WebP images, Photoshop (PSD), Illustrator (AI) and EPS files now open too.", "es": "Ahora también se abren fotos de iPhone (HEIC), dibujos SVG, imágenes WebP y archivos de Photoshop (PSD), Illustrator (AI) y EPS.", "fr": "Les photos d'iPhone (HEIC), les dessins SVG, les images WebP et les fichiers Photoshop (PSD), Illustrator (AI) et EPS s'ouvrent désormais aussi.", "it": "Ora si aprono anche foto iPhone (HEIC), disegni SVG, immagini WebP e file Photoshop (PSD), Illustrator (AI) ed EPS.", "de": "Jetzt lassen sich auch iPhone-Fotos (HEIC), SVG-Zeichnungen, WebP-Bilder sowie Photoshop- (PSD), Illustrator- (AI) und EPS-Dateien öffnen.", "ar": "أصبح بالإمكان الآن فتح صور iPhone (HEIC) ورسومات SVG وصور WebP وملفات Photoshop (PSD) وIllustrator (AI) وEPS أيضًا."}, "EPS dosyaları vektör olarak basılır. İlk açılışta dönüştürücü indirildiği için internet gerekir ve biraz sürebilir.": {"en": "EPS files are printed as vectors. The first time, a converter is downloaded, so you need internet and it may take a moment.", "es": "Los archivos EPS se imprimen como vectores. La primera vez se descarga un conversor, así que necesitas internet y puede tardar un poco.", "fr": "Les fichiers EPS sont imprimés en vectoriel. La première fois, un convertisseur est téléchargé : il faut internet et cela peut prendre un moment.", "it": "I file EPS vengono stampati come vettori. La prima volta viene scaricato un convertitore, quindi serve internet e può richiedere un po' di tempo.", "de": "EPS-Dateien werden als Vektoren gedruckt. Beim ersten Mal wird ein Konverter geladen; dafür ist Internet nötig und es kann etwas dauern.", "ar": "تُطبع ملفات EPS كرسومات متجهة. في المرة الأولى يُنزَّل محوِّل، لذا تحتاج إلى الإنترنت وقد يستغرق ذلك بعض الوقت."}, "Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI), EPS veya PDF seçin.": {"en": "This file type is not supported. Choose an image (JPG, PNG, WebP, HEIC, SVG, PSD), an Illustrator file (AI), an EPS or a PDF.", "es": "Este tipo de archivo no es compatible. Elige una imagen (JPG, PNG, WebP, HEIC, SVG, PSD), un archivo de Illustrator (AI), un EPS o un PDF.", "fr": "Ce type de fichier n'est pas pris en charge. Choisissez une image (JPG, PNG, WebP, HEIC, SVG, PSD), un fichier Illustrator (AI), un EPS ou un PDF.", "it": "Questo tipo di file non è supportato. Scegli un'immagine (JPG, PNG, WebP, HEIC, SVG, PSD), un file Illustrator (AI), un EPS o un PDF.", "de": "Dieser Dateityp wird nicht unterstützt. Wählen Sie ein Bild (JPG, PNG, WebP, HEIC, SVG, PSD), eine Illustrator-Datei (AI), eine EPS- oder eine PDF-Datei.", "ar": "نوع الملف هذا غير مدعوم. اختر صورة (JPG أو PNG أو WebP أو HEIC أو SVG أو PSD) أو ملف Illustrator (AI) أو EPS أو PDF."}, "Bu EPS dosyası açılamadı. Tasarım programında PDF veya PNG olarak dışa aktarıp tekrar deneyin.": {"en": "This EPS file could not be opened. Export it as PDF or PNG from your design program and try again.", "es": "No se pudo abrir este archivo EPS. Expórtalo como PDF o PNG desde tu programa de diseño e inténtalo de nuevo.", "fr": "Impossible d'ouvrir ce fichier EPS. Exportez-le en PDF ou PNG depuis votre logiciel de conception et réessayez.", "it": "Impossibile aprire questo file EPS. Esportalo come PDF o PNG dal tuo programma di grafica e riprova.", "de": "Diese EPS-Datei konnte nicht geöffnet werden. Exportieren Sie sie im Designprogramm als PDF oder PNG und versuchen Sie es erneut.", "ar": "تعذّر فتح ملف EPS هذا. صدِّره بصيغة PDF أو PNG من برنامج التصميم وحاول مرة أخرى."}, "EPS dosyası dönüştürülüyor… İlk seferde biraz sürebilir.": {"en": "Converting EPS file… The first time may take a moment.", "es": "Convirtiendo el archivo EPS… La primera vez puede tardar un poco.", "fr": "Conversion du fichier EPS… La première fois peut prendre un moment.", "it": "Conversione del file EPS… La prima volta può richiedere un po'.", "de": "EPS-Datei wird umgewandelt… Beim ersten Mal kann es etwas dauern.", "ar": "جارٍ تحويل ملف EPS… قد يستغرق ذلك بعض الوقت في المرة الأولى."}});
 /* =================== ÇOK DİLLİ ARAYÜZ =================== */
 (() => {
@@ -30049,7 +30073,7 @@ document.querySelectorAll(".sbtn").forEach(b => b.addEventListener("click", () =
 /* =================== FOTOĞRAF IZGARASI =================== */
 const GR_SIZES = [[1.4, "Büyük"], [1, "Normal"], [0.75, "Küçük"]];
 const GR_DEF = { cols: 0, ratio: 0.75, fit: "cover", gap: 6, rad: 8, cap: "band", bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", center: true,
-  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "",
+  title: "", subtitle: "", footer: "", frame: "plain", pat: "none", patCol: "#1f5fbf", face: true, logoPos: "left", veil: 40, paper: "a4", tpl: "", defGid: "",
   groups: [{ id: "g1", name: "", size: 1 }] };
 const gr = Object.assign(JSON.parse(JSON.stringify(GR_DEF)), { items: [], logo: null, bgImg: null });
 try { const o = JSON.parse(localStorage.getItem("posterBuyutucu.grid")) || {}; delete o.items; Object.assign(gr, o); } catch(e) {}
@@ -30183,7 +30207,7 @@ function grLayout(cellW = 600, preview = false){
   const W = cols * cellW + (cols + 1) * gap;
   const title = gr.title.trim(), subt = gr.subtitle.trim(), foot = gr.footer.trim(), logo = !!grAsset.logo;
   const titleH = title ? cellW * 0.42 : 0, subH = subt ? cellW * 0.2 : 0;
-  const headH = Math.max(titleH + subH, logo ? cellW * 0.55 : 0);
+  const headH = Math.max(titleH + subH, logo ? cellW * 0.82 : 0);
   let y = gap + (headH ? headH + gap * 0.5 : 0);
   const cells = [], heads = [], empties = [];
   for (const G of groups) {
@@ -30254,20 +30278,29 @@ function grRender(x, Lg, hits){
     if (gr.veil) { x.globalAlpha = gr.veil / 100; x.fillStyle = gr.bg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
   }
   drawPattern(x, W, H, cellW);
-  /* üst bilgi: logo + başlık + alt başlık */
+  /* üst bilgi: logo başlığın hemen yanında; logo + yazı birlikte ortalanır */
   if (Lg.headH) {
-    const top = gap, hh = Lg.headH, L = grAsset.logo;
-    let side = 0;
+    const top = gap, hh = Lg.headH, L = grAsset.logo, title = gr.title.trim(), subt = gr.subtitle.trim();
+    let lw = 0, lh = 0, nL = 0, gl = 0;
     if (L) {
-      const lw0 = L.naturalWidth || L.width, lh0 = L.naturalHeight || L.height, lh = hh * 0.86, lw = Math.min(lh * lw0 / lh0, W * (gr.logoPos === "both" ? 0.13 : 0.18)), lh2 = lw * lh0 / lw0;
-      side = lw + gap; const ly = top + (hh - lh2) / 2;
-      if (gr.logoPos !== "right") x.drawImage(L, gap, ly, lw, lh2);
-      if (gr.logoPos !== "left") x.drawImage(L, W - gap - lw, ly, lw, lh2);
+      const lw0 = L.naturalWidth || L.width, lh0 = L.naturalHeight || L.height;
+      lh = hh * 0.96; lw = lh * lw0 / lh0;
+      const maxW = W * (gr.logoPos === "both" ? 0.2 : 0.26); if (lw > maxW) { lw = maxW; lh = lw * lh0 / lw0; }
+      nL = gr.logoPos === "both" ? 2 : 1; gl = cellW * 0.16;
     }
-    const tw = W - 2 * gap - 2 * side, th = Lg.titleH + Lg.subH, t0 = top + (hh - th) / 2;
-    x.textAlign = "center"; x.textBaseline = "middle";
-    if (Lg.titleH) { x.fillStyle = gr.txt; fitText(x, gr.title.trim(), tw, Lg.titleH * 0.6, 800); x.fillText(gr.title.trim(), W/2, t0 + Lg.titleH/2); }
-    if (Lg.subH) { x.fillStyle = gr.txt; x.globalAlpha = 0.78; fitText(x, gr.subtitle.trim(), tw, Lg.subH * 0.62, 600); x.fillText(gr.subtitle.trim(), W/2, t0 + Lg.titleH + Lg.subH/2); x.globalAlpha = 1; }
+    const avail = Math.max(cellW, W - 2 * gap - nL * (lw + gl));
+    let tw = 0, ts = 0, ss = 0;
+    if (Lg.titleH) { ts = fitText(x, title, avail, Lg.titleH * 0.66, 800); tw = Math.max(tw, x.measureText(title).width); }
+    if (Lg.subH) { ss = fitText(x, subt, avail, Lg.subH * 0.62, 600); tw = Math.max(tw, x.measureText(subt).width); }
+    const groupW = tw + nL * (lw + gl), x0 = (W - groupW) / 2;
+    const leftLogo = nL && gr.logoPos !== "right", tx = x0 + (leftLogo ? lw + gl : 0) + tw / 2;
+    const ly = top + (hh - lh) / 2;
+    if (L && gr.logoPos !== "right") x.drawImage(L, x0, ly, lw, lh);
+    if (L && gr.logoPos !== "left") x.drawImage(L, x0 + groupW - lw, ly, lw, lh);
+    const th = Lg.titleH + Lg.subH, t0 = top + (hh - th) / 2;
+    x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = gr.txt;
+    if (Lg.titleH) { x.font = `800 ${ts}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(title, tx, t0 + Lg.titleH / 2); }
+    if (Lg.subH) { x.globalAlpha = 0.78; x.font = `600 ${ss}px 'Segoe UI', Roboto, Arial, sans-serif`; x.fillText(subt, tx, t0 + Lg.titleH + Lg.subH / 2); x.globalAlpha = 1; }
   }
   /* bölüm başlıkları */
   for (const h of Lg.heads) {
@@ -30372,7 +30405,8 @@ function grList(){
 function grGroupsUI(){
   $("gGroups").innerHTML = gr.groups.map((g, k) => `<div class="ggrp"><input type="text" value="${grEsc(g.name)}" data-gn="${k}" placeholder="${k + 1}. bölüm (başlıksız)" aria-label="Bölüm adı">`
     + `<select data-gs="${k}" aria-label="Fotoğraf boyutu">${GR_SIZES.map(([v, n]) => `<option value="${v}"${v === g.size ? " selected" : ""}>${n}</option>`).join("")}</select>`
-    + `<span style="display:flex;gap:2px"><button type="button" data-gu="${k}" title="Yukarı" aria-label="Yukarı">↑</button>${gr.groups.length > 1 ? `<button type="button" data-gr="${k}" title="Bölümü sil" aria-label="Bölümü sil">✕</button>` : ""}</span></div>`).join("");
+    + `<span style="display:flex;gap:2px"><button type="button" data-gu="${k}" title="Yukarı" aria-label="Yukarı"${k ? "" : " disabled"}>↑</button><button type="button" data-gr="${k}" title="${gr.groups.length > 1 ? "Bölümü sil" : "Başlığı kaldır"}" aria-label="${gr.groups.length > 1 ? "Bölümü sil" : "Başlığı kaldır"}">✕</button></span></div>`).join("");
+  $("gGroupNone").classList.toggle("hidden", gr.groups.length < 2 && !(gr.groups[0].name || "").trim() && (gr.groups[0].size || 1) === 1);
 }
 const grAll = () => { grOrder(); grList(); grGroupsUI(); grDraw(); grSave(); };
 
@@ -30385,7 +30419,12 @@ async function grItemFrom(f, gid){
   it.thumb = thumbOf(c); return it;
 }
 /* yeni kişiler: en kalabalık bölüme (boşsa ilk bölüme) */
-const grTargetGroup = () => { let best = gr.groups[0], n = -1; for (const g of gr.groups) { const c = gr.items.filter(it => it.gid === g.id).length; if (c > n) { n = c; best = g; } } return best.id; };
+const grTargetGroup = () => {
+  if (gr.defGid && gr.groups.some(g => g.id === gr.defGid)) return gr.defGid;
+  let best = gr.groups[gr.groups.length - 1], n = -1;
+  for (const g of gr.groups) { const c = gr.items.filter(it => it.gid === g.id).length; if (c > n || (c === n && c === 0)) { n = c; best = g; } }
+  return best.id;
+};
 async function grAdd(files){
   files = [...files];                          /* FileList, input temizlenince boşalır */
   const imgs = [], skip = [];
@@ -30444,7 +30483,7 @@ function grNamesApply(){
 const monthName = () => { const L = (window.I18N_LANG && window.I18N_LANG()) || "tr"; try { const m = new Date().toLocaleString(L, { month: "long" }); return m[0].toLocaleUpperCase(L) + m.slice(1); } catch(e) { return ""; } };
 const eduYear = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 7 ? `${y}-${y + 1}` : `${y - 1}-${y}`; };
 const GR_TPL = [
-  { id: "meclis", name: "Okul Öğrenci Meclisi", title: "Okul Öğrenci Meclisi", sub: () => `${eduYear()} Eğitim Öğretim Yılı`, groups: [["Okul Başkanı", 1.4], ["Meclis Üyeleri", 1]], into: 1,
+  { id: "meclis", name: "Okul Öğrenci Meclisi", title: "Okul Öğrenci Meclisi", sub: () => `${eduYear()} Eğitim Öğretim Yılı`, groups: [["Okul Meclis Başkanı", 1.4], ["Başkan Yardımcısı ve Yazman", 1], ["Meclis Üyeleri", 0.75]], into: 2,
     s: { bg: "#f3f7ff", txt: "#14306b", band: "#1f5fbf", frame: "card", cap: "band", pat: "dots", patCol: "#1f5fbf", ratio: 0.75, rad: 6 } },
   { id: "baskan", name: "Sınıf Başkanları", title: "Sınıf Başkanlarımız", sub: () => `${eduYear()} Eğitim Öğretim Yılı`, groups: [["", 1]],
     s: { bg: "#fff8ef", txt: "#7a2e0e", band: "#e4572e", frame: "border", cap: "band", pat: "lines", patCol: "#e4572e", ratio: 0.75, rad: 10 } },
@@ -30492,13 +30531,18 @@ function grTplUI(){
 function grApplyTpl(id){
   const t = GR_TPL.find(q => q.id === id); if (!t) return;
   Object.assign(gr, t.s, { tpl: id, title: T(t.title), subtitle: T(t.sub()) });
-  const unnamed = gr.groups.length === 1 && !(gr.groups[0].name || "").trim();
-  if (unnamed && t.groups.length > 1) {
-    gr.groups = t.groups.map(([name, size]) => ({ id: grGid(), name: name ? T(name) : "", size }));
-    const to = gr.groups[t.into || 0].id; gr.items.forEach(it => it.gid = to);
-  }
+  /* bölümler şablondan gelir; aynı adlı bölümdeki kişiler yerinde kalır, diğerleri ana bölüme geçer */
+  const key = n => (n || "").trim().toLocaleLowerCase("tr");
+  const ng = t.groups.map(([name, size]) => ({ id: grGid(), name: name ? T(name) : "", size }));
+  const def = ng[t.into || 0];
+  const remap = new Map(gr.groups.map(g => { const hit = key(g.name) && ng.find(n => key(n.name) === key(g.name)); return [g.id, (hit || def).id]; }));
+  gr.items.forEach(it => it.gid = remap.get(it.gid) || def.id);
+  gr.groups = ng; gr.defGid = def.id;
   grSync(); grTplUI(); grAll();
-  if (unnamed && t.groups.length > 1) toast(T("Bölümler oluşturuldu. Kişilerin bölümünü listedeki seçimden değiştirebilirsiniz."), 5000);
+  if (ng.length > 1) {
+    const sec = [...document.querySelectorAll("#gridM .gsec")].find(d => d.querySelector("#gGroups")); if (sec) sec.open = true;
+    toast(T(`Görevlileri listede kendi bölümüne sürükleyin. Diğer herkes “${def.name}” bölümünde kalır.`), 6500);
+  }
 }
 
 /* ---------- ayarları arayüze yansıt ---------- */
@@ -30627,13 +30671,21 @@ $("gOne").addEventListener("change", e => { const f = e.target.files[0]; e.targe
 })();
 
 /* bölümler */
+$("gGroupNone").addEventListener("click", () => {
+  const g = { id: grGid(), name: "", size: 1 }; gr.groups = [g]; gr.defGid = g.id; gr.items.forEach(it => it.gid = g.id);
+  grAll(); toast(T("Bölümler kaldırıldı. Herkes başlıksız tek bir listede."), 3500);
+});
 $("gGroupAdd").addEventListener("click", () => { gr.groups.push({ id: grGid(), name: "", size: 1 }); grAll(); const ins = $("gGroups").querySelectorAll("input"); ins[ins.length - 1]?.focus(); });
 $("gGroups").addEventListener("input", e => { const k = e.target.dataset.gn; if (k != null) { gr.groups[+k].name = e.target.value; grList(); grDraw(); grSave(); } });
 $("gGroups").addEventListener("change", e => { const k = e.target.dataset.gs; if (k != null) { gr.groups[+k].size = +e.target.value; grDraw(); grSave(); } });
 $("gGroups").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const G = gr.groups;
   if (b.dataset.gu != null) { const k = +b.dataset.gu; if (k > 0) [G[k - 1], G[k]] = [G[k], G[k - 1]]; }
-  if (b.dataset.gr != null) { const k = +b.dataset.gr, [del] = G.splice(k, 1), to = G[Math.max(0, k - 1)].id; gr.items.forEach(it => { if (it.gid === del.id) it.gid = to; }); }
+  if (b.dataset.gr != null) {
+    const k = +b.dataset.gr;
+    if (G.length === 1) { G[0].name = ""; G[0].size = 1; }
+    else { const [del] = G.splice(k, 1), to = (gr.defGid && gr.defGid !== del.id && G.some(g => g.id === gr.defGid)) ? gr.defGid : G[Math.max(0, k - 1)].id; gr.items.forEach(it => { if (it.gid === del.id) it.gid = to; }); if (gr.defGid === del.id) gr.defGid = ""; }
+  }
   grAll();
 });
 
