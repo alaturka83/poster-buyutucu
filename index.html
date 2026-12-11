@@ -1014,7 +1014,7 @@ details.adv summary{padding:8px 0;font-size:13.5px}
     <div class="gwrap">
       <div class="gside">
         <button class="btn2" id="gAdd" type="button" style="width:100%">+ Fotoğraf ekle</button>
-        <input type="file" id="gFile" accept="image/*,.heic,.heif,.svg,.psd,.psb" multiple hidden>
+        <input type="file" id="gFile" accept="image/*,.heic,.heif,.svg,.psd,.psb,.ai,application/pdf,.pdf" multiple hidden>
         <div class="glist" id="gList"></div>
         <div class="gset">
           <div><div class="lab">Başlık</div><input type="text" id="grTitle" placeholder="Örn. Okul Öğrenci Meclisi"></div>
@@ -2945,8 +2945,33 @@ async function aiWithoutPdf(doc){
 }
 
 /* her türlü resim dosyasını çizilebilir bir öğeye çevirir (ızgara, duvar, ana dosya) */
+const AI_OLD = "Bu Illustrator dosyası eski bir sürümle kaydedilmiş. Illustrator'da yeni sürüm olarak (PDF uyumlu) kaydedin ya da PDF olarak dışa aktarın.";
+const isAiName = f => /\.ai$/i.test(f.name || "") || /illustrator|postscript/i.test(f.type || "");
+const isPdfName = f => /\.pdf$/i.test(f.name || "") || /pdf/i.test(f.type || "");
+/* ızgara, duvar ve pano için: PDF / Illustrator dosyasının ilk sayfası */
+async function decodePdfLike(f){
+  const head = await fileHead(f, 5), isAi = isAiName(f);
+  if (head !== "%PDF-") throw new Error(isAi ? (head.startsWith("%!") ? AI_OLD : AI_NOPDF) : "Bu PDF dosyası açılamadı.");
+  if (!window.pdfjsLib) { try { await loadScript(CDN.pdfjs); } catch(e) { throw new Error(NETMSG); } }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc();
+  const busy = $("busy"), was = busy.textContent; busy.textContent = isAi ? "Illustrator dosyası (AI) okunuyor…" : "PDF okunuyor…";
+  try {
+    const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+    if (isAi && await aiWithoutPdf(doc)) throw new Error(AI_NOPDF);
+    return await rasterPdf(doc, 1);
+  } catch(e) { if (e.message === NETMSG || /^Bu /.test(e.message)) throw e; throw new Error(isAi ? AI_NOPDF : "Bu PDF dosyası açılamadı."); }
+  finally { busy.textContent = was; }
+}
+/* desteklenen tasarım / resim dosyası mı? (tür bilgisi boş ya da farklı gelse de) */
+async function isSupportedFile(f){
+  if (!f.type || f.type.startsWith("image/")) return true;
+  if (isAiName(f) || isPdfName(f) || /\.(ps[db]|svg|heic|heif)$/i.test(f.name || "")) return true;
+  const h = await fileHead(f, 5); return h === "%PDF-" || h.startsWith("8BPS");
+}
+
 async function decodeImage(f, svgSide){
   if (isSvgFile(f)) return (await loadSvg(f, svgSide)).el;
+  if (isAiName(f) || isPdfName(f) || (await fileHead(f, 5)) === "%PDF-") return await decodePdfLike(f);
   if (await isPsdFile(f)) return await psdToCanvas(f);
   try { return await loadImg(URL.createObjectURL(f)); }
   catch(e) { if (!(await isHeicFile(f))) throw new Error("Bu resim açılamadı. Farklı bir biçim deneyin (JPG veya PNG)."); }
@@ -2969,13 +2994,13 @@ const sizeTxt = b => b > 1048576 ? fmt(b/1048576) + " MB" : Math.round(b/1024) +
 
 async function openFile(f){
   if (!f) return;
-  const head = await fileHead(f, 5), isAi = /\.ai$/i.test(f.name) || /illustrator/i.test(f.type);
+  const head = await fileHead(f, 5), isAi = /\.ai$/i.test(f.name) || /illustrator/i.test(f.type) || (/postscript/i.test(f.type) && head === "%PDF-");
   const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name) || head === "%PDF-";
-  const known = isPdf || isAi || /\.ps[db]$/i.test(f.name) || head.startsWith("8BPS");
+  const known = isPdf || isAi || /\.ps[db]$/i.test(f.name) || /photoshop|x-psd/i.test(f.type) || head.startsWith("8BPS");
   if (!known && f.type && !f.type.startsWith("image/")) { toast("Bu dosya türü desteklenmiyor. Resim (JPG, PNG, WebP, HEIC, SVG, PSD), Illustrator (AI) veya PDF seçin."); return; }
   $("busy").classList.remove("hidden");
   try {
-    if (isAi && !isPdf) throw new Error(head.startsWith("%!") ? "Bu Illustrator dosyası eski bir sürümle kaydedilmiş. Illustrator'da yeni sürüm olarak (PDF uyumlu) kaydedin ya da PDF olarak dışa aktarın." : AI_NOPDF);
+    if (isAi && !isPdf) throw new Error(head.startsWith("%!") ? AI_OLD : AI_NOPDF);
     if (isPdf) {
       if (!window.pdfjsLib) { try { await loadScript(CDN.pdfjs); } catch(e) { throw new Error(NETMSG); } }
       pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc();
@@ -3768,13 +3793,7 @@ $("weAdd").addEventListener("click", () => $("wallExtraFile").click());
 $("wallExtraFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f || !curL) return;
   try {
-    let el;
-    if (f.type === "application/pdf" || /\.(pdf|ai)$/i.test(f.name)) {
-      if (!window.pdfjsLib) await loadScript(CDN.pdfjs);
-      pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc();
-      const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
-      el = await rasterPdf(doc, 1);
-    } else el = await decodeImage(f, 1800);
+    const el = await decodeImage(f, 1800);
     const iw = el.naturalWidth || el.width, ih = el.naturalHeight || el.height;
     const [w, h] = fitArea(iw, ih, 900*900), c = downscale(el, w, h);
     const wcm = Math.round(Math.min(curL.FW / 10 * 0.6, 50) / 5) * 5 || 30;
@@ -3782,7 +3801,7 @@ $("wallExtraFile").addEventListener("change", async e => {
     wallExtras.push({ c, w: c.width, h: c.height, wcm, dx: curL.FW/2 + 80 + used + wcm*5, dy: 0 });
     if (view !== "wall") setView("wall"); else schedule();
     toast("Poster eklendi. Sürükleyerek yerini değiştirin; ölçüsünü − / + ile ayarlayın.", 4500);
-  } catch(err) { console.error(err); toast("Bu dosya eklenemedi."); }
+  } catch(err) { console.error(err); toast(/^Bu /.test(err.message) || err.message === NETMSG ? err.message : "Bu dosya eklenemedi.", 6000); }
 });
 $("weList").addEventListener("click", e => {
   const a = e.target.closest("[data-we]"), d = e.target.closest("[data-wd]");
@@ -4920,7 +4939,10 @@ function grList(){
   el.innerHTML = gr.items.map((it, i) => `<div class="gitem"><img src="${it.thumb}" alt=""><span class="gnm"><input type="text" value="${it.name.replace(/"/g, "&quot;")}" data-i="${i}" aria-label="İsim" placeholder="İsim"><input type="text" class="gsub" value="${(it.sub || "").replace(/"/g, "&quot;")}" data-j="${i}" aria-label="Görev / sınıf" placeholder="Görev / sınıf (isteğe bağlı)"></span><span class="gbt"><button type="button" data-up="${i}" aria-label="Yukarı" title="Yukarı">↑</button><button type="button" data-dn="${i}" aria-label="Aşağı" title="Aşağı">↓</button><button type="button" data-rm="${i}" aria-label="Kaldır" title="Kaldır">✕</button></span></div>`).join("");
 }
 async function grAdd(files){
-  const imgs = [...files].filter(f => !f.type || f.type.startsWith("image/"));
+  files = [...files];                          /* FileList, input temizlenince boşalır */
+  const imgs = [], skip = [];
+  for (const f of files) (await isSupportedFile(f) ? imgs : skip).push(f);
+  if (skip.length) toast(`${skip.map(f => f.name).join(", ")}: desteklenmeyen dosya türü. Resim, PSD, AI veya PDF seçin.`, 5000);
   for (const f of imgs) {
     try {
       const im = await decodeImage(f, 1400), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
@@ -4929,7 +4951,7 @@ async function grAdd(files){
       const w = c.width || c.naturalWidth, h = c.height || c.naturalHeight;
       const name = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
       gr.items.push({ img: c, w, h, name, sub: "", thumb: thumbOf(c) });
-    } catch(e) { toast(`${f.name} açılamadı.`); }
+    } catch(e) { toast(/^Bu /.test(e.message) || e.message === NETMSG ? `${f.name}: ${e.message}` : `${f.name} açılamadı.`, 6000); }
   }
   grList(); grDraw();
 }
