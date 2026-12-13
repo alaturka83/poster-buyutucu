@@ -82,6 +82,18 @@
     S.bolum = k; S.adim = 0;
     const a = $('#klvAna'); a.scrollTop = 0;
     if (!k) a.innerHTML = anaHTML(); else { const b = bul(k); a.innerHTML = b.ozel === 'klavye' ? klavyeHTML(b) : b.ozel === 'sss' ? sssHTML(b) : bolumHTML(b); gorulduYaz(k); }
+    a.dataset.tur = !k ? 'ana' : bul(k).ozel ? 'ozel' : 'bolum';
+    const sh = $('#klvSahne');
+    if (sh) { let x0 = null, y0 = 0; sh.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      sh.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) adim(S.adim + (dx < 0 ? 1 : -1)); }, { passive: true }); }
+    const AL = $('#klvAdimlar');
+    if (AL) { let zt; AL.addEventListener('scroll', () => { clearTimeout(zt); zt = setTimeout(() => {
+      if (Date.now() - (S.prog || 0) < 700) return;           // kodla yapılan kaydırma
+      const yatay = AL.scrollWidth > AL.clientWidth + 4; if (!yatay) return;
+      const mer = AL.scrollLeft + AL.clientWidth / 2; let en = null, fark = 1e9;
+      AL.querySelectorAll('li').forEach(li => { const f = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mer); if (f < fark) { fark = f; en = +li.dataset.j; } });
+      if (en != null && en !== S.adim) adim(en);
+    }, 140); }, { passive: true }); }
     a.classList.remove('gir'); void a.offsetWidth; a.classList.add('gir');
     navCiz();
     if (!k) slaytBasla();
@@ -109,21 +121,24 @@
     const d = D(), V = veri(), g = d.giris || {};
     const res = (g.vitrin || V.map(b => b.k)).map(bul).filter(b => b && b.resim);
     const sy = g.sayilar || [];
-    const gruplar = [...new Set(V.map(b => b.grup))];
-    return `<div class="khero">
+    let grp = '';
+    const kartlar = V.map((b, i) => { const ust = b.grup !== grp ? (grp = b.grup) : ''; return `<button class="kkart" style="--g:${i * 45}ms" data-ka="git" data-k="${b.k}"><span class="kki">${b.ik}</span><span class="kkm"><b>${esc(b.ad)}</b><small>${esc(b.ozet || '')}</small></span>${ust ? `<em class="kkg">${esc(ust)}</em>` : ''}</button>`; }).join('');
+    return `<div class="kana">
       <div class="khmetin">
         <div class="kover">Kullanım kılavuzu</div>
         <h1>${g.h1 || esc(d.ad) + "'ı<br><em>adım adım</em> keşfedin"}</h1>
         <p>${g.p || ''}</p>
-        <div class="khbtn"><button class="klvbtn" data-ka="tur" data-k="basla">▶ 1 dakikalık tanıtım turu</button><button class="klvbtn ince" data-ka="git" data-k="${V[0] ? V[0].k : ''}">📖 Kılavuzu okumaya başla</button></div>
+        <div class="khbtn"><button class="klvbtn" data-ka="tur" data-k="basla">▶ 1 dakikalık tanıtım turu</button><button class="klvbtn ince" data-ka="git" data-k="${V[0] ? V[0].k : ''}">📖 Okumaya başla</button></div>
         ${sy.length ? `<div class="ksayac">${sy.map((x, i) => `<div style="--g:${i * 120}ms"><b data-say="${x[0]}">${Number(x[0]).toLocaleString('tr-TR')}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
+        <div class="kalt">Kılavuzu istediğiniz an üstteki <b>❓ Kılavuz</b> düğmesiyle ya da <kbd>F1</kbd> tuşuyla açabilirsiniz.</div>
+        ${imzaHTML()}
       </div>
-      <div class="khcihaz"><div class="kcer"><i></i><i></i><i></i><span>${esc(d.ad)}</span></div><div class="kslayt" style="aspect-ratio:${(d.boyut || [1400, 860]).join('/')}">${res.map((b, i) => `<img src="${b.resim}" alt="${esc(b.ad)}" class="${i === 0 ? 'on' : ''}" data-ad="${esc(b.ad)}">`).join('')}<div class="kslad" id="klvSlAd">${res[0] ? esc(res[0].ad) : ''}</div></div>
-        ${(g.yuzen || []).slice(0, 3).map((y, i) => `<div class="kyuz y${i + 1}">${esc(y)}</div>`).join('')}</div>
-    </div>
-    ${gruplar.map(gr => `<h3 class="kgbas">${esc(gr)}</h3><div class="kkartlar">${V.filter(b => b.grup === gr).map((b, i) => `<button class="kkart" style="--g:${i * 60}ms" data-ka="git" data-k="${b.k}"><span class="kki">${b.ik}</span><b>${esc(b.ad)}</b><small>${esc(b.ozet || '')}</small><span class="kkok">→</span></button>`).join('')}</div>`).join('')}
-    <div class="kalt">Kılavuzu istediğiniz an üstteki <b>❓ Kılavuz</b> düğmesiyle ya da <kbd>F1</kbd> tuşuyla açabilirsiniz.</div>
-    ${imzaHTML()}`;
+      <div class="kanasag">
+        <div class="khcihaz"><div class="kcer"><i></i><i></i><i></i><span>${esc(d.ad)}</span></div><div class="kslayt" style="aspect-ratio:${(d.boyut || [1400, 860]).join('/')}">${res.map((b, i) => `<img src="${b.resim}" alt="${esc(b.ad)}" class="${i === 0 ? 'on' : ''}" data-ad="${esc(b.ad)}">`).join('')}<div class="kslad" id="klvSlAd">${res[0] ? esc(res[0].ad) : ''}</div></div>
+          ${(g.yuzen || []).slice(0, 3).map((y, i) => `<div class="kyuz y${i + 1}">${esc(y)}</div>`).join('')}</div>
+        <div class="kkartlar">${kartlar}</div>
+      </div>
+    </div>`;
   }
   function slaytBasla() {
     if (!azHareket()) document.querySelectorAll('#klvAna [data-say]').forEach(e => { const n = +e.dataset.say, t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1100), v = Math.round(n * (1 - Math.pow(1 - p, 3))); e.textContent = v.toLocaleString('tr-TR'); if (p < 1 && document.contains(e)) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -137,21 +152,28 @@
   function bolumHTML(b) {
     const V = veri(), i = V.indexOf(b), N = V.length;
     const [bw, bh] = b.boy || D().boyut || [1400, 860];
-    return `<div class="kbolbas"><div class="kover">Bölüm ${i + 1} / ${N} · ${esc(b.grup)}</div><h2><span>${b.ik}</span>${esc(b.ad)}</h2><p>${esc(b.giris)}</p>
+    return `<div class="kbol">
+      <div class="kbolbas"><div class="kbmetin"><div class="kover">Bölüm ${i + 1} / ${N} · ${esc(b.grup)}</div><h2><span>${b.ik}</span>${esc(b.ad)}</h2><p>${esc(b.giris)}</p></div>
         <div class="kbbtn"><button class="klvbtn" data-ka="tur" data-k="${b.k}" title="Kılavuzu kapatıp bu adımları ekranın üzerinde gösterir">✨ Uygulamada göster</button>
         <button class="klvbtn ince ${S.yakin ? 'on' : ''}" id="klvYakin" data-ka="yakin" title="Anlatılan yeri büyüt">🔍 Yakın plan</button></div></div>
-      <div class="ksahne" id="klvSahne">
-        <div class="kcer"><i></i><i></i><i></i><span>${esc(D().ad)} · ${esc(b.ad)}</span></div>
-        <div class="kvp" style="aspect-ratio:${bw}/${bh};max-width:calc(64vh * ${(bw / bh).toFixed(4)})">
-          <div class="kzoom" id="klvZoom"><img src="${b.resim}" alt="${esc(b.ad)} ekran görüntüsü" draggable="false"><div class="kvurgu" id="klvVurgu"></div></div>
-          <div class="kisaret">${b.adim.map((a, j) => a.kutu ? `<button class="kis" data-j="${j}" data-ka="adim" aria-label="${j + 1}. adım: ${esc(a.b)}">${j + 1}</button>` : '').join('')}</div>
-          <div class="kimlec" id="klvImlec"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 2.5l15 11.2-6.6 1.1 3.9 7.3-3.2 1.6-3.8-7.4-5.3 4.4z" fill="#fff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="kdalga"></span></div>
+      <div class="kgovde">
+        <div class="ksol"><div class="ksahne" id="klvSahne" style="--r:${(bw / bh).toFixed(4)}">
+          <div class="kcer"><i></i><i></i><i></i><span>${esc(D().ad)} · ${esc(b.ad)}</span></div>
+          <div class="kvp" style="aspect-ratio:${bw}/${bh}">
+            <div class="kzoom" id="klvZoom"><img src="${b.resim}" alt="${esc(b.ad)} ekran görüntüsü" draggable="false"><div class="kvurgu" id="klvVurgu"></div></div>
+            <div class="kisaret">${b.adim.map((a, j) => a.kutu ? `<button class="kis" data-j="${j}" data-ka="adim" aria-label="${j + 1}. adım: ${esc(a.b)}">${j + 1}</button>` : '').join('')}</div>
+            <div class="kimlec" id="klvImlec"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 2.5l15 11.2-6.6 1.1 3.9 7.3-3.2 1.6-3.8-7.4-5.3 4.4z" fill="#fff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="kdalga"></span></div>
+          </div>
+          <div class="kaltyazi" id="klvAlt"></div>
+        </div></div>
+        <div class="ksag">
+          <div class="kadbas"><b>Adımlar</b><span>${b.adim.length} adım · ‹ › ile gezin</span></div>
+          <ol class="kadimlar" id="klvAdimlar">${b.adim.map((a, j) => `<li data-j="${j}" data-ka="adim"><span class="kno">${j + 1}</span><div><b>${esc(a.b)}</b><p>${esc(a.t)}</p></div><i class="kilerle"></i></li>`).join('')}</ol>
+          ${b.ipucu ? `<div class="kipucu"><span>💡</span><p>${esc(b.ipucu)}</p></div>` : ''}
+          ${altGezinti(V[i - 1], V[i + 1])}
         </div>
-        <div class="kaltyazi" id="klvAlt"></div>
       </div>
-      <ol class="kadimlar">${b.adim.map((a, j) => `<li data-j="${j}" data-ka="adim"><span class="kno">${j + 1}</span><div><b>${esc(a.b)}</b><p>${esc(a.t)}</p></div><i class="kilerle"></i></li>`).join('')}</ol>
-      ${b.ipucu ? `<div class="kipucu"><span>💡</span><p>${esc(b.ipucu)}</p></div>` : ''}
-      ${altGezinti(V[i - 1], V[i + 1])}`;
+    </div>`;
   }
   function altGezinti(o, s) {
     return `<div class="kgez">${o ? `<button data-ka="git" data-k="${o.k}"><small>← Önceki</small><b>${o.ik} ${esc(o.ad)}</b></button>` : '<span></span>'}${s ? `<button class="sag" data-ka="git" data-k="${s.k}"><small>Sonraki →</small><b>${s.ik} ${esc(s.ad)}</b></button>` : `<button class="sag" data-ka="git"><small>Bitti 🎉</small><b>🏠 Kılavuz girişine dön</b></button>`}</div>`;
@@ -182,6 +204,8 @@
       <i class="kaserit" style="animation-duration:${SURE}ms;${S.oyna ? '' : 'animation-play-state:paused'}"></i>`;
     Al.classList.remove('gir'); void Al.offsetWidth; Al.classList.add('gir');
     document.querySelectorAll('.kadimlar li').forEach(e => { const on = +e.dataset.j === j; e.classList.toggle('on', on); const x = e.querySelector('.kilerle'); x.style.animationDuration = SURE + 'ms'; x.style.animationPlayState = S.oyna ? 'running' : 'paused'; });
+    const L = $('#klvAdimlar'), li = L && L.querySelector(`li[data-j="${j}"]`);
+    if (li) { S.prog = Date.now(); const yatay = L.scrollWidth > L.clientWidth + 4; if (yatay) L.scrollTo({ left: li.offsetLeft - (L.clientWidth - li.offsetWidth) / 2, behavior: ilk ? 'auto' : 'smooth' }); else if (L.scrollHeight > L.clientHeight + 4) L.scrollTo({ top: li.offsetTop - (L.clientHeight - li.offsetHeight) / 2, behavior: ilk ? 'auto' : 'smooth' }); }
     if (S.oyna) oyna();
   }
   function oyna() { clearTimeout(S.zaman); S.zaman = setTimeout(() => { if (S.oyna && $('#klvZoom')) adim(S.adim + 1); }, SURE); }
