@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET") return;
   if (CDN_HOSTS.includes(url.hostname)) { e.respondWith(cacheFirst(req)); return; }
-  if (url.origin === location.origin && url.pathname.startsWith(new URL("./", location.href).pathname)) e.respondWith(networkFirst(req));
+  if (url.origin === location.origin) e.respondWith(networkFirst(req)); // ses/ ve ortak kılavuz dosyaları
 });
 
 async function cacheFirst(req){

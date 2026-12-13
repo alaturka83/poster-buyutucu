@@ -30305,8 +30305,10 @@ const openGuide = (i = 0, sec = 0) => { gSec = sec; $("guide").classList.remove(
 const setSec = (sec, i = 0) => { gSec = sec; showGuide(i); };
 $("gSecs").addEventListener("click", e => { const b = e.target.closest("[data-sec]"); if (b && +b.dataset.sec !== gSec) setSec(+b.dataset.sec); });
 const closeGuide = () => $("guide").classList.add("hidden");
-$("helpBtn").addEventListener("click", () => newSeen() ? openGuide(gIdx, gSec) : openGuide(0, 1));
-$("helpLink").addEventListener("click", e => { e.preventDefault(); openGuide(0); });
+/* Türkçede resimli, hareketli yeni kılavuz (ortak/kilavuz.js); diğer dillerde bu kılavuz açılır */
+const yeniKilavuz = k => { if (!window.Kilavuz || !/^tr/i.test(document.documentElement.lang || "tr")) return false; markNew(); Kilavuz.ac(k); return true; };
+$("helpBtn").addEventListener("click", () => { if (yeniKilavuz()) return; newSeen() ? openGuide(gIdx, gSec) : openGuide(0, 1); });
+$("helpLink").addEventListener("click", e => { e.preventDefault(); if (yeniKilavuz()) return; openGuide(0); });
 $("gClose").addEventListener("click", closeGuide);
 $("guide").addEventListener("click", e => { if (e.target.id === "guide") closeGuide(); });
 const gStep = d => {
@@ -34148,5 +34150,9 @@ draw();
   }, true);
 })();
 </script>
+<!-- kullanım kılavuzu (ortak) -->
+<link rel="stylesheet" href="../ortak/kilavuz.css">
+<script src="kilavuz/veri.js"></script>
+<script src="../ortak/kilavuz.js"></script>
 </body>
 </html>
