@@ -523,3 +523,22 @@ html.hafif .klv *,html.hafif .ktur *,html.hafif .klvhos{animation:none!important
   .kgez small{display:none}.kgez button{padding:7px 10px}
   .kimzabar{padding:4px 16px}.kimzabar img{height:22px}
 }
+
+/* ---------- otomatik sığdırma (kilavuz.js · sigdir) ---------- */
+@media (min-width:861px){
+  .klvnav.sik1 .ng{padding:9px 10px 3px}
+  .klvnav.sik1 button{padding:5px 10px}
+  .klvnav.sik2 .ng{padding:6px 10px 2px;font-size:10.5px}
+  .klvnav.sik2 button{padding:3px 10px;font-size:13.5px}
+  .klvnav.sik2 .ni{font-size:15px}
+  .kicindekiler.sik{padding:8px 12px 6px}
+  .kicindekiler.sik .kicbas{margin-bottom:2px}
+  .kicindekiler.sik .kgrp{padding:2px 0}
+  .kicindekiler.sik .kgrp h4{margin-top:6px}
+  .kicindekiler.sik .kic{padding:3px 8px;font-size:13.5px}
+  .klvnav.sik3 .ng{font-size:0;padding:0;height:1px;background:var(--k-line);margin:5px 10px}
+  .klvnav.sik3 .ng:first-of-type{margin-top:3px}
+  .klvnav.sik3 button{padding:2px 10px;font-size:13px}
+  .klvnav.sik3 ~ .klvyanalt .klvbtn{padding-top:7px;padding-bottom:7px}
+  .kvitrin[hidden]{display:none!important}
+}

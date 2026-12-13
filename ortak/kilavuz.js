@@ -94,10 +94,27 @@
     }, 140); }, { passive: true }); }
     a.classList.remove('gir'); void a.offsetWidth; a.classList.add('gir');
     navCiz();
-    if (!k) slaytBasla();
+    if (!k) { slaytBasla(); A_img(a); }
     else if (!bul(k).ozel) { const img = a.querySelector('.kvp img'); const bas = () => { adim(0, true); if (S.oyna) oyna(); }; if (img.complete) bas(); else img.onload = bas; }
     if (matchMedia('(max-width:860px)').matches) { const n = $('#klvNav .on'); if (n) n.scrollIntoView({ inline: 'center', block: 'nearest' }); }
   }
+  function A_img(a) { a.querySelectorAll('.kvitrin img').forEach(i => { if (!i.complete) i.addEventListener('load', () => requestAnimationFrame(sigdir), { once: true }); }); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(sigdir)); }
+  /* giriş ekranı ve sol liste kaydırma çubuğu çıkmadan sığsın (masaüstü) */
+  function sigdir() {
+    if (!$('#kilavuz') || matchMedia('(max-width:860px)').matches) return;
+    const nav = $('#klvNav');
+    if (nav) { nav.classList.remove('sik1', 'sik2', 'sik3'); for (const c of ['sik1', 'sik2', 'sik3']) { if (nav.scrollHeight <= nav.clientHeight + 1) break; nav.classList.add(c); } }
+    const A = $('#klvAna'); if (!A || A.dataset.tur !== 'ana') return;
+    const g = A.querySelector('.kicgrid'), ic = A.querySelector('.kicindekiler'), v = A.querySelector('.kvitrin'); if (!g) return;
+    const R = A.querySelector('.kanasag') || A, tasar = () => g.scrollHeight > g.clientHeight + 1 || R.scrollHeight > R.clientHeight + 1;
+    ic.classList.remove('sik'); if (v) { v.style.width = ''; v.hidden = false; }
+    for (let tur = 0; tur < 2 && tasar(); tur++) {
+      if (tur) ic.classList.add('sik');
+      while (v && tasar() && v.offsetWidth > 230) v.style.width = (v.offsetWidth - 24) + 'px';
+    }
+    if (v && tasar()) v.hidden = true;
+  }
+  let sigZ; addEventListener('resize', () => { clearTimeout(sigZ); sigZ = setTimeout(sigdir, 120); });
   function navCiz() {
     const g = gorulen(), q = norm(S.ara), V = veri();
     const uy = b => !q || norm(b.ad + ' ' + (b.ozet || '') + ' ' + (b.giris || '') + ' ' + (b.adim || []).map(a => a.b + ' ' + a.t).join(' ')).includes(q);
@@ -108,6 +125,7 @@
     });
     if (q && !V.some(uy)) h += '<p class="nbos">Sonuç yok</p>';
     $('#klvNav').innerHTML = h;
+    requestAnimationFrame(sigdir);
   }
   function imzaSerit() {
     const d = D(); if (!d.imza && !d.imzaYazi) return '';
