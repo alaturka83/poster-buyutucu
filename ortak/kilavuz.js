@@ -49,7 +49,7 @@
         <nav class="klvnav" id="klvNav"></nav>
         <div class="klvyanalt"><button class="klvbtn tam" data-ka="tur" data-k="basla">▶ Tanıtım turu</button><button class="klvbtn ince tam" data-ka="yazdir">🖨️ Yazdır / PDF</button></div></aside>
         <section class="klvana" id="klvAna" tabindex="-1"></section>
-        <button class="klvkapat" data-ka="kapat" title="Kapat (Esc)" aria-label="Kılavuzu kapat">✕</button></div>`;
+        <button class="klvkapat" data-ka="kapat" title="Kapat (Esc)" aria-label="Kılavuzu kapat">✕</button>${imzaSerit()}</div>`;
       document.body.appendChild(o);
       o.addEventListener('mousedown', e => { if (e.target === o) kapat(); });
       o.addEventListener('click', tikla);
@@ -111,6 +111,10 @@
     if (q && !V.some(uy)) h += '<p class="nbos">Sonuç yok</p>';
     $('#klvNav').innerHTML = h;
   }
+  function imzaSerit() {
+    const d = D(); if (!d.imza && !d.imzaYazi) return '';
+    return `<div class="kimzabar">${d.imza ? `<img src="${esc(d.imza)}" alt="" onerror="this.remove()">` : ''}<span>${esc(d.imzaYazi || 'Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.')}</span></div>`;
+  }
   function imzaHTML() {
     const d = D(); if (!d.imza) return '';
     return `<div class="kimza"><img src="${esc(d.imza)}" alt="" onerror="this.remove()"><span>${esc(d.imzaYazi || 'Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.')}</span></div>`;
@@ -118,11 +122,11 @@
 
   /* ---------- giriş sayfası ---------- */
   function anaHTML() {
-    const d = D(), V = veri(), g = d.giris || {};
+    const d = D(), V = veri(), g = d.giris || {}, okunan = gorulen();
     const res = (g.vitrin || V.map(b => b.k)).map(bul).filter(b => b && b.resim);
     const sy = g.sayilar || [];
-    let grp = '';
-    const kartlar = V.map((b, i) => { const ust = b.grup !== grp ? (grp = b.grup) : ''; return `<button class="kkart" style="--g:${i * 45}ms" data-ka="git" data-k="${b.k}"><span class="kki">${b.ik}</span><span class="kkm"><b>${esc(b.ad)}</b><small>${esc(b.ozet || '')}</small></span>${ust ? `<em class="kkg">${esc(ust)}</em>` : ''}</button>`; }).join('');
+    const gruplar = [...new Set(V.map(b => b.grup))];
+    const icindekiler = gruplar.map(gr => { const L = V.filter(b => b.grup === gr); return `<div class="kgrp" style="--n:${Math.ceil(L.length / 2)}"><h4>${esc(gr)}</h4>${L.map(b => `<button class="kic" data-ka="git" data-k="${b.k}" title="${esc(b.ozet || '')}"><span class="kici">${b.ik}</span><span class="kict">${esc(b.ad)}</span>${okunan.has(b.k) ? '<span class="kicok" title="Okundu">✓</span>' : '<span class="kicok ok">›</span>'}</button>`).join('')}</div>`; }).join('');
     return `<div class="kana">
       <div class="khmetin">
         <div class="kover">Kullanım kılavuzu</div>
@@ -131,21 +135,28 @@
         <div class="khbtn"><button class="klvbtn" data-ka="tur" data-k="basla">▶ 1 dakikalık tanıtım turu</button><button class="klvbtn ince" data-ka="git" data-k="${V[0] ? V[0].k : ''}">📖 Okumaya başla</button></div>
         ${sy.length ? `<div class="ksayac">${sy.map((x, i) => `<div style="--g:${i * 120}ms"><b data-say="${x[0]}">${Number(x[0]).toLocaleString('tr-TR')}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
         <div class="kalt">Kılavuzu istediğiniz an üstteki <b>❓ Kılavuz</b> düğmesiyle ya da <kbd>F1</kbd> tuşuyla açabilirsiniz.</div>
-        ${imzaHTML()}
       </div>
       <div class="kanasag">
-        <div class="khcihaz"><div class="kcer"><i></i><i></i><i></i><span>${esc(d.ad)}</span></div><div class="kslayt" style="aspect-ratio:${(d.boyut || [1400, 860]).join('/')}">${res.map((b, i) => `<img src="${b.resim}" alt="${esc(b.ad)}" class="${i === 0 ? 'on' : ''}" data-ad="${esc(b.ad)}">`).join('')}<div class="kslad" id="klvSlAd">${res[0] ? esc(res[0].ad) : ''}</div></div>
-          ${(g.yuzen || []).slice(0, 3).map((y, i) => `<div class="kyuz y${i + 1}">${esc(y)}</div>`).join('')}</div>
-        <div class="kkartlar">${kartlar}</div>
+        ${res.length ? `<div class="kvitrin">
+          <div class="kvcer"><i></i><i></i><i></i><span>${esc(d.ad)}</span></div>
+          <div class="kslayt" style="aspect-ratio:${(d.boyut || [1400, 860]).join('/')}">${res.map((b, i) => `<img src="${b.resim}" alt="${esc(b.ad)}" class="${i === 0 ? 'on' : ''}" data-ad="${esc(b.ad)}">`).join('')}</div>
+          <div class="kvalt"><span class="kvad" id="klvSlAd">${esc(res[0].ad)}</span><span class="knokta">${res.map((b, i) => `<i class="${i === 0 ? 'on' : ''}" data-i="${i}" title="${esc(b.ad)}"></i>`).join('')}</span></div>
+        </div>` : ''}
+        <div class="kicindekiler"><div class="kicbas"><b>Bölümler</b><span>${V.length} bölüm</span></div><div class="kicgrid">${icindekiler}</div></div>
       </div>
     </div>`;
   }
   function slaytBasla() {
     if (!azHareket()) document.querySelectorAll('#klvAna [data-say]').forEach(e => { const n = +e.dataset.say, t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1100), v = Math.round(n * (1 - Math.pow(1 - p, 3))); e.textContent = v.toLocaleString('tr-TR'); if (p < 1 && document.contains(e)) requestAnimationFrame(f); }; requestAnimationFrame(f); });
-    let i = 0; S.slayt = setInterval(() => {
-      const I = [...document.querySelectorAll('#klvAna .kslayt img')]; if (I.length < 2) { clearInterval(S.slayt); return; }
-      I[i].classList.remove('on'); i = (i + 1) % I.length; I[i].classList.add('on'); const a = $('#klvSlAd'); if (a) { a.classList.remove('gir'); void a.offsetWidth; a.textContent = I[i].dataset.ad; a.classList.add('gir'); }
-    }, 3600);
+    let i = 0;
+    const goster = n => {
+      const I = [...document.querySelectorAll('#klvAna .kslayt img')], N = [...document.querySelectorAll('#klvAna .knokta i')]; if (!I.length) return false;
+      I[i].classList.remove('on'); if (N[i]) N[i].classList.remove('on'); i = (n + I.length) % I.length; I[i].classList.add('on'); if (N[i]) N[i].classList.add('on');
+      const a = $('#klvSlAd'); if (a) { a.classList.remove('gir'); void a.offsetWidth; a.textContent = I[i].dataset.ad; a.classList.add('gir'); }
+      return true;
+    };
+    document.querySelectorAll('#klvAna .knokta i').forEach(n => n.addEventListener('click', () => { goster(+n.dataset.i); clearInterval(S.slayt); S.slayt = setInterval(() => { if (!goster(i + 1)) clearInterval(S.slayt); }, 3600); }));
+    S.slayt = setInterval(() => { if (!goster(i + 1)) clearInterval(S.slayt); }, 3600);
   }
 
   /* ---------- bölüm sayfası: hareketli sahne ---------- */
