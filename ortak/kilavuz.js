@@ -4,7 +4,6 @@
      hareket eden imleç, vurgulanan alan, yakın plan ve adım adım anlatım.
    - "Uygulamada göster": kılavuzu kapatır, adımları gerçek ekranın üzerinde spot ışığıyla gösterir.
    - İlk ziyarette köşede bir karşılama kartı tanıtım turunu önerir (bir kez görünür).
-   - Yazdır / PDF: kılavuzun tamamı numaralı ekran görüntüleriyle A4.
    İçerik her uygulamanın kendi klasöründeki kilavuz/veri.js dosyasından gelir (window.KILAVUZ).
    Dışarıya açılan tek nesne: window.Kilavuz = { ac, kapat, tur }
    Türkiye Atlası kılavuzundan uyarlanmıştır. */
@@ -47,7 +46,7 @@
       o.innerHTML = `<div class="klvpen"><aside class="klvyan"><div class="klvlogo"><div class="dot">${logo()}</div><div><b>Kullanım Kılavuzu</b><small>${esc(D().ad)}</small></div></div>
         <div class="klvara"><input id="klvAra" placeholder="Kılavuzda ara…" aria-label="Kılavuzda ara" autocomplete="off"></div>
         <nav class="klvnav" id="klvNav"></nav>
-        <div class="klvyanalt"><button class="klvbtn tam" data-ka="tur" data-k="basla">▶ Tanıtım turu</button><button class="klvbtn ince tam" data-ka="yazdir">🖨️ Yazdır / PDF</button></div></aside>
+        <div class="klvyanalt"><button class="klvbtn tam" data-ka="tur" data-k="basla">▶ Tanıtım turu</button></div></aside>
         <section class="klvana" id="klvAna" tabindex="-1"></section>
         <button class="klvkapat" data-ka="kapat" title="Kapat (Esc)" aria-label="Kılavuzu kapat">✕</button>${imzaSerit()}</div>`;
       document.body.appendChild(o);
@@ -70,7 +69,6 @@
     if (a === 'git') git(k);
     else if (a === 'tur') tur(k);
     else if (a === 'kapat') kapat();
-    else if (a === 'yazdir') yazdir();
     else if (a === 'adim') adim(j);
     else if (a === 'onceki') adim(S.adim - 1);
     else if (a === 'sonraki') adim(S.adim + 1);
@@ -168,7 +166,7 @@
         <div class="kbbtn"><button class="klvbtn" data-ka="tur" data-k="${b.k}" title="Kılavuzu kapatıp bu adımları ekranın üzerinde gösterir">✨ Uygulamada göster</button>
         <button class="klvbtn ince ${S.yakin ? 'on' : ''}" id="klvYakin" data-ka="yakin" title="Anlatılan yeri büyüt">🔍 Yakın plan</button></div></div>
       <div class="kgovde">
-        <div class="ksol"><div class="ksahne" id="klvSahne" style="--r:${(bw / bh).toFixed(4)}">
+        <div class="ksol"><div class="kskap"><div class="ksahne" id="klvSahne" style="--r:${(bw / bh).toFixed(4)}">
           <div class="kcer"><i></i><i></i><i></i><span>${esc(D().ad)} · ${esc(b.ad)}</span></div>
           <div class="kvp" style="aspect-ratio:${bw}/${bh}">
             <div class="kzoom" id="klvZoom"><img src="${b.resim}" alt="${esc(b.ad)} ekran görüntüsü" draggable="false"><div class="kvurgu" id="klvVurgu"></div></div>
@@ -176,11 +174,10 @@
             <div class="kimlec" id="klvImlec"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 2.5l15 11.2-6.6 1.1 3.9 7.3-3.2 1.6-3.8-7.4-5.3 4.4z" fill="#fff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="kdalga"></span></div>
           </div>
           <div class="kaltyazi" id="klvAlt"></div>
-        </div></div>
+        </div></div>${b.ipucu ? `<div class="kipucu"><span>💡</span><p>${esc(b.ipucu)}</p></div>` : ''}</div>
         <div class="ksag">
           <div class="kadbas"><b>Adımlar</b><span>${b.adim.length} adım · ‹ › ile gezin</span></div>
           <ol class="kadimlar" id="klvAdimlar">${b.adim.map((a, j) => `<li data-j="${j}" data-ka="adim"><span class="kno">${j + 1}</span><div><b>${esc(a.b)}</b><p>${esc(a.t)}</p></div><i class="kilerle"></i></li>`).join('')}</ol>
-          ${b.ipucu ? `<div class="kipucu"><span>💡</span><p>${esc(b.ipucu)}</p></div>` : ''}
           ${altGezinti(V[i - 1], V[i + 1])}
         </div>
       </div>
@@ -321,35 +318,6 @@
     if (o) { o.classList.remove('acik'); setTimeout(() => o.remove(), 250); }
     if (bitti && T.b) { gorulduYaz(T.b.k); toast(T.b.k === 'basla' ? 'Tur bitti! Diğer konular için ❓ Kılavuz düğmesine basın.' : 'Tur bitti.'); }
     T.b = null;
-  }
-
-  /* ---------- yazdırılabilir kılavuz ---------- */
-  function yazdir() {
-    const w = open('', '_blank'); if (!w) { toast('Açılır pencere engellendi; tarayıcıda bu siteye izin verin.'); return; }
-    const d = D(), taban = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, ''), V = veri();
-    const mutlak = u => /^(https?:|data:)/.test(u) ? u : taban + u;
-    const bol = V.map((b, i) => {
-      if (b.ozel === 'klavye') return `<section><h2>${b.ik} ${i + 1}. ${esc(b.ad)}</h2><table>${(d.tuslar || []).map(t => `<tr><td>${t[0].map(x => `<kbd>${esc(x)}</kbd>`).join(t[1] ? ' ' + esc(t[1]) + ' ' : ' ')}</td><td><b>${esc(t[2])}</b> — ${esc(t[3])}</td></tr>`).join('')}</table></section>`;
-      if (b.ozel === 'sss') return `<section><h2>${b.ik} ${i + 1}. ${esc(b.ad)}</h2>${(d.sss || []).map(s => `<h4>${s[0]}</h4><p>${s[1]}</p>`).join('')}</section>`;
-      return `<section><h2>${b.ik} ${i + 1}. ${esc(b.ad)}</h2><p class="g">${esc(b.giris)}</p>
-        <div class="res"><img src="${mutlak(b.resim)}">${b.adim.map((a, j) => a.kutu ? `<i style="left:${a.kutu[0]}%;top:${a.kutu[1]}%;width:${a.kutu[2]}%;height:${a.kutu[3]}%"></i><span style="left:${a.kutu[0]}%;top:${a.kutu[1]}%">${j + 1}</span>` : '').join('')}</div>
-        <ol>${b.adim.map(a => `<li><b>${esc(a.b)}:</b> ${esc(a.t)}</li>`).join('')}</ol>${b.ipucu ? `<p class="ip">💡 ${esc(b.ipucu)}</p>` : ''}</section>`;
-    }).join('');
-    w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${esc(d.ad)} — Kullanım Kılavuzu</title><style>
-      @page{size:A4;margin:14mm}body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#1d2433;font-size:11pt;line-height:1.45;margin:0 auto;max-width:180mm}
-      .kap{text-align:center;padding:36mm 0 16mm;page-break-after:always}.kap .d{width:24mm;height:24mm;border-radius:6mm;overflow:hidden;margin:0 auto 8mm}.kap .d svg{width:100%;height:100%}
-      .kap h1{font-size:30pt;margin:0}.kap p{color:#5b6779;font-size:13pt}.ic li{margin:2mm 0}.kap .im{margin-top:18mm;color:#5b6779;font-size:10pt}.kap .im img{height:16mm;display:block;margin:0 auto 3mm}
-      section{page-break-before:always}h2{font-size:18pt;border-bottom:2px solid #e4572e;padding-bottom:2mm}.g{color:#334155}
-      .res{position:relative;border:1px solid #cbd5e1;border-radius:3mm;overflow:hidden;margin:4mm 0}.res img{display:block;width:100%}
-      .res i{position:absolute;border:2.5px solid #f59e0b;border-radius:6px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
-      .res span{position:absolute;transform:translate(-45%,-45%);width:20px;height:20px;border-radius:50%;background:#e4572e;color:#fff;font-weight:800;font-size:10pt;display:grid;place-items:center;border:2px solid #fff}
-      ol li{margin:1.5mm 0}.ip{background:#fffbeb;border:1px solid #fde68a;border-radius:3mm;padding:3mm}
-      kbd{border:1px solid #94a3b8;border-bottom-width:3px;border-radius:5px;padding:1px 6px;font-family:inherit;background:#f8fafc}table td{padding:2mm;vertical-align:top;border-bottom:1px solid #e2e8f0}h4{margin:5mm 0 1mm}
-      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
-      <div class="kap"><div class="d">${logo()}</div><h1>${esc(d.ad)}</h1><p>Kullanım Kılavuzu</p><ol class="ic" style="text-align:left;display:inline-block;margin-top:12mm">${V.map(b => `<li>${b.ik} ${esc(b.ad)}</li>`).join('')}</ol>
-      ${d.imza ? `<div class="im"><img src="${mutlak(d.imza)}" alt="">${esc(d.imzaYazi || 'Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.')}</div>` : ''}</div>${bol}
-      <script>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
-    w.document.close();
   }
 
   /* ---------- ilk ziyaret karşılama kartı ---------- */

@@ -474,3 +474,52 @@ html.hafif .klv *,html.hafif .ktur *,html.hafif .klvhos{animation:none!important
 }
 @media (min-width:861px) and (max-height:680px){ .kvitrin{width:min(100%,calc(21vh * 1.628))} }
 @media (max-width:860px){ .kic{padding:5px 6px} }
+
+/* =====================================================================
+   ADIMLAR TEK EKRANDA: akordeon liste (yalnız etkin adımın açıklaması açık),
+   ipucu sahnenin altında. Her bölüm en fazla 7 adım.
+   ===================================================================== */
+@media (min-width:861px){
+  .ksol{display:flex;flex-direction:column;gap:10px;container-type:normal;align-items:stretch;justify-content:flex-start}
+  .kskap{flex:1;min-height:0;container-type:size;display:flex;justify-content:center;align-items:flex-start}
+  .ksol .kipucu{flex:none;margin:0}
+  .kadimlar{gap:6px}
+  .kadimlar li{padding:9px 12px;align-items:center;transition:border-color .25s,background .25s}
+  .kadimlar li .kno{width:25px;height:25px;font-size:12px}
+  .kadimlar li b{display:block;font-size:14px;line-height:1.3}
+  .kadimlar li p{display:none}
+  .kadimlar li.on{align-items:flex-start;padding:11px 12px 12px}
+  .kadimlar li.on p{display:block;margin-top:4px;font-size:13px;line-height:1.45;animation:klvYuk .35s both}
+}
+@media (min-width:861px) and (max-height:700px){
+  .kadimlar li{padding:6px 10px}.kadimlar li.on{padding:8px 10px 9px}
+  .kadimlar li b{font-size:13.5px}.kadimlar li .kno{width:22px;height:22px;font-size:11px}
+  .kgez button{padding:6px 10px}
+  .ksol .kipucu{padding:7px 10px}.ksol .kipucu p{font-size:12.5px}
+}
+@media (max-width:860px){
+  .ksol,.ksag{display:contents}
+  .kskap{order:1}.kadbas{order:2}.kadimlar{order:3}.ksol .kipucu{order:4}.kgez{order:5}
+}
+@media (max-width:960px) and (max-height:520px) and (orientation:landscape){
+  .ksol{display:block}.ksag{display:flex;flex-direction:column;gap:6px}
+  .kadimlar li p{display:none}.kadimlar li.on p{display:block}
+}
+@media (min-width:861px) and (max-height:820px){
+  .kadimlar{gap:5px}
+  .kadimlar li{padding:7px 11px}.kadimlar li.on{padding:9px 11px 10px}
+}
+@media (min-width:861px) and (max-height:700px){
+  .klvana{padding:14px 22px 12px}
+  .kbol{gap:10px}
+  .kbol .kbolbas h2{font-size:21px;margin:0 0 2px}
+  .kbol .kbolbas h2 span{width:34px;height:34px;font-size:18px}
+  .kbol .kbolbas p{-webkit-line-clamp:1;font-size:13.5px}
+  .kbol .kbbtn .klvbtn{padding:8px 14px;font-size:13.5px}
+  .kadbas{display:none}
+  .kadimlar{gap:4px}
+  .kadimlar li{padding:5px 10px}.kadimlar li.on{padding:7px 10px 8px}
+  .kadimlar li.on p{font-size:12.5px;margin-top:2px}
+  .kgez small{display:none}.kgez button{padding:7px 10px}
+  .kimzabar{padding:4px 16px}.kimzabar img{height:22px}
+}
