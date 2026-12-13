@@ -15,7 +15,7 @@
   const norm = s => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
   const SURE = 4600;
   const S = { bolum: null, adim: 0, oyna: true, yakin: true, zaman: null, slayt: null, ara: '' };
-  const T = { b: null, A: [], i: 0, iz: null, no: 0 };
+  const T = { b: null, A: [], i: 0, iz: null, no: 0, ses: null, sz: null };
   const veri = () => (D() && D().bolumler) || [];
   const bul = k => veri().find(b => b.k === k);
   const anahtar = k => (D() && D().anahtar || 'atolye') + '.' + k;
@@ -280,6 +280,22 @@
       setTimeout(bekle, b.kur ? (b.bekle || 700) : 250);
     }, 300);
   }
+  /* ---------- tur seslendirmesi ---------- */
+  function sesAcik() { return oku('turSes') !== '0'; }
+  function sesAyar(v) { yaz('turSes', v ? '1' : '0'); }
+  function sesDur() { clearTimeout(T.sz); if (T.ses) { T.ses.onended = null; try { T.ses.pause(); } catch (e) { } } const k = $('#ktKart'); if (k) k.classList.remove('konusuyor'); }
+  function sesCal(a) {
+    sesDur(); if (!a || !a.ses || !sesAcik()) return;
+    if (!T.ses) { T.ses = new Audio(); T.ses.preload = 'auto'; }
+    const no = T.no, i = T.i, au = T.ses;
+    au.src = a.ses; au.currentTime = 0;
+    au.onended = () => { const k = $('#ktKart'); if (k) k.classList.remove('konusuyor');
+      if (no !== T.no || i !== T.i || !T.b) return;
+      if (T.i < T.A.length - 1) T.sz = setTimeout(() => { if (no === T.no && i === T.i) turGit(1); }, 900); };
+    const p = au.play(); const k = $('#ktKart'); if (k) k.classList.add('konusuyor');
+    if (p && p.catch) p.catch(() => { const k = $('#ktKart'); if (k) k.classList.remove('konusuyor'); });
+    const sonraki = T.A[T.i + 1]; if (sonraki && sonraki.ses) { const on = new Audio(); on.preload = 'auto'; on.src = sonraki.ses; }
+  }
   function turCiz() {
     let o = $('#klvTur');
     if (!o) {
@@ -292,6 +308,7 @@
         const a = t.dataset.kt;
         if (a === 'kapat') turKapat(); else if (a === 'bitir') turKapat(true); else if (a === 'ileri') turGit(1); else if (a === 'geri') turGit(-1);
         else if (a === 'oku') { const k = T.b && T.b.k; turKapat(); ac(k); }
+        else if (a === 'ses') { const v = !sesAcik(); sesAyar(v); if (v) turCiz(); else { sesDur(); turCiz(); } }
       });
       o.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
       o.addEventListener('pointerdown', e => e.stopPropagation());
@@ -301,13 +318,14 @@
     }
     const a = T.A[T.i], n = T.A.length, son = T.i === n - 1;
     oge(a).forEach((e, j) => { if (!j) try { e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) { } });
-    $('#ktKart').innerHTML = `<div class="ktust"><span class="ktno">${T.b.ik} ${esc(T.b.ad)}</span><button class="ktx" data-kt="kapat" aria-label="Turu kapat">✕</button></div>
+    $('#ktKart').innerHTML = `<div class="ktust"><span class="ktno">${T.b.ik} ${esc(T.b.ad)}</span><span class="ktsag">${a.ses ? `<button class="ktses${sesAcik() ? ' on' : ''}" data-kt="ses" aria-label="Sesli anlatımı ${sesAcik() ? 'kapat' : 'aç'}" title="Sesli anlatım">${sesAcik() ? '<i></i><i></i><i></i>🔊' : '🔇'}</button>` : ''}<button class="ktx" data-kt="kapat" aria-label="Turu kapat">✕</button></span></div>
       <div class="ktbas"><span>${T.i + 1}</span><b>${esc(a.b)}</b></div><p>${esc(a.t)}</p>
       <div class="ktalt"><div class="ktnok">${T.A.map((x, j) => `<i class="${j === T.i ? 'on' : j < T.i ? 'gec' : ''}"></i>`).join('')}</div>
         ${T.i ? '<button class="klvbtn ince kk" data-kt="geri">Geri</button>' : ''}<button class="klvbtn kk" data-kt="${son ? 'bitir' : 'ileri'}">${son ? 'Bitir ✓' : 'İleri →'}</button></div>
       ${son ? `<button class="ktkil" data-kt="oku">📖 Bu konuyu kılavuzda resimli oku</button>` : ''}`;
     const k = $('#ktKart'); k.classList.remove('gir'); void k.offsetWidth; k.classList.add('gir');
     turYer();
+    sesCal(a);
   }
   function turYer() {
     if (!T.b || !$('#klvTur')) return;
@@ -332,6 +350,7 @@
   function turGit(d) { T.i = Math.max(0, Math.min(T.A.length - 1, T.i + d)); turCiz(); }
   function turKapat(bitti) {
     if (!bitti) T.no++;
+    sesDur();
     const o = $('#klvTur'); clearInterval(T.iz); removeEventListener('resize', turYer);
     if (o) { o.classList.remove('acik'); setTimeout(() => o.remove(), 250); }
     if (bitti && T.b) { gorulduYaz(T.b.k); toast(T.b.k === 'basla' ? 'Tur bitti! Diğer konular için ❓ Kılavuz düğmesine basın.' : 'Tur bitti.'); }

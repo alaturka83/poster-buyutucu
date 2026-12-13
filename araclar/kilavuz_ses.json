@@ -188,7 +188,8 @@
     {
      "s": ".rail",
      "b": "Beş araç",
-     "t": "Kes, Birleştir, Videodan MP3, Dönüştür ve Karekod araçları arasında buradan geçersiniz."
+     "t": "Kes, Birleştir, Videodan MP3, Dönüştür ve Karekod araçları arasında buradan geçersiniz.",
+     "ses": "kilavuz/ses/tur_1.mp3?v=d373c337"
     },
     {
      "s": [
@@ -196,32 +197,38 @@
       "#kEd"
      ],
      "b": "Çalışma alanı",
-     "t": "Seçtiğiniz aracın ekranı burada açılır. Ses dosyanızı bu alana sürükleyip bırakabilirsiniz."
+     "t": "Seçtiğiniz aracın ekranı burada açılır. Ses dosyanızı bu alana sürükleyip bırakabilirsiniz.",
+     "ses": "kilavuz/ses/tur_2.mp3?v=9a2b5be8"
     },
     {
      "s": "#kDrop .row",
      "b": "Başlamanın üç yolu",
-     "t": "Dosya seçin, mikrofonla kayıt yapın ya da hazır deneme sesiyle uygulamayı hemen deneyin."
+     "t": "Dosya seçin, mikrofonla kayıt yapın ya da hazır deneme sesiyle uygulamayı hemen deneyin.",
+     "ses": "kilavuz/ses/tur_3.mp3?v=671d5d02"
     },
     {
      "s": ".insp",
      "b": "Efektler ve dışa aktarma",
-     "t": "Ses seviyesi, yavaş açılıp kapanma, hız, ses iyileştirme, biçim ve MP3 kalitesi burada ayarlanır."
+     "t": "Ses seviyesi, yavaş açılıp kapanma, hız, ses iyileştirme, biçim ve MP3 kalitesi burada ayarlanır.",
+     "ses": "kilavuz/ses/tur_4.mp3?v=5f0c70e6"
     },
     {
      "s": "#go",
      "b": "Ana düğme",
-     "t": "Yaptığınız işi hazırlar. Düğmenin yazısı seçili araca göre değişir: Kes ve hazırla, Mix'i hazırla, Dönüştür…"
+     "t": "Yaptığınız işi hazırlar. Düğmenin yazısı seçili araca göre değişir: Kes ve hazırla, Mix'i hazırla, Dönüştür…",
+     "ses": "kilavuz/ses/tur_5.mp3?v=f58a2fa3"
     },
     {
      "s": "#kilBtn",
      "b": "Kullanım kılavuzu",
-     "t": "Bu resimli kılavuzu istediğiniz an buradan ya da F1 tuşuyla açarsınız."
+     "t": "Bu resimli kılavuzu istediğiniz an buradan ya da F1 tuşuyla açarsınız.",
+     "ses": "kilavuz/ses/tur_6.mp3?v=46a9ee3e"
     },
     {
      "s": ".homeln",
      "b": "Diğer araçlar",
-     "t": "Atölye açılış sayfasına döner; oradan Poster Büyütücü'ye ve diğer araçlara geçebilirsiniz."
+     "t": "Atölye açılış sayfasına döner; oradan Poster Büyütücü'ye ve diğer araçlara geçebilirsiniz.",
+     "ses": "kilavuz/ses/tur_7.mp3?v=426a10a9"
     }
    ]
   },
