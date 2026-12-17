@@ -95,7 +95,7 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .bottombar .btn,.bottombar .btn2{flex:1;min-width:0;padding:0 10px}
 
 /* kontroller */
-.field{margin:0 0 14px}
+.field{margin:0 0 12px}
 .lbl{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
 .field.yan{display:flex;align-items:center;gap:12px}
 .field.yan .lbl{margin:0;flex:none}
@@ -133,10 +133,12 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--acc)}
 .rng output{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tog{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.2;cursor:pointer;background:#fff;min-height:42px}
+.tog{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:5px 9px;font-size:13px;line-height:1.2;cursor:pointer;background:#fff;min-height:40px}
+.panel input[type=text],.panel select{min-height:40px}
+.panel select{padding:0 6px}
 .tog.wide{grid-column:1/-1}
 .tog input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--acc)}
-.tog small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.tog small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
 .tog:has(input:checked){border-color:var(--acc);background:var(--acc-l)}
 .tog.kilit{background:var(--bg);cursor:default}
 
@@ -153,35 +155,41 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .sekiller button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);font-weight:650}
 .sekiller button.on svg{color:var(--acc)}
 .cikartmalar{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.cikartmalar button{aspect-ratio:1;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:5px;display:grid;place-items:center}
-.cikartmalar canvas{width:100%;height:100%;display:block}
+.cikartmalar button{height:46px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:0;display:grid;place-items:center}
+.cikartmalar canvas{width:36px;height:36px;display:block}
 .cikartmalar button.on{border-color:var(--acc);background:var(--acc-l)}
-.yazilar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.yazilar button{min-width:0;min-height:42px;padding:4px 3px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px;line-height:1.1;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ciftalan{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.ciftalan .field{min-width:0}
+.ciftalan .field.hidden + .field{grid-column:1/-1}
+.ciftalan input{padding:0 9px;font-size:15px}
+.yazilar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.yazilar button.ekle{border-style:dashed;color:var(--acc-d);font-size:12.5px;font-weight:650}
+.yazilar button{min-width:0;min-height:38px;padding:3px 2px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:13px;line-height:1.1;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .yazilar button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
-.gunsatir{display:grid;grid-template-columns:74px 1fr;gap:7px}
+.gunsatir{flex:1;display:grid;grid-template-columns:74px 1fr;gap:7px}
 .yilsec{flex:1;display:flex;align-items:center;gap:6px}
 .yilsec button{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:22px;line-height:1}
 .yilsec button:active{background:var(--acc-l)}
 .yilsec input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;text-align:center;height:44px;border:1.5px solid var(--line);border-radius:11px;color:var(--ink);font-variant-numeric:tabular-nums}
 .yilsec input:focus{outline:none;border-color:var(--acc)}
 .dinisatir{display:grid;grid-template-columns:1fr 70px 110px;gap:7px;align-items:center;margin-top:8px;font-size:13.5px;font-weight:600}
-.ozelekle{display:grid;grid-template-columns:74px 112px 1fr;gap:7px}
-.ozelekle input{grid-column:1/-1}
-.ozelliste{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.ozelliste div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;background:#fff;font-size:13.5px}
+.ozelekle{display:grid;grid-template-columns:58px 92px 1fr 56px;gap:5px}
+.ozelekle .btn2{min-height:40px;padding:0}
+.ozelekle input{min-width:0;padding:0 9px;font-size:14.5px}
+.ozelliste{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ozelliste:empty{display:none}
+.ozelliste div{display:flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line);border-radius:99px;padding:1px 2px 1px 10px;background:#fff;font-size:12.5px}
 .ozelliste b{flex:none;font-variant-numeric:tabular-nums}
 .ozelliste span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ozelliste button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:17px}
+.ozelliste button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:17px}
 .ozelliste button:hover{background:#fde8e1;color:#9b2c0d}
-.posterkutu{border:1.5px solid #f3c9bb;background:linear-gradient(180deg,#fff4ef,#fff);border-radius:14px;padding:13px;margin:0 0 18px}
-.posterkutu b{display:block;font-size:15px;margin-bottom:3px}
-.posterkutu p{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.45}
-.cikti{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cikti .btn2{flex-direction:column;gap:1px;min-height:58px;padding:6px 8px;white-space:normal;text-align:center;line-height:1.2}
-.cikti .btn2 small{font-weight:400;color:var(--mut);font-size:11.5px}
-.imza{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-.imza img{height:38px;width:auto;flex:none}
+.posterkutu{border:1.5px solid #f3c9bb;background:linear-gradient(180deg,#fff4ef,#fff);border-radius:14px;padding:11px 12px 12px;margin:0 0 12px}
+.posterkutu p{margin:0 0 8px;font-size:13px;color:var(--mut);line-height:1.4}
+.posterkutu p b{color:var(--ink)}
+.cikti{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cikti .btn2{min-height:46px;padding:0 4px;font-size:13.5px}
+.imza{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.imza img{height:32px;width:auto;flex:none}
 
 .modal{position:fixed;inset:0;background:rgba(20,22,30,.72);display:flex;align-items:center;justify-content:center;z-index:400;padding:12px}
 .mbox{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:88dvh;overflow:auto;padding:20px}
@@ -320,6 +328,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 
       <!-- 3 YAZILAR -->
       <section class="step" data-step="3">
+        <div class="ciftalan">
         <div class="field">
           <label class="lbl" for="baslik">Ana başlık</label>
           <input type="text" id="baslik" maxlength="40" autocomplete="off">
@@ -333,8 +342,9 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           <input type="text" id="polaroid" maxlength="28" autocomplete="off" placeholder="Ör. İlk okul günüm">
         </div>
         <div class="field">
-          <label class="lbl" for="mesaj">Dilek ya da mesaj <small>(sayfanın altında görünür)</small></label>
-          <input type="text" id="mesaj" maxlength="80" autocomplete="off" placeholder="Ör. Sağlıklı ve mutlu bir yıl dileriz.">
+          <label class="lbl" for="mesaj" title="Sayfanın altına yazılır">Dilek ya da mesaj</label>
+          <input type="text" id="mesaj" maxlength="80" autocomplete="off" placeholder="Ör. Mutlu yıllar!">
+        </div>
         </div>
         <div class="field">
           <span class="lbl">Başlık yazı tipi <small>(başlık ve ay adları)</small></span>
@@ -343,10 +353,8 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
         <div class="field">
           <span class="lbl">Rakam ve metin yazı tipi</span>
           <div class="yazilar" id="yaziG"></div>
-          <button class="btn2 wide" id="yaziYukleBtn" type="button" style="margin-top:8px;min-height:40px;font-size:13.5px">Kendi yazı tipini yükle</button>
-          <p class="note" id="yaziNot">Bilgisayarınızdaki bir yazı tipi dosyasını (TTF, OTF, WOFF) kullanabilirsiniz; dosya cihazınızdan çıkmaz.</p>
         </div>
-        <div class="field">
+        <div class="field" style="margin-bottom:0">
           <span class="lbl">Çıkartmalar <small>(başlığın çevresine eklenir)</small></span>
           <div class="cikartmalar" id="cikartmalar"></div>
         </div>
@@ -355,10 +363,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
       <!-- 4 GÜNLER -->
       <section class="step" data-step="4">
         <div class="field">
-          <span class="lbl">Resmî tatiller</span>
-          <div class="tgrid">
-            <div class="tog wide kilit"><input type="checkbox" checked disabled aria-label="Resmî tatiller her zaman gösterilir"><span>Her zaman kırmızı işaretlenir<small id="tatilOzet"></small></span></div>
-          </div>
+          <p class="note" style="margin:0" id="tatilNot"><b style="color:var(--ink)">Resmî tatiller</b> her zaman kırmızı işaretlenir.</p>
           <div id="diniKutu" class="hidden">
             <p class="note warn">Bu yılın dinî bayram tarihleri kayıtlı değil. Biliyorsanız bayramların ilk gününü girin; boş bırakırsanız işaretlenmez.</p>
             <div class="dinisatir"><span>Ramazan Bayramı 1. günü</span><select id="drGun" aria-label="Ramazan Bayramı: gün"></select><select id="drAy" aria-label="Ramazan Bayramı: ay"></select></div>
@@ -369,53 +374,48 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           <span class="lbl">Belirli gün ve haftalar</span>
           <div class="tgrid" id="ozelGunler"></div>
         </div>
-        <div class="field">
-          <span class="lbl">Doğum günü <small>(altın rozetle işaretlenir)</small></span>
+        <div class="field yan">
+          <span class="lbl" title="Altın rozetle işaretlenir">Doğum günü</span>
           <div class="gunsatir">
             <select id="dgGun" aria-label="Doğum günü: gün"></select>
             <select id="dgAy" aria-label="Doğum günü: ay"></select>
           </div>
         </div>
         <div class="field">
-          <span class="lbl">Kendi özel günleriniz <small>(veli toplantısı, gezi, yıl dönümü…)</small></span>
+          <span class="lbl">Kendi özel günleriniz <small>(toplantı, gezi, yıl dönümü…)</small></span>
           <div class="ozelekle">
             <select id="kgGun" aria-label="Özel gün: gün"></select>
             <select id="kgAy" aria-label="Özel gün: ay"></select>
+            <input type="text" id="kgAd" maxlength="32" autocomplete="off" placeholder="Günün adı" aria-label="Özel günün adı">
             <button class="btn2" id="kgEkle" type="button">Ekle</button>
-            <input type="text" id="kgAd" maxlength="32" autocomplete="off" placeholder="Günün adı (ör. Sınıf gezisi)">
           </div>
           <div class="ozelliste" id="kgListe"></div>
         </div>
-        <label class="tog"><input type="checkbox" id="listeGoster"><span>Sayfanın altına gün listesi ekle<small>İşaretli günlerin adları küçük bir liste olarak yazılır.</small></span></label>
+        <label class="tog"><input type="checkbox" id="listeGoster"><span>Sayfanın altına işaretli günlerin listesini ekle</span></label>
       </section>
 
       <!-- 5 İNDİR -->
       <section class="step" data-step="5">
         <div class="posterkutu">
-          <b>Dev poster yap</b>
-          <p>Takvimi Poster Büyütücü'ye gönderin; A4 ya da A3 sayfalara bölünsün, yazdırıp birleştirerek sınıf duvarına asın.</p>
+          <p><b>Dev poster yap:</b> Takvim Poster Büyütücü'de A4 ya da A3 sayfalara bölünür; yazdırıp birleştirin.</p>
           <button class="btn pos wide" id="posterBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Postere büyüt</button>
         </div>
-        <div class="field">
-          <span class="lbl">Kâğıt boyutu <small>(PDF ve yazdırma için)</small></span>
+        <div class="field yan">
+          <span class="lbl" title="PDF ve yazdırma için">Kâğıt</span>
           <div class="chips" id="kagitlar"></div>
         </div>
         <div class="field">
           <span class="lbl">Tek sayfa olarak al</span>
           <div class="cikti">
-            <button class="btn2" id="pdfBtn" type="button">PDF indir<small>Baskıya hazır</small></button>
-            <button class="btn2" id="yazdirBtn" type="button">Yazdır<small>Doğrudan yazıcıya</small></button>
-            <button class="btn2" id="pngBtn" type="button">PNG indir<small>Yüksek çözünürlük</small></button>
-            <button class="btn2" id="jpgBtn" type="button">JPG indir<small>WhatsApp'ta paylaşmak için</small></button>
+            <button class="btn2" id="pdfBtn" type="button" title="Baskıya hazır PDF">PDF</button>
+            <button class="btn2" id="yazdirBtn" type="button" title="Doğrudan yazıcıya gönder">Yazdır</button>
+            <button class="btn2" id="pngBtn" type="button" title="Yüksek çözünürlüklü resim">PNG</button>
+            <button class="btn2" id="jpgBtn" type="button" title="WhatsApp'ta paylaşmak için küçük resim">JPG</button>
           </div>
-          <p class="note">Yazdırırken yazıcı ayarlarında “kenar boşluğu yok” ve “sayfaya sığdır” seçeneklerini kullanın.</p>
+          <p class="note" style="margin-top:6px">JPG, WhatsApp'ta paylaşmak içindir. Yazdırırken “kenar boşluğu yok” ve “sayfaya sığdır” seçin.</p>
         </div>
-        <div class="field">
-          <span class="lbl">Hızlı sınıf modu</span>
-          <button class="btn2 wide" id="yeniBtn2" type="button">Yeni öğrenci</button>
-          <p class="note">Tema, yerleşim, alt başlık ve günler aynı kalır; yalnızca fotoğraf, isim ve doğum günü temizlenir. Sınıfın tamamı için art arda takvim hazırlayabilirsiniz.</p>
-        </div>
-        <button class="btn2 wide hidden" id="kurBtn" type="button">Uygulama olarak kur</button>
+        <p class="note" style="margin:0"><b style="color:var(--ink)">Hızlı sınıf modu:</b> Alttaki <span id="yeniAd">Yeni öğrenci</span> düğmesi yalnızca fotoğrafı, ismi ve doğum gününü temizler; tema, alt başlık ve günler kalır.</p>
+        <button class="btn2 wide hidden" id="kurBtn" type="button" style="margin-top:10px;min-height:40px">Uygulama olarak kur</button>
         <div class="imza"><img src="../ortak/imza.webp" alt="" onerror="this.remove()"><span>Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.</span></div>
       </section>
     </div>
@@ -516,9 +516,9 @@ let kayitZ = 0;
 function kaydet(){ clearTimeout(kayitZ); kayitZ = setTimeout(() => { try { localStorage.setItem("takvim-ayar", JSON.stringify(S)); } catch (e) {} }, 300); }
 
 const ROLLER = {
-  ogrenci: { ad: "Öğrenci", duzen: "klasik", sekil: "yuvarlak", ph: ["Öğrencinin adı soyadı", "Sınıfı ve okulu (ör. 2/A · Atatürk İlkokulu)"], foto: "Öğrencinin fotoğrafını seç" },
-  sinif: { ad: "Sınıf / Öğretmen", duzen: "pano", sekil: "kart", ph: ["Sınıfın adı (ör. 3/B Sınıfı)", "Öğretmenin ve okulun adı"], foto: "Sınıf fotoğrafını seç" },
-  aile: { ad: "Aile", duzen: "buyuk", sekil: "kalp", ph: ["Ailenin adı (ör. Yılmaz Ailesi)", "Kısa bir not (ör. Evimizin takvimi)"], foto: "Aile fotoğrafını seç" }
+  ogrenci: { ad: "Öğrenci", duzen: "klasik", sekil: "yuvarlak", ph: ["Adı soyadı", "Ör. 2/A · Atatürk İlkokulu"], foto: "Öğrencinin fotoğrafını seç" },
+  sinif: { ad: "Sınıf / Öğretmen", duzen: "pano", sekil: "kart", ph: ["Ör. 3/B Sınıfı", "Öğretmen ve okul adı"], foto: "Sınıf fotoğrafını seç" },
+  aile: { ad: "Aile", duzen: "buyuk", sekil: "kalp", ph: ["Ör. Yılmaz Ailesi", "Ör. Evimizin takvimi"], foto: "Aile fotoğrafını seç" }
 };
 const DUZENLER = {
   klasik: { ad: "Klasik", not: "4 × 3 · dikey" },
@@ -1010,13 +1010,14 @@ function yaziDugmeleri(){
     if (S[alan] !== "ozel" && (!FONTLAR[S[alan]] || !uygun(FONTLAR[S[alan]]))) S[alan] = alan === "yaziB" ? "baloo" : "nunito";
     Object.entries(FONTLAR).filter(([, F]) => uygun(F)).forEach(([k, F]) => {
       const b = document.createElement("button"); b.type = "button"; b.textContent = F.ad; b.title = F.aile.startsWith("OzelYazi") ? F.ad : F.aile;
-      b.style.fontFamily = '"' + F.aile + '",' + YEDEK; b.style.fontWeight = F.tek ? 400 : 700;
+      b.style.fontFamily = '"' + F.aile + '",' + YEDEK; b.style.fontWeight = F.tek ? 400 : 700; if (F.ad.length > 8) b.style.fontSize = "11px";
       const on = S[alan] === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
       b.onclick = () => { S[alan] = k; yaziAyarla(); yaziDugmeleri(); kaydet(); yenile(); };
       kap.appendChild(b);
     });
   });
-  $("yaziYukleBtn").textContent = FONTLAR.ozel ? "Başka yazı tipi yükle" : "Kendi yazı tipini yükle";
+  const ek = document.createElement("button"); ek.type = "button"; ek.className = "ekle"; ek.textContent = "+ Yükle";
+  ek.title = "Kendi yazı tipini yükle (TTF, OTF, WOFF). Dosya cihazınızdan çıkmaz."; ek.setAttribute("aria-label", "Kendi yazı tipini yükle"); ek.onclick = () => $("yaziDosya").click(); $("yaziB").appendChild(ek);
 }
 
 /* ---------- Fotoğraf ---------- */
@@ -1175,7 +1176,6 @@ function kur(){
   // fotoğraf
   $("drop").onclick = () => $("dosya").click();
   $("dosya").onchange = e => { fotoAc(e.target.files[0]); e.target.value = ""; };
-  $("yaziYukleBtn").onclick = () => $("yaziDosya").click();
   $("yaziDosya").onchange = e => { ozelYaziAc(e.target.files[0]); e.target.value = ""; };
   yaziDugmeleri();
   $("arkaBtn").onclick = () => $("arkaDosya").click();
@@ -1192,7 +1192,7 @@ function kur(){
   // sekmeler
   $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) sekmeAc(+b.dataset.tab); });
   $("ileriBtn").onclick = () => sekmeAc(Math.min(5, aktifSekme + 1));
-  $("yeniBtn").onclick = $("yeniBtn2").onclick = yeniOgrenci;
+  $("yeniBtn").onclick = yeniOgrenci;
   $("tamBtn").onclick = () => tamEkran(true); $("tamKapat").onclick = () => tamEkran(false);
   addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("modal").classList.contains("hidden")) modalKapat(); else tamEkran(false); } });
   $("yardimBtn").onclick = yardim; $("mKapat").onclick = modalKapat; $("modal").addEventListener("click", e => { if (e.target === $("modal")) modalKapat(); });
@@ -1213,7 +1213,7 @@ function rolArayuz(){
   const R = ROLLER[S.rol];
   $("baslik").placeholder = R.ph[0]; $("altbaslik").placeholder = R.ph[1];
   $("polaroidAlan").classList.toggle("hidden", S.sekil !== "polaroid"); $("yokNot").classList.toggle("hidden", S.sekil !== "yok");
-  const ad = S.rol === "ogrenci" ? "Yeni öğrenci" : "Yeni takvim"; $("yeniBtn").textContent = ad; $("yeniBtn2").textContent = ad;
+  const ad = S.rol === "ogrenci" ? "Yeni öğrenci" : "Yeni takvim"; $("yeniBtn").textContent = ad; $("yeniAd").textContent = ad;
   fotoArayuz(); sekmeAc(aktifSekme); katmanAnahtar = "";
 }
 function temaArayuz(){ $("kendiKutu").classList.toggle("hidden", S.tema !== "kendi"); }
@@ -1221,7 +1221,7 @@ function yilArayuz(){
   $("yilNot").classList.toggle("hidden", !!DINI[S.yil]); $("diniKutu").classList.toggle("hidden", !!DINI[S.yil]);
   const el = (S.dini && S.dini[S.yil]) || { r: [0, 0], k: [0, 0] };
   $("drAy").value = el.r[0]; $("drGun").value = el.r[1]; $("dkAy").value = el.k[0]; $("dkGun").value = el.k[1];
-  const t = tatiller(S.yil); $("tatilOzet").textContent = t.map(x => x.ad).join(", ");
+  const t = tatiller(S.yil); $("tatilNot").title = t.map(x => x.ad).join(", ");
   document.querySelectorAll("#ozelGunler label").forEach(l => { const o = OZEL.find(x => x.k === l.dataset.k), d = o.hesap ? o.hesap(S.yil) : o; l.querySelector("small").textContent = tarihYaz({ ay: d.ay, gun: d.gun, sure: o.sure || 1 }); });
 }
 function kisiselListe(){
