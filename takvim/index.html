@@ -65,7 +65,10 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .zoomgrp button{border:0;background:none;height:34px;min-width:34px;padding:0 6px;font-size:18px;font-weight:600;line-height:1}
 .zoomgrp button:hover{background:var(--bg)}
 .zoomgrp button:disabled{opacity:.35;cursor:default}
-.zoomgrp #zoomSifir{font-size:12.5px;min-width:50px;font-variant-numeric:tabular-nums;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
+.zoomgrp #zoomYuzde{font-size:12.5px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);line-height:34px;color:var(--mut)}
+.zoomgrp #zoomSifir{font-size:13px;font-weight:600;padding:0 11px;border-left:1.5px solid var(--line)}
+.field.yan input[type=range]{flex:1;min-width:0}
+.field.yan output{flex:none;min-width:40px;text-align:right;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .stage.zoomlu{display:flex;overflow:auto;overscroll-behavior:contain}
 .stage.zoomlu #onizleme{flex:none;margin:auto}
 #onizleme.kaydir{cursor:move}
@@ -246,8 +249,9 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
       <div class="vinfo" id="vinfo"></div>
       <div class="zoomgrp" role="group" aria-label="Önizlemeyi yakınlaştır">
         <button type="button" id="zoomAz" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
-        <button type="button" id="zoomSifir" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">%100</button>
-        <button type="button" id="zoomCok" aria-label="Yakınlaştır" title="Yakınlaştır (Ctrl + fare tekerleği)">+</button>
+        <span id="zoomYuzde" aria-live="polite">%100</span>
+        <button type="button" id="zoomCok" aria-label="Yakınlaştır" title="Yakınlaştır (fare tekerleği)">+</button>
+        <button type="button" id="zoomSifir" title="Takvimin tamamını ekrana sığdır">Sığdır</button>
       </div>
       <button class="vbtn" id="tamBtn" type="button" aria-label="Tam ekran"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tam ekran</span></button>
       <button class="vbtn vclose" id="tamKapat" type="button">Kapat</button>
@@ -306,6 +310,11 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
         <div class="field">
           <span class="lbl">Çerçeve şekli</span>
           <div class="sekiller" id="sekiller"></div>
+          <div class="field yan" style="margin:8px 0 0">
+            <label class="lbl" for="cerceve">Çerçeve boyutu</label>
+            <input type="range" id="cerceve" min="50" max="140" value="100">
+            <output id="cerceveOut">%100</output>
+          </div>
           <p class="note hidden" id="yokNot">“Şeffaf” seçeneği, arka planı silinmiş PNG fotoğraflar içindir; fotoğraf çerçevesiz ve kırpılmadan gösterilir.</p>
         </div>
         <div id="fotoAyar" class="hidden">
@@ -322,7 +331,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
             <span class="lbl">Ton</span>
             <div class="chips" id="tonlar"></div>
           </div>
-          <p class="note" style="margin-top:0">Önizlemede fotoğrafı sürükleyerek taşıyın; fotoğrafın üzerinde tekerlek ya da iki parmakla yakınlaştırın, yön tuşlarıyla ince ayar yapın.</p>
+          <p class="note" style="margin-top:0">Önizlemede fotoğrafı sürükleyerek taşıyın; Shift + tekerlek ya da iki parmakla yakınlaştırın, yön tuşlarıyla ince ayar yapın.</p>
         </div>
       </section>
 
@@ -495,7 +504,7 @@ const VARSAYILAN = {
   rol: "ogrenci", tema: "uzay", duzen: "klasik", yil: 2027, sekil: "yuvarlak", ton: "dogal",
   baslik: "", alt: "", polaroid: "", mesaj: "", cikartma: ["yildiz", "kalp"],
   ozel: { canakkale: false, anne: true, baba: true, kasim10: true, ogretmen: true, yerli: false },
-  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito",
+  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito", cerceve: 1,
   foto: { x: 0, y: 0, zoom: 1, rot: 0, flip: false }
 };
 let S = JSON.parse(JSON.stringify(VARSAYILAN));
@@ -787,7 +796,11 @@ function yerlesim(duzen, bilgi){
   return L;
 }
 // Fotoğraf kutusu: çerçeve şekline göre alanın içine oturtulur
-function fotoKutu(R, sekil){
+function fotoKutu(R, sekil){ // çerçeve boyutu ayarı uygulanmış kutu (merkezinden büyür / küçülür)
+  const k = fotoKutu0(R, sekil), o = Math.max(.5, Math.min(1.4, +S.cerceve || 1));
+  return { x: k.x + k.w * (1 - o) / 2, y: k.y + k.h * (1 - o) / 2, w: k.w * o, h: k.h * o };
+}
+function fotoKutu0(R, sekil){
   const d = Math.min(R.w, R.h), cx = R.x + R.w / 2, cy = R.y + R.h / 2;
   if (sekil === "kart" || sekil === "yok") { const w = Math.min(R.w, R.h * 2.3); return { x: cx - w / 2, y: R.y, w, h: R.h }; }
   if (sekil === "bulut") { const w = Math.min(R.w, R.h * 1.45), h = w / 1.45; return { x: cx - w / 2, y: cy - h / 2, w, h }; }
@@ -1082,11 +1095,18 @@ function gorunumAyarla(z, ex, ey){
   gorunum = z; onizle();
   const r1 = cv.getBoundingClientRect();
   st.scrollLeft += r1.left + fx * r1.width - ex; st.scrollTop += r1.top + fy * r1.height - ey;
-  $("zoomSifir").textContent = "%" + Math.round(z * 100); $("zoomAz").disabled = z <= 1; $("zoomCok").disabled = z >= GORUNUM_MAKS;
+  $("zoomYuzde").textContent = "%" + Math.round(z * 100); $("zoomSifir").disabled = z <= 1; $("zoomAz").disabled = z <= 1; $("zoomCok").disabled = z >= GORUNUM_MAKS;
 }
 $("zoomCok").onclick = () => gorunumAyarla(gorunum * 1.25); $("zoomAz").onclick = () => gorunumAyarla(gorunum / 1.25); $("zoomSifir").onclick = () => gorunumAyarla(1);
-$("zoomAz").disabled = true;
-$("stage").addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); gorunumAyarla(gorunum * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY); }, { passive: false });
+$("zoomAz").disabled = $("zoomSifir").disabled = true;
+// Fare tekerleği (orta düğme) önizlemeyi yakınlaştırır; Shift + tekerlek fotoğrafın üzerindeyken fotoğrafı yakınlaştırır.
+$("stage").addEventListener("wheel", e => {
+  e.preventDefault();
+  if (e.shiftKey && fotoUstunde(mantiksal(e))) { zoomAyarla(S.foto.zoom * ((e.deltaY || e.deltaX) < 0 ? 1.06 : 1 / 1.06)); return; }
+  gorunumAyarla(gorunum * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY);
+}, { passive: false });
+// Orta düğmeye basılı tutup sürükleyince sayfa kayar (tarayıcının otomatik kaydırma imleci açılmasın).
+$("stage").addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
 function fotoUstunde(p){ if (!foto || !sonL) return false; const K = fotoKutu(sonL.foto, S.sekil); return p.x >= K.x && p.x <= K.x + K.w && p.y >= K.y && p.y <= K.y + K.h; }
 
 /* ---------- Önizlemede sürükleme, yakınlaştırma, klavye ---------- */
@@ -1096,7 +1116,9 @@ function zoomAyarla(z){ S.foto.zoom = Math.max(.5, Math.min(4, z)); fotoArayuz()
 cv.addEventListener("pointerdown", e => {
   if (!sonL) return;
   // Yakınlaştırılmış görünümde fotoğrafın dışından tutulursa sayfa kaydırılır.
-  if (gorunum > 1 && !fotoUstunde(mantiksal(e)) && isaretci.size === 0) { const st = $("stage"); cv.setPointerCapture(e.pointerId); tutus = { kay: e.pointerId, x: e.clientX, y: e.clientY, sl: st.scrollLeft, stp: st.scrollTop }; cv.classList.add("kaydir"); return; }
+  if (e.button === 2) return;
+  if (gorunum > 1 && (e.button === 1 || !fotoUstunde(mantiksal(e))) && isaretci.size === 0) { const st = $("stage"); cv.setPointerCapture(e.pointerId); tutus = { kay: e.pointerId, x: e.clientX, y: e.clientY, sl: st.scrollLeft, stp: st.scrollTop }; cv.classList.add("kaydir"); return; }
+  if (e.button === 1) return;
   if (!foto) { sekmeAc(2); $("dosya").click(); return; }
   cv.setPointerCapture(e.pointerId); isaretci.set(e.pointerId, mantiksal(e));
   const K = fotoKutu(sonL.foto, S.sekil);
@@ -1113,7 +1135,6 @@ cv.addEventListener("pointermove", e => {
 function birak(e){ if (tutus && tutus.kay === e.pointerId) { tutus = null; cv.classList.remove("kaydir"); return; } isaretci.delete(e.pointerId); if (!isaretci.size) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } else if (isaretci.size === 1) { const p = [...isaretci.values()][0]; tutus = { p, x: S.foto.x, y: S.foto.y, K: fotoKutu(sonL.foto, S.sekil) }; } }
 cv.addEventListener("pointerup", birak); cv.addEventListener("pointercancel", birak);
 const sinirla = v => Math.max(-1.5, Math.min(1.5, v));
-cv.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey || !fotoUstunde(mantiksal(e))) return; e.preventDefault(); zoomAyarla(S.foto.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
 cv.addEventListener("keydown", e => {
   if (!foto) return; const a = e.shiftKey ? .05 : .01;
   const y = { ArrowLeft: [-a, 0], ArrowRight: [a, 0], ArrowUp: [0, -a], ArrowDown: [0, a] }[e.key];
@@ -1185,6 +1206,9 @@ function kur(){
   addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) { sekmeAc(2); fotoAc(f); } });
   addEventListener("paste", e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); fotoAc(f); } });
   $("zoom").oninput = e => zoomAyarla(e.target.value / 100);
+  const cer = () => { $("cerceve").value = Math.round(S.cerceve * 100); $("cerceveOut").textContent = "%" + Math.round(S.cerceve * 100); }; cer();
+  $("cerceve").oninput = e => { S.cerceve = e.target.value / 100; cer(); kaydet(); yenile(); };
+  $("cerceve").ondblclick = () => { S.cerceve = 1; cer(); kaydet(); yenile(); };
   $("rot").oninput = e => { S.foto.rot = +e.target.value; $("rotOut").textContent = S.foto.rot + "°"; kaydet(); yenile(); };
   $("cevirBtn").onclick = () => { S.foto.flip = !S.foto.flip; kaydet(); yenile(); };
   $("ortalaBtn").onclick = () => { S.foto = { x: 0, y: 0, zoom: 1, rot: 0, flip: S.foto.flip }; fotoArayuz(); kaydet(); yenile(); };
@@ -1238,7 +1262,7 @@ function duzenKucuk(){
   document.querySelectorAll("#duzenler button").forEach(b => {
     const L = yerlesim(b.dataset.d, bos), cvs = b.querySelector("canvas"), c = cvs.getContext("2d"), o = Math.min(140 / L.W, 116 / L.H), ox = (150 - L.W * o) / 2, oy = (124 - L.H * o) / 2;
     c.setTransform(o, 0, 0, o, ox, oy); c.fillStyle = "#fff"; c.strokeStyle = "#c9c3b6"; c.lineWidth = 2 / o; rr(c, 0, 0, L.W, L.H, 60); c.fill(); c.stroke();
-    c.fillStyle = "#0e8f83"; const K = fotoKutu(L.foto, ROLLER[S.rol].sekil === "kart" || b.dataset.d === "pano" ? "kart" : "yuvarlak"); if (b.dataset.d === "pano" || b.dataset.d === "portre") rr(c, L.foto.x, L.foto.y, L.foto.w, L.foto.h, 60); else { c.beginPath(); c.arc(K.x + K.w / 2, K.y + K.h / 2, Math.min(K.w, K.h) / 2, 0, TAU); } c.fill();
+    c.fillStyle = "#0e8f83"; const K = fotoKutu0(L.foto, ROLLER[S.rol].sekil === "kart" || b.dataset.d === "pano" ? "kart" : "yuvarlak"); if (b.dataset.d === "pano" || b.dataset.d === "portre") rr(c, L.foto.x, L.foto.y, L.foto.w, L.foto.h, 60); else { c.beginPath(); c.arc(K.x + K.w / 2, K.y + K.h / 2, Math.min(K.w, K.h) / 2, 0, TAU); } c.fill();
     c.fillStyle = "#1d2433"; const B = L.baslik; rr(c, B.hiza === "left" ? B.x : B.x + B.w * .2, B.y + B.h * .32, B.w * .6, B.h * .3, 40); c.fill();
     const G = L.izgara, kw = (G.w - (G.sut - 1) * G.bos) / G.sut, kh = (G.h - (G.sat - 1) * G.bos) / G.sat; c.fillStyle = "#d9d4c8";
     for (let i = 0; i < 12; i++) { rr(c, G.x + (i % G.sut) * (kw + G.bos), G.y + Math.floor(i / G.sut) * (kh + G.bos), kw, kh, 30); c.fill(); }
