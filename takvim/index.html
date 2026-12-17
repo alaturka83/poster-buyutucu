@@ -61,6 +61,14 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .vinfo b{color:var(--ink)}
 .vbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:13px;font-weight:600}
 .vclose{display:none}
+.zoomgrp{flex:none;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.zoomgrp button{border:0;background:none;height:34px;min-width:34px;padding:0 6px;font-size:18px;font-weight:600;line-height:1}
+.zoomgrp button:hover{background:var(--bg)}
+.zoomgrp button:disabled{opacity:.35;cursor:default}
+.zoomgrp #zoomSifir{font-size:12.5px;min-width:50px;font-variant-numeric:tabular-nums;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
+.stage.zoomlu{display:flex;overflow:auto;overscroll-behavior:contain}
+.stage.zoomlu #onizleme{flex:none;margin:auto}
+#onizleme.kaydir{cursor:move}
 .stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:10px;overflow:hidden;
   background-color:#faf9f6;background-image:linear-gradient(45deg,#f1eee8 25%,transparent 25%),linear-gradient(-45deg,#f1eee8 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1eee8 75%),linear-gradient(-45deg,transparent 75%,#f1eee8 75%);
   background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
@@ -185,6 +193,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 #baski{display:none}
 
 @media (max-width:600px){
+  #tamBtn span{display:none}
   .homeln span{display:none}.homeln{padding:0 7px}
   header p{display:none}
   .helpbtn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
@@ -227,7 +236,12 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
   <section class="viewer" id="viewer">
     <div class="vtop">
       <div class="vinfo" id="vinfo"></div>
-      <button class="vbtn" id="tamBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tam ekran</button>
+      <div class="zoomgrp" role="group" aria-label="Önizlemeyi yakınlaştır">
+        <button type="button" id="zoomAz" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
+        <button type="button" id="zoomSifir" aria-label="Sayfaya sığdır" title="Sayfaya sığdır">%100</button>
+        <button type="button" id="zoomCok" aria-label="Yakınlaştır" title="Yakınlaştır (Ctrl + fare tekerleği)">+</button>
+      </div>
+      <button class="vbtn" id="tamBtn" type="button" aria-label="Tam ekran"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tam ekran</span></button>
       <button class="vbtn vclose" id="tamKapat" type="button">Kapat</button>
     </div>
     <div class="stage" id="stage"><canvas id="onizleme" tabindex="0" aria-label="Takvim önizlemesi. Fotoğrafı sürükleyerek ya da yön tuşlarıyla konumlandırabilirsiniz."></canvas></div>
@@ -300,7 +314,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
             <span class="lbl">Ton</span>
             <div class="chips" id="tonlar"></div>
           </div>
-          <p class="note" style="margin-top:0">Önizlemede fotoğrafı sürükleyerek taşıyın; tekerlek ya da iki parmakla yakınlaştırın, yön tuşlarıyla ince ayar yapın.</p>
+          <p class="note" style="margin-top:0">Önizlemede fotoğrafı sürükleyerek taşıyın; fotoğrafın üzerinde tekerlek ya da iki parmakla yakınlaştırın, yön tuşlarıyla ince ayar yapın.</p>
         </div>
       </section>
 
@@ -918,13 +932,16 @@ function tumunuCiz(c, olcek, ipucu, bilgi, L){
 
 /* ---------- Önizleme (arka katman önbelleği ile) ---------- */
 const cv = $("onizleme"), cx2 = cv.getContext("2d");
-let katman = null, katmanAnahtar = "", cizBekle = false, sonL = null, arkaSurum = 0;
+let katman = null, katmanAnahtar = "", cizBekle = false, sonL = null, arkaSurum = 0, gorunum = 1;
+const GORUNUM_MAKS = 5;
 function boyutla(){
-  const st = $("stage"), cs = getComputedStyle(st), bw = st.clientWidth - parseFloat(cs.paddingLeft) * 2, bh = st.clientHeight - parseFloat(cs.paddingTop) * 2;
+  // Kaydırma çubukları ölçüyü oynatmasın diye sahnenin dış ölçüsü kullanılır.
+  const st = $("stage"), cs = getComputedStyle(st), bw = st.offsetWidth - parseFloat(cs.paddingLeft) * 2, bh = st.offsetHeight - parseFloat(cs.paddingTop) * 2;
   const yatay = S.duzen === "pano" || S.duzen === "buyuk", o = yatay ? 3508 / 2480 : 2480 / 3508;
   let w = bw, h = w / o; if (h > bh) { h = bh; w = h * o; }
-  w = Math.max(60, Math.floor(w)); h = Math.max(60, Math.floor(h));
-  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr);
+  w = Math.max(60, Math.floor(w * gorunum)); h = Math.max(60, Math.floor(h * gorunum));
+  st.classList.toggle("zoomlu", gorunum > 1);
+  const enBuyuk = yatay ? 3508 : 2480, dpr = Math.min(window.devicePixelRatio || 1, 2, enBuyuk / w), W = Math.round(w * dpr), H = Math.round(h * dpr);
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   cv.style.width = w + "px"; cv.style.height = h + "px";
 }
@@ -1055,27 +1072,47 @@ async function calismaSakla(dosya){ if (!WEBDE) return; try { const c = await ca
 async function calismaSil(){ if (!WEBDE) return; try { const c = await caches.open(CALISMA); await c.delete(FOTO_ANAHTAR); } catch (e) {} }
 async function calismaYukle(){ if (!WEBDE) return; try { const c = await caches.open(CALISMA), r = await c.match(FOTO_ANAHTAR); if (!r) return; const b = await r.blob(); const ham = await resimOku(b, 3000); foto = { ham, tonlu: ham }; tonUygula(); fotoArayuz(); yenile(); } catch (e) {} }
 
+/* ---------- Önizleme alanını yakınlaştırma (yalnızca görünüm; çıktıyı etkilemez) ---------- */
+function gorunumAyarla(z, ex, ey){
+  z = Math.max(1, Math.min(GORUNUM_MAKS, z)); if (Math.abs(z - 1) < .04) z = 1;
+  const st = $("stage"), sr = st.getBoundingClientRect(), r0 = cv.getBoundingClientRect();
+  if (ex == null) { ex = sr.left + sr.width / 2; ey = sr.top + sr.height / 2; }
+  const fx = (ex - r0.left) / r0.width, fy = (ey - r0.top) / r0.height;   // imlecin altındaki nokta yerinde kalsın
+  gorunum = z; onizle();
+  const r1 = cv.getBoundingClientRect();
+  st.scrollLeft += r1.left + fx * r1.width - ex; st.scrollTop += r1.top + fy * r1.height - ey;
+  $("zoomSifir").textContent = "%" + Math.round(z * 100); $("zoomAz").disabled = z <= 1; $("zoomCok").disabled = z >= GORUNUM_MAKS;
+}
+$("zoomCok").onclick = () => gorunumAyarla(gorunum * 1.25); $("zoomAz").onclick = () => gorunumAyarla(gorunum / 1.25); $("zoomSifir").onclick = () => gorunumAyarla(1);
+$("zoomAz").disabled = true;
+$("stage").addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); gorunumAyarla(gorunum * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX, e.clientY); }, { passive: false });
+function fotoUstunde(p){ if (!foto || !sonL) return false; const K = fotoKutu(sonL.foto, S.sekil); return p.x >= K.x && p.x <= K.x + K.w && p.y >= K.y && p.y <= K.y + K.h; }
+
 /* ---------- Önizlemede sürükleme, yakınlaştırma, klavye ---------- */
 const isaretci = new Map(); let tutus = null;
 function mantiksal(e){ const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * sonL.W, y: (e.clientY - r.top) / r.height * sonL.H }; }
 function zoomAyarla(z){ S.foto.zoom = Math.max(.5, Math.min(4, z)); fotoArayuz(); kaydet(); yenile(); }
 cv.addEventListener("pointerdown", e => {
-  if (!foto || !sonL) { if (!foto) { sekmeAc(2); $("dosya").click(); } return; }
+  if (!sonL) return;
+  // Yakınlaştırılmış görünümde fotoğrafın dışından tutulursa sayfa kaydırılır.
+  if (gorunum > 1 && !fotoUstunde(mantiksal(e)) && isaretci.size === 0) { const st = $("stage"); cv.setPointerCapture(e.pointerId); tutus = { kay: e.pointerId, x: e.clientX, y: e.clientY, sl: st.scrollLeft, stp: st.scrollTop }; cv.classList.add("kaydir"); return; }
+  if (!foto) { sekmeAc(2); $("dosya").click(); return; }
   cv.setPointerCapture(e.pointerId); isaretci.set(e.pointerId, mantiksal(e));
   const K = fotoKutu(sonL.foto, S.sekil);
   if (isaretci.size === 1) { tutus = { p: mantiksal(e), x: S.foto.x, y: S.foto.y, K }; cv.classList.add("tutuyor"); }
   else if (isaretci.size === 2) { const [a, b] = [...isaretci.values()]; tutus = { cift: Math.hypot(a.x - b.x, a.y - b.y), zoom: S.foto.zoom }; }
 });
 cv.addEventListener("pointermove", e => {
+  if (tutus && tutus.kay === e.pointerId) { const st = $("stage"); st.scrollLeft = tutus.sl - (e.clientX - tutus.x); st.scrollTop = tutus.stp - (e.clientY - tutus.y); return; }
   if (!isaretci.has(e.pointerId) || !tutus) return;
   isaretci.set(e.pointerId, mantiksal(e));
   if (tutus.cift && isaretci.size >= 2) { const [a, b] = [...isaretci.values()]; zoomAyarla(tutus.zoom * Math.hypot(a.x - b.x, a.y - b.y) / tutus.cift); return; }
   if (tutus.p) { const p = mantiksal(e); S.foto.x = sinirla(tutus.x + (p.x - tutus.p.x) / tutus.K.w); S.foto.y = sinirla(tutus.y + (p.y - tutus.p.y) / tutus.K.h); yenile(); }
 });
-function birak(e){ isaretci.delete(e.pointerId); if (!isaretci.size) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } else if (isaretci.size === 1) { const p = [...isaretci.values()][0]; tutus = { p, x: S.foto.x, y: S.foto.y, K: fotoKutu(sonL.foto, S.sekil) }; } }
+function birak(e){ if (tutus && tutus.kay === e.pointerId) { tutus = null; cv.classList.remove("kaydir"); return; } isaretci.delete(e.pointerId); if (!isaretci.size) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } else if (isaretci.size === 1) { const p = [...isaretci.values()][0]; tutus = { p, x: S.foto.x, y: S.foto.y, K: fotoKutu(sonL.foto, S.sekil) }; } }
 cv.addEventListener("pointerup", birak); cv.addEventListener("pointercancel", birak);
 const sinirla = v => Math.max(-1.5, Math.min(1.5, v));
-cv.addEventListener("wheel", e => { if (!foto) return; e.preventDefault(); zoomAyarla(S.foto.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
+cv.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey || !fotoUstunde(mantiksal(e))) return; e.preventDefault(); zoomAyarla(S.foto.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
 cv.addEventListener("keydown", e => {
   if (!foto) return; const a = e.shiftKey ? .05 : .01;
   const y = { ArrowLeft: [-a, 0], ArrowRight: [a, 0], ArrowUp: [0, -a], ArrowDown: [0, a] }[e.key];
@@ -1214,7 +1251,7 @@ function yeniOgrenci(){
   calismaSil(); fotoArayuz(); kaydet(); yenile(); sekmeAc(2);
   bildir(S.rol === "ogrenci" ? "Yeni öğrenci için hazır: fotoğrafı seçin, sonra ismi yazın." : "Yeni takvim için hazır: fotoğrafı seçin.");
 }
-function tamEkran(ac){ $("viewer").classList.toggle("full", ac); yenile(); }
+function tamEkran(ac){ $("viewer").classList.toggle("full", ac); gorunumAyarla(gorunum); }
 
 /* ---------- Bildirim ve pencere ---------- */
 let toastZ = 0;
