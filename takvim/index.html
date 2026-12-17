@@ -43,7 +43,7 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .side{flex:1;min-height:0;display:flex;flex-direction:column}
 
 /* önizleme */
-.viewer{flex:none;height:44vh;height:44dvh;min-height:230px;display:flex;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line)}
+.viewer{flex:none;height:38vh;height:38dvh;min-height:210px;display:flex;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line)}
 .vtop{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px}
 .vinfo{flex:1;min-width:0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vinfo b{color:var(--ink)}
@@ -75,8 +75,12 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .bottombar .btn,.bottombar .btn2{flex:1;min-width:0;padding:0 10px}
 
 /* kontroller */
-.field{margin:0 0 20px}
-.lbl{display:block;font-weight:650;font-size:14.5px;margin:0 0 8px}
+.field{margin:0 0 14px}
+.lbl{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
+.field.yan{display:flex;align-items:center;gap:12px}
+.field.yan .lbl{margin:0;flex:none}
+.field.yan .chips{flex:1}
+.field.yan .chips button{min-height:40px;padding:6px 8px;font-size:13.5px}
 .lbl small{font-weight:400;color:var(--mut)}
 .note{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
 .note.warn{color:var(--warn)}
@@ -94,14 +98,16 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .btn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .btnrow{display:flex;gap:8px;margin-top:10px}
 .btnrow > *{flex:1;min-width:0}
-.drop{border:2px dashed #cfc6b5;border-radius:16px;padding:22px 16px;text-align:center;background:#fcfbf8;cursor:pointer}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed #cfc6b5;border-radius:14px;padding:11px 14px;background:#fcfbf8;cursor:pointer}
+.drop svg{flex:none}
 .drop.over{border-color:var(--acc);background:var(--acc-l)}
-.drop b{display:block;font-size:16px;margin:8px 0 3px}
-.drop span{font-size:13px;color:var(--mut)}
+.drop b{display:block;font-size:15px;margin:0 0 1px}
+.drop span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 .drop svg{color:var(--acc)}
 select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;width:100%;color:var(--ink)}
 input[type=text]:focus,select:focus{outline:none;border-color:var(--acc)}
-.rng{margin:0 0 14px}
+.rng{margin:0 0 8px}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 .rng .top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}
 .rng .top span{font-weight:600}
 .rng output{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -115,16 +121,15 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .tog.kilit{background:var(--bg);cursor:default}
 
 /* tema ve yerleşim seçiciler */
-.temalar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.temalar button,.duzenler button{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:5px 5px 7px;font-size:12.5px;line-height:1.2;text-align:center}
-.temalar canvas{width:100%;aspect-ratio:3/2;border-radius:8px;display:block;background:#eee}
+.temalar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.temalar button,.duzenler button{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:4px 3px 5px;font-size:11px;line-height:1.15;text-align:center;min-width:0;overflow-wrap:anywhere}
+.temalar canvas{width:100%;aspect-ratio:3/2;border-radius:6px;display:block;background:#eee}
 .temalar button.on,.duzenler button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);font-weight:650}
-.duzenler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.duzenler canvas{width:100%;height:62px;display:block}
-.duzenler small{display:block;font-size:11px;color:var(--mut);font-weight:400}
-.sekiller{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.sekiller button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:62px;justify-content:center;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:12px;padding:6px 2px;color:var(--ink)}
-.sekiller svg{width:28px;height:28px;color:var(--mut)}
+.duzenler{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.duzenler canvas{width:100%;height:46px;display:block}
+.sekiller{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.sekiller button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;min-width:0;justify-content:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:10.5px;padding:5px 1px;color:var(--ink)}
+.sekiller svg{width:24px;height:24px;color:var(--mut)}
 .sekiller button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);font-weight:650}
 .sekiller button.on svg{color:var(--acc)}
 .cikartmalar{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
@@ -132,6 +137,12 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .cikartmalar canvas{width:100%;height:100%;display:block}
 .cikartmalar button.on{border-color:var(--acc);background:var(--acc-l)}
 .gunsatir{display:grid;grid-template-columns:74px 1fr;gap:7px}
+.yilsec{flex:1;display:flex;align-items:center;gap:6px}
+.yilsec button{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:22px;line-height:1}
+.yilsec button:active{background:var(--acc-l)}
+.yilsec input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;text-align:center;height:44px;border:1.5px solid var(--line);border-radius:11px;color:var(--ink);font-variant-numeric:tabular-nums}
+.yilsec input:focus{outline:none;border-color:var(--acc)}
+.dinisatir{display:grid;grid-template-columns:1fr 70px 110px;gap:7px;align-items:center;margin-top:8px;font-size:13.5px;font-weight:600}
 .ozelekle{display:grid;grid-template-columns:74px 112px 1fr;gap:7px}
 .ozelekle input{grid-column:1/-1}
 .ozelliste{display:flex;flex-direction:column;gap:6px;margin-top:10px}
@@ -172,7 +183,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
   .side{flex:none;width:430px;border-right:1px solid var(--line);background:var(--card)}
   .stage{padding:22px}
   .toast{bottom:30px}
-  .step{padding:20px 20px 26px}
+  .step{padding:16px 18px 20px}
 }
 @media (min-width:1500px){.side{width:480px}}
 @media print{
@@ -236,40 +247,45 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           <span class="lbl">Yerleşim</span>
           <div class="duzenler" id="duzenler"></div>
         </div>
-        <div class="field">
-          <span class="lbl">Yıl</span>
-          <div class="chips" id="yillar"></div>
-          <p class="note warn hidden" id="yilNot">Bu yılın Ramazan ve Kurban Bayramı tarihleri henüz eklenmedi; takvimde yalnızca tarihi sabit olan tatiller işaretlenir.</p>
+        <div class="field yan" style="margin-bottom:0">
+          <label class="lbl" for="yil">Yıl</label>
+          <div class="yilsec">
+            <button type="button" id="yilAz" aria-label="Önceki yıl">‹</button>
+            <input type="number" id="yil" inputmode="numeric" min="1900" max="2999" step="1">
+            <button type="button" id="yilCok" aria-label="Sonraki yıl">›</button>
+          </div>
         </div>
+        <p class="note warn hidden" id="yilNot">Bu yılın Ramazan ve Kurban Bayramı tarihleri kayıtlı değil. İsterseniz 4. adımda (Günler) elle girebilirsiniz.</p>
       </section>
 
       <!-- 2 FOTOĞRAF -->
       <section class="step" data-step="2">
         <div class="field">
           <div class="drop" id="drop">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-            <b id="dropBaslik">Fotoğraf seç</b>
-            <span>JPG, PNG veya WEBP · Bilgisayarda sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz. Fotoğraf cihazınızdan çıkmaz.</span>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <div><b id="dropBaslik">Fotoğraf seç</b><span>JPG, PNG, WEBP · Sürükleyip bırakın ya da Ctrl+V. Fotoğraf cihazınızdan çıkmaz.</span></div>
           </div>
         </div>
         <div class="field">
           <span class="lbl">Çerçeve şekli</span>
           <div class="sekiller" id="sekiller"></div>
-          <p class="note hidden" id="yokNot">Çerçevesiz seçenek, arka planı silinmiş (şeffaf) PNG fotoğraflar içindir; fotoğrafın tamamı kırpılmadan gösterilir.</p>
+          <p class="note hidden" id="yokNot">“Şeffaf” seçeneği, arka planı silinmiş PNG fotoğraflar içindir; fotoğraf çerçevesiz ve kırpılmadan gösterilir.</p>
         </div>
         <div id="fotoAyar" class="hidden">
+          <div class="ikili">
           <div class="rng"><div class="top"><span>Yakınlaştır</span><output id="zoomOut">%100</output></div><input type="range" id="zoom" min="50" max="400" value="100"></div>
           <div class="rng"><div class="top"><span>Döndür</span><output id="rotOut">0°</output></div><input type="range" id="rot" min="-180" max="180" value="0"></div>
-          <div class="btnrow" style="margin:0 0 18px">
+          </div>
+          <div class="btnrow" style="margin:0 0 12px">
             <button class="btn2" id="cevirBtn" type="button">Yatay çevir</button>
             <button class="btn2" id="ortalaBtn" type="button">Ortala</button>
             <button class="btn2" id="kaldirBtn" type="button">Kaldır</button>
           </div>
-          <div class="field">
-            <span class="lbl">Renk tonu</span>
+          <div class="field yan" style="margin-bottom:8px">
+            <span class="lbl">Ton</span>
             <div class="chips" id="tonlar"></div>
           </div>
-          <p class="note">Önizlemede fotoğrafı sürükleyerek taşıyın. Fare tekerleği ya da iki parmakla yakınlaştırın; ince ayar için önizlemeye tıklayıp yön tuşlarını kullanın.</p>
+          <p class="note" style="margin-top:0">Önizlemede fotoğrafı sürükleyerek taşıyın; tekerlek ya da iki parmakla yakınlaştırın, yön tuşlarıyla ince ayar yapın.</p>
         </div>
       </section>
 
@@ -303,6 +319,11 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           <span class="lbl">Resmî tatiller</span>
           <div class="tgrid">
             <div class="tog wide kilit"><input type="checkbox" checked disabled aria-label="Resmî tatiller her zaman gösterilir"><span>Her zaman kırmızı işaretlenir<small id="tatilOzet"></small></span></div>
+          </div>
+          <div id="diniKutu" class="hidden">
+            <p class="note warn">Bu yılın dinî bayram tarihleri kayıtlı değil. Biliyorsanız bayramların ilk gününü girin; boş bırakırsanız işaretlenmez.</p>
+            <div class="dinisatir"><span>Ramazan Bayramı 1. günü</span><select id="drGun" aria-label="Ramazan Bayramı: gün"></select><select id="drAy" aria-label="Ramazan Bayramı: ay"></select></div>
+            <div class="dinisatir"><span>Kurban Bayramı 1. günü</span><select id="dkGun" aria-label="Kurban Bayramı: gün"></select><select id="dkAy" aria-label="Kurban Bayramı: ay"></select></div>
           </div>
         </div>
         <div class="field">
@@ -389,7 +410,9 @@ const TAU = Math.PI * 2;
 
 /* ---------- Tatiller ve belirli günler ---------- */
 // Dinî bayramların ilk günü [ay, gün] (Diyanet takvimi). Ramazan Bayramı 3, Kurban Bayramı 4 gündür.
-const DINI = { 2026: { r: [3, 20], k: [5, 27] }, 2027: { r: [3, 9], k: [5, 16] } };
+const DINI = { 2024: { r: [4, 10], k: [6, 16] }, 2025: { r: [3, 30], k: [6, 6] }, 2026: { r: [3, 20], k: [5, 27] }, 2027: { r: [3, 9], k: [5, 16] } };
+const YIL_MIN = 1900, YIL_MAKS = 2999;
+function diniTarih(yil){ return DINI[yil] || (S.dini && S.dini[yil]) || null; }
 const OZEL = [
   { k: "canakkale", ad: "Çanakkale Zaferi", ay: 3, gun: 18 },
   { k: "anne", ad: "Anneler Günü", hesap: y => nPazar(y, 5, 2) },
@@ -409,8 +432,9 @@ function tatiller(yil){
     { ay: 8, gun: 30, ad: "Zafer Bayramı" },
     { ay: 10, gun: 29, ad: "Cumhuriyet Bayramı" }
   ];
-  const d = DINI[yil];
-  if (d) t.push({ ay: d.r[0], gun: d.r[1], sure: 3, ad: "Ramazan Bayramı" }, { ay: d.k[0], gun: d.k[1], sure: 4, ad: "Kurban Bayramı" });
+  const d = diniTarih(yil);
+  if (d && d.r && d.r[0] && d.r[1]) t.push({ ay: d.r[0], gun: d.r[1], sure: 3, ad: "Ramazan Bayramı" });
+  if (d && d.k && d.k[0] && d.k[1]) t.push({ ay: d.k[0], gun: d.k[1], sure: 4, ad: "Kurban Bayramı" });
   return t;
 }
 
@@ -419,7 +443,7 @@ const VARSAYILAN = {
   rol: "ogrenci", tema: "uzay", duzen: "klasik", yil: 2027, sekil: "yuvarlak", ton: "dogal",
   baslik: "", alt: "", polaroid: "", mesaj: "", cikartma: ["yildiz", "kalp"],
   ozel: { canakkale: false, anne: true, baba: true, kasim10: true, ogretmen: true, yerli: false },
-  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4",
+  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {},
   foto: { x: 0, y: 0, zoom: 1, rot: 0, flip: false }
 };
 let S = JSON.parse(JSON.stringify(VARSAYILAN));
@@ -431,6 +455,7 @@ try {
     S.foto = Object.assign({}, VARSAYILAN.foto, k.foto || {});
     if (!Array.isArray(S.kisisel)) S.kisisel = [];
     if (!Array.isArray(S.cikartma)) S.cikartma = [];
+    if (!S.dini || typeof S.dini !== "object") S.dini = {};
   }
 } catch (e) {}
 let foto = null;        // { ham: canvas, tonlu: canvas, ton: "..." }
@@ -457,7 +482,7 @@ const SEKILLER = {
   yildiz: ["Yıldız", '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/>'],
   kalp: ["Kalp", '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>'],
   polaroid: ["Polaroid", '<rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="7.5" y="5.5" width="9" height="9"/>'],
-  yok: ["Çerçevesiz", '<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/>']
+  yok: ["Şeffaf", '<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/>']
 };
 const TONLAR = { dogal: "Doğal", canli: "Canlı", sicak: "Sıcak", parlak: "Parlak" };
 const MEVSIM = ["#3d8bd9","#3d8bd9","#39a66b","#39a66b","#39a66b","#f08a24","#f08a24","#f08a24","#b5651d","#b5651d","#b5651d","#3d8bd9"];
@@ -659,8 +684,8 @@ function kalpYol(c, b){ const k = b; c.beginPath(); c.moveTo(0, k * .46); c.bezi
 function gunBilgisi(){
   const harita = {}, liste = [];
   const koy = (ay, gun, sure, ad, tip) => {
-    const son = new Date(S.yil, ay, 0).getDate(); if (gun > son) return;
-    for (let i = 0; i < (sure || 1); i++) { const g = gun + i; if (g > son) break; const k = ay + "-" + g, o = harita[k]; if (!o || SIRA[tip] > SIRA[o.tip]) harita[k] = { tip, ad }; }
+    if (gun > new Date(S.yil, ay, 0).getDate()) return;
+    for (let i = 0; i < (sure || 1); i++) { const t = new Date(S.yil, ay - 1, gun + i); if (t.getFullYear() !== S.yil) break; const k = (t.getMonth() + 1) + "-" + t.getDate(), o = harita[k]; if (!o || SIRA[tip] > SIRA[o.tip]) harita[k] = { tip, ad }; }
     liste.push({ ay, gun, sure: sure || 1, ad, tip });
   };
   OZEL.forEach(o => { if (!S.ozel[o.k]) return; const d = o.hesap ? o.hesap(S.yil) : o; koy(d.ay, d.gun, o.sure, o.ad, "ozel"); });
@@ -761,7 +786,7 @@ function ayCiz(c, x, y, w, h, ay, renk, harita){
 }
 function tarihYaz(e){
   const a = AYLAR[e.ay - 1];
-  if (e.sure > 1) { const son = Math.min(e.gun + e.sure - 1, new Date(S.yil, e.ay, 0).getDate()); return e.gun + "–" + son + " " + a; }
+  if (e.sure > 1) { const b = new Date(S.yil, e.ay - 1, e.gun + e.sure - 1); return b.getMonth() + 1 === e.ay ? e.gun + "–" + b.getDate() + " " + a : e.gun + " " + a + " – " + b.getDate() + " " + AYLAR[b.getMonth()]; }
   return e.gun + " " + a;
 }
 function altCiz(c, L, bilgi){
@@ -869,7 +894,7 @@ function yenile(){ if (cizBekle) return; cizBekle = true; requestAnimationFrame(
 function onizle(){
   boyutla();
   const bilgi = gunBilgisi(), L = yerlesim(S.duzen, bilgi), k = cv.width / L.W; sonL = L;
-  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
+  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.dini, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
   if (anahtar !== katmanAnahtar) {
     if (!katman) katman = document.createElement("canvas");
     katman.width = cv.width; katman.height = cv.height;
@@ -992,8 +1017,12 @@ function isaretle(kap, alan){ [...kap.children].forEach(x => { const on = x.data
 function kur(){
   secenekler($("roller"), Object.entries(ROLLER).map(([k, v]) => [k, v.ad]), "rol", k => { S.duzen = ROLLER[k].duzen; S.sekil = ROLLER[k].sekil; isaretle($("duzenler"), "duzen"); isaretle($("sekiller"), "sekil"); rolArayuz(); });
   secenekler($("temalar"), Object.entries(TEMALAR).map(([k, v]) => [k, '<canvas width="180" height="120"></canvas>' + v.ad]), "tema", temaArayuz);
-  secenekler($("duzenler"), Object.entries(DUZENLER).map(([k, v]) => [k, '<canvas width="150" height="124"></canvas>' + v.ad + "<small>" + v.not + "</small>"]), "duzen", () => { katmanAnahtar = ""; });
-  secenekler($("yillar"), [2026, 2027, 2028].map(y => [y, String(y)]), "yil", yilArayuz);
+  secenekler($("duzenler"), Object.entries(DUZENLER).map(([k, v]) => [k, '<canvas width="150" height="124"></canvas>' + v.ad]), "duzen", () => { katmanAnahtar = ""; });
+  document.querySelectorAll("#duzenler button").forEach(b => { b.title = DUZENLER[b.dataset.d].ad + " · " + DUZENLER[b.dataset.d].not; });
+  const yilKoy = y => { y = Math.round(+y); if (!isFinite(y)) y = S.yil; S.yil = Math.max(YIL_MIN, Math.min(YIL_MAKS, y)); $("yil").value = S.yil; yilArayuz(); kaydet(); yenile(); };
+  $("yil").value = S.yil; $("yil").onchange = e => yilKoy(e.target.value);
+  $("yil").oninput = e => { const y = +e.target.value; if (y >= YIL_MIN && y <= YIL_MAKS && Number.isInteger(y)) { S.yil = y; yilArayuz(); kaydet(); yenile(); } };
+  $("yilAz").onclick = () => yilKoy(S.yil - 1); $("yilCok").onclick = () => yilKoy(S.yil + 1);
   secenekler($("sekiller"), Object.entries(SEKILLER).map(([k, v]) => [k, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">' + v[1] + "</svg>" + v[0]]), "sekil", rolArayuz);
   secenekler($("tonlar"), Object.entries(TONLAR), "ton", tonUygula);
   secenekler($("kagitlar"), [["A4", "A4<small>21 × 29,7 cm</small>"], ["A3", "A3<small>29,7 × 42 cm</small>"]], "kagit");
@@ -1012,6 +1041,9 @@ function kur(){
   const gunOpt = bos => (bos ? '<option value="0">Gün</option>' : "") + Array.from({ length: 31 }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + "</option>").join("");
   $("dgGun").innerHTML = gunOpt(true); $("dgAy").innerHTML = ayOpt(true); $("kgGun").innerHTML = gunOpt(false); $("kgAy").innerHTML = ayOpt(false);
   $("dgGun").value = S.dgGun; $("dgAy").value = S.dgAy;
+  ["drGun", "dkGun"].forEach(i => $(i).innerHTML = gunOpt(true)); ["drAy", "dkAy"].forEach(i => $(i).innerHTML = ayOpt(true));
+  const dini = () => { S.dini[S.yil] = { r: [+$("drAy").value, +$("drGun").value], k: [+$("dkAy").value, +$("dkGun").value] }; yilArayuz(); kaydet(); yenile(); };
+  ["drGun", "drAy", "dkGun", "dkAy"].forEach(i => $(i).onchange = dini);
   const dg = () => { S.dgGun = +$("dgGun").value; S.dgAy = +$("dgAy").value; if (S.dgAy && S.dgGun > new Date(S.yil, S.dgAy, 0).getDate() && !(S.dgAy === 2 && S.dgGun === 29)) { S.dgGun = new Date(S.yil, S.dgAy, 0).getDate(); $("dgGun").value = S.dgGun; } kaydet(); yenile(); };
   $("dgGun").onchange = dg; $("dgAy").onchange = dg;
   $("kgEkle").onclick = () => {
@@ -1068,7 +1100,9 @@ function rolArayuz(){
 }
 function temaArayuz(){ $("kendiKutu").classList.toggle("hidden", S.tema !== "kendi"); }
 function yilArayuz(){
-  $("yilNot").classList.toggle("hidden", !!DINI[S.yil]);
+  $("yilNot").classList.toggle("hidden", !!DINI[S.yil]); $("diniKutu").classList.toggle("hidden", !!DINI[S.yil]);
+  const el = (S.dini && S.dini[S.yil]) || { r: [0, 0], k: [0, 0] };
+  $("drAy").value = el.r[0]; $("drGun").value = el.r[1]; $("dkAy").value = el.k[0]; $("dkGun").value = el.k[1];
   const t = tatiller(S.yil); $("tatilOzet").textContent = t.map(x => x.ad).join(", ");
   document.querySelectorAll("#ozelGunler label").forEach(l => { const o = OZEL.find(x => x.k === l.dataset.k), d = o.hesap ? o.hesap(S.yil) : o; l.querySelector("small").textContent = tarihYaz({ ay: d.ay, gun: d.gun, sure: o.sure || 1 }); });
 }
@@ -1191,7 +1225,7 @@ if (/^https?:$/.test(location.protocol)) {
 }
 
 /* ---------- Başlat ---------- */
-if (!TEMALAR[S.tema]) S.tema = "uzay"; if (!DUZENLER[S.duzen]) S.duzen = "klasik"; if (!SEKILLER[S.sekil]) S.sekil = "yuvarlak"; if (!ROLLER[S.rol]) S.rol = "ogrenci"; if (!TONLAR[S.ton]) S.ton = "dogal"; if (![2026, 2027, 2028].includes(S.yil)) S.yil = 2027;
+if (!TEMALAR[S.tema]) S.tema = "uzay"; if (!DUZENLER[S.duzen]) S.duzen = "klasik"; if (!SEKILLER[S.sekil]) S.sekil = "yuvarlak"; if (!ROLLER[S.rol]) S.rol = "ogrenci"; if (!TONLAR[S.ton]) S.ton = "dogal"; if (!Number.isInteger(S.yil) || S.yil < YIL_MIN || S.yil > YIL_MAKS) S.yil = 2027;
 kur(); onizle();
 yaziYukle().then(() => { katmanAnahtar = ""; temaKucuk(); yenile(); });
 calismaYukle();
