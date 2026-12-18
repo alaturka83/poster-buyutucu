@@ -888,8 +888,16 @@ function baslikCiz(c, L, T){
   // dikey düzen: [yıl rozeti] + başlık + alt başlık
   const kA = Math.max(.6, Math.min(1.8, +S.altBoy || 1));
   const rozH = var_ ? B.h * .2 : 0, altH = alt ? B.h * .2 * kA : 0, basH = Math.min(B.h - rozH - altH, B.h * .62);
-  const yak = alt ? basH * .09 : 0; // ana başlık ile alt başlık arasını daraltır
-  let y = B.y + (B.h - (rozH + basH + altH - yak)) / 2;
+  const yak = alt ? basH * .11 : 0; // ana başlık ile alt başlık arasını daraltır
+  // alt başlık zemini yazı kadar: ölçü yazının gerçek boyundan alınır
+  let ab = 0, aw = 0, aa = 0, ad = 0, ph = 0;
+  if (alt) {
+    ab = altH * .6; c.font = fnt(700, ab, YG); aw = c.measureText(alt).width;
+    if (aw > maks - ab * 1.1) { ab = ab * (maks - ab * 1.1) / aw; c.font = fnt(700, ab, YG); aw = c.measureText(alt).width; }
+    const mt = c.measureText(alt); aa = mt.actualBoundingBoxAscent || ab * .72; ad = mt.actualBoundingBoxDescent || 0;
+    ph = Math.max(aa + ad + ab * .72, ab * 1.05);
+  }
+  let y = B.y + (B.h - (rozH + basH + ph - yak)) / 2;
   if (var_) {
     const m = FB.el ? S.yil + " Takvimi" : S.yil + " TAKVİMİ", boy = rozH * .56; c.font = fnt(800, boy, YB); const w = c.measureText(m).width + boy * 1.5, rx = sol ? x : x - w / 2;
     rr(c, rx, y, w, rozH * .86, rozH); c.fillStyle = "#ffd43b"; c.fill();
@@ -899,11 +907,10 @@ function baslikCiz(c, L, T){
   yazi(c, baslikMetni(), x, y + basH * .54, { boy: basH * .78, kalin: 800, tip: YB, renk: T.baslik, kontur: T.kontur, kk: .2, hiza: sol ? "left" : "center", maks });
   y += basH - yak;
   if (alt) {
-    const boy = altH * .6; c.font = fnt(700, boy, YG); let w = c.measureText(alt).width, b = boy;
-    if (w > maks - boy * 1.6) { b = boy * (maks - boy * 1.6) / w; c.font = fnt(700, b, YG); w = c.measureText(alt).width; }
-    const pw = w + b * 1.6, rx = sol ? x : x - pw / 2;
-    rr(c, rx, y + altH * .08, pw, altH * .86, altH); c.fillStyle = "rgba(255,255,255,.9)"; c.fill();
-    yazi(c, alt, rx + pw / 2, y + altH * .53, { boy: b, kalin: 700, renk: "#27304a" });
+    const pw = aw + ab * .9, rx = sol ? x : x - pw / 2;
+    rr(c, rx, y, pw, ph, ph); c.fillStyle = "rgba(255,255,255,.9)"; c.fill();
+    // yazı, gerçek harf boyuna göre dikeyde tam ortalanır
+    yazi(c, alt, rx + pw / 2, y + ph / 2 + (aa - ad) / 2, { boy: ab, kalin: 700, renk: "#27304a", taban: "alphabetic" });
   }
 }
 function cikartmaCiz(c, L){
