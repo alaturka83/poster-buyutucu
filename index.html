@@ -164,6 +164,11 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
 /* ============ TELEFON (640 px ve altı): her şey TEK EKRANDA, aşağı kaydırma yok · masaüstü ve tablet bu bloktan etkilenmez ============ */
 .mo{display:none}
 .hero h1 em{font-style:normal}
+/* dördüncü araç: İmsakiye Atölyesi */
+.t-imsak .pv{background:#e4f1ea}
+.t-imsak .go{background:#0b5a4a}
+@media (min-width:821px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.tools{grid-template-columns:repeat(4,1fr);gap:16px}.body{padding-left:18px;padding-right:18px}.name h2{font-size:21px}.name{gap:9px}.go{padding-left:15px;padding-right:15px;font-size:15px}}
 @media (max-width:640px){
   body{background:#eef0f5;height:100vh;height:100dvh;min-height:0}
   .top{background:var(--night);padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top));flex:none}
@@ -191,10 +196,10 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
   .qs a{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 6px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);box-shadow:0 8px 18px -12px rgba(13,18,36,.6);-webkit-tap-highlight-color:transparent}
   .qs a:active{transform:scale(.96)}
   .qs i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff}
-  .q-p i{background:#e4572e}.q-t i{background:#0e8f83}.q-s i{background:linear-gradient(135deg,#22d3ee,#a78bfa 55%,#fb923c)}
+  .q-i i{background:#0b5a4a}.q-p i{background:#e4572e}.q-t i{background:#0e8f83}.q-s i{background:linear-gradient(135deg,#22d3ee,#a78bfa 55%,#fb923c)}
 
   /* üç araç: kalan yüksekliği eşit paylaşan yatay kartlar, hepsi aynı anda görünür */
-  .tools{flex:1 1 0;min-height:0;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
+  .tools{flex:1 1 0;min-height:0;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
   .tool{flex-direction:row;min-height:0;border-radius:20px;box-shadow:0 12px 26px -20px rgba(13,18,36,.6);-webkit-tap-highlight-color:transparent}
   .tool:hover{transform:none}
   .tool:active{transform:scale(.985)}
@@ -226,23 +231,26 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
 
   /* açılışta sırayla beliren kartlar */
   .tool,.qs a{animation:gel .45s cubic-bezier(.2,.8,.3,1) both}
-  .tool:nth-child(2){animation-delay:.06s}.tool:nth-child(3){animation-delay:.12s}
+  .tool:nth-child(2){animation-delay:.05s}.tool:nth-child(3){animation-delay:.1s}.tool:nth-child(4){animation-delay:.15s}
+  .t-imsak.son .sonet{background:#e4f1ea;color:#0b5a4a}
 }
 @keyframes gel{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* uzun telefon: kartlarda özellik etiketleri de görünür */
-@media (max-width:640px) and (min-height:720px){
+@media (max-width:640px) and (min-height:800px){
   .hero{padding-top:8px;padding-bottom:34px}
   .selam{font-size:13px}
   .feats{display:flex;flex-wrap:nowrap;overflow:hidden;gap:5px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
   .feats li{display:block;flex:none;font-size:11px;padding:3px 8px}
   .feats li.mo{display:block}
-  .tools{gap:11px;margin-top:10px}
+  .tools{gap:10px;margin-top:10px}
 }
 /* kısa ekran (adres çubuğu açık küçük telefon): selam ve etiketler gizlenir, araçlar yine tek ekranda */
+@media (max-width:640px) and (max-height:700px){.desc{-webkit-line-clamp:1}}
 @media (max-width:640px) and (max-height:600px){
   .selam,.hchips{display:none}
   .hero{padding-bottom:26px}
   .desc{-webkit-line-clamp:1}
+  .tools{gap:6px}
 }
 @media (max-width:350px){.ico{display:none}.go{width:36px;height:36px}}
 @media (max-width:640px) and (max-height:480px){.quick{display:none}.hero{padding-bottom:10px}}
@@ -256,7 +264,7 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
     <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <b>Atölye</b>
     <span class="sp"></span>
-    <span class="ustbilgi mo"><i></i>3 araç · ücretsiz</span>
+    <span class="ustbilgi mo"><i></i>4 araç · ücretsiz</span>
   </div>
 </header>
 
@@ -277,6 +285,7 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
     <div class="qs">
       <a class="q-p" href="poster/" data-arac="poster"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></i>Dev poster</a>
       <a class="q-t" href="takvim/" data-arac="takvim"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>Yıl takvimi</a>
+      <a class="q-i" href="imsakiye/" data-arac="imsakiye"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 19.5A8 8 0 1 1 16.5 4.5 6.4 6.4 0 1 0 16.5 19.5z"/></svg></i>İmsakiye</a>
       <a class="q-s" href="ses/" data-arac="ses"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M20 4L8.2 16.2M20 20L8.2 7.8"/></svg></i>MP3 kes</a>
       <a class="q-t" href="takvim/" data-arac="takvim"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></i>Sınıfa takvim</a>
       <a class="q-s" href="ses/" data-arac="ses"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/></svg></i>Videodan MP3</a>
@@ -351,6 +360,31 @@ footer.imza span{display:block;font-size:12.5px;color:#8a8f9c}
       </div>
     </a>
 
+    <a class="tool t-imsak" href="imsakiye/" data-arac="imsakiye">
+      <div class="pv" aria-hidden="true">
+        <svg viewBox="0 0 320 168">
+          <rect x="98" y="6" width="124" height="156" rx="8" fill="#0b5a4a"/>
+          <path d="M166 34.500A12 12 0 1 1 166 13.500 9.600 9.600 0 1 0 166 34.500z" fill="#e3c26b"/>
+          <rect x="128" y="42" width="64" height="7" rx="3.5" fill="#fff"/><rect x="140" y="53" width="40" height="5" rx="2.500" fill="#e3c26b"/>
+          <rect x="108" y="66" width="104" height="88" rx="5" fill="#fdfbf3"/><rect x="108" y="66" width="104" height="13" rx="5" fill="#1f6f5c"/><rect x="108" y="73" width="104" height="6" fill="#1f6f5c"/><rect x="178" y="66" width="18" height="88" fill="#e3c26b" fill-opacity=".45"/><rect x="178" y="66" width="18" height="13" fill="#e3c26b"/>
+          <g fill="#1f3b34"><rect x="114" y="86" width="26" height="4" rx="2"/><rect x="114" y="97" width="26" height="4" rx="2"/><rect x="114" y="108" width="26" height="4" rx="2"/><rect x="114" y="119" width="26" height="4" rx="2"/><rect x="114" y="130" width="26" height="4" rx="2"/><rect x="114" y="141" width="26" height="4" rx="2"/></g>
+          <g fill="#8aa39b"><rect x="148" y="86" width="12" height="4" rx="2"/><rect x="164" y="86" width="10" height="4" rx="2"/><rect x="200" y="86" width="8" height="4" rx="2"/><rect x="148" y="97" width="12" height="4" rx="2"/><rect x="164" y="97" width="10" height="4" rx="2"/><rect x="200" y="97" width="8" height="4" rx="2"/><rect x="148" y="108" width="12" height="4" rx="2"/><rect x="164" y="108" width="10" height="4" rx="2"/><rect x="200" y="108" width="8" height="4" rx="2"/><rect x="148" y="119" width="12" height="4" rx="2"/><rect x="164" y="119" width="10" height="4" rx="2"/><rect x="200" y="119" width="8" height="4" rx="2"/><rect x="148" y="130" width="12" height="4" rx="2"/><rect x="164" y="130" width="10" height="4" rx="2"/><rect x="200" y="130" width="8" height="4" rx="2"/><rect x="148" y="141" width="12" height="4" rx="2"/><rect x="164" y="141" width="10" height="4" rx="2"/><rect x="200" y="141" width="8" height="4" rx="2"/></g>
+          <g fill="#7a5b12"><rect x="181" y="86" width="12" height="4" rx="2"/><rect x="181" y="97" width="12" height="4" rx="2"/><rect x="181" y="108" width="12" height="4" rx="2"/><rect x="181" y="119" width="12" height="4" rx="2"/><rect x="181" y="130" width="12" height="4" rx="2"/><rect x="181" y="141" width="12" height="4" rx="2"/></g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="sonet mo">Son kullandığınız</span>
+        <div class="name">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0b5a4a"/><path d="M15.800 18.200A7.200 7.200 0 1 1 15.800 5.800 5.800 5.800 0 1 0 15.800 18.200z" fill="#e3c26b"/></svg>
+          <h2>İmsakiye Atölyesi</h2>
+        </div>
+        <p class="desc">Diyanet'in imsakiye PDF'ini yükleyin, temanızı seçin; ilinizin Ramazan imsakiyesini logonuzla yazdırın.</p>
+        <ul class="feats">
+          <li>15 tema, 8 boyut</li><li>PDF'ten otomatik okuma</li><li>Oruç çizelgesi</li>
+        </ul>
+        <span class="go">İmsakiye Atölyesi'ni aç <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
     <a class="tool t-ses" href="ses/" data-arac="ses">
       <div class="pv" aria-hidden="true">
         <svg viewBox="0 0 320 168">
