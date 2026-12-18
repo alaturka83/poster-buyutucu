@@ -32558,29 +32558,9 @@ function restoreBgItems(list){
 
 /* ---------- şablonlar: özel günler, takvim, tablo, harita ---------- */
 const calY = () => { const d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear(); };
-const FTPL_CAT = [["kisi", "Kişi panoları"], ["gun", "Özel günler"], ["takvim", "Takvim · tablo"], ["harita", "Haritalar"]];
+const FTPL_CAT = [["kisi", "Kişi panoları"], ["gun", "Özel günler"], ["harita", "Haritalar"]];
 const deco = (list) => list.map(([v, fx, fy, sz, rot]) => ({ v, fx, fy, sz: sz || 1, rot: rot || 0 }));
 const FTPL = [
-  { id: "t_ay", cat: "takvim", name: "Aylık takvim", title: "", sub: "", page: "a4l", photos: false, s: { bg: "#ffffff", txt: "#1d2433", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
-    art: [{ t: "grad", c1: "#ffffff", c2: "#eef4fc" }],
-    items: () => [{ kind: "cal", yr: new Date().getFullYear(), m: new Date().getMonth(), fx0: 0.5, fy0: 0.5, wf: 0.95, hf: 0.97, color: "#1f5fbf", wkc: "#d62839", mkc: "#f4b400", marks: "", today: true, hol: true }] },
-  { id: "t_foto_ay", cat: "takvim", name: "Fotoğraflı aylık takvim", title: "", sub: "", page: "a4p", photoBox: 0.4, frame: "polaroid", cap: "text", s: { bg: "#ffffff", txt: "#14306b", band: "#2a6f97", pat: "none", patCol: "#2a6f97" },
-    art: [{ t: "grad", c1: "#ffffff", c2: "#e8f2f8" }],
-    items: () => [{ kind: "cal", yr: new Date().getFullYear(), m: new Date().getMonth(), fx0: 0.5, fy0: 0.5, wf: 0.95, hf: 1, color: "#2a6f97", wkc: "#d62839", mkc: "#f4b400", marks: "", today: true, hol: true }] },
-  { id: "t_yil", cat: "takvim", name: "Yıllık takvim", title: () => `${calY()} Yılı Takvimi`, sub: "", page: "a4p", photos: false, s: { bg: "#ffffff", txt: "#14306b", band: "#2a6f97", pat: "none", patCol: "#2a6f97" },
-    art: [{ t: "grad", c1: "#ffffff", c2: "#eaf3f8" }],
-    items: () => [{ kind: "cal", yr: calY(), m: "year", fx0: 0.5, fy0: 0.5, wf: 0.96, hf: 1, color: "#2a6f97", wkc: "#d62839", mkc: "#f4b400", marks: "", hol: true }] },
-  { id: "t_egitim", cat: "takvim", name: "Eğitim yılı takvimi", title: () => `${eduY()}-${eduY() + 1} Eğitim Öğretim Yılı Takvimi`, sub: "", page: "a4p", photos: false, s: { bg: "#ffffff", txt: "#5a1a6b", band: "#7b4bd6", pat: "none", patCol: "#7b4bd6" },
-    art: [{ t: "grad", c1: "#ffffff", c2: "#f3eefc" }],
-    items: () => [{ kind: "cal", yr: eduY(), m: "school", fx0: 0.5, fy0: 0.5, wf: 0.96, hf: 1, color: "#7b4bd6", wkc: "#d62839", mkc: "#f4b400", marks: "", hol: true }] },
-  { id: "t_imsakiye", cat: "takvim", name: "İmsakiye", title: "Ramazan İmsakiyesi", sub: "İliniz", page: "a4p", photos: false, s: { bg: "#fdf8ee", txt: "#1f4f45", band: "#1f6f5c", pat: "none", patCol: "#c9a227" },
-    art: [{ t: "grad", c1: "#fffaf0", c2: "#f3e7cc" }, { t: "lanterns", colors: ["#c9a227", "#1f6f5c", "#9b2226", "#2a9d8f"] }, { t: "stars", colors: ["#c9a227"], n: 26, sz: 0.018, alpha: 0.6 }],
-    items: () => [{ kind: "imsak", fx0: 0.5, fy0: 0.5, wf: 1, hf: 1, color: "#1f6f5c", acc: "#c9a227", n: 30, times: "", start: "", city: "" }] },
-  { id: "t_sinif_imsak", cat: "takvim", name: "Sınıf imsakiyesi", title: "Sınıfımızın Ramazan İmsakiyesi", sub: "İliniz", page: "a4p", photoBox: 0.3, frame: "card", cap: "band", s: { bg: "#fdf8ee", txt: "#1f4f45", band: "#1f6f5c", pat: "none", patCol: "#c9a227" },
-    art: [{ t: "grad", c1: "#fffaf0", c2: "#f3e7cc" }, { t: "lanterns", colors: ["#c9a227", "#1f6f5c", "#9b2226", "#2a9d8f"] }, { t: "stars", colors: ["#c9a227"], n: 26, sz: 0.018, alpha: 0.6 }],
-    items: () => [{ kind: "imsak", fx0: 0.5, fy0: 0.5, wf: 1, hf: 1, color: "#1f6f5c", acc: "#c9a227", n: 30, times: "", start: "", city: "" }] },
-  { id: "t_ders", cat: "takvim", name: "Ders programı", title: "Haftalık Ders Programı", sub: "", page: "a4l", photos: false, s: { bg: "#f7fbff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
-    items: () => [{ kind: "table", fx0: 0.5, fy0: 0.57, wf: 0.94, hf: 0.74, color: "#1f5fbf", data: "Saat\tPazartesi\tSalı\tÇarşamba\tPerşembe\tCuma\n1. ders\t\t\t\t\t\n2. ders\t\t\t\t\t\n3. ders\t\t\t\t\t\n4. ders\t\t\t\t\t\n5. ders\t\t\t\t\t\n6. ders\t\t\t\t\t" }] },
   { id: "m_tr", cat: "harita", name: "Türkiye haritası", title: "Türkiye", sub: "", page: "a4l", photos: false, s: { bg: "#f4f9ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
     items: () => [{ kind: "map", which: "tr", fx0: 0.5, fy0: 0.55, wf: 0.95, labels: "all", fill: "#e8f1fb", stroke: "#5a6b85", paint: "#f4b400", sea: "#d6ecfa", relief: "both" }] },
   { id: "m_world", cat: "harita", name: "Dünya haritası", title: "Dünya", sub: "", page: "a4l", photos: false, s: { bg: "#f4f9ff", txt: "#14306b", band: "#1f5fbf", pat: "none", patCol: "#1f5fbf" },
@@ -33683,7 +33663,7 @@ function grTplUI(){
     $("gTpls").innerHTML = FTPL.filter(t => t.cat === "gun").map(t => `<button type="button" class="gtpl gtplimg${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(T(t.title))}"><img alt="" src="${tplThumb(t)}"><span class="gtn">${t.name}</span></button>`).join("");
     return;
   }
-  const icon = t => t.cat === "harita" ? ({ m_world: "🌍", m_cont: "🌐", m_reg: "🧭", m_dil_tr: "✏️", m_dil_w: "📝" }[t.id] || "🗺️") : t.cat === "takvim" ? ({ t_ay: "📅", t_foto_ay: "🖼️", t_yil: "📆", t_egitim: "🎒", t_imsakiye: "🌙", t_sinif_imsak: "🕌", t_ders: "📋" }[t.id] || "📋") : ((t.deco || []).find(d => !d.v.startsWith("sym:")) || {}).v || "🇹🇷";
+  const icon = t => t.cat === "harita" ? ({ m_world: "🌍", m_cont: "🌐", m_reg: "🧭", m_dil_tr: "✏️", m_dil_w: "📝" }[t.id] || "🗺️") : ((t.deco || []).find(d => !d.v.startsWith("sym:")) || {}).v || "🇹🇷";
   $("gTpls").innerHTML = FTPL.filter(t => t.cat === grTplCat).map(t => { const S = t.s, bgi = pat[S.pat] ? pat[S.pat](S.patCol) + "," : "";
     return `<button type="button" class="gtpl gtplf${gr.tpl === t.id ? " on" : ""}" data-tpl="${t.id}" title="${grEsc(typeof t.title === "function" ? t.title() : (t.title || t.name))}"><i style="background:${bgi}${S.bg}"><b style="background:${S.band}"></b><em>${icon(t)}</em></i><span class="gtn">${t.name}</span></button>`; }).join("");
 }
