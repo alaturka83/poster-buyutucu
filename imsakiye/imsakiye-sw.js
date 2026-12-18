@@ -1,4 +1,4 @@
-/* İmsakiye Atölyesi · service worker (/imsakiye/ klasöründe çalışır)
+/* Benim İmsakiyem · service worker (/imsakiye/ klasöründe çalışır)
    - Uygulama sayfası: önce internetten, internet yoksa önbellekten (güncellemeler hemen gelir).
    - Yazı tipleri sayfaya gömülüdür; internetsiz de eksiksiz çalışır.
    - Yalnızca "imsakiye-" ile başlayan kendi önbelleklerini yönetir; aynı sitedeki diğer araçlara dokunmaz. */

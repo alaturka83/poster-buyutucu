@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="İmsakiye">
-<title>İmsakiye Atölyesi</title>
+<title>Benim İmsakiyem</title>
 <meta name="description" content="Diyanet'in imsakiye PDF'ini yükleyin; ilinizin Ramazan imsakiyesini 15 temayla, logonuz ve fotoğrafınızla hazırlayın. A4, A3, promosyon ölçüleri ve hikâye boyutu. Ücretsiz, tarayıcıda çalışır.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5a4a'/%3E%3Cpath d='M20.5 23.2A8.6 8.6 0 1 1 20.5 8.8 7 7 0 1 0 20.5 23.2z' fill='%23e3c26b'/%3E%3C/svg%3E">
 <style>
@@ -71,15 +71,16 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
 .tabs button.on i{background:var(--acc);color:#fff}
 .panel{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.step{display:none;padding:14px 16px 26px}
+.step{display:none;padding:12px 16px 14px}
 .step.active{display:block}
 .bottombar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;padding-bottom:calc(9px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.06)}
 .bottombar > *{flex:1;min-width:0}
 
-.field{margin:0 0 13px}
+.field{margin:0 0 10px}
+.field.yan{display:flex;align-items:center;gap:12px}.field.yan .lbl{margin:0;flex:none}
 .lbl{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
 .lbl small{font-weight:400;color:var(--mut)}
-.bolum{font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--acc-d);margin:18px 0 9px;display:flex;align-items:center;gap:8px}
+.bolum{font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--acc-d);margin:13px 0 8px;display:flex;align-items:center;gap:8px}
 .bolum::after{content:"";flex:1;height:1px;background:var(--line)}
 .bolum:first-child{margin-top:2px}
 .note{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 0 0}
@@ -98,7 +99,7 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .btn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .btnrow{display:flex;gap:8px;margin-top:10px}
 .btnrow > *{flex:1;min-width:0}
-.drop{display:flex;align-items:center;gap:12px;border:2px dashed #b9d6cd;border-radius:14px;padding:13px 14px;background:#f7fcfa;cursor:pointer}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed #b9d6cd;border-radius:14px;padding:10px 14px;background:#f7fcfa;cursor:pointer}
 .drop svg{flex:none;color:var(--acc)}
 .drop.over{border-color:var(--acc);background:var(--acc-l)}
 .drop b{display:block;font-size:15px;margin:0 0 1px}
@@ -113,6 +114,40 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
 input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tgrid.uc{grid-template-columns:1fr 1fr 1fr}
+.chips.hazir{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips.hazir button{min-width:0;padding:6px 4px;font-size:13px}
+.chips.hazir button small{font-size:10.5px;line-height:1.2}
+.chips.mini button{min-height:42px;padding:4px 8px;font-size:13.5px}
+.mobil{display:none!important}
+.sinifkutu{border:1.5px solid #bfe3d8;background:linear-gradient(180deg,var(--acc-l),#fff);border-radius:14px;padding:10px 12px 11px;margin:4px 0 0}
+.sinifkutu p{margin:0 0 8px;font-size:13px;color:var(--mut);line-height:1.4}
+.sinifkutu p b{color:var(--ink)}
+.sinifkutu .btn2{min-height:42px;border-color:var(--acc);color:var(--acc-d)}
+.sinif{position:fixed;inset:0;z-index:380;background:rgba(20,22,30,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.sbox{background:#fff;border-radius:18px;width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.sust{flex:none;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.sust h2{margin:0;font-size:18px;flex:1;min-width:0}
+.sust h2 small{font-size:13px;font-weight:500;color:var(--mut);margin-left:6px}
+.sgovde{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;padding:16px 18px}
+.skol{min-width:0}.skol .lbl{display:block}
+.skol textarea{display:block;width:100%;min-height:200px;resize:vertical;font-size:14px;line-height:1.5;white-space:pre;overflow:auto}
+.stablo{border:1.5px solid var(--line);border-radius:12px;max-height:min(52vh,460px);min-height:120px;overflow:auto;background:#fff}
+.srow{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow img,.srow .bos{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:none;background:var(--bg)}
+.srow .bos{display:grid;place-items:center;color:#b0a894;font-size:17px;font-weight:700;border:1.5px dashed #d6d0c2}
+.srow div{flex:1;min-width:0}
+.srow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow small{font-size:12px;color:var(--mut)}
+.srow select{flex:none;width:44%;max-width:210px;min-height:34px;font-size:12.5px;padding:0 6px}
+.salt{flex:none;border-top:1px solid var(--line);padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.salt .chips{flex:none}
+.salt .chips button{min-height:38px;padding:4px 12px;font-size:13.5px}
+.sdurum{flex:1;min-width:180px;font-size:13px;color:var(--mut);line-height:1.4}
+.sbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
+.sbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.salt .btn{flex:none;min-height:46px;padding:0 22px}
+.salt .btn.dur{background:#e4572e}
 .tog{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:5px 9px;font-size:13px;line-height:1.2;cursor:pointer;background:#fff;min-height:40px}
 .tog.wide{grid-column:1/-1}
 .tog input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--acc)}
@@ -120,7 +155,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .tog:has(input:checked){border-color:var(--acc);background:var(--acc-l)}
 .temalar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .temalar button{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:4px 3px 5px;font-size:11px;line-height:1.15;text-align:center;min-width:0;overflow-wrap:anywhere}
-.temalar canvas{width:100%;aspect-ratio:4/5;border-radius:6px;display:block;background:#eee}
+.temalar canvas{width:100%;aspect-ratio:5/4;border-radius:6px;display:block;background:#eee}
 .temalar button.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d);font-weight:650;box-shadow:0 0 0 2px var(--acc-l)}
 .ozet{display:flex;align-items:center;gap:11px;border:1.5px solid #bfe3d8;background:linear-gradient(180deg,var(--acc-l),#fff);border-radius:14px;padding:10px 12px;margin:10px 0 0}
 .ozet i{flex:none;width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
@@ -154,11 +189,58 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
 .vt input.bozuk{border-color:#e4572e;background:#fff1ed}
 #baski{display:none}
 
+/* ============ TELEFON VE DİKEY TABLET (899 px ve altı) · masaüstü bu bloktan etkilenmez ============ */
+@media (max-width:899px){
+  .mobil{display:flex!important}
+  .app{height:var(--gvh,100dvh)}
+  header{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+  /* adımlar en altta, başparmağın altında; ayrı “İleri” çubuğu yok */
+  .tabs{order:3;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+  .tabs button{height:54px;border-bottom:0;border-top:3px solid transparent;padding:3px 1px 5px;font-size:11px;letter-spacing:-.1px}
+  .tabs button.on{border-top-color:var(--acc)}
+  .panel{order:1}
+  .bottombar{display:none}
+  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+  /* önizleme: yüksekliği altındaki tutamaçla ayarlanır; dokununca tam ekran açılır */
+  .viewer{height:var(--onz,31dvh);min-height:150px;border-bottom:0}
+  .vtop{padding:5px 8px}
+  .boytut{flex:none;align-items:center;justify-content:center;height:18px;touch-action:none;cursor:ns-resize;background:var(--card);border-bottom:1px solid var(--line);outline:none}
+  .boytut i{width:46px;height:5px;border-radius:9px;background:#cfc9bb}
+  .boytut:active i,.boytut:focus-visible i{background:var(--acc)}
+  .stage{padding:8px}
+  .step{padding:9px 12px 10px}
+  /* telefonda yer kazanmak için: açıklamalar kısalır, aralıklar daralır */
+  .drop span,.sinifkutu p,.step[data-step="0"] .note:not(.warn),.step[data-step="5"] .note{display:none}
+  .drop{padding:9px 12px}
+  .sinifkutu{padding:8px}
+  .bolum{margin:9px 0 6px}
+  .field{margin-bottom:8px}
+  .lbl{margin-bottom:4px;font-size:13.5px}
+  .ozet{margin-top:8px;padding:8px 10px}
+  .btnrow{margin-top:8px}
+  .note.warn{margin-top:8px;padding:6px 9px;font-size:12px;line-height:1.4}
+  .temalar{gap:5px}
+  .temalar button{font-size:10.5px;padding:3px 2px 4px}
+  .temalar canvas{aspect-ratio:3/2}
+  .rng{margin-bottom:2px}
+  .sgovde{grid-template-columns:1fr;padding:12px}
+  .sinif{padding:0}.sbox{border-radius:0;height:100%}
+  .skol textarea{min-height:130px;font-size:16px}.srow select{font-size:16px}
+  .stablo{max-height:none}
+  .salt{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.salt .btn{flex:1}
+  .modal{padding:0;align-items:flex-end}.mbox{border-radius:18px 18px 0 0;max-height:92%}
+  .mic{padding:12px}.vt input{font-size:16px;padding:0 1px;min-height:38px}
+  #paylasBtn{margin:0 0 8px}
+  /* yazı yazarken (ekran klavyesi açık): önizleme kısalır, alt sekmeler ve tutamaç gizlenir */
+  body.klavye .viewer{height:calc(var(--gvh,100dvh) * .3);min-height:110px}
+  body.klavye .tabs,body.klavye .boytut,body.klavye .vtop{display:none}
+}
 @media (max-width:600px){
+  .chips.hazir button small{display:none}
+  .chips.hazir button{min-height:40px}
   header p,.helpbtn span,.homeln span{display:none}
   .homeln{padding:0 7px}
   .helpbtn{padding:7px 9px}
-  .temalar{grid-template-columns:repeat(4,1fr)}
   .vbtn span{display:none}
   .vt input.tarih{min-width:84px}
 }
@@ -184,7 +266,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
   <a class="homeln" href="../" title="Tüm araçlar" aria-label="Tüm araçlar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Araçlar</span></a>
   <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M16.4 19.6A8.2 8.2 0 1 1 16.4 4.4 6.6 6.6 0 1 0 16.4 19.6z" fill="#e3c26b"/><path d="M18.6 8.2l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z" fill="#fff"/></svg></div>
   <div>
-    <h1>İmsakiye Atölyesi</h1>
+    <h1>Benim İmsakiyem</h1>
     <p>Diyanet'in PDF'ini yükle, temanı seç, ilinin Ramazan imsakiyesini yazdır.</p>
     <div data-sayac hidden></div>
   </div>
@@ -203,20 +285,23 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
     <div class="stage" id="stage"><canvas id="onizleme" role="img" aria-label="İmsakiye önizlemesi"></canvas></div>
   </section>
 
+  <div class="boytut mobil" id="boyTut" role="separator" aria-orientation="horizontal" aria-label="Önizleme yüksekliği" tabindex="0"><i></i></div>
   <section class="side">
     <nav class="tabs" id="tabs" role="tablist">
       <button type="button" class="on" data-s="0"><i>1</i>Vakitler</button>
-      <button type="button" data-s="1"><i>2</i>Tasarım</button>
-      <button type="button" data-s="2"><i>3</i>İçerik</button>
-      <button type="button" data-s="3"><i>4</i>Çıktı</button>
+      <button type="button" data-s="1"><i>2</i>Düzen</button>
+      <button type="button" data-s="2"><i>3</i>Tema</button>
+      <button type="button" data-s="3"><i>4</i>Fotoğraf</button>
+      <button type="button" data-s="4"><i>5</i>Yazılar</button>
+      <button type="button" data-s="5"><i>6</i>Çıktı</button>
     </nav>
     <div class="panel" id="panel">
 
       <!-- 1 · VAKİTLER -->
       <div class="step active" data-step="0">
         <label class="drop" id="pdfDrop">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg>
-          <div><b>Diyanet imsakiye PDF'ini seçin</b><span>İlinizin ya da ilçenizin PDF'ini buraya bırakın; vakitler, Kadir Gecesi, bayram namazı ve fitre kendiliğinden okunur.</span></div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg>
+          <div><b>Diyanet imsakiye PDF'ini seçin</b><span>Vakitler, Kadir Gecesi, bayram namazı ve fitre kendiliğinden okunur.</span></div>
           <input type="file" id="pdfDosya" accept=".pdf,application/pdf,.txt,text/plain" hidden>
         </label>
         <div class="ozet" id="ozet"><i id="ozetN">29</i><div><b id="ozetB"></b><span id="ozetS"></span></div></div>
@@ -225,109 +310,120 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           <button class="btn2" id="yapistirBtn" type="button">Metin yapıştır</button>
           <button class="btn2" id="duzenleBtn" type="button">Vakitleri düzenle</button>
         </div>
-        <p class="note">PDF'i <a href="https://namazvakitleri.diyanet.gov.tr/" target="_blank" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresinden alabilirsiniz: ilinizi ve ilçenizi seçin, Ramazan imsakiyesini açıp PDF olarak indirin. PDF yoksa tabloyu kopyalayıp “Metin yapıştır” ile de aktarabilirsiniz.</p>
-
+        <p class="note">PDF: <a href="https://namazvakitleri.diyanet.gov.tr/" target="_blank" rel="noopener">namazvakitleri.diyanet.gov.tr</a> → il ve ilçe → Ramazan imsakiyesi → PDF indir.</p>
         <div class="bolum">Bilgiler</div>
-        <div class="field"><label class="lbl" for="aSehir">İl / ilçe</label><input type="text" id="aSehir" data-a="sehir" maxlength="40" autocomplete="off"></div>
         <div class="ikili">
+          <div class="field"><label class="lbl" for="aSehir">İl / ilçe</label><input type="text" id="aSehir" data-a="sehir" maxlength="40" autocomplete="off"></div>
+          <div class="field"><label class="lbl" for="aKadir">Kadir Gecesi</label><select id="aKadir" data-a="kadir" data-sayi></select></div>
           <div class="field"><label class="lbl" for="aNamaz">Bayram namazı</label><input type="text" id="aNamaz" data-a="namaz" maxlength="8" placeholder="07:39" inputmode="numeric" autocomplete="off"></div>
-          <div class="field"><label class="lbl" for="aFitre">Fitre <small>(sadaka-i fıtır)</small></label><input type="text" id="aFitre" data-a="fitre" maxlength="14" placeholder="240 TL" autocomplete="off"></div>
+          <div class="field"><label class="lbl" for="aFitre">Fitre</label><input type="text" id="aFitre" data-a="fitre" maxlength="14" placeholder="240 TL" autocomplete="off"></div>
         </div>
-        <div class="field"><label class="lbl" for="aKadir">Kadir Gecesi</label><select id="aKadir" data-a="kadir" data-sayi></select></div>
       </div>
 
-      <!-- 2 · TASARIM -->
+      <!-- 2 · DÜZEN -->
       <div class="step" data-step="1">
         <div class="bolum">Hazır düzen</div>
-        <div class="chips" id="hazirlar"></div>
+        <div class="chips hazir" id="hazirlar"></div>
+        <div class="bolum">Sayfa</div>
+        <div class="ikili">
+          <div class="field"><label class="lbl" for="aKagit">Boyut</label><select id="aKagit" data-a="kagit"></select></div>
+          <div class="field"><span class="lbl">Tablo sütunu</span><div class="chips mini" id="blokChips"></div></div>
+        </div>
+        <div class="bolum">Görünecek vakitler</div>
+        <div class="tgrid uc" id="vakitTog"></div>
+        <div class="bolum">Ayrıntılar</div>
+        <div class="tgrid uc">
+          <label class="tog"><input type="checkbox" data-a="sutun.no"><span>Ramazan günü</span></label>
+          <label class="tog"><input type="checkbox" data-a="sutun.gun"><span>Gün adı</span></label>
+          <label class="tog"><input type="checkbox" data-a="sutun.takip"><span>Oruç çizelgesi</span></label>
+          <label class="tog"><input type="checkbox" data-a="iftar"><span>“İftar” yaz</span></label>
+          <label class="tog"><input type="checkbox" data-a="ikon"><span>Simgeler</span></label>
+          <label class="tog"><input type="checkbox" data-a="cuma"><span>Cumalar</span></label>
+          <label class="tog wide"><input type="checkbox" data-a="renkliSutun"><span>İmsak ve iftar sütunlarını renklendir</span></label>
+        </div>
+      </div>
+
+      <!-- 3 · TEMA -->
+      <div class="step" data-step="2">
         <div class="bolum">Tema</div>
         <div class="temalar" id="temalar"></div>
-        <div class="renkler hidden" id="kendiRenk" style="margin-top:10px">
+        <div class="renkler hidden" id="kendiRenk" style="margin-top:8px">
           <label><input type="color" data-a="renk.z1">Zemin</label>
           <label><input type="color" data-a="renk.ana">Ana renk</label>
           <label><input type="color" data-a="renk.vurgu">Vurgu</label>
           <label><input type="color" data-a="renk.kart">Tablo</label>
         </div>
-        <div class="bolum">Sayfa</div>
-        <div class="ikili">
-          <div class="field"><label class="lbl" for="aKagit">Boyut</label><select id="aKagit" data-a="kagit"></select></div>
-          <div class="field"><label class="lbl" for="aYazi">Başlık yazısı</label><select id="aYazi" data-a="yazi"></select></div>
-        </div>
-        <div class="field"><span class="lbl">Tablo <small>(kaç sütuna bölünsün)</small></span><div class="chips" id="blokChips"></div></div>
-        <div class="bolum">Sütunlar</div>
-        <div class="tgrid uc" id="vakitTog"></div>
-        <div class="tgrid" style="margin-top:6px">
-          <label class="tog"><input type="checkbox" data-a="sutun.no"><span>Ramazan günü</span></label>
-          <label class="tog"><input type="checkbox" data-a="sutun.gun"><span>Gün adı</span></label>
-          <label class="tog"><input type="checkbox" data-a="sutun.takip"><span>Oruç çizelgesi<small>Her güne işaret kutusu</small></span></label>
-        </div>
-        <div class="bolum">Vurgular</div>
-        <div class="tgrid">
-          <label class="tog"><input type="checkbox" data-a="iftar"><span>“Akşam” yerine “İftar”</span></label>
-          <label class="tog"><input type="checkbox" data-a="ikon"><span>Vakit simgeleri</span></label>
-          <label class="tog"><input type="checkbox" data-a="cuma"><span>Cumaları belirt</span></label>
-          <label class="tog"><input type="checkbox" data-a="renkliSutun"><span>İmsak ve iftarı renklendir</span></label>
-        </div>
         <div class="bolum">Süslemeler</div>
-        <div class="tgrid">
+        <div class="tgrid uc">
           <label class="tog"><input type="checkbox" data-a="sus.siluet"><span>Cami silueti</span></label>
           <label class="tog"><input type="checkbox" data-a="sus.fener"><span>Fenerler</span></label>
-          <label class="tog"><input type="checkbox" data-a="sus.desen"><span>Geometrik desen</span></label>
+          <label class="tog"><input type="checkbox" data-a="sus.desen"><span>Desen</span></label>
           <label class="tog"><input type="checkbox" data-a="sus.yildiz"><span>Yıldızlar</span></label>
           <label class="tog"><input type="checkbox" data-a="sus.cerceve"><span>Çerçeve</span></label>
-          <label class="tog"><input type="checkbox" data-a="sus.golge"><span>Tablo gölgesi</span></label>
+          <label class="tog"><input type="checkbox" data-a="sus.golge"><span>Gölge</span></label>
+        </div>
+        <div class="field yan" style="margin-top:10px"><label class="lbl" for="aYazi">Başlık yazısı</label><select id="aYazi" data-a="yazi"></select></div>
+      </div>
+
+      <!-- 4 · FOTOĞRAF -->
+      <div class="step" data-step="3">
+        <div class="field"><span class="lbl">Başlığın üstünde</span><div class="chips" id="ustChips"></div></div>
+        <label class="drop" id="fotoDrop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2.5 6 4.5"/></svg><div><b id="fotoAd">Fotoğraf seçin</b><span>Öğrencinin, sınıfın, ailenin ya da kurumun fotoğrafı. Cihazınızdan çıkmaz.</span></div><input type="file" id="fotoDosya" accept="image/*" hidden></label>
+        <div class="btnrow hidden" id="fotoSilSatir" style="margin-top:6px"><button class="btn2" id="fotoSil" type="button" style="min-height:36px;font-size:13px">Fotoğrafı kaldır</button></div>
+        <div class="field" style="margin-top:10px"><label class="lbl" for="aKisi">İsim ya da sınıf <small>(fotoğrafın altına yazılır)</small></label><input type="text" id="aKisi" data-a="kisi" maxlength="40" placeholder="Örn. Elif Yılmaz · 3/A Sınıfı" autocomplete="off"></div>
+        <div class="ikili">
+          <div class="rng"><div class="top"><span>Fotoğraf boyutu</span></div><input type="range" min=".7" max="1.7" step=".01" data-a="fotoBoy" data-sayi></div>
+          <div class="rng"><div class="top"><span>Yakınlık</span></div><input type="range" min="1" max="3" step=".01" data-a="foto.zoom" data-sayi></div>
+          <div class="rng"><div class="top"><span>Dikey konum</span></div><input type="range" min="-1" max="1" step=".01" data-a="foto.y" data-sayi></div>
+          <div class="rng"><div class="top"><span>Yatay konum</span></div><input type="range" min="-1" max="1" step=".01" data-a="foto.x" data-sayi></div>
+        </div>
+        <div class="field"><span class="lbl">Çerçeve</span><div class="chips mini" id="sekilChips"></div></div>
+        <div class="sinifkutu">
+          <p><b>Tüm sınıf için mi?</b> Öğrenci listesini ve fotoğraflarını verin; her öğrenciye kendi adı ve fotoğrafıyla imsakiye hazırlansın.</p>
+          <button class="btn2 wide" id="sinifBtn" type="button">Sınıf modu: herkese ayrı imsakiye</button>
         </div>
       </div>
 
-      <!-- 3 · İÇERİK -->
-      <div class="step" data-step="2">
-        <div class="bolum">Başlık</div>
-        <div class="field"><label class="lbl" for="aBaslik">Başlık</label><input type="text" id="aBaslik" data-a="baslik" maxlength="48" autocomplete="off"></div>
-        <div class="field"><label class="lbl" for="aUst">Üst yazı</label><input type="text" id="aUst" data-a="ust" maxlength="48" autocomplete="off"></div>
-        <div class="field"><span class="lbl">Başlığın üstünde</span><div class="chips" id="ustChips"></div></div>
-        <div id="fotoKutu" class="hidden">
-          <label class="drop" id="fotoDrop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2.5 6 4.5"/></svg><div><b id="fotoAd">Fotoğraf seçin</b><span>Aile, sınıf, cami ya da iş yeri fotoğrafı. Cihazınızdan çıkmaz.</span></div><input type="file" id="fotoDosya" accept="image/*" hidden></label>
-          <div class="ikili" style="margin-top:8px">
-            <div class="rng"><div class="top"><span>Yakınlık</span></div><input type="range" min="1" max="3" step=".01" data-a="foto.zoom" data-sayi></div>
-            <div class="rng"><div class="top"><span>Dikey konum</span></div><input type="range" min="-1" max="1" step=".01" data-a="foto.y" data-sayi></div>
-          </div>
-          <div class="field"><span class="lbl">Çerçeve</span><div class="chips" id="sekilChips"></div></div>
+      <!-- 5 · YAZILAR -->
+      <div class="step" data-step="4">
+        <div class="ikili">
+          <div class="field"><label class="lbl" for="aBaslik">Başlık</label><input type="text" id="aBaslik" data-a="baslik" maxlength="48" autocomplete="off"></div>
+          <div class="field"><label class="lbl" for="aUst">Üst yazı</label><input type="text" id="aUst" data-a="ust" maxlength="48" autocomplete="off"></div>
         </div>
-        <div class="bolum">Metinler</div>
         <div class="tgrid">
           <label class="tog"><input type="checkbox" data-a="dua"><span>İftar duası</span></label>
           <label class="tog"><input type="checkbox" data-a="bilgi"><span>Bayram ve fitre bilgisi</span></label>
         </div>
-        <div class="field" style="margin-top:10px"><label class="lbl" for="aNot">Mesajınız <small>(isteğe bağlı)</small></label><textarea id="aNot" data-a="not" maxlength="220" placeholder="Örn. Ramazan-ı şerifiniz mübarek olsun."></textarea></div>
+        <div class="field" style="margin-top:10px"><label class="lbl" for="aNot">Mesajınız <small>(isteğe bağlı)</small></label><input type="text" id="aNot" data-a="not" maxlength="160" placeholder="Örn. Ramazan-ı şerifiniz mübarek olsun." autocomplete="off"></div>
         <div class="field"><label class="lbl" for="aAlt">Alt not</label><input type="text" id="aAlt" data-a="alt" maxlength="110" autocomplete="off"></div>
         <div class="bolum">Kurum / firma alanı</div>
-        <label class="tog wide"><input type="checkbox" data-a="kurum.goster"><span>Kurum alanını göster<small>Okul, cami, dernek ya da iş yeri adı ve logosu</small></span></label>
-        <div id="kurumKutu" style="margin-top:10px">
+        <label class="tog wide"><input type="checkbox" data-a="kurum.goster"><span>Kurum alanını göster <small>okul, cami, dernek ya da iş yeri</small></span></label>
+        <div class="ikili" style="margin-top:8px">
           <div class="field"><label class="lbl" for="aKurum">Ad</label><input type="text" id="aKurum" data-a="kurum.ad" maxlength="60" placeholder="Örn. Uluğbey İlkokulu" autocomplete="off"></div>
-          <div class="field"><label class="lbl" for="aKurum2">Alt satır <small>(adres, telefon, slogan)</small></label><input type="text" id="aKurum2" data-a="kurum.satir" maxlength="90" autocomplete="off"></div>
-          <div class="gorsel"><img id="logoOn" alt="" class="hidden"><label class="btn2">Logo seç<input type="file" id="logoDosya" accept="image/*" hidden></label><button class="btn2 hidden" id="logoSil" type="button">Logoyu kaldır</button></div>
+          <div class="field"><label class="lbl" for="aKurum2">Alt satır</label><input type="text" id="aKurum2" data-a="kurum.satir" maxlength="90" placeholder="Adres, telefon, slogan" autocomplete="off"></div>
         </div>
+        <div class="gorsel"><img id="logoOn" alt="" class="hidden"><label class="btn2">Logo seç<input type="file" id="logoDosya" accept="image/*" hidden></label><button class="btn2 hidden" id="logoSil" type="button">Logoyu kaldır</button></div>
       </div>
 
-      <!-- 4 · ÇIKTI -->
-      <div class="step" data-step="3">
-        <div class="bolum">İndir</div>
+      <!-- 6 · ÇIKTI -->
+      <div class="step" data-step="5">
+        <button class="btn pos wide mobil" id="paylasBtn" type="button">Paylaş (WhatsApp, e-posta…)</button>
         <button class="btn wide" id="pdfBtn" type="button">PDF indir <small style="font-weight:500;opacity:.8">(baskı için)</small></button>
         <div class="btnrow">
           <button class="btn2" id="pngBtn" type="button">PNG</button>
           <button class="btn2" id="jpgBtn" type="button">JPG</button>
           <button class="btn2" id="yazdirBtn" type="button">Yazdır</button>
         </div>
-        <button class="btn2 wide hidden" id="paylasBtn" type="button" style="margin-top:8px">Paylaş (WhatsApp, e-posta…)</button>
         <div class="bolum">Dev poster</div>
-        <button class="btn pos wide" id="posterBtn" type="button">Poster Büyütücü'ye gönder</button>
-        <p class="note">İmsakiyeyi A4 sayfalara bölüp pano ya da duvar boyunda basmak için.</p>
+        <button class="btn2 wide" id="posterBtn" type="button" style="border-color:var(--pos);color:#c4401a">Poster Büyütücü'ye gönder</button>
+        <div class="bolum">Sınıf</div>
+        <button class="btn2 wide" id="sinifBtn2" type="button">Sınıf modu: her öğrenciye ayrı imsakiye</button>
         <div class="bolum">Diğer</div>
-        <div class="btnrow">
+        <div class="btnrow" style="margin-top:0">
           <button class="btn2 hidden" id="kurBtn" type="button">Uygulama olarak kur</button>
           <button class="btn2" id="sifirBtn" type="button">Tasarımı sıfırla</button>
         </div>
-        <p class="note">Vakitleri bastırmadan önce Diyanet'in yayımladığı imsakiyeyle karşılaştırın. Bu araç vakit hesaplamaz; yalnızca yüklediğiniz vakitleri dizer.</p>
+        <p class="note">Bu araç vakit hesaplamaz; yalnızca yüklediğiniz vakitleri dizer. Çoğaltmadan önce Diyanet'in imsakiyesiyle karşılaştırın.</p>
       </div>
     </div>
     <div class="bottombar">
@@ -337,6 +433,32 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
   </section>
 </div>
 </div>
+
+<div class="sinif hidden" id="sinif" role="dialog" aria-modal="true" aria-labelledby="sinifBaslik"><div class="sbox">
+  <div class="sust"><h2 id="sinifBaslik">Sınıf modu <small>her öğrenciye kendi imsakiyesi</small></h2><button class="vbtn" id="sinifKapat" type="button">Kapat</button></div>
+  <div class="sgovde">
+    <div class="skol">
+      <label class="lbl" for="sinifListe">1 · Öğrenci listesi <small>(her satıra bir öğrenci)</small></label>
+      <textarea id="sinifListe" spellcheck="false" autocomplete="off" placeholder="Excel'den ya da e-Okul listesinden kopyalayıp yapıştırın.&#10;&#10;124   Elif Yılmaz&#10;131   Mert Kaya&#10;Zeynep Demir"></textarea>
+      <label class="tog" style="min-height:38px;margin-top:8px"><input type="checkbox" id="sinifDuzelt" checked><span>BÜYÜK HARFLİ isimleri düzelt <small>(ELİF YILMAZ → Elif Yılmaz)</small></span></label>
+      <span class="lbl" style="margin-top:12px">2 · Fotoğraflar</span>
+      <div class="btnrow" style="margin-top:0"><button class="btn2" id="sinifFotoBtn" type="button">Fotoğrafları seç</button><button class="btn2 hidden" id="sinifFotoSil" type="button" style="flex:none;padding:0 14px">Temizle</button></div>
+      <input type="file" id="sinifDosya" accept="image/*" multiple hidden>
+      <p class="note" id="sinifFotoNot" style="margin-top:6px"></p>
+    </div>
+    <div class="skol">
+      <span class="lbl">3 · Eşleşme <small id="sinifOzet"></small></span>
+      <div class="stablo" id="sinifTablo"></div>
+      <p class="note warn hidden" id="sinifUyari" style="margin-top:6px"></p>
+    </div>
+  </div>
+  <div class="salt">
+    <div class="chips" id="sinifTur" role="group" aria-label="Çıktı türü"></div>
+    <div class="chips" id="sinifKalite" role="group" aria-label="Kalite"></div>
+    <div class="sdurum" id="sinifDurum" role="status"><span></span><div class="sbar hidden"><i id="sinifCubuk"></i></div></div>
+    <button class="btn" id="sinifBasla" type="button">İmsakiyeleri hazırla</button>
+  </div>
+</div></div>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mBaslik">
   <div class="mbox" id="mKutu">
@@ -517,7 +639,7 @@ const VARSAYILAN = {
   sutun: { no: true, gun: true, takip: false, v: [1, 1, 1, 1, 1, 1] },
   iftar: true, ikon: true, cuma: true, renkliSutun: true,
   sus: { siluet: true, fener: true, desen: true, yildiz: false, cerceve: false, golge: true },
-  baslik: "Ramazan İmsakiyesi", ust: "Hayırlı Ramazanlar", ustAlan: "hilal", foto: { zoom: 1, y: 0 }, sekil: "kemer",
+  baslik: "Ramazan İmsakiyesi", ust: "Hayırlı Ramazanlar", ustAlan: "hilal", foto: { zoom: 1, x: 0, y: 0 }, fotoBoy: 1, kisi: "", sekil: "kemer",
   dua: true, bilgi: true, not: "", alt: "Vakitler Diyanet İşleri Başkanlığı verilerine göredir.",
   kurum: { goster: false, ad: "", satir: "" },
   renk: { z1: "#fbf6e9", ana: "#1f6f5c", vurgu: "#c9a227", kart: "#ffffff" }
@@ -541,7 +663,7 @@ function dogrula(){
   S.satir = (Array.isArray(S.satir) ? S.satir : []).filter(r => r && tarihAl(r.t) && Array.isArray(r.v)).slice(0, 31).map(r => ({ t: r.t, v: [0, 1, 2, 3, 4, 5].map(i => /^\d{2}:\d{2}$/.test(r.v[i]) ? r.v[i] : "") }));
   if (!S.satir.length) ornekYukle();
   S.kadir = Math.max(0, Math.min(S.satir.length, S.kadir | 0));
-  S.foto.zoom = Math.max(1, Math.min(3, +S.foto.zoom || 1)); S.foto.y = Math.max(-1, Math.min(1, +S.foto.y || 0));
+  S.foto.zoom = Math.max(1, Math.min(3, +S.foto.zoom || 1)); S.foto.y = Math.max(-1, Math.min(1, +S.foto.y || 0)); S.foto.x = Math.max(-1, Math.min(1, +S.foto.x || 0)); S.fotoBoy = Math.max(.7, Math.min(1.7, +S.fotoBoy || 1));
   for (const k in S.renk) if (!/^#[0-9a-f]{6}$/i.test(S.renk[k])) S.renk[k] = VARSAYILAN.renk[k];
 }
 let kayitZ = 0;
@@ -692,7 +814,7 @@ function yerles(W, H){
   if (duaVar) { L.dua = { x: M * 1.6, y: alt - hDua, w: W - 3.2 * M, h: hDua }; alt -= hDua + bos * .7; }
   if (bilgiVar) { L.bilgi = { x: M, y: alt - hBilgi, w: W - 2 * M, h: hBilgi }; alt -= hBilgi + bos; }
   const ust0 = M * (uzun ? 1.7 : .55);
-  let hUst = (S.ustAlan === "foto" || (S.ustAlan === "logo" && logo) ? 340 : S.ustAlan === "hilal" ? 262 : 176) * u * (kare ? .62 : 1);
+  let hUst = ((S.ustAlan === "foto" ? 340 * S.fotoBoy : S.ustAlan === "logo" && logo ? 340 : S.ustAlan === "hilal" ? 262 : 176) + (S.kisi.trim() ? 38 : 0)) * u * (kare ? .62 : 1);
   const yer = alt - ust0 - hUst - bos; L.B = blokSec(yer, kare ? [2, 3] : [1, 2, 3], 19.5 * u); L.per = Math.ceil(n / L.B);
   const ham = yer / (L.per + 1.7), rhMaks = (uzun ? 66 : 42) * u; let rh = Math.min(ham, rhMaks);
   let fazla = (ham - rh) * (L.per + 1.7); const ustEk = Math.min(fazla, hUst * (S.ustAlan === "foto" ? .55 : .7)); hUst += ustEk; fazla -= ustEk; rh += fazla / (L.per + 1.7);
@@ -726,7 +848,7 @@ function ustCiz(c, L, T, ipucu){
   const metinW = R.w - (dar ? yanPay * .6 : yanPay * 2.3) - 20 * u;
   let bs = (dar ? 56 : 78) * u; satirlar.forEach(s => { bs = Math.min(bs, sigdir(c, s, metinW, bs, by.kalin, by.aile)); });
   const gorsel = S.ustAlan === "foto" || (S.ustAlan === "logo" && logo) ? "buyuk" : S.ustAlan === "hilal" || S.ustAlan === "foto" ? "hilal" : "";
-  const hUst = ust ? 22 * u : 0, hBas = baslik ? satirlar.length * bs * 1.1 : 0, hSus = 22 * u, hSehir = 40 * u, metinH = hUst + hBas + hSus + hSehir;
+  const kisi = S.kisi.trim(), hKisi = kisi ? 44 * u : 0, hUst = ust ? 22 * u : 0, hBas = baslik ? satirlar.length * bs * 1.1 : 0, hSus = 22 * u, hSehir = 40 * u, metinH = hKisi + hUst + hBas + hSus + hSehir;
   let gh = gorsel === "buyuk" ? Math.max(70 * u, yuk - metinH - 22 * u) : gorsel === "hilal" ? Math.min(66 * u, Math.max(0, yuk - metinH - 8 * u)) : 0;
   const top = gh + (gh ? 12 * u : 0) + metinH, k = Math.min(1, yuk / top); let y = R.y + (yuk - top * k) / 2;
   c.save(); c.translate(cx, y); c.scale(k, k); c.translate(-cx, 0); y = 0;
@@ -736,13 +858,19 @@ function ustCiz(c, L, T, ipucu){
     else {
       const sk = S.sekil, w = sk === "kemer" ? Math.min(gh * .82, R.w * .6) : sk === "daire" ? Math.min(gh, R.w * .6) : Math.min(gh * 1.45, R.w * .72), x = cx - w / 2;
       c.save(); sekilYol(c, sk, x, y, w, gh); c.clip();
-      if (resim) { const o = Math.max(w / resim.naturalWidth, gh / resim.naturalHeight) * S.foto.zoom, rw = resim.naturalWidth * o, rh = resim.naturalHeight * o; c.drawImage(resim, cx - rw / 2, y + (gh - rh) / 2 - S.foto.y * (rh - gh) / 2, rw, rh); }
+      if (resim) { const o = Math.max(w / resim.naturalWidth, gh / resim.naturalHeight) * S.foto.zoom, rw = resim.naturalWidth * o, rh = resim.naturalHeight * o; c.drawImage(resim, cx - rw / 2 - S.foto.x * (rw - w) / 2, y + (gh - rh) / 2 - S.foto.y * (rh - gh) / 2, rw, rh); }
       else { c.fillStyle = T.koyu ? "rgba(255,255,255,.1)" : saydam(T.ana, .1); c.fillRect(x, y, w, gh); if (ipucu) { fnt(c, 700, 17 * u); c.fillStyle = T.ustSoluk; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("Fotoğraf ekleyin", cx, y + gh * .56); } else hilalCiz(c, cx, y + gh * .56, gh * .2, T.koyu ? T.vurgu : T.vurguK); }
       c.restore(); c.lineWidth = 4.5 * u; c.strokeStyle = T.koyu ? T.vurgu : T.vurguK; sekilYol(c, sk, x, y, w, gh); c.stroke(); c.lineWidth = 1.2 * u; sekilYol(c, sk, x - 8 * u, y - 8 * u, w + 16 * u, gh + 16 * u); c.stroke();
     }
     y += gh + 12 * u;
   } else if (gh > 20 * u) { hilalCiz(c, cx - gh * .08, y + gh / 2, gh * .46, T.koyu ? T.vurgu : T.vurguK, T.koyu ? "#ffffff" : T.ana); y += gh + 12 * u; }
   c.textAlign = "center"; c.textBaseline = "middle";
+  if (kisi) { // isim şeridi: fotoğrafın alt kenarına biner
+    const yk = gorsel === "buyuk" ? y - 22 * u : y, b = sigdir(c, kisi, metinW * .86, 25 * u, by.kalin, by.aile), w = Math.max(c.measureText(kisi).width + 46 * u, 150 * u), h = 42 * u, zr = T.koyu ? T.vurgu : T.ana;
+    c.save(); c.shadowColor = "rgba(0,0,0,.25)"; c.shadowBlur = 10 * u; c.shadowOffsetY = 3 * u; rr(c, cx - w / 2, yk, w, h, h); c.fillStyle = zr; c.fill(); c.restore();
+    c.lineWidth = 1.6 * u; c.strokeStyle = T.koyu ? "#ffffff" : T.vurgu; rr(c, cx - w / 2 + 3.5 * u, yk + 3.5 * u, w - 7 * u, h - 7 * u, h); c.stroke();
+    c.fillStyle = ustune(zr); c.fillText(kisi, cx, yk + h * .53 + b * .03); y += hKisi - (gorsel === "buyuk" ? 22 * u : 0) + (gorsel === "buyuk" ? 22 * u : 0);
+  }
   if (ust) { aralik(c, 3.2 * u); sigdir(c, ust.toLocaleUpperCase("tr"), metinW, 15.5 * u, 800); c.fillStyle = T.koyu ? T.vurgu : T.vurguK; c.fillText(ust.toLocaleUpperCase("tr"), cx, y + hUst * .45); aralik(c, 0); y += hUst; }
   if (baslik) { fnt(c, by.kalin, bs, by.aile); c.fillStyle = T.ustYazi; if (T.koyu) { c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 10 * u; c.shadowOffsetY = 3 * u; } satirlar.forEach((s, i) => c.fillText(s, cx, y + bs * .58 + i * bs * 1.1)); c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0; y += hBas; }
   susCizgi(c, cx, y + hSus * .5, Math.min(metinW * .5, 250 * u), T.koyu ? T.vurgu : T.vurguK, u); y += hSus;
@@ -877,8 +1005,8 @@ function chipKur(kap, liste, yol, sayi){
 }
 function temaKucuk(cn, ad){
   const T = temaAl(ad), c = cn.getContext("2d"), W = cn.width, H = cn.height, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, T.z1); g.addColorStop(1, T.z2); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  hilalCiz(c, W * .48, H * .15, H * .075, T.koyu ? T.vurgu : T.vurguK); c.fillStyle = T.ustYazi; rr(c, W * .2, H * .27, W * .6, H * .05, H * .02); c.fill();
-  const x = W * .12, y = H * .4, w = W * .76, h = H * .5; rr(c, x, y, w, h, W * .05); c.fillStyle = T.kart; c.fill(); c.save(); rr(c, x, y, w, h, W * .05); c.clip(); c.fillStyle = T.ana; c.fillRect(x, y, w, h * .2); c.fillStyle = T.vurgu; c.fillRect(x + w * .7, y, w * .18, h * .2); c.fillStyle = saydam(T.vurgu, .22); c.fillRect(x + w * .7, y + h * .2, w * .18, h);
+  hilalCiz(c, W * .49, H * .14, H * .08, T.koyu ? T.vurgu : T.vurguK); c.fillStyle = T.ustYazi; rr(c, W * .25, H * .27, W * .5, H * .06, H * .03); c.fill();
+  const x = W * .14, y = H * .41, w = W * .72, h = H * .7; rr(c, x, y, w, h, W * .05); c.fillStyle = T.kart; c.fill(); c.save(); rr(c, x, y, w, h, W * .05); c.clip(); c.fillStyle = T.ana; c.fillRect(x, y, w, h * .2); c.fillStyle = T.vurgu; c.fillRect(x + w * .7, y, w * .18, h * .2); c.fillStyle = saydam(T.vurgu, .22); c.fillRect(x + w * .7, y + h * .2, w * .18, h);
   for (let i = 0; i < 4; i++) { c.fillStyle = T.soluk; c.fillRect(x + w * .1, y + h * (.32 + i * .17), w * .5, h * .045); c.fillStyle = T.ink; c.fillRect(x + w * .73, y + h * (.32 + i * .17), w * .12, h * .045); }
   c.restore();
 }
@@ -887,17 +1015,17 @@ function arayuz(){
   document.querySelectorAll("[data-yol]").forEach(k => [...k.children].forEach(b => b.classList.toggle("on", String(al(k.dataset.yol)) === b.dataset.d)));
   [...$("temalar").children].forEach(b => b.classList.toggle("on", b.dataset.d === S.tema));
   [...$("vakitTog").querySelectorAll("input")].forEach((e, i) => { e.checked = !!S.sutun.v[i]; });
-  $("kendiRenk").classList.toggle("hidden", S.tema !== "kendi"); $("fotoKutu").classList.toggle("hidden", S.ustAlan !== "foto"); $("kurumKutu").classList.toggle("hidden", !S.kurum.goster && S.ustAlan !== "logo");
+  $("kendiRenk").classList.toggle("hidden", S.tema !== "kendi");
   const son = S.satir[S.satir.length - 1], ks = $("aKadir");
   ks.innerHTML = '<option value="0">Gösterme</option>' + S.satir.map((r, i) => '<option value="' + (i + 1) + '">' + (i + 1) + ". gün · " + gunAy(r.t) + " " + GUNLER[haftaGunu(r.t)] + " akşamı</option>").join(""); ks.value = String(S.kadir);
   $("ozetN").textContent = S.satir.length; $("ozetB").textContent = (S.sehir.trim() || "İl seçilmedi") + " · " + S.satir.length + " günün vakitleri hazır";
   $("ozetS").textContent = son ? gunAy(S.satir[0].t) + " – " + gunAy(son.t) + " " + son.t.slice(0, 4) + (S.hicriYil ? " · Hicrî " + S.hicriYil : "") : "";
   const bugun = isoYap(new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))), eski = son && son.t < bugun, u = $("eskiUyari");
   u.classList.toggle("hidden", !eski); if (eski) u.textContent = "Bu vakitler " + son.t.slice(0, 4) + " Ramazan'ına ait ve o Ramazan geçti. Yeni yılın imsakiyesi yayımlanınca Diyanet'in PDF'ini yeniden yükleyin.";
-  gorselArayuz();
+  gorselArayuz(); sigdirAdim();
 }
 function gorselArayuz(){
-  $("fotoAd").textContent = foto ? "Fotoğrafı değiştir" : "Fotoğraf seçin";
+  $("fotoAd").textContent = foto ? "Fotoğrafı değiştir" : "Fotoğraf seçin"; $("fotoSilSatir").classList.toggle("hidden", !foto);
   const lo = $("logoOn"); lo.classList.toggle("hidden", !logo); if (logo) lo.src = logo.src; $("logoSil").classList.toggle("hidden", !logo);
 }
 function degisti(){ dogrula(); arayuz(); kaydet(); yenile(); }
@@ -936,36 +1064,46 @@ function duzenleAc(){
   const numarala = () => [...$("vt").tBodies[0].rows].forEach((tr, i) => { tr.cells[0].textContent = i + 1; }); numarala();
 }
 const HAZIR = [
-  ["klasik", "Klasik", "Altı vakit, tek tablo", s => { s.kagit = "a4d"; s.blok = 0; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; s.ustAlan = "hilal"; }],
-  ["cift", "Yatay çift", "A4 yatay, iki tablo", s => { s.kagit = "a4y"; s.blok = 2; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; }],
-  ["sade", "Sahur–İftar", "Yalnız iki vakit, iri", s => { s.kagit = "a4d"; s.blok = 2; s.sutun.v = [1, 0, 0, 0, 1, 0]; s.sutun.takip = false; }],
-  ["kurumsal", "Kurumsal", "Logo ve kurum alanı", s => { s.kagit = "a4d"; s.blok = 0; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.kurum.goster = true; s.ustAlan = logo ? "logo" : "hilal"; }],
-  ["fotolu", "Fotoğraflı", "Üstte kemerli fotoğraf", s => { s.kagit = "a4d"; s.blok = 0; s.ustAlan = "foto"; s.sekil = "kemer"; }],
-  ["cizelge", "Oruç çizelgesi", "Çocuklar için işaretli", s => { s.kagit = "a4d"; s.blok = 1; s.sutun.v = [1, 0, 0, 0, 1, 0]; s.sutun.takip = true; s.sutun.gun = true; }],
-  ["hikaye", "Hikâye", "Telefon ekranı, 9:16", s => { s.kagit = "hik"; s.blok = 1; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; }]
+  ["klasik", "Klasik", "Altı vakit", s => { s.kagit = "a4d"; s.blok = 0; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; s.ustAlan = "hilal"; }],
+  ["cift", "Yatay", "İki tablo", s => { s.kagit = "a4y"; s.blok = 2; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; }],
+  ["sade", "Sahur–İftar", "İki vakit, iri", s => { s.kagit = "a4d"; s.blok = 2; s.sutun.v = [1, 0, 0, 0, 1, 0]; s.sutun.takip = false; }],
+  ["kurumsal", "Kurumsal", "Logo, kurum adı", s => { s.kagit = "a4d"; s.blok = 0; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.kurum.goster = true; s.ustAlan = logo ? "logo" : "hilal"; }],
+  ["fotolu", "Fotoğraflı", "Kemerli fotoğraf", s => { s.kagit = "a4d"; s.blok = 0; s.ustAlan = "foto"; s.sekil = "kemer"; }],
+  ["cizelge", "Çizelge", "Oruç işaretleme", s => { s.kagit = "a4d"; s.blok = 1; s.sutun.v = [1, 0, 0, 0, 1, 0]; s.sutun.takip = true; s.sutun.gun = true; }],
+  ["hikaye", "Hikâye", "Telefon, 9:16", s => { s.kagit = "hik"; s.blok = 1; s.sutun.v = [1, 1, 1, 1, 1, 1]; s.sutun.takip = false; }],
+  ["ogrenci", "Öğrenci", "İsim ve fotoğraf", s => { s.kagit = "a4d"; s.blok = 0; s.ustAlan = "foto"; s.sekil = "daire"; s.fotoBoy = 1.35; s.sutun.v = [1, 0, 0, 0, 1, 0]; s.sutun.takip = true; if (!s.kisi.trim()) s.kisi = "Öğrencinin adı"; }]
 ];
 let adim = 0;
+const SON_ADIM = 5;
+/* Adım ekrana sığmıyorsa içerik sığana kadar küçültülür: aşağı kaydırma olmaz (telefonda düğmeler parmakla basılamayacak kadar küçülmez). */
+function sigdirAdim(){
+  const st = document.querySelector(".step.active"), p = $("panel"); if (!st || !p || !(window.CSS && CSS.supports && CSS.supports("zoom", "1"))) return;
+  document.querySelectorAll(".step").forEach(x => { x.style.zoom = ""; }); if (!p.clientHeight) return;
+  const enAz = innerWidth < 900 ? .86 : .62; let z = 1;
+  for (let i = 0; i < 10 && p.scrollHeight > p.clientHeight && z > enAz; i++) { z = Math.max(enAz, z * Math.min(.985, p.clientHeight / p.scrollHeight)); st.style.zoom = z; }
+}
 function sekmeAc(n){
-  adim = Math.max(0, Math.min(3, n)); [...$("tabs").children].forEach((b, i) => b.classList.toggle("on", i === adim)); document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("active", i === adim));
-  $("panel").scrollTop = 0; $("geriAdim").disabled = adim === 0; $("ileriAdim").textContent = adim === 3 ? "PDF indir" : "İleri";
+  adim = Math.max(0, Math.min(SON_ADIM, n)); [...$("tabs").children].forEach((b, i) => b.classList.toggle("on", i === adim)); document.querySelectorAll(".step").forEach((s, i) => s.classList.toggle("active", i === adim));
+  $("panel").scrollTop = 0; $("geriAdim").disabled = adim === 0; $("ileriAdim").textContent = adim === SON_ADIM ? "PDF indir" : "İleri"; sigdirAdim();
 }
 function kur(){
   const ks = $("aKagit"); for (const k in KAGIT) ks.add(new Option(KAGIT[k].ad, k));
   const ys = $("aYazi"); for (const k in YAZILAR) ys.add(new Option(YAZILAR[k][2], k));
-  chipKur($("blokChips"), [["0", "Otomatik"], ["1", "Tek"], ["2", "İki"], ["3", "Üç"]], "blok", true);
+  chipKur($("blokChips"), [["0", "Oto"], ["1", "1"], ["2", "2"], ["3", "3"]], "blok", true);
   chipKur($("ustChips"), [["hilal", "Hilal"], ["foto", "Fotoğraf"], ["logo", "Logo"], ["yok", "Boş"]], "ustAlan");
   chipKur($("sekilChips"), [["kemer", "Kemer"], ["daire", "Daire"], ["kare", "Köşeli"]], "sekil");
-  const hz = $("hazirlar"); HAZIR.forEach(([k, ad, alt, f]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = ad + "<small>" + alt + "</small>"; b.onclick = () => { f(S); degisti(); bildir("“" + ad + "” düzeni uygulandı."); if (k === "fotolu" && !foto) sekmeAc(2); if (k === "kurumsal") sekmeAc(2); }; hz.appendChild(b); });
-  const tk = $("temalar"); for (const k in TEMA) { const b = document.createElement("button"), cn = document.createElement("canvas"); b.type = "button"; b.dataset.d = k; cn.width = 120; cn.height = 150; b.appendChild(cn); b.appendChild(document.createTextNode(TEMA[k].ad)); b.onclick = () => { S.tema = k; if (k !== "kendi") { const T = TEMA[k]; S.yazi = T.yazi; ["siluet", "fener", "desen", "yildiz", "cerceve"].forEach(s => { S.sus[s] = !!T.sus[s]; }); } degisti(); }; tk.appendChild(b); }
+  const hz = $("hazirlar"); HAZIR.forEach(([k, ad, alt, f]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = ad + "<small>" + alt + "</small>"; b.onclick = () => { f(S); degisti(); bildir("“" + ad + "” düzeni uygulandı."); if ((k === "fotolu" || k === "ogrenci") && !foto) sekmeAc(3); if (k === "kurumsal") sekmeAc(4); }; hz.appendChild(b); });
+  const tk = $("temalar"); for (const k in TEMA) { const b = document.createElement("button"), cn = document.createElement("canvas"); b.type = "button"; b.dataset.d = k; cn.width = 150; cn.height = 120; b.appendChild(cn); b.appendChild(document.createTextNode(TEMA[k].ad)); b.onclick = () => { S.tema = k; if (k !== "kendi") { const T = TEMA[k]; S.yazi = T.yazi; ["siluet", "fener", "desen", "yildiz", "cerceve"].forEach(s => { S.sus[s] = !!T.sus[s]; }); } degisti(); }; tk.appendChild(b); }
   const vt = $("vakitTog"); VAKIT.forEach((v, i) => { const l = document.createElement("label"); l.className = "tog"; l.innerHTML = '<input type="checkbox"><span>' + v + "</span>"; l.firstChild.onchange = e => { S.sutun.v[i] = e.target.checked ? 1 : 0; if (!S.sutun.v.some(Boolean)) { S.sutun.v[i] = 1; bildir("En az bir vakit görünmeli."); } degisti(); }; vt.appendChild(l); });
   document.addEventListener("input", e => { const el = e.target, yol = el.dataset && el.dataset.a; if (!yol) return; koy(yol, el.type === "checkbox" ? el.checked : el.dataset.sayi !== undefined ? +el.value : el.value); if (el.type === "checkbox" || el.tagName === "SELECT" || el.type === "color") degisti(); else { kaydet(); yenile(); if (yol === "sehir") arayuz(); if (yol.startsWith("renk")) temaCiz(); } });
   [...$("tabs").children].forEach((b, i) => { b.onclick = () => sekmeAc(i); });
-  $("geriAdim").onclick = () => sekmeAc(adim - 1); $("ileriAdim").onclick = () => adim === 3 ? cikti("pdf") : sekmeAc(adim + 1);
+  $("geriAdim").onclick = () => sekmeAc(adim - 1); $("ileriAdim").onclick = () => adim === SON_ADIM ? cikti("pdf") : sekmeAc(adim + 1);
   const birak = (kutu, is) => { ["dragenter", "dragover"].forEach(o => kutu.addEventListener(o, e => { e.preventDefault(); kutu.classList.add("over"); })); ["dragleave", "drop"].forEach(o => kutu.addEventListener(o, e => { e.preventDefault(); kutu.classList.remove("over"); })); kutu.addEventListener("drop", e => is(e.dataTransfer.files[0])); };
   $("pdfDosya").onchange = e => { dosyaAl(e.target.files[0]); e.target.value = ""; }; birak($("pdfDrop"), dosyaAl); birak($("stage"), f => f && (/^image\//.test(f.type) ? fotoAl(f) : dosyaAl(f)));
   const fotoAl = async f => { if (!f) return; try { await gorselAyarla("foto", await resimOku(f, 2000)); S.ustAlan = "foto"; degisti(); } catch (e) { bildir("Fotoğraf açılamadı.", 4000); } };
   $("fotoDosya").onchange = e => { fotoAl(e.target.files[0]); e.target.value = ""; }; birak($("fotoDrop"), fotoAl);
   $("logoDosya").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { await gorselAyarla("logo", await resimOku(f, 900, true)); degisti(); } catch (x) { bildir("Logo açılamadı.", 4000); } };
+  $("fotoSil").onclick = async () => { await gorselAyarla("foto", null); degisti(); };
   $("logoSil").onclick = async () => { await gorselAyarla("logo", null); if (S.ustAlan === "logo") S.ustAlan = "hilal"; degisti(); };
   $("yapistirBtn").onclick = yapistirAc; $("duzenleBtn").onclick = duzenleAc;
   $("mKapat").onclick = modalKapat; $("modal").addEventListener("click", e => { if (e.target === $("modal")) modalKapat(); });
@@ -973,10 +1111,10 @@ function kur(){
   $("yardimBtn").onclick = yardim;
   $("zoomCok").onclick = () => { zoom = Math.min(4, zoom * 1.5); onizle(); }; $("zoomAz").onclick = () => { zoom = Math.max(1, zoom / 1.5); if (zoom < 1.05) zoom = 1; onizle(); };
   $("tamBtn").onclick = () => tamEkran(true); $("tamKapat").onclick = () => tamEkran(false);
-  ["pdf", "png", "jpg", "yazdir", "poster", "paylas"].forEach(t => { $(t + "Btn").onclick = () => cikti(t); });
-  if (navigator.share && navigator.canShare) $("paylasBtn").classList.remove("hidden");
+  ["pdf", "png", "jpg", "yazdir", "poster"].forEach(t => { $(t + "Btn").onclick = () => cikti(t); });
   $("sifirBtn").onclick = () => modalAc("Tasarımı sıfırla", "<p>Tema, düzen ve metinler ilk hâline döner. Yüklediğiniz vakitler, fotoğraf ve logo korunur.</p>", [{ ad: "Vazgeç", is: modalKapat }, { ad: "Sıfırla", ana: true, is: () => { const k = { sehir: S.sehir, satir: S.satir, kadir: S.kadir, namaz: S.namaz, fitre: S.fitre, hicriYil: S.hicriYil }; S = Object.assign(kopya(VARSAYILAN), k); modalKapat(); degisti(); temaCiz(); bildir("Tasarım sıfırlandı."); } }], true);
-  new ResizeObserver(yenile).observe($("stage"));
+  new ResizeObserver(yenile).observe($("stage")); new ResizeObserver(sigdirAdim).observe($("panel"));
+  cv.addEventListener("click", () => { if (MOBIL.matches && !$("viewer").classList.contains("full")) tamEkran(true); });
 }
 function temaCiz(){ [...$("temalar").children].forEach(b => temaKucuk(b.firstChild, b.dataset.d)); }
 function tamEkran(ac){ $("viewer").classList.toggle("full", ac); if (!ac) zoom = 1; yenile(); }
@@ -1001,7 +1139,7 @@ function pdfYap(jpeg, pw, ph, gw, gh){ // tek sayfa, tam sayfa JPEG; pw/ph punto
   const xr = uz; let x = "xref\n0 6\n0000000000 65535 f \n"; for (let i = 1; i <= 5; i++) x += String(ofset[i]).padStart(10, "0") + " 00000 n \n";
   ekle(x + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF\n"); return new Blob(parca, { type: "application/pdf" });
 }
-let mesgul = false; const CIKTI_DUGME = ["pdfBtn", "pngBtn", "jpgBtn", "yazdirBtn", "posterBtn", "paylasBtn", "ileriAdim"];
+let mesgul = false; const CIKTI_DUGME = ["pdfBtn", "pngBtn", "jpgBtn", "yazdirBtn", "posterBtn", "ileriAdim"];
 async function cikti(tur){
   if (mesgul) return; mesgul = true; CIKTI_DUGME.forEach(i => { $(i).disabled = true; }); bildir("İmsakiye hazırlanıyor…", 15000);
   try {
@@ -1009,7 +1147,6 @@ async function cikti(tur){
     if (tur === "png") { const { c } = await uret(1); indir(await blobAl(c, "image/png"), ad + ".png"); bildir("PNG indirildi."); }
     else if (tur === "jpg") { const { c } = await uret(.6); indir(await blobAl(c, "image/jpeg", .92), ad + ".jpg"); bildir("JPG indirildi."); }
     else if (tur === "pdf") { const { c, K } = await uret(1), j = new Uint8Array(await (await blobAl(c, "image/jpeg", .94)).arrayBuffer()); indir(pdfYap(j, K.pt[0], K.pt[1], c.width, c.height), ad + ".pdf"); bildir("PDF indirildi."); }
-    else if (tur === "paylas") { const { c } = await uret(.6), d = new File([await blobAl(c, "image/jpeg", .92)], ad + ".jpg", { type: "image/jpeg" }); $("toast").classList.remove("show"); if (navigator.canShare({ files: [d] })) await navigator.share({ files: [d], title: S.baslik }).catch(() => {}); else { indir(d, d.name); bildir("Paylaşım desteklenmiyor; JPG indirildi."); } }
     else if (tur === "yazdir") {
       const { c, K } = await uret(1), u = URL.createObjectURL(await blobAl(c, "image/jpeg", .94));
       let st = $("sayfaBoyu"); if (!st) { st = document.createElement("style"); st.id = "sayfaBoyu"; document.head.appendChild(st); } st.textContent = "@page{size:" + K.css + ";margin:0}";
@@ -1029,6 +1166,214 @@ async function cikti(tur){
 }
 addEventListener("pageshow", () => { mesgul = false; CIKTI_DUGME.forEach(i => { $(i).disabled = false; }); $("toast").classList.remove("show"); });
 
+/* ====================== SINIF MODU: HER ÖĞRENCİYE KENDİ İMSAKİYESİ ======================
+   Ekrandaki tasarım her öğrenci için adı ve fotoğrafı değiştirilerek yeniden üretilir.
+   Liste ve fotoğraflar cihazdan çıkmaz; liste yalnızca bu sekme açıkken hatırlanır. */
+function pdfCok(sayfalar, pw, ph){ // her sayfa tam sayfa JPEG: { j: Uint8Array, w, h }
+  const kod = new TextEncoder(), parca = [], ofset = []; let uz = 0;
+  const ekle = v => { const b = typeof v === "string" ? kod.encode(v) : v; parca.push(b); uz += b.length; };
+  const nesne = (n, ic) => { ofset[n] = uz; ekle(n + " 0 obj\n" + ic + "\nendobj\n"); };
+  const n = sayfalar.length;
+  ekle("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
+  nesne(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  nesne(2, "<< /Type /Pages /Kids [" + sayfalar.map((_, i) => (3 + i * 3) + " 0 R").join(" ") + "] /Count " + n + " >>");
+  sayfalar.forEach((s, i) => {
+    const p = 3 + i * 3, im = p + 1, ic = p + 2, komut = "q " + pw + " 0 0 " + ph + " 0 0 cm /Im0 Do Q";
+    nesne(p, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 " + im + " 0 R >> >> /Contents " + ic + " 0 R >>");
+    ofset[im] = uz; ekle(im + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + s.w + " /Height " + s.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + s.j.length + " >>\nstream\n"); ekle(s.j); ekle("\nendstream\nendobj\n");
+    nesne(ic, "<< /Length " + komut.length + " >>\nstream\n" + komut + "\nendstream");
+  });
+  const top = 3 + n * 3, xr = uz; let x = "xref\n0 " + top + "\n0000000000 65535 f \n";
+  for (let i = 1; i < top; i++) x += String(ofset[i]).padStart(10, "0") + " 00000 n \n";
+  ekle(x + "trailer\n<< /Size " + top + " /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF\n");
+  return new Blob(parca, { type: "application/pdf" });
+}
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b){ let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipYap(dosyalar){ // [{ ad, veri: Uint8Array }] · sıkıştırmasız (PDF içindeki JPEG zaten sıkışık)
+  const kod = new TextEncoder(), parca = [], merkez = []; let uz = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  const d = new Date(), saat = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), gun = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  dosyalar.forEach(f => {
+    const ad = kod.encode(f.ad), crc = crc32(f.veri), n = f.veri.length;
+    const bas = new Uint8Array([0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(saat), ...u16(gun), ...u32(crc), ...u32(n), ...u32(n), ...u16(ad.length), ...u16(0)]);
+    merkez.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(saat), ...u16(gun), ...u32(crc), ...u32(n), ...u32(n), ...u16(ad.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(uz)]), ad);
+    parca.push(bas, ad, f.veri); uz += bas.length + ad.length + n;
+  });
+  const mb = uz; let mu = 0; merkez.forEach(m => { parca.push(m); mu += m.length; });
+  parca.push(new Uint8Array([0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(dosyalar.length), ...u16(dosyalar.length), ...u32(mu), ...u32(mb), ...u16(0)]));
+  return new Blob(parca, { type: "application/zip" });
+}
+const SN = { ogr: [], foto: [], elle: {}, atama: [], sirali: false, tur: "tek", kalite: "normal", calisiyor: false, iptal: false };
+function sinifAcik(){ return !$("sinif").classList.contains("hidden"); }
+const sade = s => String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+function adDuzelt(ad){ return ad === ad.toLocaleUpperCase("tr") && /\p{L}/u.test(ad) ? ad.toLocaleLowerCase("tr").replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toLocaleUpperCase("tr")) : ad; }
+const ogrAnahtar = o => o.no + "|" + o.ad;
+function ogrCoz(metin, duzelt){
+  const L = [];
+  metin.split(/\r?\n/).forEach(satir => {
+    const s = satir.trim(); if (!s || !/\p{L}/u.test(s)) return;
+    const p = s.split(/[\t;,|]+|\s+/).filter(Boolean); let no = "";
+    while (p.length && /^\d+[.)]?$/.test(p[0])) no = p.shift().replace(/\D/g, "");   // baştaki sıra no ve okul no: sonuncusu okul numarası sayılır
+    const ad = p.filter(x => !/^[\d./-]+$/.test(x)).join(" ").trim().slice(0, 40); if (!ad) return;
+    if (!L.length && !no && /^(s no|sira|ogrenci|adi|ad soyad|okul no|numara|no)( |$)/.test(sade(ad))) return;   // başlık satırı
+    L.push({ no, ad: duzelt ? adDuzelt(ad) : ad });
+  });
+  return L.slice(0, 60);
+}
+function sinifEslestir(){
+  const F = SN.foto, kul = new Set(), at = SN.ogr.map(() => -1), yok = new Set();
+  SN.ogr.forEach((o, i) => { const e = SN.elle[ogrAnahtar(o)]; if (e == null) return; if (e === "") { yok.add(i); return; } const j = F.findIndex((f, j) => f.ad === e && !kul.has(j)); if (j >= 0) { at[i] = j; kul.add(j); } });
+  SN.ogr.forEach((o, i) => { if (at[i] >= 0 || yok.has(i) || !o.no) return; const n = String(+o.no), j = F.findIndex((f, j) => !kul.has(j) && f.sayilar.includes(n)); if (j >= 0) { at[i] = j; kul.add(j); } });
+  SN.ogr.forEach((o, i) => { if (at[i] >= 0 || yok.has(i)) return; const k = sade(o.ad).split(" ").filter(x => x.length > 1); if (!k.length) return; const j = F.findIndex((f, j) => !kul.has(j) && k.every(x => f.kelime.includes(x))); if (j >= 0) { at[i] = j; kul.add(j); } });
+  SN.sirali = false;
+  if (F.length && F.length === SN.ogr.length && !Object.keys(SN.elle).length && at.every(a => a < 0)) { at.forEach((_, i) => { at[i] = i; }); SN.sirali = true; }   // dosya adları hiçbir şey söylemiyorsa sırayla
+  SN.atama = at;
+}
+function sinifCiz(){
+  SN.ogr = ogrCoz($("sinifListe").value, $("sinifDuzelt").checked); sinifEslestir();
+  try { sessionStorage.setItem("imsakiye-sinif", $("sinifListe").value); } catch (e) {}
+  const T = $("sinifTablo"); T.innerHTML = "";
+  if (!SN.ogr.length) { const p = document.createElement("p"); p.className = "note"; p.style.margin = "12px"; p.textContent = "Öğrenci listesini yazın ya da yapıştırın; eşleşme burada görünür."; T.appendChild(p); }
+  SN.ogr.forEach((o, i) => {
+    const r = document.createElement("div"); r.className = "srow"; const f = SN.atama[i] >= 0 ? SN.foto[SN.atama[i]] : null;
+    let g; if (f) { g = document.createElement("img"); g.alt = ""; g.loading = "lazy"; g.decoding = "async"; g.src = f.url; } else { g = document.createElement("span"); g.className = "bos"; g.textContent = "?"; }
+    const d = document.createElement("div"), b = document.createElement("b"), k = document.createElement("small"); b.textContent = o.ad; k.textContent = o.no ? "No " + o.no : (i + 1) + ". öğrenci"; d.append(b, k);
+    const s = document.createElement("select"); s.setAttribute("aria-label", o.ad + " için fotoğraf");
+    const bos = document.createElement("option"); bos.value = ""; bos.textContent = "Fotoğraf yok"; s.appendChild(bos);
+    SN.foto.forEach(x => { const op = document.createElement("option"); op.value = x.ad; op.textContent = x.ad; s.appendChild(op); });
+    s.value = f ? f.ad : ""; s.disabled = SN.calisiyor;
+    s.onchange = () => { if (SN.sirali) SN.ogr.forEach((q, j) => { SN.elle[ogrAnahtar(q)] = SN.atama[j] >= 0 ? SN.foto[SN.atama[j]].ad : ""; }); SN.elle[ogrAnahtar(o)] = s.value; sinifCiz(); };
+    r.append(g, d, s); T.appendChild(r);
+  });
+  const n = SN.ogr.length, es = SN.atama.filter(a => a >= 0).length, bosta = SN.foto.length - es;
+  $("sinifOzet").textContent = n ? "(" + n + " öğrenci · " + es + " fotoğraf eşleşti)" : "";
+  const u = [];
+  if (n && es < n) u.push((n - es) + " öğrencinin fotoğrafı yok; imsakiyeleri " + (foto ? "ekrandaki ortak fotoğrafla" : "fotoğrafsız") + " hazırlanır.");
+  if (bosta > 0 && n) u.push(bosta + " fotoğraf hiçbir öğrenciyle eşleşmedi.");
+  if (SN.sirali) u.push("Dosya adları isimlerle eşleşmedi; fotoğraflar listeye sırayla dağıtıldı. Lütfen kontrol edin.");
+  if (n >= 60) u.push("En fazla 60 öğrenci alınır.");
+  $("sinifUyari").textContent = u.join(" "); $("sinifUyari").classList.toggle("hidden", !u.length);
+  $("sinifFotoNot").textContent = SN.foto.length ? SN.foto.length + " fotoğraf seçildi." : "Dosya adında okul numarası ya da öğrencinin adı varsa kendiliğinden eşleşir (ör. 124.jpg, elif_yilmaz.jpg). Fotoğraf seçmezseniz ekrandaki sınıf fotoğrafı herkes için kullanılır.";
+  $("sinifFotoSil").classList.toggle("hidden", !SN.foto.length); $("sinifBasla").disabled = !n && !SN.calisiyor;
+}
+function sinifFotoEkle(dosyalar){
+  [...dosyalar].forEach(d => {
+    if (!/^image\//.test(d.type) && !/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(d.name || "")) return;
+    if (SN.foto.length >= 120 || SN.foto.some(f => f.ad === d.name && f.dosya.size === d.size)) return;
+    const govde = (d.name || "").replace(/\.[^.]+$/, ""), s = sade(govde), kamera = /^(img|dsc|dscn|dscf|pxl|wp|whatsapp|screenshot|photo|image|resim|foto|fotograf|p\d|\d{8})\b/.test(s);
+    SN.foto.push({ dosya: d, ad: d.name, url: URL.createObjectURL(d), kelime: s.split(" "), sayilar: kamera ? [] : (govde.match(/\d+/g) || []).map(x => String(+x)) });
+  });
+  SN.foto.sort((a, b) => a.ad.localeCompare(b.ad, "tr", { numeric: true })); sinifCiz();
+}
+function sinifDurum(metin, oran){ $("sinifDurum").firstChild.textContent = metin; $("sinifCubuk").style.width = Math.round((oran || 0) * 100) + "%"; $("sinifCubuk").parentNode.classList.toggle("hidden", oran == null); }
+async function sinifUret(){
+  if (SN.calisiyor) { SN.iptal = true; return; }
+  if (!SN.ogr.length || mesgul) return;
+  clearTimeout(kayitZ); try { localStorage.setItem("imsakiye-ayar", JSON.stringify(S)); } catch (e) {}
+  SN.calisiyor = true; SN.iptal = false; mesgul = true;
+  const yedek = { s: JSON.stringify(S), foto }, olcek = SN.kalite === "yuksek" ? 1 : .72, sayfalar = [], hatali = [], K = KAGIT[S.kagit];
+  $("sinifBasla").textContent = "Durdur"; $("sinifBasla").classList.add("dur"); sinifCiz();
+  let tamam = false;
+  try {
+    for (let i = 0; i < SN.ogr.length; i++) {
+      if (SN.iptal) break;
+      const o = SN.ogr[i], f = SN.atama[i] >= 0 ? SN.foto[SN.atama[i]] : null;
+      sinifDurum((i + 1) + " / " + SN.ogr.length + " · " + o.ad, i / SN.ogr.length);
+      S.kisi = o.ad; foto = yedek.foto;
+      if (f) { try { foto = await resimYukle(await resimOku(f.dosya, 2000)); } catch (e) { hatali.push(o.ad); } }
+      if (foto) S.ustAlan = "foto"; else if (S.ustAlan === "foto") S.ustAlan = "hilal";
+      const u = await uret(olcek);
+      sayfalar.push({ j: new Uint8Array(await (await blobAl(u.c, "image/jpeg", .9)).arrayBuffer()), w: u.c.width, h: u.c.height, ogr: o });
+      u.c.width = u.c.height = 1; S.ustAlan = JSON.parse(yedek.s).ustAlan; await new Promise(r => setTimeout(r, 0));
+    }
+    tamam = !SN.iptal;
+  } catch (e) { console.error(e); bildir("İmsakiyeler hazırlanırken bir sorun çıktı. Fotoğraf sayısını azaltıp yeniden deneyin.", 7000); }
+  finally {
+    S = JSON.parse(yedek.s); foto = yedek.foto; mesgul = false; SN.calisiyor = false;
+    $("sinifBasla").textContent = "İmsakiyeleri hazırla"; $("sinifBasla").classList.remove("dur"); yenile(); sinifCiz();
+  }
+  if (!tamam || !sayfalar.length) { sinifDurum(SN.iptal ? "Durduruldu." : "Hazırlanamadı.", null); return; }
+  sinifDurum("Dosya oluşturuluyor…", 1); await new Promise(r => setTimeout(r, 30));
+  const yil = S.satir[0] ? S.satir[0].t.slice(0, 4) : "", temiz = a => sade(a).replace(/ /g, "_") || "ogrenci";
+  if (SN.tur === "tek") indir(pdfCok(sayfalar, K.pt[0], K.pt[1]), "sinif_imsakiyeleri_" + yil + ".pdf");
+  else {
+    const adlar = new Set(), dosyalar = [];
+    for (const s of sayfalar) { let ad = (s.ogr.no ? s.ogr.no + "_" : "") + temiz(s.ogr.ad) + "_imsakiye_" + yil, k = ad, n = 2; while (adlar.has(k)) k = ad + "_" + n++; adlar.add(k);
+      dosyalar.push({ ad: k + ".pdf", veri: new Uint8Array(await pdfYap(s.j, K.pt[0], K.pt[1], s.w, s.h).arrayBuffer()) }); }
+    indir(zipYap(dosyalar), "sinif_imsakiyeleri_" + yil + ".zip");
+  }
+  sinifDurum(sayfalar.length + " imsakiye hazır; dosya indirildi." + (hatali.length ? " Açılamayan fotoğraf: " + hatali.join(", ") + "." : ""), null);
+}
+function sinifKur(){
+  const sec = (id, alan, liste) => { const k = $(id); liste.forEach(([d, ad, ipucu]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = ad; b.title = ipucu; b.dataset.d = d;
+    b.onclick = () => { if (SN.calisiyor) return; SN[alan] = d; [...k.children].forEach(x => { const on = x.dataset.d === d; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); }); }; k.appendChild(b); });
+    [...k.children].forEach(x => { const on = x.dataset.d === SN[alan]; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); }); };
+  sec("sinifTur", "tur", [["tek", "Tek PDF", "Bütün imsakiyeler tek dosyada, art arda sayfalar: yazdırmak için"], ["ayri", "Ayrı PDF'ler (ZIP)", "Her öğrenci için ayrı PDF, tek bir ZIP klasöründe: velilere göndermek için"]]);
+  sec("sinifKalite", "kalite", [["normal", "Normal", "A4 baskı için yeterli, küçük dosya"], ["yuksek", "Yüksek", "En yüksek çözünürlük; dosya büyür, hazırlama uzar"]]);
+  try { $("sinifListe").value = sessionStorage.getItem("imsakiye-sinif") || ""; } catch (e) {}
+  let z = 0; $("sinifListe").addEventListener("input", () => { clearTimeout(z); z = setTimeout(sinifCiz, 250); });
+  $("sinifDuzelt").onchange = sinifCiz; $("sinifFotoBtn").onclick = () => $("sinifDosya").click();
+  $("sinifDosya").onchange = e => { sinifFotoEkle(e.target.files); e.target.value = ""; };
+  $("sinifFotoSil").onclick = () => { if (SN.calisiyor) return; SN.foto.forEach(f => URL.revokeObjectURL(f.url)); SN.foto = []; SN.elle = {}; sinifCiz(); };
+  $("sinifBasla").onclick = sinifUret;
+  const kapat = () => { if (SN.calisiyor) { bildir("İmsakiyeler hazırlanıyor. Önce Durdur'a basın."); return; } $("sinif").classList.add("hidden"); };
+  $("sinifKapat").onclick = kapat; $("sinif").addEventListener("mousedown", e => { if (e.target === $("sinif")) kapat(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && sinifAcik() && $("modal").classList.contains("hidden")) { e.stopImmediatePropagation(); kapat(); } }, true);
+  $("sinif").addEventListener("dragover", e => e.preventDefault());
+  $("sinif").addEventListener("drop", e => { e.preventDefault(); e.stopPropagation(); if (e.dataTransfer && e.dataTransfer.files.length && !SN.calisiyor) sinifFotoEkle(e.dataTransfer.files); });
+  const ac = () => { $("sinif").classList.remove("hidden"); sinifDurum("Tema, düzen ve fotoğraf ayarları şu an ekrandaki imsakiyedeki gibi uygulanır; yalnızca isim ve fotoğraf değişir.", null); sinifCiz(); if (!MOBIL.matches) $("sinifListe").focus(); };
+  $("sinifBtn").onclick = ac; $("sinifBtn2").onclick = ac;
+}
+
+/* ====================== TELEFON VE DİKEY TABLET KULLANIMI ======================
+   Buradaki her şey 899 px ve altındaki ekranlarda devreye girer; masaüstü düzeni değişmez. */
+const MOBIL = window.matchMedia ? matchMedia("(max-width:899px)") : { matches: false };
+const DOKUNMATIK = window.matchMedia ? matchMedia("(pointer:coarse)") : { matches: false };
+let paylasDosya = null;
+async function paylas(){ // imsakiyeyi doğrudan WhatsApp, e-posta vb. ile paylaşma (telefonun paylaşım penceresi)
+  if (mesgul) return; mesgul = true; bildir("İmsakiye hazırlanıyor…", 15000); let f = null;
+  try { await new Promise(r => setTimeout(r, 30)); const { c } = await uret(.6); f = new File([await blobAl(c, "image/jpeg", .92)], dosyaAdi() + ".jpg", { type: "image/jpeg" }); }
+  catch (e) { bildir("İmsakiye hazırlanamadı. Yeniden deneyin.", 5000); }
+  finally { mesgul = false; }
+  if (!f) return; $("toast").classList.remove("show"); paylasDosya = f;
+  const gonder = () => navigator.share({ files: [paylasDosya], title: S.baslik });
+  try { await gonder(); }
+  catch (e) {
+    if (e && e.name === "AbortError") return;
+    // bazı telefonlar paylaşım penceresini yalnızca doğrudan bir dokunuşla açar: hazır dosya için ikinci bir düğme
+    modalAc("İmsakiye hazır", '<p>Paylaşmak için düğmeye dokunun; WhatsApp, e-posta ya da başka bir uygulamayı seçebilirsiniz.</p><button class="btn pos wide" id="paylasSimdi" type="button">Şimdi paylaş</button>', null, true);
+    $("paylasSimdi").onclick = () => { gonder().then(modalKapat).catch(x => { if (!x || x.name !== "AbortError") bildir("Paylaşılamadı. JPG olarak indirip elle gönderebilirsiniz.", 5000); }); };
+  }
+}
+function mobilKur(){
+  // 1) önizlemenin yüksekliği: altındaki tutamaç sürüklenerek ayarlanır, seçim hatırlanır
+  const v = $("viewer"), t = $("boyTut"); let s = null;
+  const uygula = o => { if (o) v.style.setProperty("--onz", Math.round(o * 1000) / 10 + "dvh"); else v.style.removeProperty("--onz"); yenile(); };
+  const sakla = o => { try { if (o) localStorage.setItem("imsakiye-onz", String(o)); else localStorage.removeItem("imsakiye-onz"); } catch (e) {} };
+  const sinir = o => Math.max(.2, Math.min(.64, o));
+  try { const k = +localStorage.getItem("imsakiye-onz"); if (k >= .2 && k <= .64) uygula(k); } catch (e) {}
+  t.addEventListener("pointerdown", e => { s = { y: e.clientY, h: v.getBoundingClientRect().height, o: 0 }; t.setPointerCapture(e.pointerId); e.preventDefault(); });
+  t.addEventListener("pointermove", e => { if (!s) return; s.o = sinir((s.h + e.clientY - s.y) / innerHeight); uygula(s.o); });
+  const bitir = () => { if (!s) return; if (s.o) sakla(s.o); s = null; };
+  t.addEventListener("pointerup", bitir); t.addEventListener("pointercancel", bitir);
+  t.addEventListener("dblclick", () => { uygula(0); sakla(0); });
+  t.addEventListener("keydown", e => { if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault(); const o = sinir(v.getBoundingClientRect().height / innerHeight + (e.key === "ArrowDown" ? .04 : -.04)); uygula(o); sakla(o); });
+  // 2) yazı yazarken: ekran klavyesi açılınca önizleme kısalır, alt sekmeler gizlenir, yazı kutusu klavyenin üstünde kalır
+  const yaziMi = el => !!el && ((el.nodeName === "INPUT" && /^(text|number|search|tel|email)$/.test(el.type)) || el.nodeName === "TEXTAREA");
+  const kl = () => {
+    const ac = MOBIL.matches && DOKUNMATIK.matches && yaziMi(document.activeElement) && !sinifAcik() && $("modal").classList.contains("hidden"), vv = window.visualViewport;
+    document.body.classList.toggle("klavye", ac);
+    if (ac && vv && vv.height < innerHeight - 80) { document.documentElement.style.setProperty("--gvh", Math.round(vv.height) + "px"); scrollTo(0, 0); }
+    else document.documentElement.style.removeProperty("--gvh");
+  };
+  addEventListener("focusin", kl); addEventListener("focusout", () => setTimeout(kl, 80));
+  if (window.visualViewport) visualViewport.addEventListener("resize", kl);
+  // 3) paylaş düğmesi yalnızca dosya paylaşabilen cihazlarda kalır
+  let destek = false; try { destek = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.jpg", { type: "image/jpeg" })] })); } catch (e) {}
+  if (destek) $("paylasBtn").onclick = paylas; else $("paylasBtn").remove();
+}
+
 /* ---------- uygulama olarak kurma ve çevrimdışı ---------- */
 let kurOlay = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; $("kurBtn").classList.remove("hidden"); });
@@ -1037,7 +1382,7 @@ function simge(b){ const c = document.createElement("canvas"); c.width = c.heigh
 if (/^https?:$/.test(location.protocol)) {
   const burasi = location.href.split("#")[0].split("?")[0];
   const ap = document.createElement("link"); ap.rel = "apple-touch-icon"; ap.href = simge(180); document.head.appendChild(ap);
-  const man = { name: "İmsakiye Atölyesi", short_name: "İmsakiye", start_url: burasi, scope: burasi.replace(/[^/]*$/, ""), display: "standalone", background_color: "#f3f1ec", theme_color: "#1d2433", icons: [{ src: simge(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+  const man = { name: "Benim İmsakiyem", short_name: "İmsakiyem", start_url: burasi, scope: burasi.replace(/[^/]*$/, ""), display: "standalone", background_color: "#f3f1ec", theme_color: "#1d2433", icons: [{ src: simge(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
   const ml = document.createElement("link"); ml.rel = "manifest"; ml.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(man)); document.head.appendChild(ml);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("imsakiye-sw.js").then(() => { if (window.caches) caches.open("imsakiye-atolyesi-v1").then(c => { c.add(burasi).catch(() => {}); }).catch(() => {}); }).catch(() => {});
 }
@@ -1045,10 +1390,10 @@ if (/^https?:$/.test(location.protocol)) {
 /* ---------- başlangıç ---------- */
 (async function(){
   try { const k = JSON.parse(localStorage.getItem("imsakiye-ayar") || "null"); if (k && typeof k === "object") birlestir(S, k); } catch (e) {}
-  dogrula(); kur(); arayuz(); sekmeAc(0); temaCiz(); yenile();
+  dogrula(); kur(); sinifKur(); mobilKur(); arayuz(); sekmeAc(0); temaCiz(); yenile();
   try { const [f, l] = await Promise.all([db("readonly", s => s.get("foto")), db("readonly", s => s.get("logo"))]); if (f) foto = await resimYukle(f); if (l) logo = await resimYukle(l); } catch (e) {}
   gorselArayuz(); yenile();
-  if (document.fonts && document.fonts.load) Promise.all(Object.values(YAZILAR).map(y => document.fonts.load(y[1] + ' 20px "' + y[0] + '"', "Ğİş")).concat([600, 800, 900].map(k => document.fonts.load(k + ' 20px "Nunito"', "Ğİş")))).then(() => { temaCiz(); yenile(); }).catch(() => {});
+  if (document.fonts && document.fonts.load) Promise.all(Object.values(YAZILAR).map(y => document.fonts.load(y[1] + ' 20px "' + y[0] + '"', "Ğİş")).concat([600, 800, 900].map(k => document.fonts.load(k + ' 20px "Nunito"', "Ğİş")))).then(() => { temaCiz(); yenile(); sigdirAdim(); }).catch(() => {});
 })();
 
 </script>
