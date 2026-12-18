@@ -2,9 +2,10 @@
 """Atölye kullanım kılavuzlarının ekran görüntülerini ve veri dosyalarını üretir.
 
 Kullanım:
-    python3 araclar/kilavuz_resim.py            # iki uygulama
+    python3 araclar/kilavuz_resim.py            # üç uygulama
     python3 araclar/kilavuz_resim.py poster     # yalnız Poster Büyütücü
     python3 araclar/kilavuz_resim.py ses        # yalnız Ses Atölyesi
+    python3 araclar/kilavuz_resim.py takvim     # yalnız Fotoğraflı Takvim
 
 Gerekenler (bir kez):
     pip install playwright pillow
@@ -94,12 +95,12 @@ def uret(br, adres, uyg):
 
 
 if __name__ == '__main__':
-    secim = sys.argv[1:] or ['poster', 'ses']
+    secim = sys.argv[1:] or ['poster', 'ses', 'takvim']
     sunucu = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Sessiz, directory=K))
     threading.Thread(target=sunucu.serve_forever, daemon=True).start()
     adres = 'http://127.0.0.1:%d/' % sunucu.server_address[1]
     with sync_playwright() as p:
-        br = p.chromium.launch()
+        br = p.chromium.launch(executable_path=os.environ.get('KILAVUZ_TARAYICI') or None)   # KILAVUZ_TARAYICI: kurulu Chrome'un yolu (isteğe bağlı)
         for uyg in secim:
             uret(br, adres, uyg)
         br.close()
