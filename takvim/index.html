@@ -101,6 +101,10 @@ header p{margin:2px 0 0;font-size:12px;opacity:.72;line-height:1.3}
 .field{margin:0 0 12px}
 .lbl{display:block;font-weight:650;font-size:14px;margin:0 0 6px}
 .field.yan{display:flex;align-items:center;gap:12px}
+.ayrenk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.ayrenk label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mut)}
+.ayrenk input[type=color],#tekRenk{width:100%;height:34px;padding:2px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+#tekRenk{height:40px}
 .field.yan .lbl{margin:0;flex:none}
 .field.yan .chips{flex:1}
 .field.yan .chips button{min-height:40px;padding:6px 8px;font-size:13.5px}
@@ -287,6 +291,19 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
         <div class="field">
           <span class="lbl">Yerleşim</span>
           <div class="duzenler" id="duzenler"></div>
+        </div>
+        <div class="field">
+          <span class="lbl">Ay kutuları</span>
+          <div class="chips" id="kutular"></div>
+          <div class="field yan" style="margin:10px 0 0"><label class="lbl" for="kose">Köşe</label><input type="range" id="kose" min="0" max="60" value="30"><output id="koseOut">30</output></div>
+          <div class="field yan" style="margin:6px 0 0"><label class="lbl" for="golge">Gölge</label><input type="range" id="golge" min="0" max="100" value="50"><output id="golgeOut">%50</output></div>
+          <label class="tog" style="margin-top:10px"><input type="checkbox" id="ayIkon"><span>Her aya küçük simge<small>Ocak’ta kar tanesi, Haziran’da güneş…</small></span></label>
+        </div>
+        <div class="field">
+          <span class="lbl">Ay başlık renkleri</span>
+          <div class="chips" id="renkModlari"></div>
+          <div id="tekRenkKutu" class="hidden" style="margin-top:10px"><input type="color" id="tekRenk" aria-label="Tüm ay başlıkları için renk"></div>
+          <div id="ayRenkler" class="ayrenk hidden"></div>
         </div>
         <div class="field yan" style="margin-bottom:0">
           <label class="lbl" for="yil">Yıl</label>
@@ -514,7 +531,7 @@ const VARSAYILAN = {
   rol: "ogrenci", tema: "uzay", duzen: "klasik", yil: 2027, sekil: "yuvarlak", ton: "dogal",
   baslik: "", alt: "", polaroid: "", mesaj: "", cikartma: ["yildiz", "kalp"],
   ozel: { canakkale: false, anne: true, baba: true, kasim10: true, ogretmen: true, yerli: false },
-  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito", cerceve: 1, altBoy: 1, yum: .5,
+  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito", cerceve: 1, altBoy: 1, yum: .5, kutu: "klasik", kose: 30, golge: 50, ayIkon: false, renkMod: "tema", tekRenk: "#0e8f83", ayRenk: null,
   foto: { x: 0, y: 0, zoom: 1, rot: 0, flip: false }
 };
 let S = JSON.parse(JSON.stringify(VARSAYILAN));
@@ -838,17 +855,80 @@ function arkaKatman(c, L, bilgi){
   const G = L.izgara, kw = (G.w - (G.sut - 1) * G.bos) / G.sut, kh = (G.h - (G.sat - 1) * G.bos) / G.sat;
   for (let ay = 0; ay < 12; ay++) {
     const x = G.x + (ay % G.sut) * (kw + G.bos), y = G.y + Math.floor(ay / G.sut) * (kh + G.bos);
-    ayCiz(c, x, y, kw, kh, ay, S.duzen === "mevsim" ? MEVSIM[ay] : T.renk[ay % T.renk.length], bilgi.harita);
+    ayCiz(c, x, y, kw, kh, ay, renkAy(ay), bilgi.harita);
   }
   if (L.alt) altCiz(c, L, bilgi);
   baslikCiz(c, L, T);
 }
+/* ---------- Ay kutusu: stiller, simgeler, renkler ---------- */
+const KUTULAR = { klasik: "Klasik", rozet: "Rozet", pastel: "Pastel", defter: "Defter", cerceve: "Çerçeve" };
+function temaRenk(ay){ const T = TEMALAR[S.tema]; return S.duzen === "mevsim" ? MEVSIM[ay] : T.renk[ay % T.renk.length]; }
+function renkAy(ay){
+  if (S.renkMod === "tek" && /^#[0-9a-f]{6}$/i.test(S.tekRenk)) return S.tekRenk;
+  if (S.renkMod === "ozel" && Array.isArray(S.ayRenk) && /^#[0-9a-f]{6}$/i.test(S.ayRenk[ay])) return S.ayRenk[ay];
+  return temaRenk(ay);
+}
+function karis(a, b, t){
+  const f = h => /^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)) : [128, 128, 128], A = f(a), B = f(b);
+  return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")";
+}
+const acik = (h, t) => karis(h, "#ffffff", t), koyu = (h, t) => karis(h, "#000000", t);
+const AYICON = [
+  (c, s) => CIKARTMA.kar(c, s),
+  (c, s) => CIKARTMA.kalp(c, s),
+  (c, s) => CIKARTMA.cicek(c, s),
+  (c, s) => { c.beginPath(); c.arc(0, -s * .1, s * .95, Math.PI, 0); c.closePath(); kaplama(c, s, "#ff6b6b");
+    c.beginPath(); c.moveTo(0, -s * .1); c.lineTo(0, s * .7); c.arc(-s * .2, s * .7, s * .2, 0, Math.PI); c.lineWidth = s * .13; c.lineCap = "round"; c.strokeStyle = "#8a5a2b"; c.stroke(); },
+  (c, s) => CIKARTMA.balon(c, s),
+  (c, s) => CIKARTMA.gunes(c, s),
+  (c, s) => { c.beginPath(); c.moveTo(-s * .5, 0); c.lineTo(s * .5, 0); c.lineTo(0, s * 1.1); c.closePath(); kaplama(c, s, "#e8b86d");
+    c.beginPath(); c.arc(0, -s * .2, s * .6, 0, TAU); kaplama(c, s, "#ff8fb1"); elips(c, -s * .2, -s * .36, s * .12, s * .18, "rgba(255,255,255,.55)"); },
+  (c, s) => { c.beginPath(); c.arc(0, -s * .3, s * .95, 0, Math.PI); c.closePath(); kaplama(c, s, "#51cf66");
+    c.beginPath(); c.arc(0, -s * .3, s * .7, 0, Math.PI); c.closePath(); c.fillStyle = "#ff6b6b"; c.fill();
+    [[-.3, .12], [0, .3], [.3, .12]].forEach(([a, b]) => elips(c, s * a, -s * .3 + s * b + s * .12, s * .06, s * .1, "#3b2a1a")); },
+  (c, s) => { rr(c, -s * .8, -s * .7, s * 1.6, s * 1.4, s * .14); kaplama(c, s, "#4dabf7");
+    rr(c, -s * .6, -s * .52, s * 1.2, s * 1.02, s * .08); c.fillStyle = "#fff"; c.fill();
+    c.strokeStyle = "#b8c4d4"; c.lineWidth = s * .08; c.lineCap = "round"; [-.2, .05, .3].forEach(v => { c.beginPath(); c.moveTo(-s * .38, s * v); c.lineTo(s * .38, s * v); c.stroke(); }); },
+  (c, s) => { c.beginPath(); c.moveTo(0, s); c.bezierCurveTo(-s * 1.1, s * .3, -s * .8, -s * .8, 0, -s); c.bezierCurveTo(s * .8, -s * .8, s * 1.1, s * .3, 0, s); kaplama(c, s, "#f08c00");
+    c.beginPath(); c.moveTo(0, s * .8); c.lineTo(0, -s * .6); c.lineWidth = s * .08; c.lineCap = "round"; c.strokeStyle = "#a05a00"; c.stroke(); },
+  (c, s) => { c.beginPath(); [[-.45, .05, .42], [.02, -.25, .55], [.5, .08, .4], [0, .15, .5]].forEach(([a, b, r]) => { c.moveTo(s * (a + r), s * b); c.arc(s * a, s * b, s * r, 0, TAU); }); kaplama(c, s, "#a5b4c8");
+    [-.35, 0, .35].forEach(a => elips(c, s * a, s * .85, s * .07, s * .14, "#4dabf7")); },
+  (c, s) => { for (let k = 0; k < 3; k++) { const t = -s * .95 + k * s * .5, hw = s * (.42 + k * .2); c.beginPath(); c.moveTo(0, t); c.lineTo(hw, t + s * .75); c.lineTo(-hw, t + s * .75); c.closePath(); kaplama(c, s * .8, "#2f9e44"); }
+    rr(c, -s * .12, s * .6, s * .24, s * .3, s * .04); c.fillStyle = "#8a5a2b"; c.fill();
+    yildizYol(c, 0, -s * 1.02, s * .24, .5, 5, 0); c.fillStyle = "#ffd43b"; c.fill(); }
+];
+function ayKutu(c, x, y, w, h, ay, renk, bh){
+  const K = Math.max(0, Math.min(60, +S.kose >= 0 ? +S.kose : 30)), g = Math.max(0, Math.min(2, (S.golge == null ? 50 : +S.golge) / 50)), st = KUTULAR[S.kutu] ? S.kutu : "klasik";
+  const zemin = st === "pastel" ? acik(renk, .86) : st === "defter" ? "#fffdf5" : "#fff";
+  c.save(); if (g) { c.shadowColor = "rgba(20,25,50," + Math.min(.4, .22 * g) + ")"; c.shadowBlur = 26 * g; c.shadowOffsetY = 8 * g; }
+  rr(c, x, y, w, h, K); c.fillStyle = zemin; c.fill(); c.restore();
+  const rozet = st === "rozet", ik = S.ayIkon ? bh * .33 : 0;
+  const hx = rozet ? x + w * .12 : x, hw = rozet ? w * .76 : w, hy = rozet ? y + bh * .16 : y, hh = rozet ? bh * .74 : bh;
+  let yr = "#fff";
+  c.save(); rr(c, x, y, w, h, K); c.clip();
+  if (st === "klasik" || st === "pastel") { c.fillStyle = renk; c.fillRect(x, y, w, bh); c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(x, y, w, bh * .5); }
+  else if (st === "cerceve") { c.fillStyle = acik(renk, .86); c.fillRect(x, y, w, bh); yr = koyu(renk, .12); }
+  if (st === "pastel") { rr(c, x + w * .03, y + bh + h * .012, w * .94, h - bh - h * .03, Math.max(4, K * .6)); c.fillStyle = "rgba(255,255,255,.72)"; c.fill(); }
+  c.restore();
+  if (rozet) { c.save(); c.shadowColor = "rgba(20,25,50,.2)"; c.shadowBlur = 10 * g; c.shadowOffsetY = 3 * g; rr(c, hx, hy, hw, hh, hh); c.fillStyle = renk; c.fill(); c.restore(); }
+  if (st === "cerceve") { c.save(); c.lineWidth = 7; c.strokeStyle = renk; rr(c, x + 3.5, y + 3.5, w - 7, h - 7, Math.max(0, K - 3.5)); c.stroke(); c.restore(); }
+  if (st === "defter") {
+    yr = koyu(renk, .1);
+    c.save(); c.strokeStyle = renk; c.lineWidth = bh * .05; c.lineCap = "round"; c.beginPath(); c.moveTo(x + w * .1, y + bh * .93); c.lineTo(x + w * .9, y + bh * .93); c.stroke();
+    const n = Math.max(3, Math.round(w / (bh * .55)));
+    for (let i = 0; i < n; i++) { const cx = x + w * (i + .5) / n; c.fillStyle = "rgba(0,0,0,.16)"; c.beginPath(); c.arc(cx, y + bh * .14, bh * .065, 0, TAU); c.fill();
+      c.strokeStyle = "#6b7280"; c.lineWidth = bh * .06; c.beginPath(); c.moveTo(cx, y - bh * .1); c.lineTo(cx, y + bh * .17); c.stroke(); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = bh * .02; c.beginPath(); c.moveTo(cx - bh * .012, y - bh * .08); c.lineTo(cx - bh * .012, y + bh * .13); c.stroke(); }
+    c.restore();
+  }
+  const cyY = (rozet ? hy + hh * .5 : y + bh * .54) + (st === "defter" ? -bh * .06 : 0), maks = (rozet ? hw * .9 : w * .86) - (ik ? ik * 2.6 : 0);
+  yazi(c, buyut(AYLAR[ay]), x + w / 2, cyY, { boy: bh * .62, kalin: 800, tip: YB, renk: yr, maks });
+  if (ik) [hx + ik * 1.7, hx + hw - ik * 1.7].forEach((cx, i) => { c.save(); c.translate(cx, cyY); c.rotate(i ? .12 : -.12); AYICON[ay](c, ik); c.restore(); });
+}
 function ayCiz(c, x, y, w, h, ay, renk, harita){
-  c.save(); c.shadowColor = "rgba(20,25,50,.22)"; c.shadowBlur = 26; c.shadowOffsetY = 8; rr(c, x, y, w, h, 30); c.fillStyle = "#fff"; c.fill(); c.restore();
   const bh = Math.min(h * .19, w * .2);
-  c.save(); rr(c, x, y, w, h, 30); c.clip(); c.fillStyle = renk; c.fillRect(x, y, w, bh); c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(x, y, w, bh * .5); c.restore();
-  yazi(c, buyut(AYLAR[ay]), x + w / 2, y + bh * .54, { boy: bh * .62, kalin: 800, tip: YB, renk: "#fff", maks: w * .86 });
+  ayKutu(c, x, y, w, h, ay, renk, bh);
   const p = w * .05, gw = (w - 2 * p) / 7, ghY = y + bh, ghH = (h - bh) * .15, gy = ghY + ghH, gh = (y + h - p * .55 - gy) / 6, b = Math.min(gw, gh);
+  if (S.kutu === "defter") { c.save(); c.strokeStyle = "rgba(110,135,175,.32)"; c.lineWidth = 2.5; for (let r = 1; r <= 6; r++) { c.beginPath(); c.moveTo(x + p, gy + gh * r); c.lineTo(x + w - p, gy + gh * r); c.stroke(); } c.restore(); }
   for (let i = 0; i < 7; i++) yazi(c, GUNK[i], x + p + gw * (i + .5), ghY + ghH * .58, { boy: Math.min(gw * .42, ghH * .62), kalin: 800, renk: i > 4 ? "#e4572e" : "#8a90a0" });
   const kay = (new Date(S.yil, ay, 1).getDay() + 6) % 7, son = new Date(S.yil, ay + 1, 0).getDate();
   for (let g = 1; g <= son; g++) {
@@ -1019,7 +1099,7 @@ function yenile(){ if (cizBekle) return; cizBekle = true; requestAnimationFrame(
 function onizle(){
   boyutla();
   const bilgi = gunBilgisi(), L = yerlesim(S.duzen, bilgi), k = cv.width / L.W; sonL = L;
-  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.dini, S.yaziB, S.yaziG, S.altBoy, yaziSurum, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
+  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.dini, S.yaziB, S.yaziG, S.altBoy, S.kutu, S.kose, S.golge, S.ayIkon, S.renkMod, S.tekRenk, S.ayRenk, yaziSurum, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
   if (anahtar !== katmanAnahtar) {
     if (!katman) katman = document.createElement("canvas");
     katman.width = cv.width; katman.height = cv.height;
@@ -1266,6 +1346,16 @@ function kur(){
   const cer = () => { $("cerceve").value = Math.round(S.cerceve * 100); $("cerceveOut").textContent = "%" + Math.round(S.cerceve * 100); }; cer();
   $("cerceve").oninput = e => { S.cerceve = e.target.value / 100; cer(); kaydet(); yenile(); };
   $("cerceve").ondblclick = () => { S.cerceve = 1; cer(); kaydet(); yenile(); };
+  // ay kutuları
+  secenekler($("kutular"), Object.entries(KUTULAR), "kutu");
+  secenekler($("renkModlari"), [["tema", "Tema"], ["tek", "Tek renk"], ["ozel", "Ayrı ayrı"]], "renkMod", () => renkArayuz());
+  const koseG = () => { $("kose").value = S.kose; $("koseOut").textContent = S.kose; }; koseG();
+  $("kose").oninput = e => { S.kose = +e.target.value; koseG(); kaydet(); yenile(); };
+  const golgeG = () => { $("golge").value = S.golge; $("golgeOut").textContent = "%" + S.golge; }; golgeG();
+  $("golge").oninput = e => { S.golge = +e.target.value; golgeG(); kaydet(); yenile(); };
+  $("ayIkon").checked = !!S.ayIkon; $("ayIkon").onchange = e => { S.ayIkon = e.target.checked; kaydet(); yenile(); };
+  $("tekRenk").value = /^#[0-9a-f]{6}$/i.test(S.tekRenk) ? S.tekRenk : "#0e8f83";
+  $("tekRenk").oninput = e => { S.tekRenk = e.target.value; kaydet(); yenile(); };
   const yumG = () => { $("yum").value = Math.round(S.yum * 100); $("yumOut").textContent = "%" + Math.round(S.yum * 100); }; yumG();
   $("yum").oninput = e => { S.yum = e.target.value / 100; yumG(); kaydet(); yenile(); };
   const altG = () => { $("altBoy").value = Math.round(S.altBoy * 100); $("altBoyOut").textContent = "%" + Math.round(S.altBoy * 100); }; altG();
@@ -1285,7 +1375,7 @@ function kur(){
   $("pngBtn").onclick = () => cikti("png"); $("jpgBtn").onclick = () => cikti("jpg"); $("pdfBtn").onclick = () => cikti("pdf"); $("yazdirBtn").onclick = () => cikti("yazdir"); $("posterBtn").onclick = () => cikti("poster");
   addEventListener("resize", yenile);
   if (window.ResizeObserver) new ResizeObserver(yenile).observe($("stage"));
-  rolArayuz(); temaArayuz(); yilArayuz(); kisiselListe(); fotoArayuz(); temaKucuk(); duzenKucuk();
+  rolArayuz(); temaArayuz(); renkArayuz(); yilArayuz(); kisiselListe(); fotoArayuz(); temaKucuk(); duzenKucuk();
 }
 let aktifSekme = 1;
 function sekmeAc(n){
@@ -1295,6 +1385,16 @@ function sekmeAc(n){
   $("ileriBtn").classList.toggle("hidden", n === 5); $("yeniBtn").classList.toggle("hidden", n !== 5 && S.rol !== "ogrenci");
   $("panel").scrollTop = 0;
 }
+function renkArayuz(){
+  $("tekRenkKutu").classList.toggle("hidden", S.renkMod !== "tek"); $("ayRenkler").classList.toggle("hidden", S.renkMod !== "ozel");
+  if (S.renkMod !== "ozel") return;
+  if (!Array.isArray(S.ayRenk) || S.ayRenk.length !== 12) S.ayRenk = AYLAR.map((_, i) => karisHex(temaRenk(i)));
+  const k = $("ayRenkler"); k.innerHTML = "";
+  AYLAR.forEach((a, i) => { const l = document.createElement("label"), inp = document.createElement("input"); inp.type = "color"; inp.value = S.ayRenk[i]; inp.setAttribute("aria-label", a + " başlık rengi");
+    inp.oninput = () => { S.ayRenk[i] = inp.value; kaydet(); yenile(); }; l.append(inp, a.slice(0, 3)); k.appendChild(l); });
+  kaydet(); yenile();
+}
+function karisHex(h){ return /^#[0-9a-f]{6}$/i.test(h) ? h.toLowerCase() : "#0e8f83"; }
 function rolArayuz(){
   const R = ROLLER[S.rol];
   $("baslik").placeholder = R.ph[0]; $("altbaslik").placeholder = R.ph[1];
@@ -1429,7 +1529,7 @@ if (/^https?:$/.test(location.protocol)) {
 }
 
 /* ---------- Başlat ---------- */
-if (!TEMALAR[S.tema]) S.tema = "uzay"; if (!DUZENLER[S.duzen]) S.duzen = "klasik"; if (!SEKILLER[S.sekil]) S.sekil = "yuvarlak"; if (!ROLLER[S.rol]) S.rol = "ogrenci"; if (!TONLAR[S.ton]) S.ton = "dogal"; if (!Number.isInteger(S.yil) || S.yil < YIL_MIN || S.yil > YIL_MAKS) S.yil = 2027;
+if (!TEMALAR[S.tema]) S.tema = "uzay"; if (!DUZENLER[S.duzen]) S.duzen = "klasik"; if (!SEKILLER[S.sekil]) S.sekil = "yuvarlak"; if (!KUTULAR[S.kutu]) S.kutu = "klasik"; if (!["tema", "tek", "ozel"].includes(S.renkMod)) S.renkMod = "tema"; if (!(S.kose >= 0 && S.kose <= 60)) S.kose = 30; if (!(S.golge >= 0 && S.golge <= 100)) S.golge = 50; if (!ROLLER[S.rol]) S.rol = "ogrenci"; if (!TONLAR[S.ton]) S.ton = "dogal"; if (!Number.isInteger(S.yil) || S.yil < YIL_MIN || S.yil > YIL_MAKS) S.yil = 2027;
 yaziAyarla(); kur(); onizle();
 yaziYukle().then(() => { katmanAnahtar = ""; temaKucuk(); yenile(); });
 calismaYukle(); ozelYaziGeriYukle();
