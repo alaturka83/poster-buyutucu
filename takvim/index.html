@@ -881,6 +881,17 @@ function altCiz(c, L, bilgi){
   });
 }
 function baslikMetni(){ return S.baslik.trim() || (S.yil + " Takvimi"); }
+const yaziIziOn = {};
+function yaziIzi(m, font){ // yazının gerçekte boyadığı kutuyu ölçer (tarayıcılar arası fark olmasın)
+  const k = font + "|" + m; if (yaziIziOn[k]) return yaziIziOn[k];
+  const px = parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)[1]) || 40, cw = Math.ceil(px * m.length * 1.3 + px * 2), ch = Math.ceil(px * 3);
+  const o = document.createElement("canvas"); o.width = cw; o.height = ch; const g = o.getContext("2d");
+  g.font = font; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = "#000"; g.fillText(m, px, px * 2);
+  const d = g.getImageData(0, 0, cw, ch).data; let x0 = cw, x1 = -1, y0 = ch, y1 = -1;
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (d[(y * cw + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const r = x1 < 0 ? { l: 0, w: px, t: px * .7, b: 0 } : { l: x0 - px, w: x1 - x0 + 1, t: px * 2 - y0, b: y1 + 1 - px * 2 };
+  return (yaziIziOn[k] = r);
+}
 function baslikCiz(c, L, T){
   const B = L.baslik, sol = B.hiza === "left", var_ = !!S.baslik.trim(), alt = S.alt.trim();
   const cik = S.cikartma.filter(k => CIKARTMA[k]).length > 0;
@@ -890,12 +901,12 @@ function baslikCiz(c, L, T){
   const rozH = var_ ? B.h * .2 : 0, altH = alt ? B.h * .2 * kA : 0, basH = Math.min(B.h - rozH - altH, B.h * .62);
   const yak = alt ? basH * .11 : 0; // ana başlık ile alt başlık arasını daraltır
   // alt başlık zemini yazı kadar: ölçü yazının gerçek boyundan alınır
-  let ab = 0, aw = 0, aa = 0, ad = 0, ph = 0;
+  let ab = 0, aw = 0, ph = 0, ink = null;
   if (alt) {
     ab = altH * .6; c.font = fnt(700, ab, YG); aw = c.measureText(alt).width;
     if (aw > maks - ab * 1.1) { ab = ab * (maks - ab * 1.1) / aw; c.font = fnt(700, ab, YG); aw = c.measureText(alt).width; }
-    const mt = c.measureText(alt); aa = mt.actualBoundingBoxAscent || ab * .72; ad = mt.actualBoundingBoxDescent || 0;
-    ph = Math.max(aa + ad + ab * .72, ab * 1.05);
+    ink = yaziIzi(alt, c.font);
+    ph = ink.t + ink.b + ab * .56;
   }
   let y = B.y + (B.h - (rozH + basH + ph - yak)) / 2;
   if (var_) {
@@ -907,10 +918,12 @@ function baslikCiz(c, L, T){
   yazi(c, baslikMetni(), x, y + basH * .54, { boy: basH * .78, kalin: 800, tip: YB, renk: T.baslik, kontur: T.kontur, kk: .2, hiza: sol ? "left" : "center", maks });
   y += basH - yak;
   if (alt) {
-    const pw = aw + ab * .9, rx = sol ? x : x - pw / 2;
+    const px = ab * .4, py = ab * .28, pw = ink.w + 2 * px, rx = sol ? x : x - pw / 2;
+    ph = ink.t + ink.b + 2 * py;
     rr(c, rx, y, pw, ph, ph); c.fillStyle = "rgba(255,255,255,.9)"; c.fill();
-    // yazı, gerçek harf boyuna göre dikeyde tam ortalanır
-    yazi(c, alt, rx + pw / 2, y + ph / 2 + (aa - ad) / 2, { boy: ab, kalin: 700, renk: "#27304a", taban: "alphabetic" });
+    // yazının gerçek mürekkep kutusu (pikselden ölçülür) zeminin tam ortasına oturur
+    c.font = fnt(700, ab, YG); c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = "#27304a";
+    c.fillText(alt, rx + px - ink.l, y + py + ink.t);
   }
 }
 function cikartmaCiz(c, L){
