@@ -329,6 +329,48 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
   .sik .temalar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 25px) / 5.5);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:1px}
   .sik .temalar::-webkit-scrollbar{display:none}
 }
+/* ================= TELEFON VE DİKEY TABLET (899 px ve altı) · masaüstü düzeni bu bloktan etkilenmez ================= */
+.mobil{display:none!important}
+.boytut{display:none}
+@media (max-width:899px){
+  .mobil{display:flex!important}
+  .app{height:var(--gvh,100dvh)}
+  /* adımlar ekranın en altında, başparmağın altında; ayrı “Devam” çubuğu yok, yer ayarlara kalır */
+  .tabs{order:3;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+  .tabs button{height:54px;border-bottom:0;border-top:3px solid transparent;padding:3px 2px 5px;font-size:11.5px}
+  .tabs button.on{border-top-color:var(--acc)}
+  .panel{order:1}
+  .bottombar{display:none}
+  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+  /* önizleme: yüksekliği altındaki tutamaçla ayarlanır */
+  .viewer{height:var(--onz,34dvh);min-height:150px;border-bottom:0}
+  .boytut{flex:none;display:flex;align-items:center;justify-content:center;height:18px;touch-action:none;cursor:ns-resize;background:var(--card);border-bottom:1px solid var(--line);outline:none}
+  .boytut i{width:46px;height:5px;border-radius:9px;background:#cfc9bb}
+  .boytut:active i,.boytut:focus-visible i{background:var(--acc)}
+  .viewer.full .boytut{display:none}
+  .stage{padding:8px}
+  /* parmakla rahat basılsın */
+  .sik .chips button,.sik .field.yan .chips button{min-height:40px}
+  .chips.mini button,.sik .chips.mini button{min-height:34px;padding:2px 8px}
+  .sik .temalar canvas,.sik .duzenler canvas{height:38px}
+  .ikili2 input[type=range]{height:34px}
+  .sik .yilsec button{width:40px;height:40px}
+  .sik .yilsec input{height:40px}
+  .sik .sonsatir .tog{min-height:40px}
+  .cikartmalar{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+  .ckat button{height:42px}
+  .cikalt .btn2{min-height:44px}
+  .cikadim > #cikAra,.skol textarea,.srow select{font-size:16px}   /* 16 px altındaki yazı kutusunda iPhone ekranı kendiliğinden yakınlaştırır */
+  #paylasBtn{margin:0 0 8px}
+  /* yazı yazarken (ekran klavyesi açık): önizleme kısalır, alt sekmeler ve tutamaç gizlenir */
+  body.klavye .viewer{height:calc(var(--gvh,100dvh) * .3);min-height:110px}
+  body.klavye .tabs,body.klavye .boytut,body.klavye .vtop{display:none}
+}
+@media (max-width:600px){
+  .vinfo{display:none}
+  .vtop{justify-content:space-between}
+  .tabs button{height:54px}
+}
 @media (min-width:900px){
   .work{flex-direction:row-reverse}
   .viewer{flex:1;height:auto;min-width:0;border-bottom:0}
@@ -378,6 +420,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
       <button class="vbtn vclose" id="tamKapat" type="button">Kapat</button>
     </div>
     <div class="stage" id="stage"><canvas id="onizleme" tabindex="0" aria-label="Takvim önizlemesi. Fotoğrafı sürükleyerek ya da yön tuşlarıyla konumlandırabilirsiniz."></canvas></div>
+    <div class="boytut" id="boyTut" role="separator" aria-orientation="horizontal" aria-label="Önizlemenin yüksekliğini ayarla" title="Sürükleyerek önizlemeyi büyütün ya da küçültün" tabindex="0"><i></i></div>
   </section>
 
   <div class="side">
@@ -583,6 +626,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
         </div>
         <div class="field">
           <span class="lbl">Tek sayfa olarak al</span>
+          <button class="btn wide mobil" id="paylasBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg>Paylaş (WhatsApp, e-posta…)</button>
           <div class="cikti">
             <button class="btn2" id="pdfBtn" type="button" title="Baskıya hazır PDF">PDF</button>
             <button class="btn2" id="yazdirBtn" type="button" title="Doğrudan yazıcıya gönder">Yazdır</button>
@@ -603,6 +647,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
           </div>
         </div>
         <p class="note" style="margin:8px 0 0">Tek tek hazırlarken alttaki <span id="yeniAd">Yeni öğrenci</span> düğmesi yalnızca fotoğrafı, ismi ve doğum gününü temizler.</p>
+        <button class="btn2 wide mobil" id="yeniBtn2" type="button" style="margin-top:8px">Yeni öğrenci</button>
         <button class="btn2 wide hidden" id="kurBtn" type="button" style="margin-top:10px;min-height:40px">Uygulama olarak kur</button>
         <div class="imza"><img src="../ortak/imza.webp" alt="" onerror="this.remove()"><span>Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.</span></div>
       </section>
@@ -1535,7 +1580,7 @@ function cikIsabet(p, dokunma){ // p: sayfa koordinatı → { tur: "sil" | "don"
 }
 function cikTut(h, p, pid){
   const s = h.s, cx = s.x * sonL.W, cy = s.y * sonL.H; cikSec(s.id);
-  if (h.tur === "tasi") tutus = { cik: "tasi", pid, s, p, x: s.x, y: s.y };
+  if (h.tur === "tasi") tutus = { cik: "tasi", pid, s, p, son: p, x: s.x, y: s.y };
   else if (h.tur === "boyut") tutus = { cik: "boyut", pid, s, m: Math.max(10 * sonL.W / (cv.getBoundingClientRect().width || 1), Math.hypot(p.x - cx, p.y - cy)), b: s.b };
   else tutus = { cik: "don", pid, s, a: Math.atan2(p.y - cy, p.x - cx), d: s.d || 0 };
   cv.classList.add("tutuyor");
@@ -1543,7 +1588,7 @@ function cikTut(h, p, pid){
 const cikSinir = v => Math.max(-.05, Math.min(1.05, v));
 function cikSurukle(p){
   const s = tutus.s, L = sonL, cx = s.x * L.W, cy = s.y * L.H;
-  if (tutus.cik === "tasi") { s.x = cikSinir(tutus.x + (p.x - tutus.p.x) / L.W); s.y = cikSinir(tutus.y + (p.y - tutus.p.y) / L.H); }
+  if (tutus.cik === "tasi") { tutus.son = p; s.x = cikSinir(tutus.x + (p.x - tutus.p.x) / L.W); s.y = cikSinir(tutus.y + (p.y - tutus.p.y) / L.H); }
   else if (tutus.cik === "boyut") s.b = Math.max(CIK_MIN, Math.min(CIK_MAKS, tutus.b * Math.hypot(p.x - cx, p.y - cy) / tutus.m));
   else { let d = tutus.d + Math.atan2(p.y - cy, p.x - cx) - tutus.a; const q = Math.round(d / (Math.PI / 2)) * Math.PI / 2; if (Math.abs(d - q) < .06) d = q; s.d = Math.atan2(Math.sin(d), Math.cos(d)); }
   cikArayuz(); yenile();
@@ -1884,7 +1929,10 @@ cv.addEventListener("pointerdown", e => {
   if (!sonL) return;
   // Yakınlaştırılmış görünümde fotoğrafın dışından tutulursa sayfa kaydırılır.
   if (e.button === 2) return;
-  if (tutus && tutus.cik) return;
+  if (tutus && tutus.cik) { // sürüklenen çıkartmaya ikinci parmak: iki parmakla büyüt / döndür
+    if (e.pointerType === "touch" && tutus.cik === "tasi" && e.pointerId !== tutus.pid && tutus.son) { e.preventDefault(); cv.setPointerCapture(e.pointerId); cikIkili(e.pointerId, mantiksal(e)); }
+    return;
+  }
   let secimKalkti = false;
   if (e.button !== 1 && isaretci.size === 0) {
     // Önce çıkartmalar: tutamaç ya da çıkartmanın kendisi tutulduysa fotoğraf yerine o hareket eder.
@@ -1905,7 +1953,11 @@ cv.addEventListener("pointerdown", e => {
   else if (isaretci.size === 2) { const [a, b] = [...isaretci.values()]; tutus = { cift: Math.hypot(a.x - b.x, a.y - b.y), zoom: S.foto.zoom }; }
 });
 cv.addEventListener("pointermove", e => {
-  if (tutus && tutus.cik) { if (e.pointerId === tutus.pid) cikSurukle(mantiksal(e)); return; }
+  if (tutus && tutus.cik) {
+    if (tutus.cik === "ikili") { if (e.pointerId === tutus.pid || e.pointerId === tutus.pid2) cikIkiliSur(e.pointerId, mantiksal(e)); }
+    else if (e.pointerId === tutus.pid) cikSurukle(mantiksal(e));
+    return;
+  }
   if (!tutus && e.pointerType === "mouse" && sonL) { const h = cikIsabet(mantiksal(e), false); cv.style.cursor = h ? { tasi: "move", boyut: "nwse-resize", don: "grab", sil: "pointer" }[h.tur] : (!foto && fotoAlaninda(mantiksal(e)) ? "pointer" : ""); }
   if (tutus && tutus.kay === e.pointerId) { const st = $("stage"); st.scrollLeft = tutus.sl - (e.clientX - tutus.x); st.scrollTop = tutus.stp - (e.clientY - tutus.y); return; }
   if (!isaretci.has(e.pointerId) || !tutus) return;
@@ -1913,7 +1965,7 @@ cv.addEventListener("pointermove", e => {
   if (tutus.cift && isaretci.size >= 2) { const [a, b] = [...isaretci.values()]; zoomAyarla(tutus.zoom * Math.hypot(a.x - b.x, a.y - b.y) / tutus.cift); return; }
   if (tutus.p) { const p = mantiksal(e); S.foto.x = sinirla(tutus.x + (p.x - tutus.p.x) / tutus.K.w); S.foto.y = sinirla(tutus.y + (p.y - tutus.p.y) / tutus.K.h); yenile(); }
 });
-function birak(e){ if (tutus && tutus.cik) { if (e.pointerId === tutus.pid) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } return; }
+function birak(e){ if (tutus && tutus.cik) { if (e.pointerId === tutus.pid || e.pointerId === tutus.pid2) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } return; }
   if (tutus && tutus.kay === e.pointerId) { tutus = null; cv.classList.remove("kaydir"); return; } isaretci.delete(e.pointerId); if (!isaretci.size) { tutus = null; cv.classList.remove("tutuyor"); kaydet(); } else if (isaretci.size === 1) { const p = [...isaretci.values()][0]; tutus = { p, x: S.foto.x, y: S.foto.y, K: fotoKutu(sonL.foto, S.sekil) }; } }
 cv.addEventListener("pointerup", birak); cv.addEventListener("pointercancel", birak);
 const sinirla = v => Math.max(-1.5, Math.min(1.5, v));
@@ -2022,7 +2074,7 @@ function kur(){
   addEventListener("resize", yenile);
   if (window.ResizeObserver) { new ResizeObserver(yenile).observe($("stage")); new ResizeObserver(sigdir).observe($("panel")); }
   addEventListener("resize", sigdir);
-  sinifKur();
+  sinifKur(); mobilKur();
   rolArayuz(); temaArayuz(); renkArayuz(); yilArayuz(); kisiselListe(); fotoArayuz(); temaKucuk(); duzenKucuk();
   const st = document.querySelector("#temalar button.on"), tk = $("temalar"); if (st && tk.scrollWidth > tk.clientWidth) tk.scrollLeft = st.offsetLeft - (tk.clientWidth - st.offsetWidth) / 2;
 }
@@ -2034,7 +2086,7 @@ function sigdir(){
   if (!st || !p || !(window.CSS && CSS.supports && CSS.supports("zoom", "1"))) return;
   st.style.zoom = "";
   if (aktifSekme !== 1 || !p.clientHeight) return;
-  const enAz = innerWidth < 900 ? .74 : .66; let z = 1;
+  const enAz = innerWidth < 900 ? .9 : .66; let z = 1;   // telefonda düğmeler parmakla basılamayacak kadar küçülmez
   for (let i = 0; i < 8 && p.scrollHeight > p.clientHeight && z > enAz; i++) { z = Math.max(enAz, z * Math.min(.985, p.clientHeight / p.scrollHeight)); st.style.zoom = z; }
 }
 function sekmeAc(n){
@@ -2058,7 +2110,7 @@ function rolArayuz(){
   const R = ROLLER[S.rol];
   $("baslik").placeholder = R.ph[0]; $("altbaslik").placeholder = R.ph[1];
   $("polaroidAlan").classList.toggle("hidden", S.sekil !== "polaroid"); $("yokNot").classList.toggle("hidden", S.sekil !== "yok"); $("yumAlan").classList.toggle("hidden", S.sekil !== "yok");
-  const ad = S.rol === "ogrenci" ? "Yeni öğrenci" : "Yeni takvim"; $("yeniBtn").textContent = ad; $("yeniAd").textContent = ad;
+  const ad = S.rol === "ogrenci" ? "Yeni öğrenci" : "Yeni takvim"; $("yeniBtn").textContent = ad; $("yeniAd").textContent = ad; $("yeniBtn2").textContent = ad;
   fotoArayuz(); sekmeAc(aktifSekme); katmanAnahtar = "";
 }
 function temaArayuz(){ $("kendiKutu").classList.toggle("hidden", S.tema !== "kendi"); sigdir(); }
@@ -2522,6 +2574,72 @@ function sinifKur(){
   $("sablonKaydetBtn").onclick = sablonKaydet; $("sablonAcBtn").onclick = () => $("sablonDosya").click();
   $("sablonDosya").onchange = e => { sablonAc(e.target.files[0]); e.target.value = ""; };
   $("geriBtn").onclick = () => gecmisGit(true); $("yineleBtn").onclick = () => gecmisGit(false);
+}
+
+/* ====================== TELEFON VE DİKEY TABLET KULLANIMI ======================
+   Buradaki her şey ya 899 px ve altındaki ekranlarda ya da dokunmatik hareketlerde devreye girer;
+   masaüstü düzeni ve fare davranışı değişmez. */
+const MOBIL = window.matchMedia ? matchMedia("(max-width:899px)") : { matches: false };
+const DOKUNMATIK = window.matchMedia ? matchMedia("(pointer:coarse)") : { matches: false };
+// Sürüklenen çıkartmaya ikinci parmak değince: iki parmakla büyüt, küçült, döndür, taşı
+function cikIkili(pid2, p2){
+  const T = tutus, s = T.s, p1 = T.son;
+  tutus = { cik: "ikili", pid: T.pid, pid2, s, n: { [T.pid]: p1, [pid2]: p2 }, m: Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y)), a: Math.atan2(p2.y - p1.y, p2.x - p1.x), b: s.b, d: s.d || 0, ox: (p1.x + p2.x) / 2, oy: (p1.y + p2.y) / 2, x: s.x, y: s.y };
+}
+function cikIkiliSur(pid, p){
+  const T = tutus, s = T.s, L = sonL; T.n[pid] = p;
+  const a = T.n[T.pid], b = T.n[T.pid2], m = Math.hypot(b.x - a.x, b.y - a.y);
+  s.b = Math.max(CIK_MIN, Math.min(CIK_MAKS, T.b * m / T.m));
+  let d = T.d + Math.atan2(b.y - a.y, b.x - a.x) - T.a; const q = Math.round(d / (Math.PI / 2)) * Math.PI / 2; if (Math.abs(d - q) < .06) d = q; s.d = Math.atan2(Math.sin(d), Math.cos(d));
+  s.x = cikSinir(T.x + ((a.x + b.x) / 2 - T.ox) / L.W); s.y = cikSinir(T.y + ((a.y + b.y) / 2 - T.oy) / L.H);
+  cikArayuz(); yenile();
+}
+// Takvimi doğrudan WhatsApp, e-posta vb. ile paylaşma (telefonun paylaşım penceresi)
+let paylasDosya = null;
+async function paylas(){
+  if (mesgul) return; mesgul = true; bildir("Takvim hazırlanıyor…", 15000); let f = null;
+  try {
+    await new Promise(r => setTimeout(r, 30)); const { c } = await uret(.6);
+    f = new File([await blobAl(c, "image/jpeg", .9)], (sade(S.baslik.trim() || "takvim").replace(/ /g, "_") || "takvim") + "_" + S.yil + ".jpg", { type: "image/jpeg" });
+  } catch (e) { bildir("Takvim hazırlanamadı. Yeniden deneyin.", 5000); }
+  finally { mesgul = false; }
+  if (!f) return; $("toast").classList.remove("show"); paylasDosya = f;
+  const gonder = () => navigator.share({ files: [paylasDosya], title: baslikMetni() });
+  try { await gonder(); }
+  catch (e) {
+    if (e && e.name === "AbortError") return;
+    // bazı telefonlar paylaşım penceresini yalnızca doğrudan bir dokunuşla açar: hazır dosya için ikinci bir düğme
+    modalAc("Takvim hazır", '<p>Paylaşmak için düğmeye dokunun; WhatsApp, e-posta ya da başka bir uygulamayı seçebilirsiniz.</p><button class="btn pos wide" id="paylasSimdi" type="button" style="margin-bottom:10px">Şimdi paylaş</button>');
+    $("paylasSimdi").onclick = () => { gonder().then(modalKapat).catch(x => { if (!x || x.name !== "AbortError") bildir("Paylaşılamadı. JPG olarak indirip elle gönderebilirsiniz.", 5000); }); };
+  }
+}
+function mobilKur(){
+  // 1) önizlemenin yüksekliği: altındaki tutamaç sürüklenerek ayarlanır, seçim hatırlanır
+  const v = $("viewer"), t = $("boyTut"); let s = null;
+  const uygula = o => { if (o) v.style.setProperty("--onz", Math.round(o * 1000) / 10 + "dvh"); else v.style.removeProperty("--onz"); yenile(); };
+  const sakla = o => { try { if (o) localStorage.setItem("takvim-onz", String(o)); else localStorage.removeItem("takvim-onz"); } catch (e) {} };
+  const sinir = o => Math.max(.2, Math.min(.64, o));
+  try { const k = +localStorage.getItem("takvim-onz"); if (k >= .2 && k <= .64) uygula(k); } catch (e) {}
+  t.addEventListener("pointerdown", e => { s = { y: e.clientY, h: v.getBoundingClientRect().height, o: 0 }; t.setPointerCapture(e.pointerId); e.preventDefault(); });
+  t.addEventListener("pointermove", e => { if (!s) return; s.o = sinir((s.h + e.clientY - s.y) / innerHeight); uygula(s.o); });
+  const bitir = () => { if (!s) return; if (s.o) sakla(s.o); s = null; };
+  t.addEventListener("pointerup", bitir); t.addEventListener("pointercancel", bitir);
+  t.addEventListener("dblclick", () => { uygula(0); sakla(0); });
+  t.addEventListener("keydown", e => { if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault(); const o = sinir(v.getBoundingClientRect().height / innerHeight + (e.key === "ArrowDown" ? .04 : -.04)); uygula(o); sakla(o); });
+  // 2) yazı yazarken: ekran klavyesi açılınca önizleme kısalır, alt sekmeler gizlenir, yazı kutusu klavyenin üstünde kalır
+  const yaziMi = el => !!el && ((el.nodeName === "INPUT" && /^(text|number|search|tel|email)$/.test(el.type)) || el.nodeName === "TEXTAREA");
+  const kl = () => {
+    const ac = MOBIL.matches && DOKUNMATIK.matches && yaziMi(document.activeElement) && !sinifAcik(), vv = window.visualViewport;
+    document.body.classList.toggle("klavye", ac);
+    if (ac && vv && vv.height < innerHeight - 80) { document.documentElement.style.setProperty("--gvh", Math.round(vv.height) + "px"); scrollTo(0, 0); }
+    else document.documentElement.style.removeProperty("--gvh");
+  };
+  addEventListener("focusin", kl); addEventListener("focusout", () => setTimeout(kl, 80));
+  if (window.visualViewport) visualViewport.addEventListener("resize", kl);
+  // 3) paylaş düğmesi yalnızca dosya paylaşabilen cihazlarda kalır
+  let destek = false; try { destek = !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.jpg", { type: "image/jpeg" })] })); } catch (e) {}
+  if (destek) $("paylasBtn").onclick = paylas; else $("paylasBtn").remove();
+  $("yeniBtn2").onclick = yeniOgrenci;
 }
 
 /* ---------- Başlat ---------- */
