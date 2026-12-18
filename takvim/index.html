@@ -315,6 +315,11 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
             <input type="range" id="cerceve" min="50" max="140" value="100">
             <output id="cerceveOut">%100</output>
           </div>
+          <div class="field yan hidden" id="yumAlan" style="margin:8px 0 0">
+            <label class="lbl" for="yum">Kenar yumuşatma</label>
+            <input type="range" id="yum" min="0" max="100" value="50">
+            <output id="yumOut">%50</output>
+          </div>
           <p class="note hidden" id="yokNot">“Şeffaf” seçeneği, arka planı silinmiş PNG fotoğraflar içindir; fotoğraf çerçevesiz ve kırpılmadan gösterilir.</p>
         </div>
         <div id="fotoAyar" class="hidden">
@@ -345,6 +350,11 @@ input[type=range]{width:100%;height:30px;accent-color:var(--acc);margin:0}
         <div class="field">
           <label class="lbl" for="altbaslik">Alt başlık</label>
           <input type="text" id="altbaslik" maxlength="60" autocomplete="off">
+          <div class="field yan" style="margin:6px 0 0">
+            <label class="lbl" for="altBoy" style="font-size:12.5px">Boyut</label>
+            <input type="range" id="altBoy" min="60" max="180" value="100" aria-label="Alt başlık boyutu">
+            <output id="altBoyOut">%100</output>
+          </div>
         </div>
         <div class="field hidden" id="polaroidAlan">
           <label class="lbl" for="polaroid">Polaroid altı yazısı</label>
@@ -504,7 +514,7 @@ const VARSAYILAN = {
   rol: "ogrenci", tema: "uzay", duzen: "klasik", yil: 2027, sekil: "yuvarlak", ton: "dogal",
   baslik: "", alt: "", polaroid: "", mesaj: "", cikartma: ["yildiz", "kalp"],
   ozel: { canakkale: false, anne: true, baba: true, kasim10: true, ogretmen: true, yerli: false },
-  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito", cerceve: 1,
+  dgAy: 0, dgGun: 0, kisisel: [], liste: true, kagit: "A4", dini: {}, yaziB: "baloo", yaziG: "nunito", cerceve: 1, altBoy: 1, yum: .5,
   foto: { x: 0, y: 0, zoom: 1, rot: 0, flip: false }
 };
 let S = JSON.parse(JSON.stringify(VARSAYILAN));
@@ -876,8 +886,10 @@ function baslikCiz(c, L, T){
   const cik = S.cikartma.filter(k => CIKARTMA[k]).length > 0;
   const x = sol ? B.x : B.x + B.w / 2, maks = B.w * (cik ? (sol ? .8 : .7) : .96);
   // dikey düzen: [yıl rozeti] + başlık + alt başlık
-  const rozH = var_ ? B.h * .2 : 0, altH = alt ? B.h * .2 : 0, basH = Math.min(B.h - rozH - altH, B.h * .62);
-  let y = B.y + (B.h - (rozH + basH + altH)) / 2;
+  const kA = Math.max(.6, Math.min(1.8, +S.altBoy || 1));
+  const rozH = var_ ? B.h * .2 : 0, altH = alt ? B.h * .2 * kA : 0, basH = Math.min(B.h - rozH - altH, B.h * .62);
+  const yak = alt ? basH * .09 : 0; // ana başlık ile alt başlık arasını daraltır
+  let y = B.y + (B.h - (rozH + basH + altH - yak)) / 2;
   if (var_) {
     const m = FB.el ? S.yil + " Takvimi" : S.yil + " TAKVİMİ", boy = rozH * .56; c.font = fnt(800, boy, YB); const w = c.measureText(m).width + boy * 1.5, rx = sol ? x : x - w / 2;
     rr(c, rx, y, w, rozH * .86, rozH); c.fillStyle = "#ffd43b"; c.fill();
@@ -885,7 +897,7 @@ function baslikCiz(c, L, T){
     y += rozH;
   }
   yazi(c, baslikMetni(), x, y + basH * .54, { boy: basH * .78, kalin: 800, tip: YB, renk: T.baslik, kontur: T.kontur, kk: .2, hiza: sol ? "left" : "center", maks });
-  y += basH;
+  y += basH - yak;
   if (alt) {
     const boy = altH * .6; c.font = fnt(700, boy, YG); let w = c.measureText(alt).width, b = boy;
     if (w > maks - boy * 1.6) { b = boy * (maks - boy * 1.6) / w; c.font = fnt(700, b, YG); w = c.measureText(alt).width; }
@@ -918,7 +930,8 @@ function fotoCiz(c, L, ipucu){
     c.save(); c.shadowColor = "rgba(20,25,50,.35)"; c.shadowBlur = 40; c.shadowOffsetY = 14; sekilYol(c, sekil, K, ks); c.fillStyle = "#fff"; c.fill(); c.restore();
   }
   const sk = sekil === "polaroid" ? "yok" : sekil;
-  if (img || sekil !== "yok") {
+  if (img && sekil === "yok" && S.yum > 0) yumusakFoto(c, img, ic, F);
+  else if (img || sekil !== "yok") {
     c.save(); sekilYol(c, sk, ic, 0); c.clip();
     if (sekil !== "yok") { c.fillStyle = gecis(c, ic.x, ic.y, ic.x, ic.y + ic.h, ["#eef3f8", "#dbe4ee"]); c.fillRect(ic.x, ic.y, ic.w, ic.h); }
     if (img) {
@@ -937,6 +950,30 @@ function fotoCiz(c, L, ipucu){
   }
   c.restore();
   return ic;
+}
+// Şeffaf çerçeve: fotoğrafın kenarı (kesik PNG ya da dikdörtgen kenar) içeri doğru yumuşar.
+let yumA = null, yumM = null;
+function yumusakFoto(c, img, ic, F){
+  const m0 = c.getTransform(), sc = Math.hypot(m0.a, m0.b) || 1;
+  const w = Math.max(1, Math.ceil(ic.w * sc)), h = Math.max(1, Math.ceil(ic.h * sc));
+  const bl = Math.min(w, h) * .06 * Math.max(0, Math.min(1, +S.yum || 0));
+  if (!yumA) { yumA = document.createElement("canvas"); yumM = document.createElement("canvas"); }
+  yumA.width = yumM.width = w; yumA.height = yumM.height = h;
+  const a = yumA.getContext("2d"), m = yumM.getContext("2d");
+  const ciz = (g, dx) => {
+    g.save(); g.translate(w / 2 + F.x * w + dx, h / 2 + F.y * h); g.rotate(F.rot * Math.PI / 180); if (F.flip) g.scale(-1, 1);
+    const o = Math.min(w / img.width, h / img.height) * F.zoom;
+    g.imageSmoothingQuality = "high"; g.drawImage(img, -img.width * o / 2, -img.height * o / 2, img.width * o, img.height * o); g.restore();
+  };
+  ciz(a, 0);
+  // Maske: fotoğrafın saydamlığı flulaştırılır (gölge tekniği her tarayıcıda çalışır)
+  const OFF = (w + h) * 5 + 2000;
+  m.shadowColor = "#000"; m.shadowBlur = bl; m.shadowOffsetX = OFF; ciz(m, -OFF);
+  const d = m.getImageData(0, 0, w, h), px = d.data;
+  for (let i = 3; i < px.length; i += 4) { const t = Math.max(0, Math.min(1, (px[i] / 255 - .5) * 2)); px[i] = (t * t * (3 - 2 * t)) * 255; }
+  m.putImageData(d, 0, 0);
+  a.globalCompositeOperation = "destination-in"; a.drawImage(yumM, 0, 0);
+  c.drawImage(yumA, ic.x, ic.y, w / sc, h / sc);
 }
 function tumunuCiz(c, olcek, ipucu, bilgi, L){
   c.setTransform(olcek, 0, 0, olcek, 0, 0);
@@ -962,7 +999,7 @@ function yenile(){ if (cizBekle) return; cizBekle = true; requestAnimationFrame(
 function onizle(){
   boyutla();
   const bilgi = gunBilgisi(), L = yerlesim(S.duzen, bilgi), k = cv.width / L.W; sonL = L;
-  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.dini, S.yaziB, S.yaziG, yaziSurum, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
+  const anahtar = JSON.stringify([S.tema, S.duzen, S.yil, S.baslik, S.alt, S.mesaj, S.ozel, S.dgAy, S.dgGun, S.kisisel, S.liste, S.dini, S.yaziB, S.yaziG, S.altBoy, yaziSurum, S.cikartma.length > 0, cv.width, cv.height, arkaSurum, yaziHazir]);
   if (anahtar !== katmanAnahtar) {
     if (!katman) katman = document.createElement("canvas");
     katman.width = cv.width; katman.height = cv.height;
@@ -1209,6 +1246,11 @@ function kur(){
   const cer = () => { $("cerceve").value = Math.round(S.cerceve * 100); $("cerceveOut").textContent = "%" + Math.round(S.cerceve * 100); }; cer();
   $("cerceve").oninput = e => { S.cerceve = e.target.value / 100; cer(); kaydet(); yenile(); };
   $("cerceve").ondblclick = () => { S.cerceve = 1; cer(); kaydet(); yenile(); };
+  const yumG = () => { $("yum").value = Math.round(S.yum * 100); $("yumOut").textContent = "%" + Math.round(S.yum * 100); }; yumG();
+  $("yum").oninput = e => { S.yum = e.target.value / 100; yumG(); kaydet(); yenile(); };
+  const altG = () => { $("altBoy").value = Math.round(S.altBoy * 100); $("altBoyOut").textContent = "%" + Math.round(S.altBoy * 100); }; altG();
+  $("altBoy").oninput = e => { S.altBoy = e.target.value / 100; altG(); kaydet(); yenile(); };
+  $("altBoy").ondblclick = () => { S.altBoy = 1; altG(); kaydet(); yenile(); };
   $("rot").oninput = e => { S.foto.rot = +e.target.value; $("rotOut").textContent = S.foto.rot + "°"; kaydet(); yenile(); };
   $("cevirBtn").onclick = () => { S.foto.flip = !S.foto.flip; kaydet(); yenile(); };
   $("ortalaBtn").onclick = () => { S.foto = { x: 0, y: 0, zoom: 1, rot: 0, flip: S.foto.flip }; fotoArayuz(); kaydet(); yenile(); };
@@ -1236,7 +1278,7 @@ function sekmeAc(n){
 function rolArayuz(){
   const R = ROLLER[S.rol];
   $("baslik").placeholder = R.ph[0]; $("altbaslik").placeholder = R.ph[1];
-  $("polaroidAlan").classList.toggle("hidden", S.sekil !== "polaroid"); $("yokNot").classList.toggle("hidden", S.sekil !== "yok");
+  $("polaroidAlan").classList.toggle("hidden", S.sekil !== "polaroid"); $("yokNot").classList.toggle("hidden", S.sekil !== "yok"); $("yumAlan").classList.toggle("hidden", S.sekil !== "yok");
   const ad = S.rol === "ogrenci" ? "Yeni öğrenci" : "Yeni takvim"; $("yeniBtn").textContent = ad; $("yeniAd").textContent = ad;
   fotoArayuz(); sekmeAc(aktifSekme); katmanAnahtar = "";
 }
