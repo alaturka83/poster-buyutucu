@@ -252,7 +252,7 @@ dialog .hbtn{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
     <button class="hbtn" id="bRastgele" type="button" data-c="Şaşırt beni"></button>
     <button class="hbtn" id="bKaydet" type="button" data-c="Kaydet"></button>
     <label class="hbtn"><span data-c="Aç"></span><input type="file" id="bAc" accept=".json,application/json" hidden></label>
-    <button class="hbtn" id="bYardim" type="button" data-c="Nasıl kullanılır?"></button>
+    <button class="hbtn" id="bYardim" type="button" data-c="❓ Kılavuz"></button>
     <button class="hbtn" id="bSifirla" type="button" data-c="Baştan başla"></button>
     <button class="hbtn" id="bKur" type="button" data-c="Uygulama olarak kur" hidden></button>
   </div>
@@ -473,7 +473,7 @@ function kartCiz(c,x,y,w,hh,tok,opt={}){
 const EN={"Pano Yazısı Atölyesi":"Board Letter Studio","Yazını yaz, tasarımını seç, yazdır. Her harf ayrı kart olur.":"Type your text, pick a design, print. Each letter becomes a card.",
 "Araçlar":"Tools","Metin":"Words","Pano":"Board","Postere büyüt":"Enlarge to poster","Uygulama olarak kur":"Install as app","Poster hazırlanıyor…":"Preparing poster…","Poster hazırlanamadı. Yeniden dene.":"Could not prepare the poster. Please try again.",
 "Doğrudan gönderme, uygulama sitede yayındayken çalışır. Görsel şimdi PNG olarak indirildi; Poster Büyütücü'yü açıp bu dosyayı seçebilirsin.":"Direct sending works when the app is online. The image was downloaded as PNG; open Poster Büyütücü and choose this file.",
-"Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.":"Apps by İsa YALÇIN.","Şaşırt beni":"Surprise me","Kaydet":"Save","Aç":"Open","Bağlantı kopyala":"Copy link","Nasıl kullanılır?":"How to use","Baştan başla":"Start over",
+"Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.":"Apps by İsa YALÇIN.","Şaşırt beni":"Surprise me","Kaydet":"Save","Aç":"Open","Bağlantı kopyala":"Copy link","❓ Kılavuz":"How to use","Baştan başla":"Start over",
 "Harf kartları":"Letter cards","İsimlikler":"Name tags","PANO YAZISI":"BOARD TEXT","İSİM LİSTESİ":"NAME LIST","Örnek: HOŞ GELDİNİZ":"Example: WELCOME","Her satıra bir isim yaz.":"One name per line.",
 "Sayfa":"Page","Pano görünümü":"Board view","Renkli":"Colour","Siyah-beyaz":"Black & white","Boyama":"Colouring","Kesim":"Cut-out",
 "PDF indir":"Download PDF","Görsel indir (JPG)":"Download image (JPG)","Yazdır":"Print","Tamam":"OK",
@@ -784,7 +784,8 @@ segBagla("dil",v=>{S.dil=v;diliUygula();});
 $("pOnce").onclick=()=>{page--;ciz();};$("pSonra").onclick=()=>{page++;ciz();};
 $("bPdf").onclick=$("bPdf2").onclick=pdfIndir;$("bPoster").onclick=postereGonder;$("bJpg").onclick=jpgIndir;$("bYazdir").onclick=yazdir;
 $("bKaydet").onclick=tasarimKaydet;$("bAc").onchange=e=>{if(e.target.files[0])tasarimAc(e.target.files[0]);e.target.value="";}
-$("bYardim").onclick=()=>$("yardim").showModal();
+/* Resimli kılavuz Türkçedir; İngilizce arayüzde (ya da kılavuz yüklenemezse) kısa yardım penceresi açılır. */
+$("bYardim").onclick=()=>{if(S.dil==="tr"&&window.Kilavuz&&window.KILAVUZ)Kilavuz.ac();else $("yardim").showModal();};
 $("bSifirla").onclick=()=>{const dil=S.dil;ornImg=bgImg=null;yukle({dil});};
 $("bRastgele").onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];Object.assign(S,{design:r(TASARIM)[0],pal:r(Object.keys(PAL).filter(k=>k!=="ozel")),pattern:r(DESEN)[0],font:r(FONT)[0],orn:r(SUS.slice(0,7))[0],lcolor:"auto",isimStil:r(["serit","cerceve"])});panelCiz();fontYukle();};
 /* Telefon: ⋯ menüsü ve klavye */
@@ -810,5 +811,9 @@ if(/^https?:$/.test(location.protocol)){
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{simdiCiz();panelCiz();});
 </script>
 <script src="../ortak/sayac.js"></script>
+<!-- Resimli kullanım kılavuzu ve tanıtım turu (diğer araçlarla ortak motor) -->
+<link rel="stylesheet" href="../ortak/kilavuz.css">
+<script src="kilavuz/veri.js"></script>
+<script src="../ortak/kilavuz.js"></script>
 </body>
 </html>

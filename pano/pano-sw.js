@@ -15,7 +15,7 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
 // İnternetsiz kullanım için gereken her şeyi baştan indirir; yazı tipi listesi yazi.css'ten okunur.
 async function hazirla(){
   const c = await caches.open(APP), css = await (await fetch("yazi.css")).text();
-  const L = ["./", "yazi.css", "jspdf.umd.min.js", "../ortak/sayac.js", "../ortak/imza.webp", ...[...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1])];
+  const L = ["./", "yazi.css", "jspdf.umd.min.js", "../ortak/sayac.js", "../ortak/imza.webp", "../ortak/kilavuz.js", "../ortak/kilavuz.css", "kilavuz/veri.js", ...[...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1])];
   await Promise.all(L.map(u => c.add(u).catch(() => {})));
 }
 

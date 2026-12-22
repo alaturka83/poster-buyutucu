@@ -2,10 +2,11 @@
 """Atölye kullanım kılavuzlarının ekran görüntülerini ve veri dosyalarını üretir.
 
 Kullanım:
-    python3 araclar/kilavuz_resim.py            # üç uygulama
+    python3 araclar/kilavuz_resim.py            # dört uygulama
     python3 araclar/kilavuz_resim.py poster     # yalnız Poster Büyütücü
     python3 araclar/kilavuz_resim.py ses        # yalnız Ses Atölyesi
     python3 araclar/kilavuz_resim.py takvim     # yalnız Fotoğraflı Takvim
+    python3 araclar/kilavuz_resim.py pano       # yalnız Pano Yazısı Atölyesi
 
 Gerekenler (bir kez):
     pip install playwright pillow
@@ -95,7 +96,7 @@ def uret(br, adres, uyg):
 
 
 if __name__ == '__main__':
-    secim = sys.argv[1:] or ['poster', 'ses', 'takvim']
+    secim = sys.argv[1:] or ['poster', 'ses', 'takvim', 'pano']
     sunucu = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Sessiz, directory=K))
     threading.Thread(target=sunucu.serve_forever, daemon=True).start()
     adres = 'http://127.0.0.1:%d/' % sunucu.server_address[1]

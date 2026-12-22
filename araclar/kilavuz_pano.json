@@ -1,0 +1,563 @@
+{
+ "_aciklama": "Pano Yazısı Atölyesi kullanım kılavuzunun içeriği. Metni burada değiştirin, sonra: python3 araclar/kilavuz_resim.py pano",
+ "ad": "Pano Yazısı Atölyesi",
+ "ek": "ne",
+ "anahtar": "pano",
+ "sayfa": "pano/",
+ "imza": "../ortak/imza.webp",
+ "imzaYazi": "Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.",
+ "logo": "<svg viewBox=\"0 0 24 24\"><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"#c9356f\"/><path d=\"M4 7.2Q12 10.4 20 7.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\"/><path d=\"M5 7.9l4.4 1-2.7 6z\" fill=\"#ffd166\"/><path d=\"M10 9.1h4l-2 7.2z\" fill=\"#fff\"/><path d=\"M14.6 8.9l4.4-1-1.7 7z\" fill=\"#7fe0d0\"/></svg>",
+ "giris": {
+  "h1": "Pano Yazısı Atölyesi'ni<br><em>adım adım</em> öğrenin",
+  "p": "Sınıf panonuz için harf kartları ve isimlikler hazırlamayı, tek bir harfi değiştirmeyi, kart boyunu santimle ayarlamayı ve kâğıttan tasarruf etmeyi resimli, hareketli anlatımlarla öğrenin. Her bölümden <b>“Uygulamada göster”</b> ile doğrudan ekranın üzerinde tura çıkabilirsiniz.",
+  "vitrin": [
+   "temalar",
+   "modlar",
+   "harf",
+   "isimlik",
+   "sayfa"
+  ],
+  "yuzen": [
+   "🔷 18 kart şekli",
+   "✨ 38 hazır tema",
+   "🏷️ İsimlikler"
+  ],
+  "sayilar": [
+   [
+    18,
+    "kart şekli"
+   ],
+   [
+    38,
+    "hazır tema"
+   ],
+   [
+    17,
+    "yazı tipi"
+   ],
+   [
+    4,
+    "baskı türü"
+   ]
+  ]
+ },
+ "sss": [
+  [
+   "Yazdıklarım ya da görsellerim bir yere yükleniyor mu?",
+   "Hayır. Bütün işlemler kendi cihazınızda yapılır; isim listesi ve görseller sunucuya gönderilmez."
+  ],
+  [
+   "Sayfayı kapatırsam çalışmam kaybolur mu?",
+   "Yazınız ve ayarlarınız bu tarayıcıda hatırlanır. Eklediğiniz görseller ise sayfa kapanınca gider, yeniden eklemeniz gerekir. Başka bir cihazda açmak için <b>Kaydet</b> ile tasarım dosyasını indirin; görseller bu dosyaya girmez."
+  ],
+  [
+   "Kartlar neden seçtiğim boydan küçük çıkıyor?",
+   "Yazıcı sayfayı küçültmüş olabilir. Yazıcı penceresinde ölçeği <b>%100</b> ya da <b>Gerçek boyut</b> yapın, “sayfaya sığdır” seçeneğini kapatın."
+  ],
+  [
+   "Çok sayfa çıkıyor, nasıl azaltırım?",
+   "<b>Sayfa</b> sekmesinde bir sayfadaki harf sayısını artırın ya da küçük bir kart boyu seçin. “Kelimeler arasına boş kart koy” seçeneğini kapatmak da sayfa azaltır."
+  ],
+  [
+   "Renkli kartona basmak istiyorum, ne yapmalıyım?",
+   "Üstten <b>Boyama</b> modunu seçin. Yalnızca çizgiler basılır, kartonun kendi rengi görünür."
+  ],
+  [
+   "Yazım panoya sığar mı?",
+   "<b>Sayfa</b> sekmesindeki “Panoda kaplayacağı yer” kutusu yaklaşık genişliği ve yüksekliği santim olarak gösterir. Panonuzun ölçüsüyle karşılaştırın."
+  ],
+  [
+   "İnternetsiz çalışır mı?",
+   "Evet. Aracı internet varken bir kez açmanız yeterlidir. Kılavuzun resimleri ise internetsizken yalnızca daha önce görüntülediyseniz açılır."
+  ],
+  [
+   "İsimliklerde listem kayboldu mu?",
+   "Hayır. Harf kartlarının yazısı ile isim listesi ayrı saklanır. Üstteki düğmeyle aralarında geçtiğinizde ikisi de yerindedir."
+  ]
+ ],
+ "bolumler": [
+  {
+   "k": "basla",
+   "ik": "🚀",
+   "ad": "Başlarken",
+   "grup": "Temel",
+   "ozet": "Ekranın bölümleri ve ilk pano yazınız.",
+   "giris": "Yazınızı yazar, bir tema seçer ve PDF'i indirirsiniz; her harf ayrı bir kart olarak basılır. Bilgisayarda yazı ve ayarlar solda, önizleme sağdadır. Telefonda önizleme üstte, sekmeler alttadır.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=metin]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".girdi",
+     "b": "Yazı kutusu",
+     "t": "Panoya asacağınız yazıyı buraya yazın. Alt satıra geçerseniz panoda da yeni satır başlar."
+    },
+    {
+     "s": "#tabs",
+     "b": "Sekmeler",
+     "t": "Hazır temalar, tasarım, renk, yazı, süs, zemin ve sayfa ayarları arasında buradan geçersiniz."
+    },
+    {
+     "s": ".panelWrap",
+     "b": "Ayar alanı",
+     "t": "Seçtiğiniz sekmenin ayarları burada görünür. Her değişiklik anında önizlemeye yansır."
+    },
+    {
+     "s": "#sahne",
+     "b": "Önizleme",
+     "t": "Basılacak sayfanın kendisi. Bir harfi tek başına değiştirmek için üstüne dokunun."
+    },
+    {
+     "s": ".alt",
+     "b": "Sayfalar",
+     "t": "Oklarla sayfalar arasında gezin; toplam kaç sayfa basılacağı da burada yazar."
+    },
+    {
+     "s": "#gorunum",
+     "b": "Sayfa ve pano görünümü",
+     "t": "Pano görünümü, kartların panoda ipe dizilmiş hâlini gösterir."
+    },
+    {
+     "s": [
+      "#bPdf",
+      "#bPdf2"
+     ],
+     "b": "PDF indir",
+     "t": "Hazır olunca bütün sayfaları tek PDF olarak indirin."
+    }
+   ]
+  },
+  {
+   "k": "temalar",
+   "ik": "✨",
+   "ad": "Hazır temalar",
+   "grup": "Temel",
+   "ozet": "Belirli günler ve her zaman kullanılacak temalar.",
+   "giris": "Bir temaya dokunduğunuzda yazı, kart şekli, renk ve süs birlikte gelir. Sonra yazıyı ve ayarları dilediğiniz gibi değiştirebilirsiniz.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=hazir]').click();",
+   "ekranKur": "temaUygula('milli2','23 NİSAN\\nKUTLU OLSUN');panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Yaklaşan belirli günler",
+     "b": "Yaklaşan belirli günler",
+     "t": "Belirli gün ve haftalar takvime göre sıralanır: en yakın olan en başta durur, zamanı gelenlerde “Bu hafta” yazar."
+    },
+    {
+     "s": ".panelWrap",
+     "b": "Her zaman kullanılanlar",
+     "t": "Listeyi aşağı kaydırınca Hoş geldiniz, Doğum günü, Sınıf kuralları, Kitap köşesi gibi yıl boyu işe yarayan temaları bulursunuz."
+    },
+    {
+     "s": "#metin",
+     "b": "Yazıyı değiştirin",
+     "t": "Temayla gelen yazıyı beğenmediyseniz yazı kutusundan değiştirin; tasarım aynı kalır."
+    },
+    {
+     "s": "#bRastgele",
+     "b": "Şaşırt beni",
+     "t": "Yazınıza dokunmadan şekil, renk, desen, yazı tipi ve süsü rastgele değiştirir. Beğenene kadar basabilirsiniz."
+    }
+   ],
+   "ipucu": "Yeni bir temaya dokunduğunuzda yazı kutusundaki yazı da değişir. Yazınızı korumak için önce temayı seçin, sonra yazınızı yazın."
+  },
+  {
+   "k": "tasarim",
+   "ik": "🔷",
+   "ad": "Kart şekli",
+   "grup": "Temel",
+   "ozet": "18 kart şekli, kenar çizgisi ve şekil büyüklüğü.",
+   "giris": "Harflerin basılacağı kartın biçimini seçersiniz: bayrak, balon, yıldız, elma, tren vagonu ve diğerleri.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=tasarim]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;S.design='bayrak';panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Kart şekli",
+     "b": "Kart şekli",
+     "t": "18 şekilden birini seçin. “Sade büyük harf” kart olmadan yalnızca harfi basar."
+    },
+    {
+     "s": ".onay",
+     "m": "Harfin arkasında",
+     "b": "Beyaz daire",
+     "t": "Harfin arkasına beyaz bir daire koyar; desenli kartlarda harf daha rahat okunur."
+    },
+    {
+     "s": ".grp",
+     "m": "Kenar çizgisi",
+     "b": "Kenar çizgisi",
+     "t": "Makasla kesmesi kolay olsun diye kalın çizgiyi seçebilirsiniz."
+    },
+    {
+     "s": ".grp",
+     "m": "Kenar rengi",
+     "b": "Kenar rengi",
+     "t": "Kenar çizgisi kartın renginde ya da siyah olur."
+    },
+    {
+     "s": ".grp",
+     "m": "Şekil büyüklüğü",
+     "b": "Şekil büyüklüğü",
+     "t": "Kartı sayfada küçültüp büyütür."
+    }
+   ]
+  },
+  {
+   "k": "renk",
+   "ik": "🎨",
+   "ad": "Renk ve desen",
+   "grup": "Temel",
+   "ozet": "Renk takımları, desenler ve harf rengi.",
+   "giris": "Kartları tek renk ya da sırayla değişen renk takımlarıyla boyayın, üzerine desen ekleyin.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=renk]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;S.pal='seker';S.pattern='puantiye';panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Kart rengi",
+     "b": "Kart rengi",
+     "t": "Gökkuşağı, Pastel, Şeker gibi takımlarda her harf sıradaki rengi alır. Tek renk seçerseniz hepsi aynı olur."
+    },
+    {
+     "s": ".satir",
+     "m": "Kendi rengini seç",
+     "b": "Kendi renginiz",
+     "t": "Okulunuzun rengi gibi özel bir rengi buradan seçin."
+    },
+    {
+     "s": ".grp",
+     "m": "Desen",
+     "b": "Desen",
+     "t": "Ekose, puantiye, çizgili, zikzak, yıldızlı, kalpli ya da konfeti desenlerinden birini seçin."
+    },
+    {
+     "s": ".grp",
+     "m": "Harf rengi",
+     "b": "Harf rengi",
+     "t": "Otomatik ayar okunaklı rengi kendisi seçer. İsterseniz siyah, beyaz, kart rengi ya da kendi renginizi kullanın."
+    }
+   ]
+  },
+  {
+   "k": "yazi",
+   "ik": "🔤",
+   "ad": "Yazı tipi",
+   "grup": "Temel",
+   "ozet": "17 yazı tipi, harf biçimi ve efektler.",
+   "giris": "Harflerin görünüşünü ayarlayın. Bütün yazı tipleri Türkçe harfleri destekler.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=yazi]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;S.effect='3b';S.font='Baloo 2';panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Yazı tipi",
+     "b": "Yazı tipi",
+     "t": "Her düğme kendi yazı tipiyle yazılmıştır; beğendiğinize dokunun."
+    },
+    {
+     "s": ".grp",
+     "m": "Harf biçimi",
+     "b": "Harf biçimi",
+     "t": "Yazıyı yeniden yazmadan BÜYÜK, küçük ya da İlk Harf Büyük yapın."
+    },
+    {
+     "s": ".grp",
+     "m": "Yazı efekti",
+     "b": "Yazı efekti",
+     "t": "Dış çizgi, gölge, 3 boyutlu ya da içi boş harf seçin."
+    },
+    {
+     "s": ".grp",
+     "m": "Harf büyüklüğü",
+     "b": "Harf büyüklüğü",
+     "t": "Harfi kartın içinde büyütür ya da küçültür."
+    }
+   ]
+  },
+  {
+   "k": "sus",
+   "ik": "⭐",
+   "ad": "Süs ve zemin",
+   "grup": "Temel",
+   "ozet": "Köşe süsleri, kendi görselleriniz ve kart zemini.",
+   "giris": "Kartların köşelerine süs, arkasına zemin ekleyin. Okul logonuzu da süs olarak kullanabilirsiniz.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=sus]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;S.orn='cicek';S.ornN=4;S.design='daire';panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Köşe süsü",
+     "b": "Köşe süsü",
+     "t": "Yıldız, çiçek, kar tanesi, ay yıldız gibi süslerden birini seçin."
+    },
+    {
+     "s": ".grp",
+     "m": "Süs sayısı",
+     "b": "Süs sayısı",
+     "t": "Süsler kartın iki ya da dört köşesine konur."
+    },
+    {
+     "s": ".dosya",
+     "m": "Kendi süs görselini",
+     "b": "Kendi görseliniz",
+     "t": "Okul logosu gibi bir resmi süs olarak ekleyin. Arka planı şeffaf PNG en temiz sonucu verir."
+    },
+    {
+     "s": ".onay",
+     "m": "sevimli yüz",
+     "b": "Sevimli yüz",
+     "t": "Harflerin üstüne göz ve gülümseme çizer; ana sınıfı ve 1. sınıf panolarına yakışır."
+    },
+    {
+     "s": "#tabs [data-t=zemin]",
+     "b": "Zemin",
+     "t": "Bu sekmeden kartın arkasına gökyüzü, çayır, yıldızlı gece, kareli defter ya da kendi görselinizi koyun."
+    }
+   ],
+   "ipucu": "Zemin renkleri yalnızca Renkli modda basılır."
+  },
+  {
+   "k": "harf",
+   "ik": "👆",
+   "ad": "Tek harfi değiştirme",
+   "grup": "Temel",
+   "ozet": "Bir harfin rengini, süsünü ya da kendisini değiştirme.",
+   "giris": "Bütün yazı aynı kalırken tek bir harfi farklı yapabilirsiniz. Örneğin O harfinin yerine bir güneş ya da sınıf fotoğrafı koyun.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=hazir]').click();if(sel==null){const x=dizi().slice(page*duzen().per).find(x=>x.ch);if(x){sel=x.i;duzenCiz();ciz();}}",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;page=1;sel=1;S.ozel={1:{renk:'#14a3a8',orn:'gunes'}};duzenCiz();panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": "#sahne",
+     "b": "Harfe dokunun",
+     "t": "Önizlemede değiştirmek istediğiniz harfe dokunun; çevresinde kesik çizgi belirir."
+    },
+    {
+     "s": "#harfDuzen .ic",
+     "m": "Rengi",
+     "b": "Rengi",
+     "t": "Yalnızca bu harfin kart rengini değiştirir."
+    },
+    {
+     "s": "#harfDuzen .ic",
+     "m": "Süsü",
+     "b": "Süsü",
+     "t": "Bu harfe diğerlerinden farklı bir süs verir ya da süsünü kaldırır."
+    },
+    {
+     "s": "#harfDuzen .dosya",
+     "b": "Harf yerine görsel",
+     "t": "Harfin yerine seçtiğiniz resmi koyar."
+    },
+    {
+     "s": "#harfDuzen .mini",
+     "m": "sıfırla",
+     "b": "Sıfırla ya da kapat",
+     "t": "Bu harfi sıfırla, yaptığınız değişikliği geri alır. Kapat, düzenlemeyi bitirir."
+    },
+    {
+     "s": "#serit",
+     "b": "Sayfa şeridi",
+     "t": "Başka bir harfin sayfasına buradan geçin."
+    }
+   ]
+  },
+  {
+   "k": "sayfa",
+   "ik": "📄",
+   "ad": "Sayfa ve kart boyu",
+   "grup": "Baskı",
+   "ozet": "Kâğıt, santimle kart boyu ve kâğıt tasarrufu.",
+   "giris": "Kâğıdı ve kartların boyunu ayarlayın. Yazının panoda ne kadar yer kaplayacağını basmadan önce görürsünüz.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=sayfa]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;S.per=4;panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": ".grp",
+     "m": "Kâğıt",
+     "b": "Kâğıt",
+     "t": "A4, A3 ya da A5 seçin; altından sayfanın yönünü değiştirin."
+    },
+    {
+     "s": ".grp",
+     "m": "Kart boyu",
+     "b": "Kart boyu",
+     "t": "Kartı santimle seçin; sayfaya sığan kadar kart kendiliğinden yerleşir. “Kâğıda göre” kartı sayfaya yayar."
+    },
+    {
+     "s": ".grp",
+     "m": "Bir sayfada kaç harf",
+     "b": "Bir sayfada kaç harf",
+     "t": "Bir sayfaya 1 ile 12 arasında harf koyun. Sayı arttıkça kartlar küçülür, kâğıt azalır."
+    },
+    {
+     "s": ".kutu",
+     "m": "Panoda kaplayacağı",
+     "b": "Panoda kaplayacağı yer",
+     "t": "Kartların ölçüsünü ve yazının panoda yaklaşık kaç santim tutacağını gösterir."
+    },
+    {
+     "s": ".kutu",
+     "m": "tasarrufu",
+     "b": "Kâğıt tasarrufu",
+     "t": "Kaç sayfa basılacağını yazar ve daha az sayfa için öneri verir."
+    },
+    {
+     "s": ".onay",
+     "m": "Kesim çizgilerini",
+     "b": "Kesim çizgileri ve ip delikleri",
+     "t": "Kesim çizgilerini, kelime aralarındaki boş kartı ve ip deliği yerlerini bu kutucuklardan açıp kapatın."
+    }
+   ]
+  },
+  {
+   "k": "isimlik",
+   "ik": "🏷️",
+   "ad": "İsimlikler",
+   "grup": "Baskı",
+   "ozet": "Sınıf listesinden masa isimliği ve dolap etiketi.",
+   "giris": "Sınıf listenizi yapıştırın; her öğrenci için ayrı bir isimlik hazırlanır. Pano yazınız silinmez, Harf kartlarına dönünce yerindedir.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='isim')q('#tur [data-v=isim]').click();q('#tabs [data-t='+(getComputedStyle(q('#bMenu')).display==='none'?'tasarim':'metin')+']').click();",
+   "ekranKur": "S.isimler='Elif Yılmaz\\nMert Kaya\\nZeynep Demir\\nAli Can Öztürk\\nIşıl Şahin\\nYusuf Aydın\\nDefne Çelik\\nEmir Koç\\nAda Güneş\\nKerem Doğan';S.isimAlt='1-A Sınıfı';document.getElementById('metin').value=S.isimler;panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": "#tur",
+     "b": "İsimlikler",
+     "t": "Yazı kutusunun üstünden İsimlikler'e geçin."
+    },
+    {
+     "s": "#metin",
+     "b": "Sınıf listesi",
+     "t": "Her satıra bir isim yazın ya da listeyi Excel'den kopyalayıp yapıştırın."
+    },
+    {
+     "s": ".grp",
+     "m": "İsimlik stili",
+     "b": "İsimlik stili",
+     "t": "Yan şerit, desenli çerçeve ya da sade görünümden birini seçin."
+    },
+    {
+     "s": "#sahne",
+     "b": "Önizleme",
+     "t": "İsimlikler sayfaya sıralı yerleşir. Uzun isimler sığacak kadar küçülür."
+    },
+    {
+     "s": "#tabs [data-t=sayfa]",
+     "b": "Sayı ve alt satır",
+     "t": "Sayfa sekmesinde bir sayfaya kaç isimlik konacağını seçin; Alt satır kutusuna “1-A Sınıfı” gibi ortak bir yazı ekleyin."
+    }
+   ]
+  },
+  {
+   "k": "modlar",
+   "ik": "🖍️",
+   "ad": "Pano görünümü ve baskı türleri",
+   "grup": "Baskı",
+   "ozet": "Panoda deneme, siyah-beyaz, boyama ve kesim.",
+   "giris": "Yazıyı panoda asılı hâliyle görün, sonra nasıl basılacağını seçin.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='pano')q('#gorunum [data-v=pano]').click();q('#tabs [data-t=sayfa]').click();",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": "#gorunum",
+     "b": "Pano görünümü",
+     "t": "Pano'yu seçince harfler mantar panoda ipe dizilmiş görünür."
+    },
+    {
+     "s": "#sahne",
+     "b": "Yazının tamamı",
+     "t": "Satırların dengesini ve renklerin yan yana duruşunu basmadan önce görün."
+    },
+    {
+     "s": "#mod [data-v=sb]",
+     "b": "Siyah-beyaz",
+     "t": "Gri tonlarla basar, renkli mürekkep harcamaz."
+    },
+    {
+     "s": "#mod [data-v=boyama]",
+     "b": "Boyama",
+     "t": "Yalnızca çizgiler basılır. Öğrenciler boyar ya da sayfayı renkli fon kartonuna basarsınız."
+    },
+    {
+     "s": "#mod [data-v=kesim]",
+     "b": "Kesim",
+     "t": "Karton ve eva için yalnızca dış hatları verir."
+    },
+    {
+     "s": ".onay",
+     "m": "ters (ayna)",
+     "b": "Ters basma",
+     "t": "Kesim modunda sayfayı aynadaki gibi ters basar. Arkadan kestiğinizde ön yüzde çizgi kalmaz."
+    }
+   ]
+  },
+  {
+   "k": "indir",
+   "ik": "🖨️",
+   "ad": "İndirme ve yazdırma",
+   "grup": "Baskı",
+   "ozet": "PDF, resim, yazdırma, dev poster ve kaydetme.",
+   "giris": "Tasarımınız hazır olunca indirin, yazdırın ya da Poster Büyütücü'ye gönderin. Telefonda bu düğmeler sağ üstteki ⋯ menüsündedir.",
+   "kur": "const q=s=>document.querySelector(s);if(S.tur!=='harf')q('#tur [data-v=harf]').click();if(S.view!=='sayfa')q('#gorunum [data-v=sayfa]').click();q('#tabs [data-t=hazir]').click();if(getComputedStyle(q('#bMenu')).display!=='none')menuAc(true);",
+   "ekranKur": "S.text='HOŞ GELDİNİZ';document.getElementById('metin').value=S.text;panelCiz();ciz();",
+   "bekle": 900,
+   "adim": [
+    {
+     "s": "#bPdf",
+     "b": "PDF indir",
+     "t": "Bütün sayfaları tek dosyada indirir; baskı için en uygun seçenektir."
+    },
+    {
+     "s": "#bJpg",
+     "b": "Görsel indir",
+     "t": "Ekrandaki sayfayı ya da pano görünümünü resim olarak indirir."
+    },
+    {
+     "s": "#bYazdir",
+     "b": "Yazdır",
+     "t": "Doğrudan yazıcıya gönderir. Yazıcı penceresinde ölçeği %100 ya da “Gerçek boyut” yapın."
+    },
+    {
+     "s": "#bPoster",
+     "b": "Postere büyüt",
+     "t": "Ekrandaki görüntüyü Poster Büyütücü'ye gönderir; orada A4 ya da A3 sayfalara bölüp dev boyutta basarsınız."
+    },
+    {
+     "s": "#bKaydet",
+     "b": "Kaydet",
+     "t": "Tasarımı küçük bir dosya olarak indirir. Dosyayı başka bir öğretmene de gönderebilirsiniz."
+    },
+    {
+     "s": "label.hbtn",
+     "b": "Aç",
+     "t": "Kaydettiğiniz ya da size gönderilen tasarım dosyasını açar."
+    },
+    {
+     "s": "#bSifirla",
+     "b": "Baştan başla",
+     "t": "Yazıyı ve bütün ayarları ilk hâline döndürür. Tasarımı saklamak istiyorsanız önce Kaydet'e basın."
+    }
+   ],
+   "ipucu": "Kart boyunu santimle seçtiyseniz yazıcıda “sayfaya sığdır” seçeneğini kapatın; yoksa kartlar seçtiğiniz boyda çıkmaz."
+  },
+  {
+   "k": "sss",
+   "ik": "💬",
+   "ad": "Sık sorulan sorular",
+   "grup": "Yardım",
+   "ozet": "Gizlilik, ölçü, saklama ve baskı soruları.",
+   "giris": "En çok sorulan soruların kısa cevapları.",
+   "ozel": "sss",
+   "adim": []
+  }
+ ]
+}
