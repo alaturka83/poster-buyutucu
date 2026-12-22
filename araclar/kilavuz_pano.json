@@ -48,7 +48,7 @@
   ],
   [
    "Sayfayı kapatırsam çalışmam kaybolur mu?",
-   "Yazınız ve ayarlarınız bu tarayıcıda hatırlanır. Eklediğiniz görseller ise sayfa kapanınca gider, yeniden eklemeniz gerekir. Başka bir cihazda açmak için <b>Kaydet</b> ile tasarım dosyasını indirin; görseller bu dosyaya girmez."
+   "Yazınız ve ayarlarınız bu tarayıcıda hatırlanır. Eklediğiniz görseller ise sayfa kapanınca gider, yeniden eklemeniz gerekir. Başka bir cihazda açmak için <b>Tasarımı kaydet</b> ile tasarım dosyasını indirin; görseller bu dosyaya girmez."
   ],
   [
    "Kartlar neden seçtiğim boydan küçük çıkıyor?",
@@ -157,7 +157,7 @@
     {
      "s": "#bRastgele",
      "b": "Şaşırt beni",
-     "t": "Yazınıza dokunmadan şekil, renk, desen, yazı tipi ve süsü rastgele değiştirir. Beğenene kadar basabilirsiniz."
+     "t": "Listenin başındaki bu düğme, yazınıza dokunmadan şekil, renk, desen, yazı tipi ve süsü rastgele değiştirir. Beğenene kadar basabilirsiniz."
     }
    ],
    "ipucu": "Yeni bir temaya dokunduğunuzda yazı kutusundaki yazı da değişir. Yazınızı korumak için önce temayı seçin, sonra yazınızı yazın."
@@ -518,7 +518,7 @@
     },
     {
      "s": "#bJpg",
-     "b": "Görsel indir",
+     "b": "JPG indir",
      "t": "Ekrandaki sayfayı ya da pano görünümünü resim olarak indirir."
     },
     {
@@ -533,18 +533,18 @@
     },
     {
      "s": "#bKaydet",
-     "b": "Kaydet",
-     "t": "Tasarımı küçük bir dosya olarak indirir. Dosyayı başka bir öğretmene de gönderebilirsiniz."
+     "b": "Tasarımı kaydet",
+     "t": "Çalışmanızı küçük bir dosya olarak indirir. Dosyayı başka bir öğretmene de gönderebilirsiniz."
     },
     {
      "s": "label.hbtn",
-     "b": "Aç",
+     "b": "Tasarım aç",
      "t": "Kaydettiğiniz ya da size gönderilen tasarım dosyasını açar."
     },
     {
      "s": "#bSifirla",
      "b": "Baştan başla",
-     "t": "Yazıyı ve bütün ayarları ilk hâline döndürür. Tasarımı saklamak istiyorsanız önce Kaydet'e basın."
+     "t": "Onayınızı aldıktan sonra yazıyı ve bütün ayarları ilk hâline döndürür. Saklamak istiyorsanız önce Tasarımı kaydet'e basın."
     }
    ],
    "ipucu": "Kart boyunu santimle seçtiyseniz yazıcıda “sayfaya sığdır” seçeneğini kapatın; yoksa kartlar seçtiğiniz boyda çıkmaz."

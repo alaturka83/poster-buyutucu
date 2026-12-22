@@ -33,12 +33,30 @@ header{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:
 .baslik [data-sayac]{font-size:11px;margin:1px 0 0 2px}
 .menu{display:contents}
 .mo{display:none!important}
+.mbas{display:none}
+.si{width:15px;height:15px;flex:none}
+header .hbtn:has(.si){display:inline-flex;align-items:center;gap:6px}
+header .hbtn[hidden]{display:none}
+/* dosya düğmeleri tek parça; çıktı düğmeleri sağda; yardım ince çizgiyle ayrı */
+.hgrup.hdosya{gap:0;flex-wrap:nowrap;margin-left:4px}
+.hdosya .hbtn{border-radius:0;margin-left:-1.5px}
+.hdosya .hbtn:hover{position:relative}
+.hdosya .mbas+.hbtn{border-radius:8px 0 0 8px;margin-left:0}
+.hdosya .hbtn:last-child{border-radius:0 8px 8px 0}
+.hcikti{margin-left:auto}
+.hyardim{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,255,.25)}
+.hbtn.sade{border-color:transparent;padding-left:8px;padding-right:8px}
+.saskin{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:1.5px dashed var(--vurgu);background:#fff1f6;color:var(--vurgu);border-radius:10px;padding:9px 12px;font-weight:800}
+.saskin:hover{background:#ffe4ee}
+@media (min-width:1001px){#bKur span{display:none}}
+@media (min-width:1001px) and (max-width:1300px){.hdosya .si{display:none}.hdosya .hbtn,.hcikti .hbtn{padding-left:7px;padding-right:7px;font-size:12px}.homeln span{display:none}.homeln{padding:0 7px}.hyardim{margin-left:2px;padding-left:6px}}
+/* dar masaüstü: dosya düğmeleri yalnızca simge, bant tek satır kalır */
+@media (min-width:1001px) and (max-width:1220px){header{flex-wrap:nowrap}.hgrup{flex-wrap:nowrap}.hdosya .si{display:block}.hdosya .hbtn{padding:7px 9px}.hdosya .hbtn span{display:none}}
+@media (min-width:1001px) and (max-width:1100px){.logo svg,#bKur{display:none!important}}
 .kz{display:none}
 .imza{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid var(--cizgi);font-size:12px;color:var(--soluk)}
 .imza img{height:32px;width:auto;flex:none}
 .hgrup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.hsag{margin-left:auto}
-.hayir{width:1px;height:24px;background:rgba(255,255,255,.25);margin:0 4px}
 .hbtn{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:6px 11px;font-weight:800;font-size:13px;white-space:nowrap}
 label.hbtn{cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.14);border-color:#fff}
@@ -176,11 +194,15 @@ dialog .hbtn{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
  #bMenu{width:38px;height:38px;border-radius:50%;padding:0;align-items:center;justify-content:center;flex:none}
  .menu{display:none;position:absolute;right:10px;top:calc(100% + 6px);width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 80px);overflow:auto;background:#fff;color:var(--murekkep);border-radius:16px;padding:12px;box-shadow:0 18px 44px rgba(13,18,36,.4);flex-direction:column;gap:10px}
  .menu.acik{display:flex}
- .menu .hgrup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
- .menu .hsag{order:-1;padding-bottom:10px;border-bottom:1.5px solid var(--cizgi)}
+ .menu .hgrup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;border:0}
+ .menu .hcikti{order:-1}
+ .menu .hdosya,.menu .hyardim{padding-top:10px;border-top:1.5px solid var(--cizgi)}
+ .menu .mbas{display:block;grid-column:1/-1;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk)}
+ .menu .hgrup .hbtn{border-radius:10px;margin:0}
+ .menu #bSifirla{grid-column:1/-1}
+ .menu #bPdf{order:-1}.menu .mbas{order:-2}
  .menu .hbtn{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--murekkep);background:#fff;border-color:var(--cizgi);font-size:13px;white-space:normal;line-height:1.15;text-align:center}
  .menu .hbtn.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
- .menu .hayir{display:none}
  .menu .seg{grid-column:1/-1;order:9;border-color:var(--murekkep)}
  .menu .seg button{flex:1;color:var(--murekkep);padding:9px}
  .menu .seg button.on{background:var(--murekkep);color:#fff}
@@ -247,22 +269,26 @@ dialog .hbtn{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
   </div>
   <button class="hbtn ana mo" id="bPdf2" type="button" data-c="PDF indir"></button>
   <button class="hbtn mo" id="bMenu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
+  <!-- Üst bant işleve göre üç grup: tasarım dosyası · çıktı alma · yardım ve ayarlar. Telefonda aynı gruplar ⋯ menüsünde başlıklarıyla görünür. -->
   <div class="menu" id="menu">
-  <div class="hgrup">
-    <button class="hbtn" id="bRastgele" type="button" data-c="Şaşırt beni"></button>
-    <button class="hbtn" id="bKaydet" type="button" data-c="Kaydet"></button>
-    <label class="hbtn"><span data-c="Aç"></span><input type="file" id="bAc" accept=".json,application/json" hidden></label>
-    <button class="hbtn" id="bYardim" type="button" data-c="❓ Kılavuz"></button>
-    <button class="hbtn" id="bSifirla" type="button" data-c="Baştan başla"></button>
-    <button class="hbtn" id="bKur" type="button" data-c="Uygulama olarak kur" hidden></button>
+  <div class="hgrup hdosya" role="group" aria-label="Tasarım dosyası">
+    <b class="mbas" data-c="Tasarım dosyası"></b>
+    <button class="hbtn" id="bKaydet" data-ip="Tasarımı kaydet" type="button"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span data-c="Tasarımı kaydet"></span></button>
+    <label class="hbtn" data-ip="Tasarım aç"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2"/><path d="M3 19l3-8h16l-3 8z"/></svg><span data-c="Tasarım aç"></span><input type="file" id="bAc" accept=".json,application/json" hidden></label>
+    <button class="hbtn" id="bSifirla" data-ip="Baştan başla" type="button"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.600 10A8 8 0 1 1 4 14"/></svg><span data-c="Baştan başla"></span></button>
   </div>
-  <div class="hgrup hsag">
-    <div class="seg" id="dil" aria-label="Dil / Language"><button data-v="tr" type="button">TR</button><button data-v="en" type="button">EN</button></div>
-    <span class="hayir"></span>
-    <button class="hbtn ana" id="bPdf" type="button" data-c="PDF indir"></button>
-    <button class="hbtn yan" id="bJpg" type="button" data-c="Görsel indir (JPG)"></button>
-    <button class="hbtn yan" id="bYazdir" type="button" data-c="Yazdır"></button>
+  <div class="hgrup hcikti" role="group" aria-label="Çıktı alma">
+    <b class="mbas" data-c="İndir ve yazdır"></b>
     <button class="hbtn yan" id="bPoster" type="button" data-c="Postere büyüt"></button>
+    <button class="hbtn yan" id="bYazdir" type="button" data-c="Yazdır"></button>
+    <button class="hbtn yan" id="bJpg" type="button" data-c="JPG indir"></button>
+    <button class="hbtn ana" id="bPdf" type="button" data-c="PDF indir"></button>
+  </div>
+  <div class="hgrup hyardim" role="group" aria-label="Yardım ve ayarlar">
+    <b class="mbas" data-c="Yardım ve ayarlar"></b>
+    <button class="hbtn sade" id="bYardim" type="button" data-c="❓ Kılavuz"></button>
+    <button class="hbtn sade" id="bKur" type="button" data-ip="Uygulama olarak kur" hidden><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.500 10l4.500 4.500L16.500 10M4 20h16"/></svg><span data-c="Uygulama olarak kur"></span></button>
+    <div class="seg" id="dil" aria-label="Dil / Language"><button data-v="tr" type="button">TR</button><button data-v="en" type="button">EN</button></div>
   </div>
   </div>
 </header>
@@ -471,7 +497,7 @@ function kartCiz(c,x,y,w,hh,tok,opt={}){
 
 /* ---------- Dil ---------- */
 const EN={"Pano Yazısı Atölyesi":"Board Letter Studio","Yazını yaz, tasarımını seç, yazdır. Her harf ayrı kart olur.":"Type your text, pick a design, print. Each letter becomes a card.",
-"Araçlar":"Tools","Metin":"Words","Pano":"Board","Postere büyüt":"Enlarge to poster","Uygulama olarak kur":"Install as app","Poster hazırlanıyor…":"Preparing poster…","Poster hazırlanamadı. Yeniden dene.":"Could not prepare the poster. Please try again.",
+"Araçlar":"Tools","Tasarım dosyası":"Design file","İndir ve yazdır":"Download and print","Yardım ve ayarlar":"Help and settings","Tasarımı kaydet":"Save design","Tasarım aç":"Open design","JPG indir":"Download JPG","Şaşırt beni: rastgele tasarım":"Surprise me: random design","Yazı ve bütün ayarlar silinip baştan başlanacak. Devam edilsin mi?":"Your text and all settings will be cleared. Continue?","Metin":"Words","Pano":"Board","Postere büyüt":"Enlarge to poster","Uygulama olarak kur":"Install as app","Poster hazırlanıyor…":"Preparing poster…","Poster hazırlanamadı. Yeniden dene.":"Could not prepare the poster. Please try again.",
 "Doğrudan gönderme, uygulama sitede yayındayken çalışır. Görsel şimdi PNG olarak indirildi; Poster Büyütücü'yü açıp bu dosyayı seçebilirsin.":"Direct sending works when the app is online. The image was downloaded as PNG; open Poster Büyütücü and choose this file.",
 "Uygulamalar İsa YALÇIN tarafından hazırlanmıştır.":"Apps by İsa YALÇIN.","Şaşırt beni":"Surprise me","Kaydet":"Save","Aç":"Open","Bağlantı kopyala":"Copy link","❓ Kılavuz":"How to use","Baştan başla":"Start over",
 "Harf kartları":"Letter cards","İsimlikler":"Name tags","PANO YAZISI":"BOARD TEXT","İSİM LİSTESİ":"NAME LIST","Örnek: HOŞ GELDİNİZ":"Example: WELCOME","Her satıra bir isim yaz.":"One name per line.",
@@ -512,8 +538,8 @@ const EN={"Pano Yazısı Atölyesi":"Board Letter Studio","Yazını yaz, tasarı
 "Hoş geldiniz":"Welcome","Okuma Bayramı":"Reading day","Doğum günü":"Birthday","Sınıf kuralları":"Class rules","Kitap köşesi":"Reading corner","Yıldız öğrenciler":"Star students","Çalışmalarımız":"Our work","Kış":"Winter","İlkbahar":"Spring","Yaz":"Summer"};
 const t=s=>(S.dil==="en"&&EN[s])||s;
 const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]);
-const YARDIM={tr:`<h2>Nasıl kullanılır?</h2><ol><li><b>Yazını yaz.</b> Alt satıra geçersen panoda da alt satıra geçer.</li><li><b>Hazır</b> sekmesinden bir tema seç ya da diğer sekmelerden kendin ayarla.</li><li>Tek bir harfi değiştirmek için önizlemede <b>harfin üstüne dokun</b>; rengini, süsünü değiştir ya da yerine görsel koy.</li><li><b>Sayfa</b> sekmesinden kâğıdı ve kart boyunu (cm) seç.</li><li><b>PDF indir</b> ya da <b>Yazdır</b>. Ölçeği <b>%100 / Gerçek boyut</b> yap.</li></ol><p class="not"><b>Siyah-beyaz</b> mürekkep tasarrufu sağlar. <b>Boyama</b> modunda yalnızca çizgiler basılır; öğrenci boyar ya da renkli kartona basılır. <b>Kesim</b> modu karton ve eva için dış hatları verir; ters basıp arkadan kesebilirsin.</p><p class="not"><b>İsimlikler</b> ile sınıf listesinden masa isimliği ve dolap etiketi çıkar. <b>Kaydet</b> tasarımı dosya olarak indirir. <b>Postere büyüt</b>, ekrandaki sayfayı ya da pano görünümünü Poster Büyütücü'ye gönderir; oradan A4 ya da A3 sayfalara bölüp dev boyutta basabilirsin.</p>`,
-en:`<h2>How to use</h2><ol><li><b>Type your text.</b> A new line here is a new row on the board.</li><li>Pick a theme in <b>Themes</b>, or set things yourself in the other tabs.</li><li>To change one letter, <b>tap it in the preview</b>; change its colour or decoration, or swap it for an image.</li><li>Choose paper and card size (cm) in the <b>Page</b> tab.</li><li><b>Download PDF</b> or <b>Print</b>. Set the scale to <b>100% / Actual size</b>.</li></ol><p class="not"><b>Black & white</b> saves ink. <b>Colouring</b> prints outlines only, for pupils to colour or for coloured paper. <b>Cut-out</b> gives outlines for card or foam; mirror it to cut from the back.</p><p class="not"><b>Name tags</b> turns a class list into desk and locker labels. <b>Save</b> downloads the design as a file. <b>Enlarge to poster</b> sends the page or board view to Poster Büyütücü, where you can split it over A4 or A3 sheets.</p>`};
+const YARDIM={tr:`<h2>Nasıl kullanılır?</h2><ol><li><b>Yazını yaz.</b> Alt satıra geçersen panoda da alt satıra geçer.</li><li><b>Hazır</b> sekmesinden bir tema seç ya da diğer sekmelerden kendin ayarla.</li><li>Tek bir harfi değiştirmek için önizlemede <b>harfin üstüne dokun</b>; rengini, süsünü değiştir ya da yerine görsel koy.</li><li><b>Sayfa</b> sekmesinden kâğıdı ve kart boyunu (cm) seç.</li><li><b>PDF indir</b> ya da <b>Yazdır</b>. Ölçeği <b>%100 / Gerçek boyut</b> yap.</li></ol><p class="not"><b>Siyah-beyaz</b> mürekkep tasarrufu sağlar. <b>Boyama</b> modunda yalnızca çizgiler basılır; öğrenci boyar ya da renkli kartona basılır. <b>Kesim</b> modu karton ve eva için dış hatları verir; ters basıp arkadan kesebilirsin.</p><p class="not"><b>İsimlikler</b> ile sınıf listesinden masa isimliği ve dolap etiketi çıkar. <b>Tasarımı kaydet</b>, çalışmanı dosya olarak indirir. <b>Postere büyüt</b>, ekrandaki sayfayı ya da pano görünümünü Poster Büyütücü'ye gönderir; oradan A4 ya da A3 sayfalara bölüp dev boyutta basabilirsin.</p>`,
+en:`<h2>How to use</h2><ol><li><b>Type your text.</b> A new line here is a new row on the board.</li><li>Pick a theme in <b>Themes</b>, or set things yourself in the other tabs.</li><li>To change one letter, <b>tap it in the preview</b>; change its colour or decoration, or swap it for an image.</li><li>Choose paper and card size (cm) in the <b>Page</b> tab.</li><li><b>Download PDF</b> or <b>Print</b>. Set the scale to <b>100% / Actual size</b>.</li></ol><p class="not"><b>Black & white</b> saves ink. <b>Colouring</b> prints outlines only, for pupils to colour or for coloured paper. <b>Cut-out</b> gives outlines for card or foam; mirror it to cut from the back.</p><p class="not"><b>Name tags</b> turns a class list into desk and locker labels. <b>Save design</b> downloads the design as a file. <b>Enlarge to poster</b> sends the page or board view to Poster Büyütücü, where you can split it over A4 or A3 sheets.</p>`};
 
 /* ---------- Hazır temalar ---------- */
 const STIL0={lcolor:"auto",effect:"duz",face:false,medal:true,bg:"yok",orn:"yok",pattern:"duz"};
@@ -617,11 +643,13 @@ const onay=(ad,anahtar)=>{const i=h("input",{type:"checkbox"});i.checked=!!S[ana
 function dosyaSec(ad,bitince){const i=h("input",{type:"file",accept:"image/*"});i.onchange=()=>{const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{bitince(im);panelCiz();duzenCiz();ciz();};im.src=URL.createObjectURL(f);};return h("label",{class:"dosya"},i,ad);}
 function temaUygula(stil,yazi){Object.assign(S,STIL0,STIL[stil]);S.ozel={};harfImg={};sel=null;if(S.tur==="harf"){S.text=yazi;$("metin").value=yazi;}page=0;panelCiz();duzenCiz();fontYukle();}
 function temaDugme(ad,yazi,stil,alt,vurgu){const b=h("button",{type:"button",class:"chip"+(vurgu?" yakin":"")},kucukKart({...STIL0,...STIL[stil]},76,84,yazi[0]),h("span",{},ad));if(alt)b.append(h("small",{},alt));b.onclick=()=>temaUygula(stil,yazi);return b;}
+const sasirt=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];Object.assign(S,{design:r(TASARIM)[0],pal:r(Object.keys(PAL).filter(k=>k!=="ozel")),pattern:r(DESEN)[0],font:r(FONT)[0],orn:r(SUS.slice(0,7))[0],lcolor:"auto",isimStil:r(["serit","cerceve"])});panelCiz();fontYukle();};
 const sekmeIsaret=()=>[...$("tabs").children].forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===tab||(b.dataset.t==="metin"&&document.body.classList.contains("mmetin")))));
 function panelCiz(){
  const P=$("panel"),isim=S.tur==="isim";P.textContent="";P.dataset.tab=tab;
  sekmeIsaret();
  if(tab==="hazir"){
+  const sb=h("button",{type:"button",class:"saskin",id:"bRastgele"},"🎲",h("span",{},"Şaşırt beni: rastgele tasarım"));sb.onclick=sasirt;P.append(sb);
   if(S.dil!=="en"){const row=h("div",{class:"chips th"});takvimSirali().forEach(({e,kalan})=>row.append(temaDugme(e[3],e[4],e[5],kalan>=-6&&kalan<=7?"Bu hafta":(e[2]?e[1]+" ":"")+AYLAR[e[0]-1],kalan>=-6&&kalan<=7)));
    P.append(h("div",{class:"grp"},h("h3",{},"Yaklaşan belirli günler"),row));}
   const row2=h("div",{class:"chips th"});GENEL.forEach(g=>row2.append(temaDugme(g[0],S.dil==="en"?g[2]:g[1],g[3])));
@@ -767,6 +795,7 @@ function tasarimAc(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.pa
 function diliUygula(){
  document.documentElement.lang=S.dil;document.title=t("Pano Yazısı Atölyesi");
  document.querySelectorAll("[data-c]").forEach(e=>e.textContent=t(e.dataset.c));
+ document.querySelectorAll("[data-ip]").forEach(e=>{e.title=t(e.dataset.ip);e.setAttribute("aria-label",e.title);});
  $("yardimIc").innerHTML=YARDIM[S.dil]||YARDIM.tr;panelCiz();duzenCiz();fontYukle();}
 
 /* ---------- Başlat ---------- */
@@ -786,8 +815,7 @@ $("bPdf").onclick=$("bPdf2").onclick=pdfIndir;$("bPoster").onclick=postereGonder
 $("bKaydet").onclick=tasarimKaydet;$("bAc").onchange=e=>{if(e.target.files[0])tasarimAc(e.target.files[0]);e.target.value="";}
 /* Resimli kılavuz Türkçedir; İngilizce arayüzde (ya da kılavuz yüklenemezse) kısa yardım penceresi açılır. */
 $("bYardim").onclick=()=>{if(S.dil==="tr"&&window.Kilavuz&&window.KILAVUZ)Kilavuz.ac();else $("yardim").showModal();};
-$("bSifirla").onclick=()=>{const dil=S.dil;ornImg=bgImg=null;yukle({dil});};
-$("bRastgele").onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];Object.assign(S,{design:r(TASARIM)[0],pal:r(Object.keys(PAL).filter(k=>k!=="ozel")),pattern:r(DESEN)[0],font:r(FONT)[0],orn:r(SUS.slice(0,7))[0],lcolor:"auto",isimStil:r(["serit","cerceve"])});panelCiz();fontYukle();};
+$("bSifirla").onclick=()=>{if(!confirm(t("Yazı ve bütün ayarlar silinip baştan başlanacak. Devam edilsin mi?")))return;const dil=S.dil;ornImg=bgImg=null;yukle({dil});};
 /* Telefon: ⋯ menüsü ve klavye */
 const menuAc=a=>{$("menu").classList.toggle("acik",a);$("bMenu").setAttribute("aria-expanded",String(a));};
 $("bMenu").onclick=()=>menuAc(!$("menu").classList.contains("acik"));
